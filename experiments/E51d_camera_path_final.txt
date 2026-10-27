@@ -1,0 +1,10 @@
+저장: config/camera_calibration.json, 재투영오차 0.22 px, 카메라 위치 [ 0.278 -0.009  0.554]
+보정 정확도: 위치 1.04 mm, 회전 0.146°, 재투영 0.220 px
+{"scenario": "보정 직후", "kind": "fillet", "found": true, "err": 3.64, "type": "fillet", "recal_shift_mm": 0.0, "recal_rot_deg": 0.0, "reproj": 0.22, "warnings": []}
+{"scenario": "보정 직후", "kind": "lap", "found": true, "err": 0.2, "type": "lap", "recal_shift_mm": 0.0, "recal_rot_deg": 0.0, "reproj": 0.22, "warnings": []}
+{"scenario": "보정 직후", "kind": "butt", "found": true, "err": 0.95, "type": "butt", "recal_shift_mm": 0.0, "recal_rot_deg": 0.0, "reproj": 0.22, "warnings": []}
+{"scenario": "보정 직후", "kind": "circle", "found": true, "err": 0.57, "type": "fillet", "recal_shift_mm": 0.0, "recal_rot_deg": 0.0, "reproj": 0.22, "warnings": []}
+{"scenario": "보정 후 카메라 밀림", "kind": "fillet", "found": true, "err": 0.32, "type": "fillet", "recal_shift_mm": 11.03, "recal_rot_deg": 2.547, "reproj": 0.238, "warnings": []}
+{"scenario": "보정 후 카메라 밀림", "kind": "lap", "found": true, "err": 0.33, "type": "lap", "recal_shift_mm": 11.03, "recal_rot_deg": 2.547, "reproj": 0.238, "warnings": []}
+{"scenario": "보정 후 카메라 밀림", "kind": "butt", "found": true, "err": 0.99, "type": "butt", "recal_shift_mm": 11.03, "recal_rot_deg": 2.547, "reproj": 0.238, "warnings": []}
+{"scenario": "보정 후 카메라 밀림", "kind": "circle", "found": true, "err": 1.37, "type": "fillet", "recal_shift_mm": 11.03, "recal_rot_deg": 2.547, "reproj": 0.238, "warnings": []}

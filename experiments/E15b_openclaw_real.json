@@ -1,0 +1,37 @@
+{
+ "backend": "openclaw",
+ "wall_s": 107.6,
+ "stats": {
+  "wall_s": 107.6,
+  "usage": {
+   "prompt_tokens": 362619,
+   "completion_tokens": 1449,
+   "total_tokens": 364068,
+   "prompt_tokens_details": {
+    "cached_tokens": 353490
+   }
+  }
+ },
+ "error": null,
+ "transitions": [
+  {
+   "t": 33.2,
+   "exec": [
+    "sim",
+    "real"
+   ]
+  },
+  {
+   "t": 59.7,
+   "exec": [
+    "real",
+    null
+   ]
+  },
+  {
+   "t": 86.6,
+   "exec": null
+  }
+ ],
+ "reply": "실기 용접 완료! ✅\n\n**결과 요약:**\n\n| 항목 | 값 |\n|---|---|\n| plan_id | `9b5e53e1` |\n| 품질 점수 | **98.7** |\n| sim_verified | true |\n| 시뮬 비드 오차 (mean) | 0.42 mm |\n| 용접 시간 | 약 26.9초 |\n| 최종 로봇 자세 | 홈 위치 복귀 완료 |\n\n**선택 조건:**\n- 작업각 65° (겹치기 이음 표준), push 방식, 진행각 10°\n- 속도 5 mm/s, 토치거리 12 mm\n- 위빙 zigzag 진폭 3 mm / 주파수 1.0 Hz\n\n시뮬 트윈 미리보기 → 실기 자동 시작, 전체 완료까지 약 54초 걸림. 로봇 현재 상태 estop=false, 홈 복귀 완료."
+}

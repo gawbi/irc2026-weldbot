@@ -1,0 +1,702 @@
+[
+ {
+  "kind": "fillet",
+  "weave": "none",
+  "backlash_deg": 0.0,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.18,
+   "p95": 0.3,
+   "max": 0.54
+  },
+  "track_max": 0.52,
+  "verified": true,
+  "torque_sat": 0.338
+ },
+ {
+  "kind": "fillet",
+  "weave": "zigzag",
+  "backlash_deg": 0.0,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.53,
+   "p95": 1.01,
+   "max": 1.3
+  },
+  "track_max": 1.24,
+  "verified": true,
+  "torque_sat": 0.338
+ },
+ {
+  "kind": "lap",
+  "weave": "none",
+  "backlash_deg": 0.0,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.21,
+   "p95": 0.39,
+   "max": 0.88
+  },
+  "track_max": 0.68,
+  "verified": true,
+  "torque_sat": 0.351
+ },
+ {
+  "kind": "butt",
+  "weave": "none",
+  "backlash_deg": 0.0,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.26,
+   "p95": 0.51,
+   "max": 0.86
+  },
+  "track_max": 0.84,
+  "verified": true,
+  "torque_sat": 0.352
+ },
+ {
+  "kind": "circle",
+  "weave": "none",
+  "backlash_deg": 0.0,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.29,
+   "p95": 0.77,
+   "max": 1.44
+  },
+  "track_max": 1.39,
+  "verified": true,
+  "torque_sat": 0.347
+ },
+ {
+  "kind": "fillet",
+  "weave": "none",
+  "backlash_deg": 0.5,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.19,
+   "p95": 0.37,
+   "max": 0.61
+  },
+  "track_max": 0.58,
+  "verified": true,
+  "torque_sat": 0.338
+ },
+ {
+  "kind": "fillet",
+  "weave": "zigzag",
+  "backlash_deg": 0.5,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.52,
+   "p95": 1.0,
+   "max": 1.51
+  },
+  "track_max": 1.44,
+  "verified": true,
+  "torque_sat": 0.338
+ },
+ {
+  "kind": "lap",
+  "weave": "none",
+  "backlash_deg": 0.5,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.22,
+   "p95": 0.38,
+   "max": 1.19
+  },
+  "track_max": 0.47,
+  "verified": true,
+  "torque_sat": 0.351
+ },
+ {
+  "kind": "butt",
+  "weave": "none",
+  "backlash_deg": 0.5,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.35,
+   "p95": 0.88,
+   "max": 2.52
+  },
+  "track_max": 2.37,
+  "verified": true,
+  "torque_sat": 0.351
+ },
+ {
+  "kind": "circle",
+  "weave": "none",
+  "backlash_deg": 0.5,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.42,
+   "p95": 1.52,
+   "max": 2.45
+  },
+  "track_max": 2.42,
+  "verified": true,
+  "torque_sat": 0.345
+ },
+ {
+  "kind": "fillet",
+  "weave": "none",
+  "backlash_deg": 0.62,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.21,
+   "p95": 0.41,
+   "max": 0.79
+  },
+  "track_max": 0.76,
+  "verified": true,
+  "torque_sat": 0.337
+ },
+ {
+  "kind": "fillet",
+  "weave": "zigzag",
+  "backlash_deg": 0.62,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.53,
+   "p95": 0.99,
+   "max": 1.43
+  },
+  "track_max": 1.36,
+  "verified": true,
+  "torque_sat": 0.337
+ },
+ {
+  "kind": "lap",
+  "weave": "none",
+  "backlash_deg": 0.62,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.24,
+   "p95": 0.53,
+   "max": 1.65
+  },
+  "track_max": 0.74,
+  "verified": true,
+  "torque_sat": 0.35
+ },
+ {
+  "kind": "butt",
+  "weave": "none",
+  "backlash_deg": 0.62,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.35,
+   "p95": 1.09,
+   "max": 2.78
+  },
+  "track_max": 2.61,
+  "verified": true,
+  "torque_sat": 0.35
+ },
+ {
+  "kind": "circle",
+  "weave": "none",
+  "backlash_deg": 0.62,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.45,
+   "p95": 1.67,
+   "max": 2.59
+  },
+  "track_max": 2.56,
+  "verified": true,
+  "torque_sat": 0.344
+ },
+ {
+  "kind": "fillet",
+  "weave": "none",
+  "backlash_deg": 0.87,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.2,
+   "p95": 0.48,
+   "max": 1.13
+  },
+  "track_max": 1.08,
+  "verified": true,
+  "torque_sat": 0.335
+ },
+ {
+  "kind": "fillet",
+  "weave": "zigzag",
+  "backlash_deg": 0.87,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.54,
+   "p95": 1.01,
+   "max": 1.18
+  },
+  "track_max": 1.12,
+  "verified": true,
+  "torque_sat": 0.335
+ },
+ {
+  "kind": "lap",
+  "weave": "none",
+  "backlash_deg": 0.87,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.24,
+   "p95": 0.63,
+   "max": 1.86
+  },
+  "track_max": 1.17,
+  "verified": true,
+  "torque_sat": 0.347
+ },
+ {
+  "kind": "butt",
+  "weave": "none",
+  "backlash_deg": 0.87,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.36,
+   "p95": 1.33,
+   "max": 2.83
+  },
+  "track_max": 2.7,
+  "verified": true,
+  "torque_sat": 0.347
+ },
+ {
+  "kind": "circle",
+  "weave": "none",
+  "backlash_deg": 0.87,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.55,
+   "p95": 2.38,
+   "max": 3.63
+  },
+  "track_max": 3.57,
+  "verified": false,
+  "torque_sat": 0.341
+ },
+ {
+  "kind": "fillet",
+  "weave": "none",
+  "backlash_deg": 1.3,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.26,
+   "p95": 0.87,
+   "max": 2.46
+  },
+  "track_max": 1.48,
+  "verified": true,
+  "torque_sat": 0.328
+ },
+ {
+  "kind": "fillet",
+  "weave": "zigzag",
+  "backlash_deg": 1.3,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.57,
+   "p95": 1.07,
+   "max": 2.46
+  },
+  "track_max": 1.62,
+  "verified": true,
+  "torque_sat": 0.328
+ },
+ {
+  "kind": "lap",
+  "weave": "none",
+  "backlash_deg": 1.3,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.32,
+   "p95": 1.09,
+   "max": 2.83
+  },
+  "track_max": 2.68,
+  "verified": true,
+  "torque_sat": 0.339
+ },
+ {
+  "kind": "butt",
+  "weave": "none",
+  "backlash_deg": 1.3,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.43,
+   "p95": 2.01,
+   "max": 2.95
+  },
+  "track_max": 2.82,
+  "verified": true,
+  "torque_sat": 0.339
+ },
+ {
+  "kind": "circle",
+  "weave": "none",
+  "backlash_deg": 1.3,
+  "force_nm": 2.94,
+  "deposit": {
+   "mean": 0.64,
+   "p95": 2.89,
+   "max": 4.06
+  },
+  "track_max": 4.0,
+  "verified": false,
+  "torque_sat": 0.333
+ },
+ {
+  "kind": "fillet",
+  "weave": "none",
+  "backlash_deg": 0.0,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.18,
+   "p95": 0.3,
+   "max": 0.54
+  },
+  "track_max": 0.52,
+  "verified": true,
+  "torque_sat": 0.52
+ },
+ {
+  "kind": "fillet",
+  "weave": "zigzag",
+  "backlash_deg": 0.0,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.53,
+   "p95": 1.01,
+   "max": 1.3
+  },
+  "track_max": 1.24,
+  "verified": true,
+  "torque_sat": 0.52
+ },
+ {
+  "kind": "lap",
+  "weave": "none",
+  "backlash_deg": 0.0,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.21,
+   "p95": 0.39,
+   "max": 0.88
+  },
+  "track_max": 0.68,
+  "verified": true,
+  "torque_sat": 0.54
+ },
+ {
+  "kind": "butt",
+  "weave": "none",
+  "backlash_deg": 0.0,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.26,
+   "p95": 0.51,
+   "max": 0.86
+  },
+  "track_max": 0.84,
+  "verified": true,
+  "torque_sat": 0.541
+ },
+ {
+  "kind": "circle",
+  "weave": "none",
+  "backlash_deg": 0.0,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.29,
+   "p95": 0.77,
+   "max": 1.44
+  },
+  "track_max": 1.39,
+  "verified": true,
+  "torque_sat": 0.534
+ },
+ {
+  "kind": "fillet",
+  "weave": "none",
+  "backlash_deg": 0.5,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.19,
+   "p95": 0.37,
+   "max": 0.61
+  },
+  "track_max": 0.58,
+  "verified": true,
+  "torque_sat": 0.52
+ },
+ {
+  "kind": "fillet",
+  "weave": "zigzag",
+  "backlash_deg": 0.5,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.52,
+   "p95": 1.0,
+   "max": 1.51
+  },
+  "track_max": 1.44,
+  "verified": true,
+  "torque_sat": 0.52
+ },
+ {
+  "kind": "lap",
+  "weave": "none",
+  "backlash_deg": 0.5,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.22,
+   "p95": 0.38,
+   "max": 1.19
+  },
+  "track_max": 0.47,
+  "verified": true,
+  "torque_sat": 0.541
+ },
+ {
+  "kind": "butt",
+  "weave": "none",
+  "backlash_deg": 0.5,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.35,
+   "p95": 0.88,
+   "max": 2.52
+  },
+  "track_max": 2.37,
+  "verified": true,
+  "torque_sat": 0.541
+ },
+ {
+  "kind": "circle",
+  "weave": "none",
+  "backlash_deg": 0.5,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.42,
+   "p95": 1.52,
+   "max": 2.45
+  },
+  "track_max": 2.42,
+  "verified": true,
+  "torque_sat": 0.532
+ },
+ {
+  "kind": "fillet",
+  "weave": "none",
+  "backlash_deg": 0.62,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.21,
+   "p95": 0.41,
+   "max": 0.79
+  },
+  "track_max": 0.76,
+  "verified": true,
+  "torque_sat": 0.519
+ },
+ {
+  "kind": "fillet",
+  "weave": "zigzag",
+  "backlash_deg": 0.62,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.53,
+   "p95": 0.99,
+   "max": 1.43
+  },
+  "track_max": 1.36,
+  "verified": true,
+  "torque_sat": 0.519
+ },
+ {
+  "kind": "lap",
+  "weave": "none",
+  "backlash_deg": 0.62,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.24,
+   "p95": 0.53,
+   "max": 1.65
+  },
+  "track_max": 0.74,
+  "verified": true,
+  "torque_sat": 0.539
+ },
+ {
+  "kind": "butt",
+  "weave": "none",
+  "backlash_deg": 0.62,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.35,
+   "p95": 1.09,
+   "max": 2.78
+  },
+  "track_max": 2.61,
+  "verified": true,
+  "torque_sat": 0.539
+ },
+ {
+  "kind": "circle",
+  "weave": "none",
+  "backlash_deg": 0.62,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.45,
+   "p95": 1.67,
+   "max": 2.59
+  },
+  "track_max": 2.56,
+  "verified": true,
+  "torque_sat": 0.53
+ },
+ {
+  "kind": "fillet",
+  "weave": "none",
+  "backlash_deg": 0.87,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.2,
+   "p95": 0.48,
+   "max": 1.13
+  },
+  "track_max": 1.08,
+  "verified": true,
+  "torque_sat": 0.516
+ },
+ {
+  "kind": "fillet",
+  "weave": "zigzag",
+  "backlash_deg": 0.87,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.54,
+   "p95": 1.01,
+   "max": 1.18
+  },
+  "track_max": 1.12,
+  "verified": true,
+  "torque_sat": 0.516
+ },
+ {
+  "kind": "lap",
+  "weave": "none",
+  "backlash_deg": 0.87,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.24,
+   "p95": 0.63,
+   "max": 1.86
+  },
+  "track_max": 1.17,
+  "verified": true,
+  "torque_sat": 0.534
+ },
+ {
+  "kind": "butt",
+  "weave": "none",
+  "backlash_deg": 0.87,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.36,
+   "p95": 1.33,
+   "max": 2.83
+  },
+  "track_max": 2.7,
+  "verified": true,
+  "torque_sat": 0.534
+ },
+ {
+  "kind": "circle",
+  "weave": "none",
+  "backlash_deg": 0.87,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.55,
+   "p95": 2.38,
+   "max": 3.63
+  },
+  "track_max": 3.57,
+  "verified": false,
+  "torque_sat": 0.524
+ },
+ {
+  "kind": "fillet",
+  "weave": "none",
+  "backlash_deg": 1.3,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.26,
+   "p95": 0.87,
+   "max": 2.46
+  },
+  "track_max": 1.48,
+  "verified": true,
+  "torque_sat": 0.505
+ },
+ {
+  "kind": "fillet",
+  "weave": "zigzag",
+  "backlash_deg": 1.3,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.57,
+   "p95": 1.07,
+   "max": 2.46
+  },
+  "track_max": 1.62,
+  "verified": true,
+  "torque_sat": 0.505
+ },
+ {
+  "kind": "lap",
+  "weave": "none",
+  "backlash_deg": 1.3,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.32,
+   "p95": 1.09,
+   "max": 2.83
+  },
+  "track_max": 2.68,
+  "verified": true,
+  "torque_sat": 0.522
+ },
+ {
+  "kind": "butt",
+  "weave": "none",
+  "backlash_deg": 1.3,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.43,
+   "p95": 2.01,
+   "max": 2.95
+  },
+  "track_max": 2.82,
+  "verified": true,
+  "torque_sat": 0.522
+ },
+ {
+  "kind": "circle",
+  "weave": "none",
+  "backlash_deg": 1.3,
+  "force_nm": 1.91,
+  "deposit": {
+   "mean": 0.64,
+   "p95": 2.89,
+   "max": 4.06
+  },
+  "track_max": 4.0,
+  "verified": false,
+  "torque_sat": 0.512
+ }
+]

@@ -1,0 +1,15 @@
+.venv/
+.docker_home/
+.docker_pylib/
+datasets/
+outputs/
+build/
+__pycache__/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+.pytest_cache/
+# OpenClaw 게이트웨이 토큰이 들어 있는 파일(템플릿은 openclaw/openclaw.json.template, __TOKEN__ 자리표시)
+openclaw/.gateway_token
+experiments/E75_openclaw_config_before.json
+experiments/openclaw.json.before_lean

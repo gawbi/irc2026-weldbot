@@ -1,0 +1,75 @@
+{
+ "note": "zero_tick = URDF q=0 자세에서 읽은 Present_Position. sign 은 관절별 jog 로 확인. zero_verified=false 면 영점 미확인(실기 이동 거부) — scripts/setup_arm.py zero 로 확정.",
+ "joints": [
+  {
+   "name": "shoulder_pan",
+   "id": 1,
+   "sign": 1,
+   "zero_tick": 1984,
+   "min_tick": 687,
+   "max_tick": 3418,
+   "homing_offset": 181,
+   "zero_verified": false
+  },
+  {
+   "name": "shoulder_lift",
+   "id": 2,
+   "sign": -1,
+   "zero_tick": 1090,
+   "min_tick": 939,
+   "max_tick": 3265,
+   "homing_offset": -37,
+   "zero_verified": false
+  },
+  {
+   "name": "elbow_flex",
+   "id": 3,
+   "sign": -1,
+   "zero_tick": 3065,
+   "min_tick": 743,
+   "max_tick": 3067,
+   "homing_offset": -945,
+   "zero_verified": false
+  },
+  {
+   "name": "wrist_flex",
+   "id": 4,
+   "sign": 1,
+   "zero_tick": 2032,
+   "min_tick": 1033,
+   "max_tick": 3026,
+   "homing_offset": -238,
+   "zero_verified": false
+  },
+  {
+   "name": "wrist_yaw",
+   "id": 5,
+   "sign": 1,
+   "zero_tick": 2084,
+   "min_tick": 1185,
+   "max_tick": 3066,
+   "homing_offset": -1725,
+   "zero_verified": false
+  },
+  {
+   "name": "wrist_roll",
+   "id": 6,
+   "sign": 1,
+   "zero_tick": 4061,
+   "min_tick": 0,
+   "max_tick": 4095,
+   "homing_offset": -1761,
+   "zero_verified": false
+  },
+  {
+   "name": "gripper",
+   "id": 7,
+   "sign": 1,
+   "zero_tick": 2040,
+   "min_tick": 2017,
+   "max_tick": 3533,
+   "homing_offset": -1962,
+   "zero_verified": false
+  }
+ ]
+}

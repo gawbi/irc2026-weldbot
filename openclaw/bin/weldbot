@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# OpenClaw exec 허용목록(allowlist)에 등록되는 유일한 로봇 제어 명령.
+cd /home/ubuntu/project/IRC2026
+exec /home/ubuntu/project/IRC2026/.venv/bin/python -m weldbot.cli "$@"

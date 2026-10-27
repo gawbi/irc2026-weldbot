@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeldBot 디지털 트윈</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="importmap">{"imports": {"three": "/static/vendor/three.module.js"}}</script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="spark"></span><b>WeldBot</b><span class="sub">LLM 자율 용접 · 7축 SO-ARM101 · Jetson Thor</span></div>
+  <div class="chips">
+    <span class="chip" id="chip-llm">LLM ···</span>
+    <span class="chip" id="chip-sim">SIM ···</span>
+    <span class="chip" id="chip-real">REAL 미연결</span>
+    <span class="chip" id="chip-tool" title="장착된 용접봉/토치 (계획·검증 탭에서 교체)">공구 ···</span>
+    <span class="chip" id="chip-track" title="실행 중 계획 대비 토치 끝 추종 오차(허용 1 mm)">추종 —</span>
+    <span class="chip" id="chip-appr" title="현재 계획의 사람 승인 상태(승인 전 실기 실행 불가)">승인 —</span>
+    <label class="mode"><input type="checkbox" id="contest-mode"> 대회 모드</label>
+    <button id="btn-auto" class="primary" title="새 공작물이 놓이면 스스로 인식·계획·검증·실행·검사(사람 조작 없음)">▶ 자율 모드</button>
+    <button class="estop" id="btn-stop">■ 정지</button>
+  </div>
+</header>
+
+<main>
+  <section id="view">
+    <div id="three"></div>
+    <div id="stepper" title="작업 흐름(Abagy·Kranendonk RinasWeld·Yaskawa Weld Builder 방식): 적재 → 스캔 → 스캔 확인 → 경로 검토(시뮬) → 승인 → 용접 → 검사">
+      <ol id="steps"></ol><button id="btn-next" class="primary">다음 단계 ▶</button>
+    </div>
+    <div id="trk-box"><div class="trk-head"><span>추종 오차</span><span id="trk-val">—</span><span class="trk-band">허용 1.0 mm</span></div><canvas id="trk" width="300" height="64"></canvas></div>
+    <div id="heat-legend" hidden><span>비드 편차</span><i class="hl"></i><span>0</span><span>0.5</span><span>≥1 mm</span></div>
+    <div class="hud">
+      <div class="hud-row"><span id="hud-phase">대기</span><span id="hud-target"></span><span id="hud-arc" class="arc off">ARC OFF</span></div>
+      <div class="bar"><div id="hud-bar"></div></div>
+      <div class="legend">
+        <span><i class="sw solid"></i>트윈(시뮬)</span>
+        <span><i class="sw real"></i>실기(엔코더)</span>
+        <span><i class="sw ghost"></i>계획 미리보기</span>
+        <span><i class="sw seam"></i>용접선</span>
+        <span><i class="sw bead"></i>비드</span>
+      </div>
+    </div>
+    <div class="viewbtns">
+      <button data-view="iso">ISO</button><button data-view="top">TOP</button><button data-view="side">SIDE</button><button data-view="close">CLOSE</button>
+    </div>
+  </section>
+
+  <aside>
+    <nav class="tabs">
+      <button class="tab active" data-tab="agent">에이전트</button>
+      <button class="tab manual" data-tab="plan">계획·검증</button>
+      <button class="tab" data-tab="cam">카메라</button>
+      <button class="tab manual" data-tab="real">실기</button>
+    </nav>
+
+    <div class="pane active" id="pane-agent">
+      <div id="chat"></div>
+      <div class="presets">
+        <button>박스 용접해줘. 어디 놓였는지 먼저 카메라로 찾고 시뮬로 보여줘.</button>
+        <button>블록 2개 맞닿은 이음매를 직선 비드로 용접해줘</button>
+        <button>박스 밑동을 위빙 없이 천천히(4mm/s) 용접하면 품질이 어떻게 나와? 이유도 설명해줘</button>
+        <button>방금 계획을 실제 로봇으로 실행해줘</button>
+      </div>
+      <form id="chat-form">
+        <select id="backend"><option value="auto">auto</option><option value="openclaw">OpenClaw</option><option value="builtin">내장</option></select>
+        <input id="chat-in" placeholder="용접 작업을 말로 지시하세요 (예: 박스 밑동을 용접해줘)" autocomplete="off">
+        <button type="submit">전송</button>
+      </form>
+    </div>
+
+    <div class="pane" id="pane-plan">
+      <div class="grid2">
+        <label>공작물<select id="wp-kind"><option value="block_pac">블록 밑동 필릿(박스 1개, 어디에 놓아도)</option><option value="blocks_butt">블록 2개 맞대기</option><option value="blocks_step">블록 단차 필릿</option></select></label>
+        <label>회전(°)<input id="wp-yaw" type="number" value="0" step="5"></label>
+        <label style="grid-column: 1 / -1">용접봉/토치(장착 후 선택)<select id="tool-sel"></select></label>
+        <details style="grid-column: 1 / -1" class="manual"><summary>새 용접봉 등록(실측)</summary>
+          <div class="grid3">
+            <label>이름(영문)<input id="nt-name" placeholder="smaw_32_short"></label>
+            <label>종류<select id="nt-type"><option value="smaw">피복아크봉</option><option value="tig">TIG 필러</option><option value="mig">MIG 토치</option></select></label>
+            <label>지름 mm<input id="nt-dia" type="number" value="3.2" step="0.1"></label>
+            <label>길이 mm(그리퍼 원점~끝)<input id="nt-len" type="number" value="165" step="1"></label>
+            <label>표시 이름<input id="nt-label" placeholder="피복봉 Ø3.2 짧게"></label>
+            <label>&nbsp;<button id="nt-add" type="button">등록</button></label>
+          </div></details>
+      </div>
+      <div class="btnrow"><button id="btn-wp">공작물 적용</button><button id="btn-scan">비전 스캔</button><button id="btn-scan-wrist" title="로봇이 스캔 자세로 움직여 손목 카메라로 이음 종류·위치 인식">손목 스캔</button></div>
+      <div class="grid3">
+        <label>작업각°<input id="p-work" type="number" placeholder="자동"></label>
+        <label>진행각°<input id="p-travel" type="number" value="10"></label>
+        <label>기법<select id="p-tech"><option>push</option><option>drag</option></select></label>
+        <label>속도 mm/s<input id="p-speed" type="number" value="5" step="0.5"></label>
+        <label>토치거리 mm<input id="p-standoff" type="number" value="12"></label>
+        <label>위빙<select id="p-weave"><option>none</option><option>zigzag</option><option>triangle</option><option>circle</option><option>crescent</option></select></label>
+        <label>진폭 mm<input id="p-amp" type="number" value="2.5" step="0.5"></label>
+        <label>주파수 Hz<input id="p-freq" type="number" value="1" step="0.1"></label>
+        <label>단속 길이/피치<input id="p-stitch" placeholder="0/0"></label>
+        <label title="여러 용접선의 용접 순서">순서<select id="p-seq"><option value="as_is">지정 순서</option><option value="nearest">가까운 순(이동 최소)</option></select></label>
+        <label title="TWI 변형 제어: 후진법 = 조각마다 진행 반대 방향, 건너뛰기 = 간격 둔 조각 먼저">분할<select id="p-segmode"><option value="none">없음</option><option value="backstep">후진(back-step)</option><option value="skip">건너뛰기(skip)</option></select></label>
+        <label>조각 수<input id="p-segs" type="number" value="3" min="2" max="6"></label>
+      </div>
+      <div class="btnrow">
+        <button id="btn-plan" class="primary">계획 + 시뮬 검증</button>
+        <button id="btn-preview">미리보기</button>
+        <button id="btn-exec-sim">시뮬 실행</button>
+        <select id="real-speed" title="실기 속도(첫 투입은 저속 권장)"><option value="0.25">실기 25%</option><option value="0.5" selected>실기 50%</option><option value="1">실기 100%</option></select>
+        <button id="btn-exec-real" class="danger" disabled>실기 실행</button>
+        <button id="btn-home">홈</button>
+      </div>
+      <div class="btnrow">
+        <button id="btn-approve" title="시뮬 검증 통과 계획을 사람이 승인(기록됨). 승인 전에는 실기 실행 불가">승인</button>
+        <button id="btn-inspect" title="용접 후 검사: 용접선별 피복·편차 판정 + 비드 히트맵">검사</button>
+        <button id="btn-heat" title="비드를 계획 대비 편차 색으로">히트맵</button>
+        <button id="btn-report" title="한 번에 용접 보고서(인쇄 → PDF)">보고서</button>
+        <button id="btn-learn" title="반복 학습 제어(ILC): 같은 경로를 시뮬로 반복하며 백래시·처짐 오차를 학습(자체 개선)">반복 학습</button>
+      </div>
+      <div id="seamlist"></div>
+      <div id="report"></div>
+    </div>
+
+    <div class="pane" id="pane-cam">
+      <div class="btnrow"><button data-cam="scan">스캔 결과</button><button data-cam="top_cam">상단 카메라</button><button data-cam="demo_cam">데모 카메라</button><button data-cam="wrist_cam_real">손목 카메라</button><button data-cam="inspect">용접 검사</button></div>
+      <img id="cam-img" alt="카메라">
+      <div id="cam-info" class="mono"></div>
+    </div>
+
+    <div class="pane" id="pane-real">
+      <div class="grid2">
+        <label>버스<select id="real-bus"><option value="mock">mock (가상 서보)</option><option value="feetech">feetech (scservo_sdk)</option><option value="lerobot">lerobot (FeetechMotorsBus)</option></select></label>
+        <label>포트<input id="real-port" placeholder="자동 (serial_ports.json · /dev/ttyACM*)"></label>
+      </div>
+      <div class="btnrow"><button id="btn-connect-real" class="primary">실물 연결</button><button id="btn-connect">연결</button><label><input type="checkbox" id="teleop-mirror" checked> 텔레옵 미러링</label><button id="btn-urdf-zero">URDF 0 자세</button><button id="btn-disconnect">해제</button><button id="btn-estop-reset">비상정지 해제</button><button id="btn-home-real">실기 홈</button></div>
+      <table id="joints"><thead><tr><th>관절</th><th>트윈(°)</th><th>실기(°)</th><th>Δ(°)</th></tr></thead><tbody></tbody></table>
+      <p class="note">실기 실행은 <b>시뮬 검증 통과(sim_verified)</b> 계획만 허용됩니다. 실기 명령에는 중력 보상 + 엔코더 외부 적분 루프(ki=3), 소프트 리밋, 스텝당 속도 제한이 적용됩니다.</p>
+    </div>
+  </aside>
+</main>
+
+<footer><div id="events"></div></footer>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

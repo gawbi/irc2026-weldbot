@@ -1,0 +1,752 @@
+"""WeldBot 제어 서버 (FastAPI) — 디지털 트윈 + 실기 + 비전 + 계획 + 에이전트 API.
+
+실행: uvicorn weldbot.server:app --host 0.0.0.0 --port 8765
+흐름(시뮬 우선 게이트):
+  scan(비전) → plan(계획+검증 리포트+물리 시뮬 자동 실행) → preview(고스트) → execute sim
+  → [시뮬 검증 통과한 plan 만] execute real
+에이전트(OpenClaw 스킬/내장 에이전트)는 같은 REST API 를 도구로 사용한다.
+"""
+from __future__ import annotations
+
+import asyncio
+import base64
+import json
+import os
+import threading
+import time
+from collections import deque
+
+import weldbot  # noqa: F401  (GL 백엔드 설정)
+import cv2
+import mujoco
+import numpy as np
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from .hardware import RealArm, load_calibration, make_bus, find_port
+from .render import CamRenderer, camera_matrices
+from .scene import ALL_JOINTS, HOME_Q, ROOT, SERVO, build_model, make_workpiece
+from .sim import SimRobot, bead_deviation
+from .inspect import metrics as inspect_metrics, vlm_inspect
+from .vision import detect_seams, fuse_joint_type, seam_error_mm, vlm_classify
+from .weld_planner import DT, WeldParams, WeldPlanner
+
+SCAN_Q = [1.5, 0.0, 0.8, -1.0, 0.0, 0.0, 0.0]
+LEAD_STEPS = 6      # 명령 선행 스텝(50 Hz → 120 ms), E17 최적값   # 팔을 카메라 시야 밖으로
+ROBOT_BODIES = ["base_link", "shoulder_link", "upper_arm_link", "lower_arm_link", "wrist_flex_link",
+                "wrist_yaw_link", "gripper_link", "jaw_link"]
+LLM_URL = os.environ.get("WELDBOT_LLM_URL", "http://127.0.0.1:8080/v1")
+OPENCLAW_URL = os.environ.get("OPENCLAW_URL", "http://127.0.0.1:18789/v1")
+OPENCLAW_TOKEN = os.environ.get("OPENCLAW_GATEWAY_TOKEN", "")
+
+
+class Core:
+    def __init__(self):
+        self.lock = threading.RLock()
+        self.events = deque(maxlen=200)
+        self.plans = {}
+        self.real: RealArm | None = None
+        self.real_info = {}
+        self.exec = None            # {"plan": Plan, "k": int, "target": "sim"|"real", "t0": float}
+        self.bead_live = []
+        self.bead_seq = 0
+        self.last_scan = None       # {"img": rgb, "dbg": rgb, "seams": [...], "info": {...}}
+        self.last_exec_plan = None  # 마지막으로 실행한 용접 계획(검사 기준)
+        self.last_inspect_img = None
+        self.detected = None        # 비전 검출 seam 목록(계획에 사용)
+        self.cam = None
+        self.render_q = deque()
+        self.set_workpiece("fillet")
+        self.running = True
+        self.thread = threading.Thread(target=self._loop, daemon=True)
+        self.thread.start()
+
+    # ---------------------------------------------------------------- 상태
+    def log(self, kind, msg, **kw):
+        e = {"t": round(time.time(), 2), "kind": kind, "msg": msg, **kw}
+        self.events.append(e)
+        return e
+
+    def set_workpiece(self, kind="fillet", x0=0.27, y0=0.0, yaw_deg=0.0):
+        with self.lock:
+            if self.exec:
+                raise HTTPException(409, "실행 중에는 공작물을 바꿀 수 없음")
+            self.wp = make_workpiece(kind, x0=x0, y0=y0, yaw_deg=yaw_deg)
+            self.m = build_model(self.wp)
+            self.planner = WeldPlanner(self.m, HOME_Q)
+            self.sim = SimRobot(self.m, HOME_Q)
+            self.hold_q = np.array(HOME_Q, float)
+            self.integ = np.zeros(6)
+            self.bead_live = []
+            self.bead_seq += 1
+            self.detected = None
+            self.last_scan = None
+            self.cam = None
+            self._body_ids = [self.m.body(b).id for b in ROBOT_BODIES]
+            self.log("scene", f"공작물 설정: {self.wp.title} (x0={x0:.3f}, y0={y0:.3f}, yaw={yaw_deg:.0f}°)")
+        return self.wp
+
+    def body_poses(self, d) -> list:
+        out = []
+        for b in self._body_ids:
+            out.append([*np.round(d.xpos[b], 5).tolist(), *np.round(d.xquat[b], 5).tolist()])
+        return out
+
+    # ---------------------------------------------------------------- 50 Hz 제어 루프
+    def _loop(self):
+        nxt = time.time()
+        while self.running:
+            nxt += DT
+            try:
+                self._tick()
+            except Exception as e:  # 루프는 죽지 않는다
+                self.log("error", f"control loop: {e!r}")
+                with self.lock:
+                    self.exec = None
+            time.sleep(max(0.0, nxt - time.time()))
+            if time.time() - nxt > 0.5:
+                nxt = time.time()
+
+    def _tick(self):
+        with self.lock:
+            ex = self.exec
+            if ex is not None:
+                plan = ex["plan"]
+                k = ex["k"]
+                q_des = plan.q[min(k, len(plan.q) - 1)]
+                # 명령 선행(E17): 지연+서보 동특성 보상, 120 ms 앞선 기준을 명령
+                q_ff = plan.q[min(k + LEAD_STEPS, len(plan.q) - 1)]
+                arc = bool(plan.arc[min(k, len(plan.q) - 1)])
+                ex["k"] += 1
+                if ex["k"] >= len(plan.q):
+                    self.exec = None
+                    self.hold_q = np.array(list(plan.q[-1]) + [0.0])
+                    self.log("exec", f"실행 완료: plan {plan.id} ({ex['target']})", plan_id=plan.id)
+                    if ex["target"] == "sim":
+                        plan.sim["realtime_done"] = True
+                        if ex.get("then") == "real":
+                            # 시뮬 미리보기 → 실물: 미리보기가 끝나면 조건을 다시 확인하고 실기로 이어서 실행
+                            ok = self.real is not None and self.real.connected and not self.real.estop
+                            if ok:
+                                qr = self.real.read()
+                                ok = bool(np.max(np.abs(qr[:6] - plan.q[0])) <= 0.35)
+                            if ok:
+                                self.real.reset_integrator()
+                                self.bead_live = []
+                                self.bead_seq += 1
+                                self.exec = {"plan": plan, "k": 0, "target": "real", "t0": time.time()}
+                                self.log("exec", f"시뮬 미리보기 완료 → 실기 실행 시작: plan {plan.id}", plan_id=plan.id)
+                            else:
+                                self.log("safety", f"시뮬 미리보기 후 실기 조건 불충족(연결/비상정지/시작자세) → 실기 생략: plan {plan.id}")
+            else:
+                q_des = self.hold_q[:6]
+                q_ff = q_des
+                arc = False
+            # 시뮬 트윈: 실기와 같은 보상 제어(명령 선행 + 중력 FF + 외부 적분 루프)
+            q_cmd = q_ff + self.sim.gravity_offset(q_ff)
+            self.integ += 3.0 * (q_des - self.sim.q[:6]) * DT
+            self.integ = np.clip(self.integ, -0.15, 0.15)
+            self.sim.step_cmd(q_cmd + self.integ, 0.0)
+            # 실기
+            # 실기는 '실기 실행' 중에만 계획을 따른다. 그 외(대기·시뮬 미리보기·시뮬 정지)에는
+            # 시뮬 트윈 자세가 아닌 실기 자신의 유지 자세(real_hold_q)를 지킨다 → 계획 외 실기 동작 없음.
+            if self.real is not None and self.real.connected:
+                try:
+                    q_meas = self.real.read()
+                    if ex is not None and ex["target"] == "real":
+                        q_r, q_rff = q_des, q_ff
+                        self.real_hold_q = np.array(q_des, float)
+                    else:
+                        if getattr(self, "real_hold_q", None) is None:
+                            self.real_hold_q = np.array(q_meas[:6], float)
+                        q_r = q_rff = self.real_hold_q
+                    try:
+                        self.real.command(list(q_r) + [0.0], q_meas, q_ff=list(q_rff) + [0.0])
+                    except TypeError:       # 구버전 RealArm: 선행 없이
+                        self.real.command(list(q_r) + [0.0], q_meas)
+                    self.real_info["q"] = np.round(q_meas, 4).tolist()
+                except Exception as e:
+                    self.log("error", f"실기 통신 오류: {e!r} → 정지")
+                    self.exec = None
+            if arc:
+                p, a = self.sim.tip()
+                plan = ex["plan"]
+                if ex["target"] == "real" and self.real is not None and "q" in self.real_info:
+                    # 실기 엔코더 값 → FK 로 실제 토치 위치
+                    p, a, _ = self.planner.kin.fk(np.array(self.real_info["q"][:6]))
+                dep = p + plan.params.standoff_mm / 1000 * a
+                self.bead_live.append(np.round(dep, 4).tolist())
+
+    def snapshot(self):
+        with self.lock:
+            d = self.sim.d
+            p, a = self.sim.tip()
+            ex = self.exec
+            s = {
+                "type": "state", "t": round(time.time(), 3),
+                "q": np.round(self.sim.q, 4).tolist(),
+                "poses": self.body_poses(d),
+                "tip": np.round(p, 4).tolist(),
+                "exec": None if ex is None else {
+                    "plan_id": ex["plan"].id, "target": ex["target"], "then": ex.get("then"), "k": ex["k"], "n": len(ex["plan"].q),
+                    "phase": ex["plan"].phase[min(ex["k"], len(ex["plan"].q) - 1)],
+                    "arc": bool(ex["plan"].arc[min(ex["k"], len(ex["plan"].q) - 1)])},
+                "real": {"connected": bool(self.real and self.real.connected), **self.real_info,
+                         "estop": bool(self.real and self.real.estop)},
+                "bead_seq": self.bead_seq, "bead_n": len(self.bead_live),
+            }
+            if self.real is not None and self.real.connected and "q" in self.real_info:
+                dr = mujoco.MjData(self.m)
+                dr.qpos[:7] = self.real_info["q"]
+                mujoco.mj_kinematics(self.m, dr)
+                s["poses_real"] = self.body_poses(dr)
+            return s
+
+    # ---------------------------------------------------------------- 비전
+    def render(self, camera="top_cam", q=None, overlay=None):
+        with self.lock:
+            if self.cam is None:
+                self.cam = CamRenderer(self.m, 640, 480)
+            d = mujoco.MjData(self.m)
+            d.qpos[:7] = q if q is not None else self.sim.q
+            mujoco.mj_forward(self.m, d)
+            img = self.cam.render(d, camera, extra_points=overlay)
+            return img, d
+
+    def scan(self, source="sim", use_vlm=True):
+        if source == "auto":
+            # 대회장: 실제 카메라 + 외부 보정 파일이 있으면 실사 영상, 아니면 시뮬 카메라
+            import glob
+            has_cam = bool(glob.glob("/dev/video*"))
+            has_cal = os.path.exists(os.path.join(ROOT, "config", "camera_calibration.json"))
+            source = "camera" if (has_cam and has_cal) else "sim"
+        if source == "camera":
+            img = grab_usb_camera()
+            if img is None:
+                raise HTTPException(503, "USB 카메라 없음 (/dev/video*)")
+            K, R, t = load_camera_calib()
+        else:
+            img, d = self.render("top_cam", q=SCAN_Q)
+            K, R, t = camera_matrices(self.m, d, "top_cam", 640, 480)
+        seams, info, dbg = detect_seams(img, K, R, t)
+        # 이음 '종류'는 VLM(비스듬한 시점, E23: 20/20)과 CV 를 융합, 위치는 CV(상단 카메라) 사용
+        vlm = None
+        if use_vlm and seams:
+            try:
+                if source == "camera":
+                    oimg = img
+                else:
+                    oimg, _ = self.render("oblique_cam", q=SCAN_Q)
+                with self.lock:
+                    self.last_oblique = oimg
+                vlm = vlm_classify(oimg, url=LLM_URL, crop=(source == "camera"))
+                jt, how = fuse_joint_type(seams[0].joint_type, vlm, info)
+                if jt == "circle":          # VLM 의 '원형'은 형상 범주 → 이음 종류는 원주 필릿
+                    info["shape"] = "circular"
+                    jt = "fillet"
+                info["cv_joint_type"] = seams[0].joint_type
+                info["vlm"] = vlm
+                info["fusion"] = how
+                info["joint_type"] = jt
+                for sm in seams:
+                    sm.joint_type = jt
+            except Exception as e:      # VLM 실패해도 CV 결과로 진행
+                info["vlm_error"] = str(e)[:200]
+        res = {"n": len(seams), "info": info, "source": source,
+               "seams": [{"id": s.id, "joint_type": s.joint_type, "points": np.round(s.points, 4).tolist(),
+                          "note": s.note} for s in seams]}
+        if seams and source == "sim":
+            res["error_vs_truth_mm"] = seam_error_mm(seams[0], self.wp.seams[0])
+        with self.lock:
+            self.last_scan = {"img": img, "dbg": dbg, **res}
+            self.detected = seams or None
+        self.log("vision", f"용접선 {len(seams)}개 검출: {info.get('joint_type', '?')}"
+                 + (f" (CV {info.get('cv_joint_type')} / VLM {vlm.get('joint_type')} {vlm.get('confidence')} → {info.get('fusion')})" if vlm else "")
+                 + (f", 정답 대비 횡오차 {res['error_vs_truth_mm']['mean']}mm" if 'error_vs_truth_mm' in res else ""))
+        return res
+
+    # ---------------------------------------------------------------- 용접 후 검사
+    def inspect(self, use_vlm=True):
+        with self.lock:
+            bead = np.array(self.bead_live, float) if self.bead_live else np.zeros((0, 3))
+            seam = self.wp.seams[0].points
+            plan = self.last_exec_plan
+        planned = None
+        if plan is not None and len(plan.q):
+            ax = plan.axis / np.maximum(np.linalg.norm(plan.axis, axis=1, keepdims=True), 1e-9)
+            dep = plan.tip + plan.params.standoff_mm / 1000 * ax
+            planned = dep[plan.arc]
+        res = inspect_metrics(bead, seam, planned)
+        res["plan_id"] = plan.id if plan is not None else None
+        if use_vlm and len(bead):
+            try:
+                with self.lock:
+                    if self.cam is None:
+                        self.cam = CamRenderer(self.m, 640, 480)
+                    d = mujoco.MjData(self.m)
+                    d.qpos[:7] = SCAN_Q
+                    mujoco.mj_forward(self.m, d)
+                    # 비드를 촘촘하고 굵게 그려 연속/끊김이 영상에서 분명하게 보이도록(E42)
+                    img = self.cam.render(d, "top_cam", extra_points=bead, point_size=0.0024)
+                    self.last_inspect_img = img
+                pp = plan.params if plan is not None else None
+                expected = (f"{pp.stitch_len_mm:.0f} mm 용접 / {pp.stitch_pitch_mm:.0f} mm 간격의 단속(스티치) 용접"
+                            if pp is not None and pp.stitch_len_mm > 0 else "용접선 전체를 끊김 없이 연속 용접")
+                res["vlm"] = vlm_inspect(img, url=LLM_URL, expected=expected)
+            except Exception as e:
+                res["vlm_error"] = str(e)[:200]
+        self.log("inspect", f"용접 검사: {res['verdict']} · 피복 {res['coverage_pct']}%(계획 {res.get('planned_cov_pct')}%) · "
+                 f"계획 대비 편차 {res.get('track_mm', res.get('lateral_mm', {})).get('mean')}mm · 계획 외 공백 {res.get('unplanned_gap_mm')}mm"
+                 + (f" · VLM {res['vlm'].get('verdict')}" if isinstance(res.get('vlm'), dict) else ""))
+        return res
+
+    # ---------------------------------------------------------------- 계획
+    def plan(self, params: dict, source="auto"):
+        p = WeldParams.from_dict(params)
+        with self.lock:
+            if source == "vision" or (source == "auto" and self.detected):
+                seams = self.detected
+                if not seams:
+                    raise HTTPException(400, "비전 검출 결과가 없음 — 먼저 /api/scan")
+                src = "vision"
+            else:
+                seams = self.wp.seams
+                src = "cad"
+            planner = self.planner
+            q0 = self.sim.q[:6].copy()
+        t0 = time.time()
+        plan = planner.plan(seams, p, q_start=q0)
+        # 물리 시뮬 자동 실행(오프라인, 실시간 아님): 트래킹·비드 품질
+        simr = SimRobot(build_model(self.wp, save=False), HOME_Q)
+        res = simr.run_plan(plan, seam_pts=self.wp.seams[0].points if src == "cad" else seams[0].points)
+        # 정답 용접선 대비 비드 오차(비전 오차까지 포함한 end-to-end)
+        if res["bead"]:
+            res["bead_vs_truth_mm"] = bead_deviation(np.array(res["bead"]), self.wp.seams[0].points)
+        plan.sim = res
+        plan.report["seam_source"] = src
+        # 시뮬 검증: 계획 OK + 팁 추종오차 + 증착점(토치 축이 용접점을 지나는지) 오차까지 확인 (E19b)
+        dep = res.get("deposit_err_mm", {}).get("mean", 0.0)
+        plan.report["sim_verified"] = bool(plan.report["ok"] and res["track_err_mm"]["weld_max"] < 3.0 and dep < 1.5)
+        with self.lock:
+            self.plans[plan.id] = plan
+            if len(self.plans) > 30:
+                self.plans.pop(next(iter(self.plans)))
+        r = plan.report
+        self.log("plan", f"계획 {plan.id}: ok={r['ok']} 점수 {r['quality_score']} 시간 {r['duration_s']}s "
+                 f"(계산 {time.time()-t0:.1f}s), 시뮬 비드오차 {res.get('bead_vs_truth_mm', {}).get('mean')}mm",
+                 plan_id=plan.id)
+        return plan
+
+    def execute(self, plan_id, target="sim"):
+        with self.lock:
+            plan = self.plans.get(plan_id)
+            if plan is None:
+                raise HTTPException(404, f"plan {plan_id} 없음")
+            if self.exec is not None:
+                raise HTTPException(409, "이미 실행 중")
+            if target == "real":
+                if self.real is None or not self.real.connected:
+                    raise HTTPException(400, "실기 미연결")
+                if not plan.report.get("sim_verified"):
+                    raise HTTPException(403, "시뮬 검증 미통과 계획은 실기 실행 불가 (시뮬 우선 게이트)")
+                if self.real.estop:
+                    raise HTTPException(403, "비상정지 상태 — /api/real/reset_estop 필요")
+                # 실기 현재 자세와 계획 시작 자세 차이 확인
+                qr = self.real.read()
+                if np.max(np.abs(qr[:6] - plan.q[0])) > 0.35:
+                    raise HTTPException(409, "실기 자세가 계획 시작 자세와 다름 — 먼저 /api/home")
+                self.real.reset_integrator()
+            preview_first = target == "real" and not plan.sim.get("realtime_done")
+            self.bead_live = []
+            self.bead_seq += 1
+            if plan.seams:
+                self.last_exec_plan = plan
+            if preview_first:
+                # 규칙: 실물은 반드시 같은 계획의 시뮬 미리보기 뒤에 움직인다(에이전트가 잊어도 서버가 강제)
+                self.exec = {"plan": plan, "k": 0, "target": "sim", "then": "real", "t0": time.time()}
+            else:
+                self.exec = {"plan": plan, "k": 0, "target": target, "t0": time.time()}
+        dur = float(plan.t[-1])
+        if preview_first:
+            self.log("exec", f"실행 시작: plan {plan_id} → 시뮬 미리보기 후 실기", plan_id=plan_id)
+            return {"ok": True, "plan_id": plan_id, "target": "sim→real", "preview_first": True,
+                    "duration_s": round(2 * dur, 1),
+                    "note": "실기 실행 전에 같은 계획을 시뮬 트윈으로 먼저 재생합니다(미리보기 종료 후 실기 자동 시작)."}
+        self.log("exec", f"실행 시작: plan {plan_id} → {target}", plan_id=plan_id)
+        return {"ok": True, "plan_id": plan_id, "target": target, "duration_s": round(dur, 1)}
+
+    def go_home(self, target="sim"):
+        with self.lock:
+            if self.exec:
+                raise HTTPException(409, "실행 중")
+            q0 = self.real.read()[:6] if (target == "real" and self.real and self.real.connected) else self.sim.q[:6]
+            qs = self.planner._joint_move(q0, np.array(HOME_Q[:6]))
+            from .weld_planner import Plan
+            n = len(qs)
+            plan = Plan(id=f"home{int(time.time())%10000}", t=np.arange(n) * DT, q=qs, tip=np.zeros((n, 3)),
+                        axis=np.zeros((n, 3)), arc=np.zeros(n, bool), phase=["home"] * n, pos_err=np.zeros(n),
+                        ang_err=np.zeros(n), params=WeldParams(), seams=[],
+                        report={"ok": True, "sim_verified": True})
+            self.plans[plan.id] = plan
+            self.exec = {"plan": plan, "k": 0, "target": target, "t0": time.time()}
+        return {"ok": True, "plan_id": plan.id}
+
+    def stop(self):
+        with self.lock:
+            ex = self.exec
+            self.exec = None
+            self.hold_q = np.array(list(self.sim.q[:6]) + [0.0])
+            if self.real is not None and self.real.connected:
+                self.real.stop()
+        self.log("safety", "정지 명령 수신 — 현재 자세 유지" + (" (실기 비상정지)" if self.real else ""))
+        return {"ok": True, "was_running": ex is not None}
+
+
+# ---------------------------------------------------------------------- 실기 카메라
+def grab_usb_camera(dev=None):
+    import glob
+    devs = [dev] if dev else sorted(glob.glob("/dev/video*"))
+    for d in devs:
+        cap = cv2.VideoCapture(d)
+        ok, frame = cap.read()
+        cap.release()
+        if ok:
+            return cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+    return None
+
+
+def load_camera_calib():
+    p = os.path.join(ROOT, "config", "camera_calibration.json")
+    if not os.path.exists(p):
+        raise HTTPException(503, "카메라 캘리브레이션 없음 (scripts/calibrate_camera.py)")
+    c = json.load(open(p))
+    return np.array(c["K"]), np.array(c["R"]), np.array(c["t"])
+
+
+# ---------------------------------------------------------------------- API
+app = FastAPI(title="WeldBot", version="0.1")
+core: Core | None = None
+
+
+@app.on_event("startup")
+def _startup():
+    global core
+    core = Core()
+
+
+def _jpg(img_rgb, q=85):
+    ok, buf = cv2.imencode(".jpg", img_rgb[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, q])
+    return buf.tobytes()
+
+
+class WPReq(BaseModel):
+    kind: str = "fillet"
+    x0: float = 0.27
+    y0: float = 0.0
+    yaw_deg: float = 0.0
+
+
+class PlanReq(BaseModel):
+    params: dict = {}
+    source: str = "auto"
+
+
+class ExecReq(BaseModel):
+    plan_id: str
+    target: str = "sim"
+
+
+class RealReq(BaseModel):
+    bus: str = "mock"           # mock | feetech | lerobot
+    port: str | None = None
+
+
+class ChatReq(BaseModel):
+    message: str
+    session: str = "webui"
+    backend: str = "auto"       # auto | openclaw | builtin
+
+
+@app.get("/api/status")
+def status():
+    s = core.snapshot()
+    s.pop("poses", None); s.pop("poses_real", None)
+    s["workpiece"] = {"kind": core.wp.name, "title": core.wp.title,
+                      "seams": [{"id": x.id, "joint_type": x.joint_type, "note": x.note} for x in core.wp.seams]}
+    s["detected"] = None if not core.detected else [{"id": x.id, "joint_type": x.joint_type, "note": x.note}
+                                                     for x in core.detected]
+    s["plans"] = [{"plan_id": p.id, "ok": p.report.get("ok"), "sim_verified": p.report.get("sim_verified"),
+                   "score": p.report.get("quality_score")} for p in list(core.plans.values())[-5:]]
+    s["events"] = list(core.events)[-8:]
+    return s
+
+
+@app.get("/api/model")
+def model_geometry():
+    """three.js 용 기하: 로봇 바디별 visual geom(메시 정점/면) + 공작물·테이블."""
+    m = core.m
+    bodies = []
+    for bname in ROBOT_BODIES:
+        b = m.body(bname).id
+        geoms = []
+        for g in range(m.ngeom):
+            if m.geom_bodyid[g] != b:
+                continue
+            gt = m.geom_type[g]
+            if gt == mujoco.mjtGeom.mjGEOM_MESH and m.geom_group[g] != 1:
+                continue          # 충돌용 복제 메시 제외(visual 만)
+            item = {"pos": m.geom_pos[g].round(6).tolist(), "quat": m.geom_quat[g].round(6).tolist(),
+                    "rgba": m.geom_rgba[g].round(3).tolist(), "name": m.geom(g).name}
+            mat = m.geom_matid[g]
+            if mat >= 0:
+                item["rgba"] = m.mat_rgba[mat].round(3).tolist()
+            if gt == mujoco.mjtGeom.mjGEOM_MESH:
+                mid = m.geom_dataid[g]
+                va, vn = m.mesh_vertadr[mid], m.mesh_vertnum[mid]
+                fa, fn = m.mesh_faceadr[mid], m.mesh_facenum[mid]
+                item["type"] = "mesh"
+                item["mesh"] = m.mesh(mid).name
+                item["v"] = base64.b64encode(m.mesh_vert[va:va + vn].astype(np.float32).tobytes()).decode()
+                item["f"] = base64.b64encode(m.mesh_face[fa:fa + fn].astype(np.uint32).tobytes()).decode()
+            elif gt == mujoco.mjtGeom.mjGEOM_CAPSULE:
+                item.update(type="capsule", size=m.geom_size[g][:2].tolist())
+            elif gt == mujoco.mjtGeom.mjGEOM_CYLINDER:
+                item.update(type="cylinder", size=m.geom_size[g][:2].tolist())
+            else:
+                continue
+            geoms.append(item)
+        bodies.append({"name": bname, "geoms": geoms})
+    return {"bodies": bodies, "workpiece": core.wp.to_json(), "table": {"x": [-0.10, 0.65], "y": [-0.90, 0.90]},
+            "joints": ALL_JOINTS, "home": HOME_Q}
+
+
+@app.post("/api/workpiece")
+def set_workpiece(req: WPReq):
+    wp = core.set_workpiece(req.kind, req.x0, req.y0, req.yaw_deg)
+    return {"ok": True, "workpiece": wp.to_json()}
+
+
+@app.post("/api/scan")
+def scan(source: str = "auto", vlm: int = 1):
+    return core.scan(source, use_vlm=bool(vlm))
+
+
+@app.get("/api/camera/scan.jpg")
+def scan_img(overlay: int = 1):
+    if not core.last_scan:
+        raise HTTPException(404, "scan 이력 없음")
+    return Response(_jpg(core.last_scan["dbg" if overlay else "img"]), media_type="image/jpeg")
+
+
+@app.get("/api/camera/{cam}.jpg")
+def camera(cam: str):
+    if cam == "inspect" and getattr(core, "last_inspect_img", None) is not None:
+        return Response(_jpg(core.last_inspect_img), media_type="image/jpeg")
+    if cam == "oblique_scan" and getattr(core, "last_oblique", None) is not None:
+        return Response(_jpg(core.last_oblique), media_type="image/jpeg")
+    if cam not in ("top_cam", "demo_cam", "wrist_cam", "oblique_cam"):
+        raise HTTPException(404)
+    img, _ = core.render(cam, overlay=core.bead_live[-400:] if core.bead_live else None)
+    return Response(_jpg(img), media_type="image/jpeg")
+
+
+@app.post("/api/plan")
+def plan(req: PlanReq):
+    p = core.plan(req.params, req.source)
+    return p.summary()
+
+
+@app.get("/api/plan/{pid}")
+def get_plan(pid: str, stride: int = 2):
+    p = core.plans.get(pid)
+    if p is None:
+        raise HTTPException(404)
+    js = p.to_json(stride=stride)
+    # 미리보기용 바디 포즈(고스트)
+    d = mujoco.MjData(core.m)
+    poses = []
+    for q in p.q[::stride]:
+        d.qpos[:6] = q
+        mujoco.mj_kinematics(core.m, d)
+        poses.append(core.body_poses(d))
+    js["poses"] = poses
+    js["dt"] = DT * stride
+    js["seams"] = [{"id": s.id, "points": np.round(s.points, 4).tolist()} for s in p.seams]
+    return js
+
+
+@app.post("/api/inspect")
+def inspect(vlm: int = 1):
+    return core.inspect(use_vlm=bool(vlm))
+
+
+@app.post("/api/execute")
+def execute(req: ExecReq):
+    return core.execute(req.plan_id, req.target)
+
+
+@app.post("/api/stop")
+def stop():
+    return core.stop()
+
+
+@app.post("/api/home")
+def home(target: str = "sim"):
+    return core.go_home(target)
+
+
+@app.get("/api/bead")
+def bead(since: int = 0):
+    return {"seq": core.bead_seq, "points": core.bead_live[since:], "n": len(core.bead_live)}
+
+
+@app.post("/api/real/connect")
+def real_connect(req: RealReq):
+    if core.real is not None and core.real.connected:
+        return {"ok": True, "already": True}
+    port = req.port or find_port()
+    if req.bus != "mock" and not port:
+        raise HTTPException(404, "시리얼 포트 없음 (/dev/ttyACM*)")
+    cal = load_calibration()
+    bus = make_bus(req.bus, port, cal)
+    arm = RealArm(bus, cal, model=core.m, kp_model=SERVO["kp"])
+    try:
+        q = arm.connect()
+    except Exception as e:
+        raise HTTPException(500, f"연결 실패: {e!r}")
+    with core.lock:
+        core.real = arm
+        core.real_info = {"bus": req.bus, "port": port, "q": np.round(q, 4).tolist()}
+        core.hold_q = np.array(q, float)
+        core.real_hold_q = np.array(q[:6], float)
+    core.log("real", f"실기 연결: {req.bus} {port or ''}")
+    return {"ok": True, "q": np.round(q, 4).tolist(), "bus": req.bus, "port": port}
+
+
+@app.post("/api/real/disconnect")
+def real_disconnect():
+    with core.lock:
+        if core.real:
+            core.real.close()
+        core.real = None
+        core.real_info = {}
+    return {"ok": True}
+
+
+@app.post("/api/real/reset_estop")
+def reset_estop():
+    if core.real:
+        core.real.estop = False
+        core.real.q_last_cmd = core.real.read()
+        core.real.reset_integrator()
+        core.real_hold_q = np.array(core.real.q_last_cmd[:6], float)   # 해제 후 현재 자세 유지
+    return {"ok": True}
+
+
+@app.get("/api/llm/health")
+def llm_health():
+    """로컬 LLM(llama-server) 상태 — UI 상단 칩 표시용."""
+    import httpx
+    try:
+        r = httpx.get(LLM_URL + "/models", timeout=2.0)
+        ids = [m.get("id") for m in r.json().get("data", [])]
+        return {"ok": r.status_code == 200, "model": ids[0] if ids else None, "url": LLM_URL}
+    except Exception as e:
+        return {"ok": False, "error": str(e)[:200], "url": LLM_URL}
+
+
+@app.post("/api/agent/chat_stream")
+async def agent_chat_stream(req: ChatReq):
+    """에이전트 진행 상황 스트리밍(SSE). 내장 백엔드는 툴 호출 단계를, OpenClaw 는 서버 이벤트(비전·계획·실행)를
+    진행 상황으로 흘려 보낸다 → 시연 중 '생각 중…' 공백을 없앤다."""
+    import queue
+    from fastapi.responses import StreamingResponse
+    from . import agent as ag
+    q: "queue.Queue" = queue.Queue()
+    seen = {"t": time.time()}      # events 는 maxlen 200 순환 deque → 개수 대신 시각 기준
+
+    def work():
+        try:
+            backend = req.backend
+            use_oc = backend == "openclaw" or (backend == "auto" and ag._openclaw_alive())
+            if use_oc:
+                q.put({"type": "status", "text": "OpenClaw 에이전트에 전달 (weldbot 스킬)"})
+                try:
+                    res = ag.chat_openclaw(req.message, req.session)
+                except Exception as e:
+                    if backend == "openclaw":
+                        raise
+                    q.put({"type": "status", "text": f"OpenClaw 실패 → 내장 에이전트로 전환 ({e})"})
+                    res = ag.chat(req.message, req.session, "builtin")
+            else:
+                t0 = time.time()
+                hist = ag._SESSIONS.get(req.session, [])[-20:]
+                final, hist, stats = ag.run_agent(req.message, history=hist, on_event=q.put)
+                ag._SESSIONS[req.session] = hist
+                stats["wall_s"] = round(time.time() - t0, 1)
+                res = {"backend": "builtin", "reply": final, "steps": [], "stats": stats}
+            q.put({"type": "done", **res})
+        except Exception as e:
+            q.put({"type": "done", "backend": req.backend, "error": str(e), "reply": f"오류: {e}"})
+
+    threading.Thread(target=work, daemon=True).start()
+
+    async def gen():
+        while True:
+            # 서버 이벤트(비전/계획/실행) 중계
+            for e in list(core.events):
+                if e["t"] > seen["t"]:
+                    seen["t"] = e["t"]
+                    if e.get("kind") in ("vision", "plan", "exec", "scene", "safety"):
+                        yield "data: " + json.dumps({"type": "event", "kind": e["kind"], "text": e["msg"]}, ensure_ascii=False) + "\n\n"
+            try:
+                item = await asyncio.to_thread(q.get, True, 0.5)
+            except Exception:
+                yield ": keepalive\n\n"
+                continue
+            yield "data: " + json.dumps(item, ensure_ascii=False, default=str)[:20000] + "\n\n"
+            if item.get("type") == "done":
+                break
+
+    return StreamingResponse(gen(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+@app.post("/api/agent/chat")
+async def agent_chat(req: ChatReq):
+    from .agent import chat
+    return await asyncio.to_thread(chat, req.message, req.session, req.backend)
+
+
+@app.websocket("/ws")
+async def ws(sock: WebSocket):
+    await sock.accept()
+    bead_sent = 0
+    seq = -1
+    try:
+        while True:
+            s = core.snapshot()
+            if s["bead_seq"] != seq:
+                seq = s["bead_seq"]
+                bead_sent = 0
+                s["bead_reset"] = True
+            n = len(core.bead_live)
+            if n > bead_sent:
+                s["bead_new"] = core.bead_live[bead_sent:n]
+                bead_sent = n
+            s["events"] = list(core.events)[-5:]
+            await sock.send_text(json.dumps(s))
+            await asyncio.sleep(0.04)
+    except (WebSocketDisconnect, RuntimeError):
+        pass
+
+
+WEB = os.path.join(ROOT, "web")
+app.mount("/static", StaticFiles(directory=WEB), name="static")
+
+
+@app.get("/")
+def index():
+    return FileResponse(os.path.join(WEB, "index.html"))

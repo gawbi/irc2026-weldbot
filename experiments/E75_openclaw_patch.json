@@ -1,0 +1,9 @@
+[
+ {"path": "tools.allow", "value": ["exec", "read"]},
+ {"path": "tools.swarm", "value": false},
+ {"path": "tools.codeMode", "value": false},
+ {"path": "skills.workshop.autonomous.mode", "value": "off"},
+ {"path": "memory.search.enabled", "value": false},
+ {"path": "plugins.entries.memory-core.config.dreaming.enabled", "value": false},
+ {"path": "agents.defaults.skipOptionalBootstrapFiles", "value": ["SOUL.md", "USER.md", "IDENTITY.md", "HEARTBEAT.md"]}
+]

@@ -1,0 +1,18 @@
+fillet  none     ok=True  score= 97.0 dur= 22.6s plan= 3.1s pe= 0.00mm work= 46.2/45.0 travel= 12.5/10.0 vmax=1.27 col=0
+fillet  zigzag   ok=True  score= 97.0 dur= 22.6s plan= 2.9s pe= 0.00mm work= 46.2/45.0 travel= 12.5/10.0 vmax=1.27 col=0
+fillet  triangle ok=True  score= 97.2 dur= 22.6s plan= 2.9s pe= 0.00mm work= 46.1/45.0 travel= 12.4/10.0 vmax=1.27 col=0
+butt    none     ok=True  score= 76.1 dur= 24.1s plan= 2.3s pe= 0.00mm work= 64.1/90.0 travel=  6.0/10.0 vmax=1.27 col=0
+     - S1: 작업각 편차 26° (목표 90.0°, 실제 평균 64.1°) - 로봇 손목 가동범위 한계
+butt    zigzag   ok=True  score= 76.1 dur= 24.1s plan= 2.5s pe= 0.01mm work= 64.1/90.0 travel=  6.0/10.0 vmax=1.27 col=0
+     - S1: 작업각 편차 26° (목표 90.0°, 실제 평균 64.1°) - 로봇 손목 가동범위 한계
+butt    triangle ok=True  score= 76.1 dur= 24.1s plan= 2.4s pe= 0.01mm work= 64.1/90.0 travel=  6.0/10.0 vmax=1.27 col=0
+     - S1: 작업각 편차 26° (목표 90.0°, 실제 평균 64.1°) - 로봇 손목 가동범위 한계
+lap     none     ok=True  score= 98.6 dur= 23.6s plan= 2.4s pe= 0.00mm work= 63.6/65.0 travel= 10.4/10.0 vmax=1.27 col=0
+lap     zigzag   ok=True  score= 98.6 dur= 23.6s plan= 2.7s pe= 0.00mm work= 63.6/65.0 travel= 10.3/10.0 vmax=1.27 col=0
+lap     triangle ok=True  score= 98.6 dur= 23.6s plan= 2.7s pe= 0.00mm work= 63.6/65.0 travel= 10.4/10.0 vmax=1.27 col=0
+circle  none     ok=True  score= 88.1 dur= 19.5s plan= 2.1s pe= 0.01mm work= 57.4/45.0 travel= 12.5/10.0 vmax=1.27 col=0
+     - S1: 작업각 편차 12° (목표 45.0°, 실제 평균 57.4°) - 로봇 손목 가동범위 한계
+circle  zigzag   ok=True  score= 88.1 dur= 19.5s plan= 2.1s pe= 0.02mm work= 57.4/45.0 travel= 12.5/10.0 vmax=1.27 col=0
+     - S1: 작업각 편차 12° (목표 45.0°, 실제 평균 57.4°) - 로봇 손목 가동범위 한계
+circle  triangle ok=True  score= 88.0 dur= 19.5s plan= 2.1s pe= 0.01mm work= 57.4/45.0 travel= 12.6/10.0 vmax=1.27 col=0
+     - S1: 작업각 편차 12° (목표 45.0°, 실제 평균 57.4°) - 로봇 손목 가동범위 한계

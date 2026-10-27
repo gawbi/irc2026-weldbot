@@ -1,0 +1,251 @@
+{
+ "summary": {
+  "n": 20,
+  "cv_acc": 18,
+  "vlm_acc": 8,
+  "fused_acc": 15,
+  "vlm_mean_s": 3.24,
+  "fillet": {
+   "cv": 5,
+   "vlm": 0,
+   "fused": 5
+  },
+  "butt": {
+   "cv": 3,
+   "vlm": 0,
+   "fused": 0
+  },
+  "lap": {
+   "cv": 5,
+   "vlm": 5,
+   "fused": 5
+  },
+  "circle": {
+   "cv": 5,
+   "vlm": 3,
+   "fused": 5
+  }
+ },
+ "rows": [
+  {
+   "kind": "fillet",
+   "trial": 0,
+   "cv": "fillet",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "fillet",
+   "src": "cv",
+   "vlm_s": 2.68,
+   "reason": "위에서 보면 두 판이 겹쳐 있는 구조로, 밝기가 다른 영역의 경계가 명확히 보이며 이는 lap joint의 특징임."
+  },
+  {
+   "kind": "fillet",
+   "trial": 1,
+   "cv": "fillet",
+   "vlm": "butt",
+   "vlm_conf": 0.95,
+   "fused": "fillet",
+   "src": "cv",
+   "vlm_s": 3.18,
+   "reason": "두 강판이 같은 높이에 평평하게 맞닿아 있으며, 어두운 선으로 된 틈이 명확히 관찰되어 butt joint로 판단됨."
+  },
+  {
+   "kind": "fillet",
+   "trial": 2,
+   "cv": "fillet",
+   "vlm": "butt",
+   "vlm_conf": 0.95,
+   "fused": "fillet",
+   "src": "cv",
+   "vlm_s": 3.49,
+   "reason": "두 강판이 같은 높이에 위치하고 있으며, 어두운 선으로 구분되는 틈을 두고 맞닿아 있어 butt joint의 특징을 명확히 보여준다."
+  },
+  {
+   "kind": "fillet",
+   "trial": 3,
+   "cv": "fillet",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "fillet",
+   "src": "cv",
+   "vlm_s": 3.52,
+   "reason": "위에서 보면 밝은 사각형 판이 어두운 배경판 위에 겹쳐 있으며, 두 영역의 경계가 명확하게 드러나므로 lap 이음으로 판단됨"
+  },
+  {
+   "kind": "fillet",
+   "trial": 4,
+   "cv": "fillet",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "fillet",
+   "src": "cv",
+   "vlm_s": 3.48,
+   "reason": "위에서 보면 밝은 사각형 판이 어두운 배경판 위에 겹쳐 있는 형태로, 경계선이 명확하고 높이 차이가 있어 lap joint로 판단됨"
+  },
+  {
+   "kind": "butt",
+   "trial": 0,
+   "cv": "fillet",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "fillet",
+   "src": "cv",
+   "vlm_s": 3.38,
+   "reason": "두 개의 직사각형 판이 서로 겹쳐 있으며, 위쪽 판과 아래쪽 판의 밝기가 달라 경계가 명확히 구분됨."
+  },
+  {
+   "kind": "butt",
+   "trial": 1,
+   "cv": "butt",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "lap",
+   "src": "vlm",
+   "vlm_s": 3.46,
+   "reason": "위에서 보면 밝기가 다른 두 직사각형 영역이 겹쳐 있는 형태로, 한 판이 다른 판 위에 올려진 lap joint의 특징을 명확히 보여준다."
+  },
+  {
+   "kind": "butt",
+   "trial": 2,
+   "cv": "butt",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "lap",
+   "src": "vlm",
+   "vlm_s": 3.04,
+   "reason": "위에서 보면 두 판이 겹쳐 있고 밝기가 다른 두 영역으로 나뉘어 있어 lap joint 특징을 명확히 보임"
+  },
+  {
+   "kind": "butt",
+   "trial": 3,
+   "cv": "fillet",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "fillet",
+   "src": "cv",
+   "vlm_s": 2.67,
+   "reason": "위에서 보면 밝기가 다른 두 직사각형 영역이 겹쳐 있는 형태로, 한 판이 다른 판 위에 올려진 lap joint의 특징을 보인다."
+  },
+  {
+   "kind": "butt",
+   "trial": 4,
+   "cv": "butt",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "lap",
+   "src": "vlm",
+   "vlm_s": 3.24,
+   "reason": "위에서 보면 밝기가 다른 두 직사각형 영역이 겹쳐 있는 형태로, 한 판이 다른 판 위에 올려진 lap joint의 특징을 명확히 보여준다."
+  },
+  {
+   "kind": "lap",
+   "trial": 0,
+   "cv": "lap",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "lap",
+   "src": "agree",
+   "vlm_s": 3.64,
+   "reason": "두 개의 직사각형 강판이 서로 겹쳐져 있으며, 위쪽 판과 아래쪽 판의 밝기 차이로 인해 경계가 명확히 구분되어 있어 lap joint에 해당한다."
+  },
+  {
+   "kind": "lap",
+   "trial": 1,
+   "cv": "lap",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "lap",
+   "src": "agree",
+   "vlm_s": 3.27,
+   "reason": "두 개의 직사각형 판이 서로 겹쳐져 있으며, 위쪽 판과 아래쪽 판의 밝기가 달라 경계가 명확히 구분됨."
+  },
+  {
+   "kind": "lap",
+   "trial": 2,
+   "cv": "lap",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "lap",
+   "src": "agree",
+   "vlm_s": 3.4,
+   "reason": "위에서 보면 두 개의 직사각형 판이 서로 겹쳐 있으며, 밝기가 다른 영역으로 구분되어 있어 lap joint의 특징을 명확히 보여준다."
+  },
+  {
+   "kind": "lap",
+   "trial": 3,
+   "cv": "lap",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "lap",
+   "src": "agree",
+   "vlm_s": 3.27,
+   "reason": "두 개의 직사각형 판이 서로 겹쳐 있으며, 위쪽 판과 아래쪽 판의 밝기가 달라 경계가 명확히 구분되어 있어 lap joint로 판단됨."
+  },
+  {
+   "kind": "lap",
+   "trial": 4,
+   "cv": "lap",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "lap",
+   "src": "agree",
+   "vlm_s": 3.06,
+   "reason": "위에서 보면 두 개의 직사각형 판이 서로 겹쳐 있으며, 밝기가 다른 영역으로 구분되어 있어 lap joint의 특징을 명확히 보여준다."
+  },
+  {
+   "kind": "circle",
+   "trial": 0,
+   "cv": "circle",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "circle",
+   "src": "cv",
+   "vlm_s": 3.28,
+   "reason": "위에서 보면 밝은 사각형 판이 어두운 바닥판 위에 겹쳐 있으며, 그 경계가 명확하게 드러나므로 lap 이음으로 판단됨"
+  },
+  {
+   "kind": "circle",
+   "trial": 1,
+   "cv": "circle",
+   "vlm": "circle",
+   "vlm_conf": 0.95,
+   "fused": "circle",
+   "src": "agree",
+   "vlm_s": 3.48,
+   "reason": "사진 중앙에 밝은 사각형 영역 안에 원형 구조물이 보이며, 이는 바닥판 위에 원통형 보스가 있는 lap joint의 특징과 일치한다."
+  },
+  {
+   "kind": "circle",
+   "trial": 2,
+   "cv": "circle",
+   "vlm": "circle",
+   "vlm_conf": 0.95,
+   "fused": "circle",
+   "src": "agree",
+   "vlm_s": 3.05,
+   "reason": "위에서 보면 원형의 보스가 바닥판 위에 위치해 있으며, 이는 circle 이음의 특징과 일치한다."
+  },
+  {
+   "kind": "circle",
+   "trial": 3,
+   "cv": "circle",
+   "vlm": "lap",
+   "vlm_conf": 0.95,
+   "fused": "circle",
+   "src": "cv",
+   "vlm_s": 3.05,
+   "reason": "위에서 보면 밝기가 다른 두 사각형 영역이 겹쳐 있는 형태로, 한 판이 다른 판 위에 올려진 lap joint의 특징을 보임"
+  },
+  {
+   "kind": "circle",
+   "trial": 4,
+   "cv": "circle",
+   "vlm": "circle",
+   "vlm_conf": 0.95,
+   "fused": "circle",
+   "src": "agree",
+   "vlm_s": 3.09,
+   "reason": "사진에서 밝은 사각형 판 위에 원형의 돌출부가 보이며, 이는 바닥판 위에 원통형 보스가 있는 circle 이음에 해당한다."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "label": "after_warm",
+ "t": "2026-10-21 21:06:01",
+ "idle": {
+  "seconds": 30,
+  "llm_requests": 0
+ },
+ "requests": [
+  {
+   "name": "상태 질문",
+   "wall_s": 18.4,
+   "prompt_tokens": 30105,
+   "cached_tokens": 27883,
+   "completion_tokens": 545,
+   "llm_requests": 3,
+   "ok": true,
+   "cites_wps": true,
+   "reply_head": "## 📍 WeldBot 현재 상태 (2026-10-21 21:06)\n\n### 공작물\n- **T-필릿(Fillet) 이음 — 수직판**, 수평 자세(2F)\n- 토치: `mock_torch` (모의 토치, LED/레이저)\n\n### WPS\n- **WPS-G-FIL**: GMAW 단락이행 · T-필릿 · 강판 3~6 mm\n\n### 계획 현황 — 검증 완료 5건 ✅\n| plan_id | 점수 | 시뮬검증 | 비드오차 |\n|---------|------|----------|----------|\n| `80eaec3b` | 98.7 | ✅ | —"
+  },
+  {
+   "name": "계획 지시",
+   "wall_s": 21.6,
+   "prompt_tokens": 39378,
+   "cached_tokens": 37735,
+   "completion_tokens": 506,
+   "llm_requests": 4,
+   "ok": true,
+   "cites_wps": true,
+   "reply_head": "T자 필릿 지그재그 위빙 시뮬 검증 결과입니다:\n\n**Plan ID:** `5b168252`\n\n| 항목 | 값 |\n|---|---|\n| **품질 점수** | 97.1점 (양호) |\n| **시뮬 검증** | ✅ sim_verified=true |\n| **이음 종류** | T-필릿, 수평 자세(2F) |\n| **용접 길이** | 100 mm |\n| **용접 시간** | 16.7 초 |\n\n**위빙 파라미터:** 지그재그, 진폭 2.5mm, 주파수 1.0Hz\n\n**관측 각도:**\n- 작업각: 목표 45° / 관측 평균 46.2° (±1.6"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+step,agent,coverage_vs_truth_pct,lateral_vs_truth_mm,mission_s
+내장 에이전트 · 필릿 올림,내장 에이전트,100.0,0.32,62.7
+내장 에이전트 · 겹치기로 교체,내장 에이전트,100.0,0.1,61.2
+내장 에이전트 · 치운 뒤 같은 겹치기 재투입,내장 에이전트,100.0,0.1,61.5
+OpenClaw · 필릿 올림,OpenClaw,100.0,0.12,74.3
+OpenClaw · 겹치기로 교체,OpenClaw,100.0,1.14,81.1
+OpenClaw · 치운 뒤 같은 겹치기 재투입,OpenClaw,100.0,0.11,71.9

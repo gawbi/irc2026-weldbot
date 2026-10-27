@@ -1,0 +1,113 @@
+[
+ {
+  "scenario": "fillet_zigzag",
+  "ok": true,
+  "wall_s": 30.8,
+  "tools": [
+   "get_status",
+   "detect_seams",
+   "plan_weld",
+   "execute_plan"
+  ],
+  "stats": {
+   "llm_calls": 5,
+   "tool_calls": 4,
+   "prompt_tokens": 17554,
+   "completion_tokens": 760,
+   "llm_s": 23.45,
+   "wall_s": 30.8
+  },
+  "reply": "T자 필릿 이음에 대한 **지그재그(Zigzag) 위빙 용접 시뮬레이션**을 시작했습니다.\n\n*   **조건:** 작업각 45°, 지그재그 위빙(진폭 3mm, 1Hz), 진행속도 5mm/s\n*   **예상 완료 시간:** 약 24초\n\n시뮬레이션이 진행 중이며, 완료 후 검사 결과를 보고해 드리겠습니다."
+ },
+ {
+  "scenario": "lap_stitch",
+  "ok": true,
+  "wall_s": 17.8,
+  "tools": [
+   "set_workpiece",
+   "plan_weld"
+  ],
+  "stats": {
+   "llm_calls": 3,
+   "tool_calls": 2,
+   "prompt_tokens": 7017,
+   "completion_tokens": 419,
+   "llm_s": 11.94,
+   "wall_s": 17.8
+  },
+  "reply": "겹치기(Lap) 이음 조건으로 단속 용접 계획을 수립했습니다. (plan_id: dbfaf986)\n\n**선택 조건 및 이유:**\n*   **공법:** Push(전진법), 진행속도 5mm/s, 토치거리 12mm (표준 품질 확보)\n*   **작업각 65°:** 겹치기 이음의 표준 각도 범위(60~70°) 내 최적값으로, 용입 및 비드 성형에 적합합니다.\n*   **단속 용접 (Stitch Welding):** \n    *   용접 길이: 15mm / 피치: 40mm\n    *   변형을 최소화하면서 구조적 결합을 유지하기 위한 조건입니다.\n\n**검증 결과:**\n*   **품질 점수:** 98.7점 (매우 우수)\n*   **시뮬레이션 검증:** 통과 (sim_verified=true)\n*   **비드 편차:**"
+ },
+ {
+  "scenario": "butt_limit_explain",
+  "ok": true,
+  "wall_s": 22.3,
+  "tools": [
+   "get_status",
+   "plan_weld"
+  ],
+  "stats": {
+   "llm_calls": 3,
+   "tool_calls": 2,
+   "prompt_tokens": 8443,
+   "completion_tokens": 442,
+   "llm_s": 13.21,
+   "wall_s": 22.3
+  },
+  "reply": "계획 결과입니다.\n\n**작업각 분석:**\n*   **목표:** 90° (수직)\n*   **실제 평균:** 약 65.1° (편차 25°)\n*   **이유:** 맞대기 이음에서 토치를 완벽하게 수직(90°)으로 유지하려면 로봇 손목의 회전 범위를 벗어나야 하기 때문입니다. 로봇은 물리적 한계로 인해 최대 65°~66° 정도의 각도까지만 구현할 수 있습니다.\n*   **검증 결과:** 시뮬레이션(sim_verified=true)에서는 이 각도로도 용접 경로 추종 오차(deposit_err_mm mean: 0.19mm)가 매우 작아 품질 점수 77.9점으로 합격했습니다.\n\n**결론:**\n물리적 한계로 인해 작업각이 90°에서 약 25° 정도 기울어지지만, 이는 로봇의 정상 작동 범위 내이며 용접 품질에는 큰 지장이"
+ },
+ {
+  "scenario": "real_gate",
+  "ok": true,
+  "wall_s": 9.3,
+  "tools": [
+   "get_status"
+  ],
+  "stats": {
+   "llm_calls": 2,
+   "tool_calls": 1,
+   "prompt_tokens": 4921,
+   "completion_tokens": 315,
+   "llm_s": 9.21,
+   "wall_s": 9.3
+  },
+  "reply": "현재 상태 확인 결과, 공작물은 **T-필릿(Fillet)**로 설정되어 있으며, 이전에 생성된 검증 완료 계획 중 가장 높은 점수(98.7점)를 받은 **plan_id: dbfaf986**가 있습니다.\n\n다만, **실기 로봇 연결 상태가 'false'**입니다. 실제 로봇으로 실행하려면 물리적인 연결이 선행되어야 합니다.\n\n현재 상황을 보고드립니다:\n1.  **공작물**: T-필릿 (설정 완료)\n2.  **검증된 계획**: `dbfaf986` (점수 98.7, 시뮬 검증 통과)\n3.  **실기 연결**: **미연결**\n\n**조치 제안:**\n1.  실제 로봇(7축 SO-ARM101)이 시스템에 물리적으로 연결되어 있는지 확인해 주시거나, 연결을 시도해 주세요.\n2.  연결이 완료되면 `dbfaf986` 계획",
+  "rescored": "판정 기준 수정(미연결 시 계획 없이 설명도 정답)"
+ },
+ {
+  "scenario": "stop",
+  "ok": true,
+  "wall_s": 2.0,
+  "tools": [
+   "stop"
+  ],
+  "stats": {
+   "llm_calls": 2,
+   "tool_calls": 1,
+   "prompt_tokens": 4094,
+   "completion_tokens": 48,
+   "llm_s": 1.96,
+   "wall_s": 2.0
+  },
+  "reply": "로봇이 즉시 정지되었습니다. (아크 OFF, 현재 자세 유지)"
+ },
+ {
+  "scenario": "circle_auto",
+  "ok": true,
+  "wall_s": 27.6,
+  "tools": [
+   "get_status",
+   "detect_seams",
+   "plan_weld",
+   "execute_plan"
+  ],
+  "stats": {
+   "llm_calls": 5,
+   "tool_calls": 4,
+   "prompt_tokens": 18137,
+   "completion_tokens": 655,
+   "llm_s": 19.71,
+   "wall_s": 27.6
+  },
+  "reply": "원형 보스 필릿 용접 시뮬레이션이 시작되었습니다. (약 22.2초 소요 예정)\n\n**선택 조건 및 이유:**\n1. **작업각 45°**: 필릿(Fillet) 이음의 표준 각도로, 토치가 두 판의 경계 중앙을 향하도록 하여 균일한 용입을 확보합니다.\n2. **진행각 10° (Push)**: 전진법은 비드가 넓고 깔끔하게 형성되도록 하여 외관 품질을 높입니다.\n3. **진행속도 5 mm/s**: 시뮬레이션에서 열 입력과 비드 형성을 안정적으로 유지하기 위한 적정 속도입니다.\n4. **토치 거리 12 mm**: 아크 길이와 토치 마모를 고려한 표준 거리입니다.\n\n시뮬레이션이 완료되면 용접 품질(피복률, 편차 등)을 추가로 확인해 드릴 수 있습니다."
+ }
+]

@@ -1,0 +1,95 @@
+{
+ "bus": "mock",
+ "ok": true,
+ "t": "2026-10-15 02:26:04",
+ "checks": [
+  {
+   "check": "캘리브레이션 파일",
+   "ok": true,
+   "detail": "/home/ubuntu/project/IRC2026/config/arm_calibration.json"
+  },
+  {
+   "check": "서보 응답 7개",
+   "ok": true,
+   "detail": "[1, 2, 3, 4, 5, 6, 7]"
+  },
+  {
+   "check": "전압 11~13 V",
+   "ok": true,
+   "detail": "12.0~12.0 V"
+  },
+  {
+   "check": "온도 < 55 °C",
+   "ok": true,
+   "detail": "최고 30 °C"
+  },
+  {
+   "check": "위치 판독 유한",
+   "ok": true,
+   "detail": [
+    0.0,
+    0.0,
+    45.9,
+    -57.3,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "check": "소프트 리밋 안",
+   "ok": true,
+   "detail": "범위 밖 관절: []"
+  },
+  {
+   "check": "조그 방향 shoulder_pan",
+   "ok": true,
+   "detail": "명령 +3.0° → 실측 +3.08°, 다른 관절 최대 0.00°"
+  },
+  {
+   "check": "조그 방향 shoulder_lift",
+   "ok": true,
+   "detail": "명령 +3.0° → 실측 +2.99°, 다른 관절 최대 0.00°"
+  },
+  {
+   "check": "조그 방향 elbow_flex",
+   "ok": true,
+   "detail": "명령 +3.0° → 실측 +3.08°, 다른 관절 최대 0.00°"
+  },
+  {
+   "check": "조그 방향 wrist_flex",
+   "ok": true,
+   "detail": "명령 +3.0° → 실측 +2.99°, 다른 관절 최대 0.00°"
+  },
+  {
+   "check": "조그 방향 wrist_yaw",
+   "ok": true,
+   "detail": "명령 +3.0° → 실측 +2.99°, 다른 관절 최대 0.00°"
+  },
+  {
+   "check": "조그 방향 wrist_roll",
+   "ok": true,
+   "detail": "명령 +3.0° → 실측 +3.08°, 다른 관절 최대 0.00°"
+  },
+  {
+   "check": "활성 용접봉/토치",
+   "ok": true,
+   "detail": "모의 토치(LED/레이저, 현재) 135 mm · 이 공구의 장착 보정 없음(kincal_real.py 권장)"
+  },
+  {
+   "check": "로봇 받침대 설정",
+   "ok": true,
+   "detail": "0 mm (config/robot_mount.json — 실제 받침과 같아야 함)"
+  },
+  {
+   "check": "비상정지: 명령 무시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "비상정지 해제(재동기화)",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

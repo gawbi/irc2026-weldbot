@@ -1,0 +1,5 @@
+{
+ "note": "서보 보드(CH343) USB 일련번호 — udev 별칭(/dev/so102_*)이 없는 Windows 에서 find_port 가 팔로워를 찾는 기준. 2026-10-27 실측(팔로워 12V, 리더 5V).",
+ "follower": "5AE6053717",
+ "leader": "5AB0158890"
+}

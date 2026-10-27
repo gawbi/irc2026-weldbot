@@ -1,0 +1,205 @@
+{
+ "summary": {
+  "all": {
+   "n": 8,
+   "success": 0.0,
+   "coverage": 0.029,
+   "weave_ok": 0.5,
+   "collision_eps": 2
+  },
+  "in": {
+   "n": 8,
+   "success": 0.0,
+   "coverage": 0.029,
+   "weave_ok": 0.5,
+   "collision_eps": 2
+  },
+  "fillet/none": {
+   "n": 1,
+   "success": 0.0,
+   "coverage": 0.0,
+   "weave_ok": 1.0,
+   "collision_eps": 0
+  },
+  "fillet/zigzag": {
+   "n": 1,
+   "success": 0.0,
+   "coverage": 0.03,
+   "weave_ok": 1.0,
+   "collision_eps": 1
+  },
+  "lap/none": {
+   "n": 1,
+   "success": 0.0,
+   "coverage": 0.0,
+   "weave_ok": 1.0,
+   "collision_eps": 1
+  },
+  "lap/zigzag": {
+   "n": 1,
+   "success": 0.0,
+   "coverage": 0.0,
+   "weave_ok": 0.0,
+   "collision_eps": 0
+  },
+  "butt/none": {
+   "n": 1,
+   "success": 0.0,
+   "coverage": 0.198,
+   "weave_ok": 0.0,
+   "collision_eps": 0
+  },
+  "butt/zigzag": {
+   "n": 1,
+   "success": 0.0,
+   "coverage": 0.0,
+   "weave_ok": 0.0,
+   "collision_eps": 0
+  },
+  "circle/none": {
+   "n": 1,
+   "success": 0.0,
+   "coverage": 0.0,
+   "weave_ok": 0.0,
+   "collision_eps": 0
+  },
+  "circle/zigzag": {
+   "n": 1,
+   "success": 0.0,
+   "coverage": 0.0,
+   "weave_ok": 1.0,
+   "collision_eps": 0
+  },
+  "ckpt": "outputs/vla_smolvla/checkpoints/005000/pretrained_model"
+ },
+ "episodes": [
+  {
+   "coverage": 0.0,
+   "lateral_mm": null,
+   "weave_ok": true,
+   "kind": "fillet",
+   "weave": "none",
+   "pose": {
+    "x0": 0.33,
+    "y0": 0.03,
+    "yaw_deg": 2.41
+   },
+   "collision_frames": 0,
+   "success": false,
+   "wall_s": 21.5,
+   "split": "in"
+  },
+  {
+   "coverage": 0.03,
+   "lateral_mm": 4.15,
+   "weave_ok": true,
+   "kind": "fillet",
+   "weave": "zigzag",
+   "pose": {
+    "x0": 0.268,
+    "y0": -0.069,
+    "yaw_deg": -27.165
+   },
+   "collision_frames": 1,
+   "success": false,
+   "wall_s": 20.5,
+   "split": "in"
+  },
+  {
+   "coverage": 0.0,
+   "lateral_mm": null,
+   "weave_ok": true,
+   "kind": "lap",
+   "weave": "none",
+   "pose": {
+    "x0": 0.329,
+    "y0": -0.042,
+    "yaw_deg": -10.035
+   },
+   "collision_frames": 1,
+   "success": false,
+   "wall_s": 21.0,
+   "split": "in"
+  },
+  {
+   "coverage": 0.0,
+   "lateral_mm": null,
+   "weave_ok": false,
+   "kind": "lap",
+   "weave": "zigzag",
+   "pose": {
+    "x0": 0.336,
+    "y0": -0.06,
+    "yaw_deg": -19.493
+   },
+   "collision_frames": 0,
+   "success": false,
+   "wall_s": 21.0,
+   "split": "in"
+  },
+  {
+   "coverage": 0.198,
+   "lateral_mm": 4.27,
+   "weave_ok": false,
+   "kind": "butt",
+   "weave": "none",
+   "pose": {
+    "x0": 0.246,
+    "y0": 0.069,
+    "yaw_deg": 10.599
+   },
+   "collision_frames": 0,
+   "success": false,
+   "wall_s": 21.1,
+   "split": "in"
+  },
+  {
+   "coverage": 0.0,
+   "lateral_mm": null,
+   "weave_ok": false,
+   "kind": "butt",
+   "weave": "zigzag",
+   "pose": {
+    "x0": 0.23,
+    "y0": 0.066,
+    "yaw_deg": -23.887
+   },
+   "collision_frames": 0,
+   "success": false,
+   "wall_s": 21.2,
+   "split": "in"
+  },
+  {
+   "coverage": 0.0,
+   "lateral_mm": 5.79,
+   "weave_ok": false,
+   "kind": "circle",
+   "weave": "none",
+   "pose": {
+    "x0": 0.277,
+    "y0": -0.077,
+    "yaw_deg": 0.0
+   },
+   "collision_frames": 0,
+   "success": false,
+   "wall_s": 21.2,
+   "split": "in"
+  },
+  {
+   "coverage": 0.0,
+   "lateral_mm": 4.54,
+   "weave_ok": true,
+   "kind": "circle",
+   "weave": "zigzag",
+   "pose": {
+    "x0": 0.254,
+    "y0": 0.031,
+    "yaw_deg": 0.0
+   },
+   "collision_frames": 0,
+   "success": false,
+   "wall_s": 21.0,
+   "split": "in"
+  }
+ ]
+}

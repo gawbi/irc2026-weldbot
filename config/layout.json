@@ -1,0 +1,29 @@
+{
+ "_doc": "여러 판 배치(사람이 판을 이 자리에 깔고 시작). kind = fillet|lap|butt|circle, x0·y0 = 용접선 중심(m, 로봇 베이스 기준 테이블 좌표), yaw_deg = 회전. 판끼리 겹치면 안 됨. 서버: POST /api/layout, UI: 공작물 '여러 판 배치'.",
+ "items": [
+  {
+   "kind": "lap",
+   "x0": 0.32,
+   "y0": -0.07,
+   "yaw_deg": 0
+  },
+  {
+   "kind": "butt",
+   "x0": 0.24,
+   "y0": 0.07,
+   "yaw_deg": 0
+  },
+  {
+   "kind": "fillet",
+   "x0": 0.35,
+   "y0": 0.1,
+   "yaw_deg": 0
+  },
+  {
+   "kind": "circle",
+   "x0": 0.2,
+   "y0": -0.1,
+   "yaw_deg": 0
+  }
+ ]
+}

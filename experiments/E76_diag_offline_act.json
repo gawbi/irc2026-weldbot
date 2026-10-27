@@ -1,0 +1,15 @@
+{
+ "ckpt": "outputs/vla_act/checkpoints/last/pretrained_model",
+ "n": 200,
+ "tip_err_mm_mean": 9.83,
+ "tip_err_mm_p90": 15.209,
+ "tip_err_mm_max": 79.168,
+ "joint_err_deg_mean": [
+  1.8980000019073486,
+  1.187000036239624,
+  0.9459999799728394,
+  1.031000018119812,
+  1.309999942779541,
+  0.0
+ ]
+}

@@ -1,0 +1,17 @@
+/home/ubuntu/project/IRC2026/.venv/lib/python3.12/site-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+path=/home/ubuntu/models/Qwen3.8-27B-GGUF
+/home/ubuntu/models/Qwen3.8-27B-GGUF:
+total 29272188
+drwxrwxr-x 4 ubuntu ubuntu        4096 Oct 14 01:13 .
+drwxrwxr-x 7 ubuntu ubuntu        4096 Oct 14 00:52 ..
+drwxrwxr-x 3 ubuntu ubuntu        4096 Oct 14 00:52 .cache
+-rw-rw-r-- 1 ubuntu ubuntu   927607488 Oct 14 00:58 mmproj-F16.gguf
+drwxrwxr-x 2 ubuntu ubuntu        4096 Oct 14 01:01 MTP
+-rw-rw-r-- 1 ubuntu ubuntu 29047086048 Oct 14 01:12 Qwen3.8-27B-Q8_0.gguf
+
+/home/ubuntu/models/Qwen3.8-27B-GGUF/MTP:
+total 1337504
+drwxrwxr-x 2 ubuntu ubuntu       4096 Oct 14 01:01 .
+drwxrwxr-x 4 ubuntu ubuntu       4096 Oct 14 01:13 ..
+-rw-rw-r-- 1 ubuntu ubuntu 1369590656 Oct 14 01:01 mtp-Qwen3.8-27B-Q4_0.gguf

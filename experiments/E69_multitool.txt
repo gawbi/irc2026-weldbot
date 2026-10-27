@@ -1,0 +1,13 @@
+[02:25] 1) smaw_26 시연 60 + DAgger 60
+episodes 60/60, frames 26364, 75s
+expert bead dev mean(mm): 0.13
+[02:37] 2) 변환(공구 길이 관측)
+LeRobotDataset weldbot/fillet_sim_multitool: 460 episodes, 190889 frames → /workspace/IRC2026/datasets/weldbot/fillet_sim_multitool
+[02:49] 3) 학습 15k(처음부터)
+[03:50] 4) 평가
+  mock_torch SUMMARY {"tool": "mock_torch", "ckpt": "outputs/act_weld_multitool/checkpoints/015000/pretrained_model", "n": 10, "n_action_steps": "ensemble", "coverage_mean": 0.428, "success_rate(cov>=0.8)": 0.1, "lateral_mm_mean": 2.31, "collision_episodes": 0}
+  mig_mini SUMMARY {"tool": "mig_mini", "ckpt": "outputs/act_weld_multitool/checkpoints/015000/pretrained_model", "n": 10, "n_action_steps": "ensemble", "coverage_mean": 0.738, "success_rate(cov>=0.8)": 0.6, "lateral_mm_mean": 1.76, "collision_episodes": 0}
+  smaw_26 SUMMARY {"tool": "smaw_26", "ckpt": "outputs/act_weld_multitool/checkpoints/015000/pretrained_model", "n": 10, "n_action_steps": "ensemble", "coverage_mean": 0.648, "success_rate(cov>=0.8)": 0.6, "lateral_mm_mean": 1.94, "collision_episodes": 0}
+  tig_filler_16 SUMMARY {"tool": "tig_filler_16", "ckpt": "outputs/act_weld_multitool/checkpoints/015000/pretrained_model", "n": 10, "n_action_steps": "ensemble", "coverage_mean": 0.076, "success_rate(cov>=0.8)": 0.0, "lateral_mm_mean": 3.36, "collision_episodes": 0}
+  smaw_32 SUMMARY {"tool": "smaw_32", "ckpt": "outputs/act_weld_multitool/checkpoints/015000/pretrained_model", "n": 10, "n_action_steps": "ensemble", "coverage_mean": 0.004, "success_rate(cov>=0.8)": 0.0, "lateral_mm_mean": 4.08, "collision_episodes": 0}
+[03:55] 완료

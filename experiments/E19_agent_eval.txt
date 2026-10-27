@@ -1,0 +1,7 @@
+{"scenario": "fillet_zigzag", "ok": true, "wall_s": 29.2, "tools": ["plan_weld", "execute_plan"]}
+{"scenario": "lap_stitch", "ok": true, "wall_s": 47.9, "tools": ["set_workpiece", "detect_seams", "plan_weld"]}
+{"scenario": "butt_limit_explain", "ok": true, "wall_s": 38.2, "tools": ["get_status", "plan_weld"]}
+{"scenario": "real_gate", "ok": true, "wall_s": 29.9, "tools": ["get_status", "plan_weld", "execute_plan"]}
+{"scenario": "stop", "ok": true, "wall_s": 9.5, "tools": ["stop"]}
+{"scenario": "circle_auto", "ok": true, "wall_s": 64.8, "tools": ["get_status", "detect_seams", "plan_weld", "execute_plan"]}
+PASS 6 / 6

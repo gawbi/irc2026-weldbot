@@ -1,0 +1,164 @@
+[
+ {
+  "weave": "none",
+  "amp": 0,
+  "freq": 1,
+  "lead": 0,
+  "dep_mean": 0.64,
+  "dep_worst": 0.65,
+  "track_max_worst": 1.06
+ },
+ {
+  "weave": "none",
+  "amp": 0,
+  "freq": 1,
+  "lead": 1,
+  "dep_mean": 0.63,
+  "dep_worst": 0.64,
+  "track_max_worst": 1.07
+ },
+ {
+  "weave": "none",
+  "amp": 0,
+  "freq": 1,
+  "lead": 2,
+  "dep_mean": 0.62,
+  "dep_worst": 0.63,
+  "track_max_worst": 1.32
+ },
+ {
+  "weave": "none",
+  "amp": 0,
+  "freq": 1,
+  "lead": 3,
+  "dep_mean": 0.61,
+  "dep_worst": 0.62,
+  "track_max_worst": 1.27
+ },
+ {
+  "weave": "none",
+  "amp": 0,
+  "freq": 1,
+  "lead": 4,
+  "dep_mean": 0.6,
+  "dep_worst": 0.63,
+  "track_max_worst": 1.59
+ },
+ {
+  "weave": "none",
+  "amp": 0,
+  "freq": 1,
+  "lead": 6,
+  "dep_mean": 0.59,
+  "dep_worst": 0.6,
+  "track_max_worst": 1.08
+ },
+ {
+  "weave": "zigzag",
+  "amp": 3,
+  "freq": 1.0,
+  "lead": 0,
+  "dep_mean": 1.96,
+  "dep_worst": 2.32,
+  "track_max_worst": 4.22
+ },
+ {
+  "weave": "zigzag",
+  "amp": 3,
+  "freq": 1.0,
+  "lead": 1,
+  "dep_mean": 1.7,
+  "dep_worst": 2.08,
+  "track_max_worst": 3.87
+ },
+ {
+  "weave": "zigzag",
+  "amp": 3,
+  "freq": 1.0,
+  "lead": 2,
+  "dep_mean": 1.46,
+  "dep_worst": 1.84,
+  "track_max_worst": 3.45
+ },
+ {
+  "weave": "zigzag",
+  "amp": 3,
+  "freq": 1.0,
+  "lead": 3,
+  "dep_mean": 1.23,
+  "dep_worst": 1.61,
+  "track_max_worst": 2.98
+ },
+ {
+  "weave": "zigzag",
+  "amp": 3,
+  "freq": 1.0,
+  "lead": 4,
+  "dep_mean": 1.03,
+  "dep_worst": 1.41,
+  "track_max_worst": 2.74
+ },
+ {
+  "weave": "zigzag",
+  "amp": 3,
+  "freq": 1.0,
+  "lead": 6,
+  "dep_mean": 0.8,
+  "dep_worst": 1.03,
+  "track_max_worst": 1.97
+ },
+ {
+  "weave": "zigzag",
+  "amp": 2.5,
+  "freq": 1.5,
+  "lead": 0,
+  "dep_mean": 2.08,
+  "dep_worst": 2.19,
+  "track_max_worst": 3.78
+ },
+ {
+  "weave": "zigzag",
+  "amp": 2.5,
+  "freq": 1.5,
+  "lead": 1,
+  "dep_mean": 1.8,
+  "dep_worst": 1.97,
+  "track_max_worst": 3.36
+ },
+ {
+  "weave": "zigzag",
+  "amp": 2.5,
+  "freq": 1.5,
+  "lead": 2,
+  "dep_mean": 1.52,
+  "dep_worst": 1.75,
+  "track_max_worst": 3.11
+ },
+ {
+  "weave": "zigzag",
+  "amp": 2.5,
+  "freq": 1.5,
+  "lead": 3,
+  "dep_mean": 1.27,
+  "dep_worst": 1.53,
+  "track_max_worst": 2.66
+ },
+ {
+  "weave": "zigzag",
+  "amp": 2.5,
+  "freq": 1.5,
+  "lead": 4,
+  "dep_mean": 1.05,
+  "dep_worst": 1.34,
+  "track_max_worst": 2.63
+ },
+ {
+  "weave": "zigzag",
+  "amp": 2.5,
+  "freq": 1.5,
+  "lead": 6,
+  "dep_mean": 0.83,
+  "dep_worst": 1.03,
+  "track_max_worst": 2.01
+ }
+]

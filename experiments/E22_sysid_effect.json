@@ -1,0 +1,33 @@
+{
+ "true_kp": 21.6,
+ "identified": {
+  "shoulder_pan": 18.0,
+  "shoulder_lift": 20.46,
+  "elbow_flex": 22.33,
+  "wrist_flex": 20.14,
+  "wrist_yaw": 18.0,
+  "wrist_roll": 18.0
+ },
+ "results": {
+  "nominal kp=18, ki=0.0": {
+   "bead_mean": 2.57,
+   "bead_max": 3.34,
+   "track_weld_max": 3.09
+  },
+  "nominal kp=18, ki=3.0": {
+   "bead_mean": 0.3,
+   "bead_max": 1.01,
+   "track_weld_max": 0.61
+  },
+  "identified kp, ki=0.0": {
+   "bead_mean": 0.35,
+   "bead_max": 0.6,
+   "track_weld_max": 0.84
+  },
+  "identified kp, ki=3.0": {
+   "bead_mean": 0.3,
+   "bead_max": 1.01,
+   "track_weld_max": 0.56
+  }
+ }
+}

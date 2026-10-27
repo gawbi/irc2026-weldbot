@@ -1,0 +1,103 @@
+{
+ "time": "2026-10-21 21:16",
+ "passed": 16,
+ "total": 16,
+ "results": [
+  {
+   "item": "플랫폼: Jetson AGX Thor GPU",
+   "pass": true,
+   "detail": "NVIDIA Thor | # R39 (release), REVISION: 2.0, GCID: 45",
+   "s": 0.0
+  },
+  {
+   "item": "로컬 LLM 툴콜 (llama.cpp)",
+   "pass": true,
+   "detail": "model=weldbot-llm, tool=plan_weld raw={'weave': 'triangle'} → triangle, 1.7s, decode 37 tok/s",
+   "s": 1.8
+  },
+  {
+   "item": "제어 서버 상태 API",
+   "pass": true,
+   "detail": "workpiece=fillet, real=False",
+   "s": 0.0
+  },
+  {
+   "item": "웹 UI 제공",
+   "pass": true,
+   "detail": "8692 bytes",
+   "s": 0.0
+  },
+  {
+   "item": "3D 모델 기하 API",
+   "pass": true,
+   "detail": "bodies=9 (링크 8 + 토치)",
+   "s": 0.1
+  },
+  {
+   "item": "공작물 설정 (T-필릿)",
+   "pass": true,
+   "detail": "fillet y0=10mm yaw=5°",
+   "s": 0.0
+  },
+  {
+   "item": "용접선 비전 인식",
+   "pass": true,
+   "detail": "type=fillet, 횡오차 0.98 mm",
+   "s": 2.4
+  },
+  {
+   "item": "용접 계획 + 물리 시뮬 검증",
+   "pass": true,
+   "detail": "plan=c5fa96f0 score=96.2 sim_verified=True deposit=0.39 mm",
+   "s": 3.9
+  },
+  {
+   "item": "시뮬 우선 게이트 (미연결 실기 거부)",
+   "pass": true,
+   "detail": "HTTP 400: 실기 미연결",
+   "s": 0.0
+  },
+  {
+   "item": "디지털 트윈 실시간 실행 (sim)",
+   "pass": true,
+   "detail": "duration 18.1 s, bead points 620",
+   "s": 18.2
+  },
+  {
+   "item": "용접 후 검사 (/api/inspect)",
+   "pass": true,
+   "detail": "verdict=pass, coverage=90.0%, lateral=1.5 mm",
+   "s": 2.7
+  },
+  {
+   "item": "실기 제어 경로 (Mock 서보, 게이트 통과 후)",
+   "pass": true,
+   "detail": "가상카메라 계획 403 ✓, cad_jig 계획 실기 실행 ✓, mock real q=[-0.0031, -0.0169, 0.7915]",
+   "s": 53.0
+  },
+  {
+   "item": "OpenClaw 에이전트 E2E (자연어→실행)",
+   "pass": true,
+   "detail": "backend=openclaw, workpiece=lap, 55s, reply: 결과 요약:  - **점수: 98.6** (sim_verified) - **verdict: pass** - 커버리지 100%, track 오차 mean 0.07mm, 최대 0.62mm — 아주 좋음.",
+   "s": 54.8
+  },
+  {
+   "item": "OpenClaw CLI 설치",
+   "pass": true,
+   "detail": "OpenClaw 2026.10.3 (59cb447)",
+   "s": 0.1
+  },
+  {
+   "item": "ROS 2 브리지 (/joint_states, 서비스)",
+   "pass": true,
+   "detail": "average rate: 24.974, services=6",
+   "s": 19.0
+  },
+  {
+   "item": "회귀 테스트 (pytest)",
+   "pass": true,
+   "detail": "65 passed, 2 warnings in 406.42s (0:06:46)",
+   "s": 407.0
+  }
+ ]
+}

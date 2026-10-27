@@ -1,0 +1,428 @@
+{
+ "_doc": "용접 절차(WPS) 표 — 값마다 출처(sources 키 → 아래 sources). 모의 토치(mock)는 GMAW 기준. 계획은 'WPS 기본값 → 공구 기본값 → 지시' 순으로 겹쳐 쓰고, 최종 조건이 WPS 범위를 벗어나면 report.wps.deviations 로 표시(Kranendonk RinasWeld 'WPS 규칙으로 조건 선택', Hirebotics Beacon 'good/better/best' 방식).",
+ "process_by_tool_type": {
+  "mock": "gmaw",
+  "mig": "gmaw",
+  "smaw": "smaw",
+  "tig": "gtaw"
+ },
+ "sources": {
+  "miller_mig": {
+   "title": "Miller — Understanding the Basics of MIG Welding for Mild Steel",
+   "url": "https://www.millerwelds.com/en-US/resources/knowledge-hub/mig-welding/how-to/understanding-the-basics-of-mig-welding-for-mild-steel"
+  },
+  "bernard": {
+   "title": "Bernard/Tregaskiss — MIG Welding Techniques and Tips for Success",
+   "url": "https://www.bernardtregaskiss.com/mig-welding-basics-techniques-and-tips-for-success/"
+  },
+  "lincoln_gmaw": {
+   "title": "Lincoln Electric — GMAW Welding Guide (C4.200)",
+   "url": "https://static.gasandsupply.com/docs/LIN_c4200.pdf"
+  },
+  "lincoln_smaw": {
+   "title": "Lincoln Electric — Stick Electrode Welding Guide (C2.410)",
+   "url": "https://ch-delivery.lincolnelectric.com/api/public/content/dd6f6e98d1084c66a0189b143079936f?v=a4545fb8"
+  },
+  "gw_textbook": {
+   "title": "Goodheart-Willcox — Welding Fundamentals 6e, p.171–172",
+   "url": "https://www.g-wonlinetextbooks.com/welding-fundamentals-2022/191"
+  },
+  "miller_tig": {
+   "title": "Miller — Welding Tips: The Secret to Success When TIG Welding",
+   "url": "https://www.millerwelds.com/en-US/resources/knowledge-hub/tig-welding/how-to/welding-tips-the-secret-to-success-when-tig-welding"
+  },
+  "miller_tig_basics": {
+   "title": "Miller — Guide to TIG Welding Basics",
+   "url": "https://www.millerwelds.com/resources/article-library/guide-to-tig-welding-basics"
+  },
+  "hobart_thin": {
+   "title": "Hobart — Tips for Setting MIG Welding Parameters for Thin Materials",
+   "url": "https://www.hobartbrothers.com/resources/technical-articles/tips-for-setting-mig-welding-parameters-for-thin-materials/"
+  },
+  "hirebotics_deltaweld": {
+   "title": "Hirebotics — Miller Auto Deltaweld 350 Welding Parameters (crater fill default 0.5 s, preflow 0.3 s)",
+   "url": "https://help.hirebotics.com/en/articles/10073626-miller-auto-deltaweld-350-welding-parameters"
+  },
+  "twi_036": {
+   "title": "TWI Job Knowledge 36 — Distortion Control: Prevention by Fabrication Techniques",
+   "url": "https://www.twi-global.com/technical-knowledge/job-knowledge/distortion-control-prevention-by-fabrication-techniques-036"
+  }
+ },
+ "rows": [
+  {
+   "id": "WPS-G-FIL",
+   "process": "gmaw",
+   "joint": "fillet",
+   "title": "GMAW 단락이행 · T-필릿(수평 2F) · 강판 3~6 mm",
+   "thickness_mm": [
+    3,
+    6
+   ],
+   "defaults": {
+    "work_angle_deg": 45.0,
+    "travel_angle_deg": 10.0,
+    "standoff_mm": 12.0
+   },
+   "ranges": {
+    "work_angle_deg": [
+     35,
+     55
+    ],
+    "travel_angle_deg": [
+     5,
+     15
+    ],
+    "standoff_mm": [
+     10,
+     13
+    ],
+    "travel_speed_mm_s": [
+     5.5,
+     8.5
+    ],
+    "weave_amp_mm": [
+     0,
+     3.0
+    ],
+    "crater_fill_s": [
+     0.3,
+     2.0
+    ]
+   },
+   "technique": [
+    "push",
+    "drag"
+   ],
+   "notes": "작업각 45°(두 판에서 같은 거리), 수평 자세는 0~15° 낮춤. 진행각 5~15°(20~25° 넘으면 스패터). 필릿은 후진법이 쉬움(Lincoln C4.200). CTWD 10~13 mm. 속도: 10 ga 7~8.5 mm/s, 1/4 in 5.5 mm/s(Lincoln C4.200 표).",
+   "sources": [
+    "miller_mig",
+    "bernard",
+    "lincoln_gmaw",
+    "hobart_thin",
+    "hirebotics_deltaweld"
+   ]
+  },
+  {
+   "id": "WPS-G-LAP",
+   "process": "gmaw",
+   "joint": "lap",
+   "title": "GMAW 단락이행 · 겹치기 · 강판 3~6 mm",
+   "thickness_mm": [
+    3,
+    6
+   ],
+   "defaults": {
+    "work_angle_deg": 65.0,
+    "travel_angle_deg": 10.0,
+    "standoff_mm": 12.0
+   },
+   "ranges": {
+    "work_angle_deg": [
+     55,
+     75
+    ],
+    "travel_angle_deg": [
+     5,
+     15
+    ],
+    "standoff_mm": [
+     10,
+     13
+    ],
+    "travel_speed_mm_s": [
+     5.5,
+     8.5
+    ],
+    "weave_amp_mm": [
+     0,
+     3.0
+    ],
+    "crater_fill_s": [
+     0.3,
+     2.0
+    ]
+   },
+   "technique": [
+    "push",
+    "drag"
+   ],
+   "notes": "작업각 60~70°(판이 두꺼울수록 크게, Miller). 나머지는 필릿과 같음.",
+   "sources": [
+    "miller_mig",
+    "bernard",
+    "lincoln_gmaw",
+    "hobart_thin",
+    "hirebotics_deltaweld"
+   ]
+  },
+  {
+   "id": "WPS-G-BUT",
+   "process": "gmaw",
+   "joint": "butt",
+   "title": "GMAW 단락이행 · 맞대기(아래보기 1G) · 강판 3~6 mm",
+   "thickness_mm": [
+    3,
+    6
+   ],
+   "defaults": {
+    "work_angle_deg": 90.0,
+    "travel_angle_deg": 10.0,
+    "standoff_mm": 12.0
+   },
+   "ranges": {
+    "work_angle_deg": [
+     80,
+     90
+    ],
+    "travel_angle_deg": [
+     5,
+     15
+    ],
+    "standoff_mm": [
+     10,
+     13
+    ],
+    "travel_speed_mm_s": [
+     5.5,
+     8.5
+    ],
+    "weave_amp_mm": [
+     0,
+     3.0
+    ],
+    "crater_fill_s": [
+     0.3,
+     2.0
+    ]
+   },
+   "technique": [
+    "push",
+    "drag"
+   ],
+   "notes": "작업각 90°. 맞대기는 전진법(forehand)이 유리(Lincoln C4.200).",
+   "sources": [
+    "miller_mig",
+    "bernard",
+    "lincoln_gmaw",
+    "hobart_thin",
+    "hirebotics_deltaweld"
+   ]
+  },
+  {
+   "id": "WPS-G-CIR",
+   "process": "gmaw",
+   "joint": "circle",
+   "title": "GMAW 단락이행 · 원형 보스 둘레 필릿",
+   "thickness_mm": [
+    3,
+    6
+   ],
+   "defaults": {
+    "work_angle_deg": 45.0,
+    "travel_angle_deg": 10.0,
+    "standoff_mm": 12.0
+   },
+   "ranges": {
+    "work_angle_deg": [
+     35,
+     55
+    ],
+    "travel_angle_deg": [
+     5,
+     15
+    ],
+    "standoff_mm": [
+     10,
+     13
+    ],
+    "travel_speed_mm_s": [
+     5.5,
+     8.5
+    ],
+    "weave_amp_mm": [
+     0,
+     3.0
+    ],
+    "crater_fill_s": [
+     0.3,
+     2.0
+    ]
+   },
+   "technique": [
+    "push",
+    "drag"
+   ],
+   "notes": "보스-판 필릿 → T-필릿과 같은 작업각 45°. 원주 진행 중 진행각 유지.",
+   "sources": [
+    "miller_mig",
+    "bernard",
+    "lincoln_gmaw",
+    "hobart_thin",
+    "hirebotics_deltaweld"
+   ]
+  },
+  {
+   "id": "WPS-S-FIL",
+   "process": "smaw",
+   "joint": "fillet",
+   "title": "SMAW(피복아크) · 필릿 · E6010/E7018 류",
+   "thickness_mm": [
+    3,
+    6
+   ],
+   "defaults": {
+    "work_angle_deg": 45.0,
+    "technique": "drag",
+    "travel_angle_deg": 15.0,
+    "travel_speed_mm_s": 3.0
+   },
+   "ranges": {
+    "work_angle_deg": [
+     30,
+     60
+    ],
+    "travel_angle_deg": [
+     10,
+     30
+    ],
+    "travel_speed_mm_s": [
+     2.0,
+     3.5
+    ],
+    "weave_amp_mm": [
+     0,
+     4.0
+    ]
+   },
+   "technique": [
+    "drag"
+   ],
+   "notes": "작업각 45°(다리 길이가 같도록 30~60° 조정), 후진법 10~30°(Lincoln C2.410). 아크 길이 ≈ 봉 심선 지름(교재). 속도: E6010 3/16 in 필릿 8 ipm ≈ 3.4 mm/s, 1/4 in 5 ipm ≈ 2.1 mm/s(C2.410). 위빙 폭은 스트링거 2~3×봉 지름, 위빙 비드 ≤ 6×(교재).",
+   "standoff_rule": "≈ 봉 지름",
+   "sources": [
+    "lincoln_smaw",
+    "gw_textbook"
+   ]
+  },
+  {
+   "id": "WPS-S-LAP",
+   "process": "smaw",
+   "joint": "lap",
+   "title": "SMAW(피복아크) · 겹치기",
+   "thickness_mm": [
+    3,
+    6
+   ],
+   "defaults": {
+    "work_angle_deg": 65.0,
+    "technique": "drag",
+    "travel_angle_deg": 15.0,
+    "travel_speed_mm_s": 3.0
+   },
+   "ranges": {
+    "work_angle_deg": [
+     55,
+     75
+    ],
+    "travel_angle_deg": [
+     10,
+     30
+    ],
+    "travel_speed_mm_s": [
+     2.0,
+     3.5
+    ],
+    "weave_amp_mm": [
+     0,
+     4.0
+    ]
+   },
+   "technique": [
+    "drag"
+   ],
+   "notes": "후진법(슬래그가 있으면 끌기). 작업각은 GMAW 겹치기 기준 60~70°.",
+   "standoff_rule": "≈ 봉 지름",
+   "sources": [
+    "lincoln_smaw",
+    "miller_mig",
+    "gw_textbook"
+   ]
+  },
+  {
+   "id": "WPS-S-BUT",
+   "process": "smaw",
+   "joint": "butt",
+   "title": "SMAW(피복아크) · 맞대기",
+   "thickness_mm": [
+    3,
+    6
+   ],
+   "defaults": {
+    "work_angle_deg": 90.0,
+    "technique": "drag",
+    "travel_angle_deg": 15.0,
+    "travel_speed_mm_s": 3.0
+   },
+   "ranges": {
+    "work_angle_deg": [
+     80,
+     90
+    ],
+    "travel_angle_deg": [
+     10,
+     30
+    ],
+    "travel_speed_mm_s": [
+     2.0,
+     3.5
+    ],
+    "weave_amp_mm": [
+     0,
+     4.0
+    ]
+   },
+   "technique": [
+    "drag"
+   ],
+   "notes": "작업각 90°, 후진법 10~30°.",
+   "standoff_rule": "≈ 봉 지름",
+   "sources": [
+    "lincoln_smaw",
+    "gw_textbook"
+   ]
+  },
+  {
+   "id": "WPS-T-ANY",
+   "process": "gtaw",
+   "joint": "*",
+   "title": "GTAW(TIG) · 필러 공급 · 판 이음 공통",
+   "thickness_mm": [
+    1,
+    6
+   ],
+   "defaults": {
+    "technique": "push",
+    "travel_angle_deg": 15.0,
+    "standoff_mm": 2.5
+   },
+   "ranges": {
+    "travel_angle_deg": [
+     15,
+     20
+    ],
+    "standoff_mm": [
+     1.6,
+     4.8
+    ]
+   },
+   "technique": [
+    "push"
+   ],
+   "notes": "토치 15~20° 기울여 전진, 필러는 용융지 앞 가장자리(Miller TIG). 아크 길이 1/16~1/8 in(1.6~3.2 mm) — 다른 Miller 글은 1/8~3/16 in. 진행 속도 출처 없음(확인 필요).",
+   "sources": [
+    "miller_tig",
+    "miller_tig_basics"
+   ]
+  }
+ ]
+}

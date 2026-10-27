@@ -1,0 +1,226 @@
+[
+ {
+  "method": "팔 단독(반원)",
+  "weave": "none",
+  "backlash_deg": 0.0,
+  "plan_s": 19.5,
+  "coverage_full_circle_pct": 52.7,
+  "max_gap_mm": 65.5,
+  "lateral_mm": {
+   "mean": 0.21,
+   "p95": 0.62,
+   "max": 1.17
+  },
+  "deposit_err_mm": {
+   "mean": 0.29,
+   "p95": 0.77,
+   "max": 1.44
+  },
+  "work_angle_note": [
+   "S1: 작업각 편차 12° (목표 45.0°, 실제 평균 57.2°) - 로봇 손목 가동범위 한계"
+  ]
+ },
+ {
+  "method": "포지셔너(360°)",
+  "weave": "none",
+  "backlash_deg": 0.0,
+  "plan_s": 29.9,
+  "coverage_full_circle_pct": 100.0,
+  "max_gap_mm": 0.0,
+  "lateral_mm": {
+   "mean": 0.15,
+   "p95": 0.33,
+   "max": 0.44
+  },
+  "deposit_err_mm": {
+   "mean": 0.27,
+   "p95": 0.45,
+   "max": 0.58
+  },
+  "plan_report": {
+   "ok": true,
+   "pos_err_max_mm": 0.04,
+   "collisions": 0,
+   "duration_s": 29.9,
+   "weld_s": 24.0,
+   "turn_deg": 375.0,
+   "torch_axis_err_deg": 0.18,
+   "arm_joint_range_weld_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "method": "팔 단독(반원)",
+  "weave": "none",
+  "backlash_deg": 1.0,
+  "plan_s": 19.5,
+  "coverage_full_circle_pct": 52.7,
+  "max_gap_mm": 65.5,
+  "lateral_mm": {
+   "mean": 0.36,
+   "p95": 1.38,
+   "max": 3.56
+  },
+  "deposit_err_mm": {
+   "mean": 0.57,
+   "p95": 2.48,
+   "max": 3.73
+  },
+  "work_angle_note": [
+   "S1: 작업각 편차 12° (목표 45.0°, 실제 평균 57.2°) - 로봇 손목 가동범위 한계"
+  ]
+ },
+ {
+  "method": "포지셔너(360°)",
+  "weave": "none",
+  "backlash_deg": 1.0,
+  "plan_s": 29.9,
+  "coverage_full_circle_pct": 100.0,
+  "max_gap_mm": 0.0,
+  "lateral_mm": {
+   "mean": 0.16,
+   "p95": 0.51,
+   "max": 0.61
+  },
+  "deposit_err_mm": {
+   "mean": 0.38,
+   "p95": 0.72,
+   "max": 1.74
+  },
+  "plan_report": {
+   "ok": true,
+   "pos_err_max_mm": 0.04,
+   "collisions": 0,
+   "duration_s": 29.9,
+   "weld_s": 24.0,
+   "turn_deg": 375.0,
+   "torch_axis_err_deg": 0.18,
+   "arm_joint_range_weld_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "method": "팔 단독(반원)",
+  "weave": "zigzag",
+  "backlash_deg": 0.0,
+  "plan_s": 19.5,
+  "coverage_full_circle_pct": 52.7,
+  "max_gap_mm": 65.5,
+  "lateral_mm": {
+   "mean": 1.08,
+   "p95": 1.84,
+   "max": 2.41
+  },
+  "deposit_err_mm": {
+   "mean": 0.45,
+   "p95": 0.86,
+   "max": 1.27
+  },
+  "work_angle_note": [
+   "S1: 작업각 편차 12° (목표 45.0°, 실제 평균 57.2°) - 로봇 손목 가동범위 한계"
+  ]
+ },
+ {
+  "method": "포지셔너(360°)",
+  "weave": "zigzag",
+  "backlash_deg": 0.0,
+  "plan_s": 29.9,
+  "coverage_full_circle_pct": 100.0,
+  "max_gap_mm": 0.0,
+  "lateral_mm": {
+   "mean": 0.88,
+   "p95": 1.51,
+   "max": 2.12
+  },
+  "deposit_err_mm": {
+   "mean": 0.59,
+   "p95": 1.01,
+   "max": 1.2
+  },
+  "plan_report": {
+   "ok": true,
+   "pos_err_max_mm": 0.061,
+   "collisions": 0,
+   "duration_s": 29.9,
+   "weld_s": 24.0,
+   "turn_deg": 375.0,
+   "torch_axis_err_deg": 0.18,
+   "arm_joint_range_weld_deg": [
+    2.44,
+    0.34,
+    1.61,
+    2.02,
+    3.03,
+    0.0
+   ]
+  }
+ },
+ {
+  "method": "팔 단독(반원)",
+  "weave": "zigzag",
+  "backlash_deg": 1.0,
+  "plan_s": 19.5,
+  "coverage_full_circle_pct": 51.6,
+  "max_gap_mm": 65.5,
+  "lateral_mm": {
+   "mean": 1.17,
+   "p95": 2.1,
+   "max": 3.56
+  },
+  "deposit_err_mm": {
+   "mean": 0.71,
+   "p95": 2.54,
+   "max": 3.66
+  },
+  "work_angle_note": [
+   "S1: 작업각 편차 12° (목표 45.0°, 실제 평균 57.2°) - 로봇 손목 가동범위 한계"
+  ]
+ },
+ {
+  "method": "포지셔너(360°)",
+  "weave": "zigzag",
+  "backlash_deg": 1.0,
+  "plan_s": 29.9,
+  "coverage_full_circle_pct": 100.0,
+  "max_gap_mm": 0.0,
+  "lateral_mm": {
+   "mean": 0.92,
+   "p95": 1.61,
+   "max": 1.99
+  },
+  "deposit_err_mm": {
+   "mean": 0.59,
+   "p95": 1.04,
+   "max": 1.74
+  },
+  "plan_report": {
+   "ok": true,
+   "pos_err_max_mm": 0.061,
+   "collisions": 0,
+   "duration_s": 29.9,
+   "weld_s": 24.0,
+   "turn_deg": 375.0,
+   "torch_axis_err_deg": 0.18,
+   "arm_joint_range_weld_deg": [
+    2.44,
+    0.34,
+    1.61,
+    2.02,
+    3.03,
+    0.0
+   ]
+  }
+ }
+]

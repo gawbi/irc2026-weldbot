@@ -1,0 +1,15 @@
+{
+ "ckpt": "outputs/vla_smolvla/checkpoints/last/pretrained_model",
+ "n": 200,
+ "tip_err_mm_mean": 6.67,
+ "tip_err_mm_p90": 13.042,
+ "tip_err_mm_max": 27.427,
+ "joint_err_deg_mean": [
+  0.800000011920929,
+  0.5329999923706055,
+  0.6230000257492065,
+  0.6460000276565552,
+  0.4090000092983246,
+  0.0
+ ]
+}

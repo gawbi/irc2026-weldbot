@@ -1,0 +1,72 @@
+{
+ "summary": {
+  "ckpt": "outputs/act_weld/checkpoints/005000/pretrained_model",
+  "n": 5,
+  "coverage_mean": 0.156,
+  "success_rate(cov>=0.8)": 0.0,
+  "lateral_mm_mean": 1.08,
+  "collision_episodes": 0
+ },
+ "episodes": [
+  {
+   "coverage": 0.01,
+   "lateral_mm": 0.95,
+   "n_arc": 4,
+   "collision_frames": 0,
+   "wall_s": 8.1,
+   "pose": {
+    "x0": 0.27333281789840913,
+    "y0": -0.007031004572950309,
+    "yaw_deg": 2.4016926107760526
+   }
+  },
+  {
+   "coverage": 0.0,
+   "lateral_mm": null,
+   "n_arc": 0,
+   "collision_frames": 0,
+   "wall_s": 7.6,
+   "pose": {
+    "x0": 0.2839067360231703,
+    "y0": -0.01823024625440711,
+    "yaw_deg": -3.9110058752029495
+   }
+  },
+  {
+   "coverage": 0.39,
+   "lateral_mm": 1.59,
+   "n_arc": 298,
+   "collision_frames": 0,
+   "wall_s": 7.6,
+   "pose": {
+    "x0": 0.2720542494604398,
+    "y0": 0.0023755262058980514,
+    "yaw_deg": 5.665162227090413
+   }
+  },
+  {
+   "coverage": 0.38,
+   "lateral_mm": 0.69,
+   "n_arc": 303,
+   "collision_frames": 0,
+   "wall_s": 7.6,
+   "pose": {
+    "x0": 0.26792456403177406,
+    "y0": -0.026548385360098924,
+    "yaw_deg": -8.014598375485187
+   }
+  },
+  {
+   "coverage": 0.0,
+   "lateral_mm": null,
+   "n_arc": 0,
+   "collision_frames": 0,
+   "wall_s": 7.6,
+   "pose": {
+    "x0": 0.27772220297924105,
+    "y0": 0.010796316170788245,
+    "yaw_deg": 4.8366953089687925
+   }
+  }
+ ]
+}

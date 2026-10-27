@@ -1,0 +1,4 @@
+mock_torch done 23:50
+mig_mini done 23:52
+smaw_26 done 23:54
+smaw_32 done 23:56

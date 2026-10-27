@@ -1,0 +1,12 @@
+EXPERT {'coverage': 1.0, 'lateral_mm': 0.57, 'n_arc': 297}
+POLICY {'coverage': 0.0, 'lateral_mm': None, 'n_arc': 0}
+near-seam frames 308 lat mm mean -0.71 dz mm mean 0.08 s range [-0.01  -0.005]
+joint RMS err vs expert (deg) [19.55 21.31 13.24  5.6  10.69  0.  ]
+n_action_steps=10
+POLICY {'coverage': 0.0, 'lateral_mm': 3.63, 'n_arc': 2}
+near-seam frames 41 lat mm mean 7.81 dz mm mean 5.82 s range [-0.01  -0.004]
+joint RMS err vs expert (deg) [21.93 20.88 14.28  7.77 11.71  0.  ]
+n_action_steps=25
+POLICY {'coverage': 0.01, 'lateral_mm': 0.86, 'n_arc': 4}
+near-seam frames 103 lat mm mean -0.75 dz mm mean -0.28 s range [-0.01  -0.004]
+joint RMS err vs expert (deg) [20.27 21.41 13.66  5.68 10.68  0.  ]

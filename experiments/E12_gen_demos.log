@@ -1,0 +1,41 @@
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/project/IRC2026/scripts/gen_demos.py", line 45, in episode
+    m = build_model(wp, save=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/project/IRC2026/weldbot/scene.py", line 310, in build_model
+    xml = build_scene_xml(wp, servo)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/project/IRC2026/weldbot/scene.py", line 196, in build_scene_xml
+    root = _robot_mjcf()
+           ^^^^^^^^^^^^^
+  File "/home/ubuntu/project/IRC2026/weldbot/scene.py", line 187, in _robot_mjcf
+    return ET.parse(p).getroot()
+           ^^^^^^^^^^^
+  File "/usr/lib/python3.12/xml/etree/ElementTree.py", line 1204, in parse
+    tree.parse(source, parser)
+  File "/usr/lib/python3.12/xml/etree/ElementTree.py", line 569, in parse
+    self._root = parser._parse_whole(source)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+xml.etree.ElementTree.ParseError: no element found: line 1, column 0
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/project/IRC2026/scripts/gen_demos.py", line 89, in <module>
+    res = pool.map(episode, jobs)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 774, in get
+    raise self._value
+xml.etree.ElementTree.ParseError: no element found: line 1, column 0

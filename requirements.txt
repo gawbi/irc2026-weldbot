@@ -1,0 +1,23 @@
+# WeldBot 호스트 venv (Python 3.12, Jetson AGX Thor aarch64). 생성: pip freeze 필터
+# lerobot 은 torch 를 함께 설치함(호스트에서는 CPU 용도; GPU 학습은 scripts/lerobot_docker.sh)
+fastapi==0.143.0
+feetech-servo-sdk==1.0.0
+hf_transfer==0.1.9
+httpx==0.28.1
+huggingface_hub==1.33.0
+lerobot==0.6.0          # SO-102 플러그인(roboseasy/so-102)이 ==0.6.0 고정. 0.6.1 학습 ACT 체크포인트 0.6.0 에서 로드 확인
+matplotlib==3.11.2
+mujoco==3.15.0
+numpy==2.2.6
+openai==3.29.0
+opencv-python-headless==4.13.0.92
+pillow==12.3.0
+playwright==1.63.0
+PyOpenGL==3.1.10
+pyserial==3.5
+pytest==9.1.1
+python-pptx==1.0.2
+scipy==1.18.1
+trimesh==5.1.1
+uvicorn==0.54.0
+websockets==17.2

@@ -1,0 +1,137 @@
+[
+ {
+  "label": "ideal(no quant, no latency, gcomp)",
+  "track_err_mm": {
+   "weld_mean": 0.54,
+   "weld_max": 1.14,
+   "all_max": 30.23
+  },
+  "bead_dev_mm": {
+   "mean": 0.41,
+   "p95": 0.55,
+   "max": 0.61
+  },
+  "wall_s": 1.1
+ },
+ {
+  "label": "no gravity comp",
+  "track_err_mm": {
+   "weld_mean": 16.58,
+   "weld_max": 17.92,
+   "all_max": 54.42
+  },
+  "bead_dev_mm": {
+   "mean": 17.22,
+   "p95": 18.5,
+   "max": 18.73
+  },
+  "wall_s": 0.2
+ },
+ {
+  "label": "gravity comp + quant + 1-step latency",
+  "track_err_mm": {
+   "weld_mean": 0.65,
+   "weld_max": 1.27,
+   "all_max": 39.79
+  },
+  "bead_dev_mm": {
+   "mean": 0.38,
+   "p95": 0.5,
+   "max": 0.6
+  },
+  "wall_s": 1.1
+ },
+ {
+  "label": "gcomp + latency 3 steps (60ms)",
+  "track_err_mm": {
+   "weld_mean": 0.88,
+   "weld_max": 1.51,
+   "all_max": 58.45
+  },
+  "bead_dev_mm": {
+   "mean": 0.38,
+   "p95": 0.5,
+   "max": 0.62
+  },
+  "wall_s": 1.1
+ },
+ {
+  "label": "gcomp + noise 1 tick",
+  "track_err_mm": {
+   "weld_mean": 0.75,
+   "weld_max": 1.49,
+   "all_max": 39.97
+  },
+  "bead_dev_mm": {
+   "mean": 0.33,
+   "p95": 0.63,
+   "max": 0.97
+  },
+  "wall_s": 1.4
+ },
+ {
+  "label": "DR#0 kp=19.5",
+  "track_err_mm": {
+   "weld_mean": 1.47,
+   "weld_max": 1.79,
+   "all_max": 44.79
+  },
+  "bead_dev_mm": {
+   "mean": 1.05,
+   "p95": 1.25,
+   "max": 1.67
+  }
+ },
+ {
+  "label": "DR#1 kp=12.8",
+  "track_err_mm": {
+   "weld_mean": 6.83,
+   "weld_max": 7.67,
+   "all_max": 66.91
+  },
+  "bead_dev_mm": {
+   "mean": 7.3,
+   "p95": 7.91,
+   "max": 8.06
+  }
+ },
+ {
+  "label": "DR#2 kp=19.2",
+  "track_err_mm": {
+   "weld_mean": 1.31,
+   "weld_max": 2.01,
+   "all_max": 48.44
+  },
+  "bead_dev_mm": {
+   "mean": 0.73,
+   "p95": 0.87,
+   "max": 1.33
+  }
+ },
+ {
+  "label": "DR#3 kp=22.7",
+  "track_err_mm": {
+   "weld_mean": 3.59,
+   "weld_max": 3.89,
+   "all_max": 42.54
+  },
+  "bead_dev_mm": {
+   "mean": 3.3,
+   "p95": 3.64,
+   "max": 4.09
+  }
+ },
+ {
+  "label": "DR#4 kp=21.9",
+  "track_err_mm": {
+   "weld_mean": 3.08,
+   "weld_max": 3.61,
+   "all_max": 40.56
+  },
+  "bead_dev_mm": {
+   "mean": 2.71,
+   "p95": 2.97,
+   "max": 3.49
+  }
+ }
+]

@@ -1,0 +1,30 @@
+{
+ "transitions": [
+  {
+   "t": 30.3,
+   "exec": [
+    "sim",
+    "real"
+   ],
+   "phase": "move"
+  },
+  {
+   "t": 56.6,
+   "exec": [
+    "real",
+    null
+   ],
+   "phase": "move"
+  },
+  {
+   "t": 82.6,
+   "exec": null,
+   "phase": null
+  }
+ ],
+ "shots": [
+  "preview",
+  "real"
+ ],
+ "chat_tail": " 준비 완료. 용접 작업을 자연어로 지시하세요.\nT자 필릿을 삼각 위빙으로 실제 로봇으로 용접해줘.\n현재 공작물은 T자 필릿(Fillet) 이음입니다. 지시하신 대로 **삼각(Triangle) 위빙** 조건으로 실제 로봇(Real)에 대한 용접 계획을 수립하고 실행하겠습니다. **[용접 조건 설정]** * **이음 종류:** T-필릿 (Fillet) * **작업각:** 45° (T자 이음 표준 각도) * **위빙(Weave):** 삼각 (triangle) - 모서리 용입 및 비드 성형 안정화용 * **진행각:** 10° (전진법 Push) * **진행속도:** 5 mm/s (실제 작업 안전 속도) * **토치 거리(Standoff):** 12 mm 먼저 계획을 생성하여 물리 시뮬레이션 검증을 거칩니다.\n🔧 plan_weld {\"work_angle_deg\":45,\"travel_angle_deg\":10,\"technique\":\"push\",\"travel_speed_mm_s\":5,\"standoff_mm\":12,\"weave\":\"triangle\",\"weave_amp_mm\":3,\"weave_freq_hz\":1}\n↳ 계획 612e5dd4 · 점수 97.5 · 검증 통과 · 증착오차 0.41mm\n⚙️ [plan] 계획 612e5dd4: ok=True 점수 97.5 시간 25.9s (계산 7.3s), 시뮬 비드오차 1.39mm\n계획 수립 완료. 품질 점수 **97.5점**, 시뮬레이션 검증 통과(`sim_verified=true`) 상태입니다. 이제 실제 로봇(Real)으로 실행을 시작합니다. (실기 실행 시 서버가 먼저 디지털 트윈에서 재생한 후 실제 로봇을 움직입니다.)\n🔧 execute_plan {\"plan_id\":\"612e5dd4\",\"target\":\"real\"}\n↳ 실행 sim→real · 51.8s\n⚙️ [exec] 실행 시작: plan 612e5dd4 → 시뮬 미리보기 후 실기\nT자 필릿 삼각 위빙 용접을 **실제 로봇(Real)**으로 실행을 시작했습니다.\n\n*   **예상 소요 시간:** 약 **51.8초** (시뮬레이션 미리보기 포함)\n*   **조건:** 작업각 45°, 진행속도 5mm/s, 삼각 위빙(Zigzag 아님 Triangle), 전진법(Push)\n\n작업이 완료되면 자동으로 검사를 진행하거나, 별도로 검사 요청을 하시면 결과를 보고해 드리겠습니다.\nbuiltin · 34.9s · LLM 3회 · 툴 2회"
+}

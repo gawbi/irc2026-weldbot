@@ -1,0 +1,17 @@
+[10-23 04:57] SmolVLA 학습 끝 → 평가(청크 10 스텝마다 재추론)
+[10-23 05:10] SmolVLA SUMMARY {"all": {"n": 40, "success": 0.025, "coverage": 0.278, "weave_ok": 0.5, "collision_eps": 0}, "in": {"n": 24, "success": 0.042, "coverage": 0.419, "weave_ok": 0.458, "collision_eps": 0}, "holdout": {"n": 16, "success": 0.0, "coverage": 0.067, "weave_ok": 0.562, "collision_eps": 0}, "fillet/no
+[10-23 05:10] ACT 학습 30k
+[10-23 07:24] ACT 평가
+[10-23 07:34] ACT SUMMARY {"all": {"n": 40, "success": 0.0, "coverage": 0.104, "weave_ok": 0.475, "collision_eps": 1}, "in": {"n": 24, "success": 0.0, "coverage": 0.101, "weave_ok": 0.458, "collision_eps": 0}, "holdout": {"n": 16, "success": 0.0, "coverage": 0.108, "weave_ok": 0.5, "collision_eps": 1}, "fillet/none":
+[10-23 07:34] π0.5 학습 8k (bf16, 행동 전문가만)
+[10-23 07:39] π0.5 평가
+[10-23 07:39] π0.5 
+[10-23 07:39] 완료
+[10-23 07:39] E76b SmolVLA-델타 학습 12k
+[10-23 10:51] SmolVLA-델타 SUMMARY {"all": {"n": 40, "success": 0.0, "coverage": 0.0, "weave_ok": 0.5, "collision_eps": 4}, "in": {"n": 24, "success": 0.0, "coverage": 0.0, "weave_ok": 0.5, "collision_eps": 2}, "holdout": {"n": 16, "success": 0.0, "coverage": 0.0, "weave_ok": 0.5, "collision_eps": 2}, "fillet/none": {"n": 5, 
+[10-23 10:51] E76b ACT-델타 학습 30k
+[10-23 10:54] ACT-델타 
+[10-23 10:54] E76b 완료
+[10-23 10:54] E76c π0.5 학습 8k — 데이터 weldbot/weld_multi
+[10-23 11:29] π0.5 
+[10-23 11:29] E76c 완료

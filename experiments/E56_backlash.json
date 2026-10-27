@@ -1,0 +1,1090 @@
+[
+ {
+  "case": "fillet/none",
+  "backlash_deg": 0.0,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.19,
+   "p95": 0.4,
+   "max": 0.8
+  },
+  "track": {
+   "weld_mean": 0.17,
+   "weld_max": 0.76,
+   "all_max": 14.23
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 0.0,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 0.17,
+   "p95": 0.62,
+   "max": 0.77
+  },
+  "track": {
+   "weld_mean": 0.16,
+   "weld_max": 0.74,
+   "all_max": 9.21
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 0.5,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.21,
+   "p95": 0.52,
+   "max": 1.66
+  },
+  "track": {
+   "weld_mean": 0.17,
+   "weld_max": 0.71,
+   "all_max": 15.21
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 0.5,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 3.77,
+   "p95": 4.14,
+   "max": 4.36
+  },
+  "track": {
+   "weld_mean": 3.65,
+   "weld_max": 4.21,
+   "all_max": 10.51
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 0.5,
+  "cond": "적분+역보상(b 정확)",
+  "deposit": {
+   "mean": 0.25,
+   "p95": 0.57,
+   "max": 2.22
+  },
+  "track": {
+   "weld_mean": 0.19,
+   "weld_max": 0.66,
+   "all_max": 15.36
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 0.5,
+  "cond": "적분+역보상(b 50% 과소)",
+  "deposit": {
+   "mean": 0.23,
+   "p95": 0.5,
+   "max": 2.07
+  },
+  "track": {
+   "weld_mean": 0.18,
+   "weld_max": 0.59,
+   "all_max": 15.27
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 0.5,
+  "cond": "적분+역보상(b 50% 과대)",
+  "deposit": {
+   "mean": 0.27,
+   "p95": 0.53,
+   "max": 2.26
+  },
+  "track": {
+   "weld_mean": 0.21,
+   "weld_max": 0.69,
+   "all_max": 15.33
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 1.0,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.3,
+   "p95": 0.77,
+   "max": 2.81
+  },
+  "track": {
+   "weld_mean": 0.23,
+   "weld_max": 1.69,
+   "all_max": 15.02
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 1.0,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 7.48,
+   "p95": 7.93,
+   "max": 8.12
+  },
+  "track": {
+   "weld_mean": 7.22,
+   "weld_max": 7.83,
+   "all_max": 11.59
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 1.0,
+  "cond": "적분+역보상(b 정확)",
+  "deposit": {
+   "mean": 0.37,
+   "p95": 0.72,
+   "max": 3.38
+  },
+  "track": {
+   "weld_mean": 0.28,
+   "weld_max": 1.54,
+   "all_max": 15.22
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 1.0,
+  "cond": "적분+역보상(b 50% 과소)",
+  "deposit": {
+   "mean": 0.33,
+   "p95": 0.71,
+   "max": 3.29
+  },
+  "track": {
+   "weld_mean": 0.26,
+   "weld_max": 1.5,
+   "all_max": 14.96
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 1.0,
+  "cond": "적분+역보상(b 50% 과대)",
+  "deposit": {
+   "mean": 0.42,
+   "p95": 0.93,
+   "max": 4.39
+  },
+  "track": {
+   "weld_mean": 0.33,
+   "weld_max": 1.04,
+   "all_max": 15.22
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 2.0,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.41,
+   "p95": 1.93,
+   "max": 4.68
+  },
+  "track": {
+   "weld_mean": 0.34,
+   "weld_max": 4.41,
+   "all_max": 14.27
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 2.0,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 14.92,
+   "p95": 15.72,
+   "max": 15.82
+  },
+  "track": {
+   "weld_mean": 14.41,
+   "weld_max": 15.23,
+   "all_max": 15.23
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 2.0,
+  "cond": "적분+역보상(b 정확)",
+  "deposit": {
+   "mean": 0.51,
+   "p95": 1.87,
+   "max": 3.92
+  },
+  "track": {
+   "weld_mean": 0.43,
+   "weld_max": 3.36,
+   "all_max": 14.75
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 2.0,
+  "cond": "적분+역보상(b 50% 과소)",
+  "deposit": {
+   "mean": 0.46,
+   "p95": 1.93,
+   "max": 4.0
+  },
+  "track": {
+   "weld_mean": 0.38,
+   "weld_max": 3.74,
+   "all_max": 14.47
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/none",
+  "backlash_deg": 2.0,
+  "cond": "적분+역보상(b 50% 과대)",
+  "deposit": {
+   "mean": 0.71,
+   "p95": 2.19,
+   "max": 6.58
+  },
+  "track": {
+   "weld_mean": 0.54,
+   "weld_max": 2.51,
+   "all_max": 16.69
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 0.0,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.61,
+   "p95": 1.13,
+   "max": 1.46
+  },
+  "track": {
+   "weld_mean": 0.59,
+   "weld_max": 1.41,
+   "all_max": 14.25
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 0.0,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 0.48,
+   "p95": 1.08,
+   "max": 1.29
+  },
+  "track": {
+   "weld_mean": 0.46,
+   "weld_max": 1.25,
+   "all_max": 9.21
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 0.5,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.62,
+   "p95": 1.14,
+   "max": 1.66
+  },
+  "track": {
+   "weld_mean": 0.58,
+   "weld_max": 1.49,
+   "all_max": 15.24
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 0.5,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 3.86,
+   "p95": 4.7,
+   "max": 4.99
+  },
+  "track": {
+   "weld_mean": 3.72,
+   "weld_max": 4.81,
+   "all_max": 10.51
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 0.5,
+  "cond": "적분+역보상(b 정확)",
+  "deposit": {
+   "mean": 0.68,
+   "p95": 1.16,
+   "max": 2.22
+  },
+  "track": {
+   "weld_mean": 0.62,
+   "weld_max": 1.52,
+   "all_max": 15.31
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 0.5,
+  "cond": "적분+역보상(b 50% 과소)",
+  "deposit": {
+   "mean": 0.65,
+   "p95": 1.14,
+   "max": 2.07
+  },
+  "track": {
+   "weld_mean": 0.6,
+   "weld_max": 1.49,
+   "all_max": 15.17
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 0.5,
+  "cond": "적분+역보상(b 50% 과대)",
+  "deposit": {
+   "mean": 0.68,
+   "p95": 1.22,
+   "max": 2.26
+  },
+  "track": {
+   "weld_mean": 0.63,
+   "weld_max": 1.48,
+   "all_max": 15.34
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 1.0,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.68,
+   "p95": 1.18,
+   "max": 2.81
+  },
+  "track": {
+   "weld_mean": 0.62,
+   "weld_max": 1.55,
+   "all_max": 14.87
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 1.0,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 7.57,
+   "p95": 8.54,
+   "max": 8.9
+  },
+  "track": {
+   "weld_mean": 7.29,
+   "weld_max": 8.57,
+   "all_max": 11.59
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 1.0,
+  "cond": "적분+역보상(b 정확)",
+  "deposit": {
+   "mean": 0.74,
+   "p95": 1.27,
+   "max": 3.38
+  },
+  "track": {
+   "weld_mean": 0.66,
+   "weld_max": 1.5,
+   "all_max": 15.08
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 1.0,
+  "cond": "적분+역보상(b 50% 과소)",
+  "deposit": {
+   "mean": 0.73,
+   "p95": 1.21,
+   "max": 3.29
+  },
+  "track": {
+   "weld_mean": 0.66,
+   "weld_max": 1.35,
+   "all_max": 14.95
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 1.0,
+  "cond": "적분+역보상(b 50% 과대)",
+  "deposit": {
+   "mean": 0.84,
+   "p95": 1.54,
+   "max": 4.39
+  },
+  "track": {
+   "weld_mean": 0.76,
+   "weld_max": 2.12,
+   "all_max": 15.21
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 2.0,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.78,
+   "p95": 1.85,
+   "max": 4.72
+  },
+  "track": {
+   "weld_mean": 0.72,
+   "weld_max": 4.45,
+   "all_max": 14.14
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 2.0,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 15.01,
+   "p95": 16.21,
+   "max": 16.74
+  },
+  "track": {
+   "weld_mean": 14.49,
+   "weld_max": 16.12,
+   "all_max": 16.12
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 2.0,
+  "cond": "적분+역보상(b 정확)",
+  "deposit": {
+   "mean": 0.87,
+   "p95": 1.89,
+   "max": 3.92
+  },
+  "track": {
+   "weld_mean": 0.8,
+   "weld_max": 3.49,
+   "all_max": 14.35
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 2.0,
+  "cond": "적분+역보상(b 50% 과소)",
+  "deposit": {
+   "mean": 0.85,
+   "p95": 1.86,
+   "max": 4.11
+  },
+  "track": {
+   "weld_mean": 0.77,
+   "weld_max": 3.86,
+   "all_max": 14.01
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "fillet/zigzag",
+  "backlash_deg": 2.0,
+  "cond": "적분+역보상(b 50% 과대)",
+  "deposit": {
+   "mean": 1.18,
+   "p95": 2.87,
+   "max": 6.58
+  },
+  "track": {
+   "weld_mean": 1.03,
+   "weld_max": 5.53,
+   "all_max": 16.69
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 0.0,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.26,
+   "p95": 0.52,
+   "max": 0.87
+  },
+  "track": {
+   "weld_mean": 0.24,
+   "weld_max": 0.84,
+   "all_max": 9.41
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 0.0,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 0.4,
+   "p95": 0.7,
+   "max": 0.88
+  },
+  "track": {
+   "weld_mean": 0.39,
+   "weld_max": 0.84,
+   "all_max": 9.41
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 0.5,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.34,
+   "p95": 0.89,
+   "max": 2.32
+  },
+  "track": {
+   "weld_mean": 0.32,
+   "weld_max": 2.18,
+   "all_max": 10.65
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 0.5,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 3.78,
+   "p95": 4.25,
+   "max": 4.38
+  },
+  "track": {
+   "weld_mean": 3.67,
+   "weld_max": 4.21,
+   "all_max": 10.65
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 0.5,
+  "cond": "적분+역보상(b 정확)",
+  "deposit": {
+   "mean": 0.35,
+   "p95": 0.85,
+   "max": 2.43
+  },
+  "track": {
+   "weld_mean": 0.32,
+   "weld_max": 2.29,
+   "all_max": 10.51
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 0.5,
+  "cond": "적분+역보상(b 50% 과소)",
+  "deposit": {
+   "mean": 0.34,
+   "p95": 0.86,
+   "max": 2.41
+  },
+  "track": {
+   "weld_mean": 0.32,
+   "weld_max": 2.25,
+   "all_max": 10.58
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 0.5,
+  "cond": "적분+역보상(b 50% 과대)",
+  "deposit": {
+   "mean": 0.36,
+   "p95": 0.94,
+   "max": 2.56
+  },
+  "track": {
+   "weld_mean": 0.33,
+   "weld_max": 2.42,
+   "all_max": 10.48
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 1.0,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.42,
+   "p95": 1.57,
+   "max": 2.13
+  },
+  "track": {
+   "weld_mean": 0.39,
+   "weld_max": 2.01,
+   "all_max": 11.96
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 1.0,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 7.52,
+   "p95": 8.17,
+   "max": 8.28
+  },
+  "track": {
+   "weld_mean": 7.28,
+   "weld_max": 7.97,
+   "all_max": 11.96
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 1.0,
+  "cond": "적분+역보상(b 정확)",
+  "deposit": {
+   "mean": 0.45,
+   "p95": 1.32,
+   "max": 2.46
+  },
+  "track": {
+   "weld_mean": 0.41,
+   "weld_max": 2.32,
+   "all_max": 11.12
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 1.0,
+  "cond": "적분+역보상(b 50% 과소)",
+  "deposit": {
+   "mean": 0.41,
+   "p95": 1.22,
+   "max": 2.4
+  },
+  "track": {
+   "weld_mean": 0.37,
+   "weld_max": 2.27,
+   "all_max": 11.37
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 1.0,
+  "cond": "적분+역보상(b 50% 과대)",
+  "deposit": {
+   "mean": 0.57,
+   "p95": 1.64,
+   "max": 2.97
+  },
+  "track": {
+   "weld_mean": 0.53,
+   "weld_max": 2.84,
+   "all_max": 11.09
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 2.0,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.49,
+   "p95": 1.52,
+   "max": 3.38
+  },
+  "track": {
+   "weld_mean": 0.46,
+   "weld_max": 3.18,
+   "all_max": 14.0
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 2.0,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 14.98,
+   "p95": 15.98,
+   "max": 16.1
+  },
+  "track": {
+   "weld_mean": 14.48,
+   "weld_max": 15.5,
+   "all_max": 16.35
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 2.0,
+  "cond": "적분+역보상(b 정확)",
+  "deposit": {
+   "mean": 0.49,
+   "p95": 1.38,
+   "max": 2.1
+  },
+  "track": {
+   "weld_mean": 0.44,
+   "weld_max": 1.97,
+   "all_max": 13.49
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 2.0,
+  "cond": "적분+역보상(b 50% 과소)",
+  "deposit": {
+   "mean": 0.45,
+   "p95": 1.27,
+   "max": 2.36
+  },
+  "track": {
+   "weld_mean": 0.42,
+   "weld_max": 2.22,
+   "all_max": 12.61
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "butt/none",
+  "backlash_deg": 2.0,
+  "cond": "적분+역보상(b 50% 과대)",
+  "deposit": {
+   "mean": 1.06,
+   "p95": 3.6,
+   "max": 4.35
+  },
+  "track": {
+   "weld_mean": 1.04,
+   "weld_max": 4.27,
+   "all_max": 18.34
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 0.0,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.28,
+   "p95": 0.7,
+   "max": 1.43
+  },
+  "track": {
+   "weld_mean": 0.28,
+   "weld_max": 1.38,
+   "all_max": 9.44
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 0.0,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 0.32,
+   "p95": 0.65,
+   "max": 0.74
+  },
+  "track": {
+   "weld_mean": 0.31,
+   "weld_max": 0.71,
+   "all_max": 9.44
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 0.5,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.4,
+   "p95": 1.46,
+   "max": 2.43
+  },
+  "track": {
+   "weld_mean": 0.4,
+   "weld_max": 2.4,
+   "all_max": 10.82
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 0.5,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 3.39,
+   "p95": 4.35,
+   "max": 4.48
+  },
+  "track": {
+   "weld_mean": 3.24,
+   "weld_max": 4.3,
+   "all_max": 10.82
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 0.5,
+  "cond": "적분+역보상(b 정확)",
+  "deposit": {
+   "mean": 0.42,
+   "p95": 1.24,
+   "max": 1.65
+  },
+  "track": {
+   "weld_mean": 0.37,
+   "weld_max": 1.63,
+   "all_max": 10.5
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 0.5,
+  "cond": "적분+역보상(b 50% 과소)",
+  "deposit": {
+   "mean": 0.41,
+   "p95": 1.3,
+   "max": 2.15
+  },
+  "track": {
+   "weld_mean": 0.39,
+   "weld_max": 2.12,
+   "all_max": 10.59
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 0.5,
+  "cond": "적분+역보상(b 50% 과대)",
+  "deposit": {
+   "mean": 0.41,
+   "p95": 1.21,
+   "max": 2.3
+  },
+  "track": {
+   "weld_mean": 0.37,
+   "weld_max": 2.2,
+   "all_max": 10.4
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 1.0,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.58,
+   "p95": 2.53,
+   "max": 3.73
+  },
+  "track": {
+   "weld_mean": 0.58,
+   "weld_max": 3.63,
+   "all_max": 12.12
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 1.0,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 6.82,
+   "p95": 8.11,
+   "max": 8.24
+  },
+  "track": {
+   "weld_mean": 6.53,
+   "weld_max": 7.91,
+   "all_max": 12.12
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 1.0,
+  "cond": "적분+역보상(b 정확)",
+  "deposit": {
+   "mean": 0.5,
+   "p95": 1.55,
+   "max": 3.12
+  },
+  "track": {
+   "weld_mean": 0.46,
+   "weld_max": 2.97,
+   "all_max": 11.1
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 1.0,
+  "cond": "적분+역보상(b 50% 과소)",
+  "deposit": {
+   "mean": 0.55,
+   "p95": 1.95,
+   "max": 3.1
+  },
+  "track": {
+   "weld_mean": 0.52,
+   "weld_max": 3.05,
+   "all_max": 11.48
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 1.0,
+  "cond": "적분+역보상(b 50% 과대)",
+  "deposit": {
+   "mean": 0.57,
+   "p95": 1.86,
+   "max": 4.57
+  },
+  "track": {
+   "weld_mean": 0.52,
+   "weld_max": 4.33,
+   "all_max": 10.91
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 2.0,
+  "cond": "출력 엔코더+적분(실물 STS3215)",
+  "deposit": {
+   "mean": 0.87,
+   "p95": 4.16,
+   "max": 5.77
+  },
+  "track": {
+   "weld_mean": 0.88,
+   "weld_max": 5.68,
+   "all_max": 14.26
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 2.0,
+  "cond": "유격 미관측(최악)",
+  "deposit": {
+   "mean": 13.71,
+   "p95": 15.63,
+   "max": 15.75
+  },
+  "track": {
+   "weld_mean": 13.13,
+   "weld_max": 15.12,
+   "all_max": 15.52
+  },
+  "wall_s": 0.2
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 2.0,
+  "cond": "적분+역보상(b 정확)",
+  "deposit": {
+   "mean": 0.65,
+   "p95": 2.68,
+   "max": 5.69
+  },
+  "track": {
+   "weld_mean": 0.59,
+   "weld_max": 5.39,
+   "all_max": 12.38
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 2.0,
+  "cond": "적분+역보상(b 50% 과소)",
+  "deposit": {
+   "mean": 0.8,
+   "p95": 3.18,
+   "max": 4.26
+  },
+  "track": {
+   "weld_mean": 0.75,
+   "weld_max": 4.15,
+   "all_max": 12.63
+  },
+  "wall_s": 0.3
+ },
+ {
+  "case": "circle/none",
+  "backlash_deg": 2.0,
+  "cond": "적분+역보상(b 50% 과대)",
+  "deposit": {
+   "mean": 1.06,
+   "p95": 3.93,
+   "max": 8.59
+  },
+  "track": {
+   "weld_mean": 0.95,
+   "weld_max": 8.12,
+   "all_max": 17.01
+  },
+  "wall_s": 0.3
+ }
+]

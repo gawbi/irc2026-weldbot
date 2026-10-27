@@ -1,0 +1,129 @@
+{
+ "backend": "builtin",
+ "empty_no_mission": true,
+ "same_no_rerun": true,
+ "missions": [
+  {
+   "truth": {
+    "kind": "fillet",
+    "x0": 0.276,
+    "y0": 0.012,
+    "yaw_deg": 5.0
+   },
+   "twin": "fillet",
+   "mission_s": 65.1,
+   "error": null,
+   "coverage_vs_truth": 100.0,
+   "lateral_vs_truth": 0.14,
+   "twin_seam_mid": [
+    0.2781,
+    0.0124
+   ],
+   "bead_n": 1041,
+   "events": [
+    "트윈 동기화(손목 카메라): fillet (x0=0.276, y0=0.012, yaw=5.0°)",
+    "손목 스캔: fillet (vlm_wrist), 위치 x0=0.276 y0=0.012 yaw=5.0° (정합 0.97, 1729회 렌더)",
+    "계획 765bde7c: ok=True 점수 97.5 시간 26.2s (계산 5.9s), 시뮬 비드오차 0.09mm",
+    "실행 시작: plan 765bde7c → sim",
+    "실행 완료: plan 765bde7c (sim)",
+    "용접 검사: pass · 피복 100.0%(계획 100.0%) · 계획 대비 편차 0.05mm · 계획 외 공백 0.0mm",
+    "자율 임무 #1 완료 (65.1 s)",
+    "실행 완료: plan watch5807 (sim)"
+   ]
+  },
+  {
+   "truth": {
+    "kind": "lap",
+    "x0": 0.266,
+    "y0": -0.014,
+    "yaw_deg": -6.0
+   },
+   "twin": "lap",
+   "mission_s": 75.0,
+   "error": null,
+   "coverage_vs_truth": 100.0,
+   "lateral_vs_truth": 0.11,
+   "twin_seam_mid": [
+    0.2661,
+    -0.0137
+   ],
+   "bead_n": 1041,
+   "events": [
+    "트윈 동기화(손목 카메라): lap (x0=0.266, y0=-0.014, yaw=-6.0°)",
+    "손목 스캔: lap (vlm_wrist+model_fit), 위치 x0=0.266 y0=-0.014 yaw=-6.0° (정합 0.98, 1758회 렌더)",
+    "계획 92fafd66: ok=True 점수 98.7 시간 27.3s (계산 5.9s), 시뮬 비드오차 0.12mm",
+    "실행 시작: plan 92fafd66 → sim",
+    "실행 완료: plan 92fafd66 (sim)",
+    "용접 검사: pass · 피복 100.0%(계획 100.0%) · 계획 대비 편차 0.09mm · 계획 외 공백 0.0mm",
+    "자율 임무 #2 완료 (75.0 s)",
+    "실행 완료: plan watch5910 (sim)"
+   ]
+  },
+  {
+   "truth": {
+    "kind": "lap",
+    "x0": 0.266,
+    "y0": -0.014,
+    "yaw_deg": -6.0
+   },
+   "twin": "lap",
+   "mission_s": 67.6,
+   "error": null,
+   "coverage_vs_truth": 100.0,
+   "lateral_vs_truth": 0.11,
+   "twin_seam_mid": [
+    0.2661,
+    -0.0137
+   ],
+   "bead_n": 1041,
+   "events": [
+    "실행 완료: plan scan5941 (sim)",
+    "손목 스캔: lap (vlm_wrist+model_fit), 위치 x0=0.266 y0=-0.013 yaw=-6.0° (정합 0.97, 1710회 렌더)",
+    "계획 1d3dc07f: ok=True 점수 98.7 시간 26.9s (계산 5.9s), 시뮬 비드오차 0.12mm",
+    "실행 시작: plan 1d3dc07f → sim",
+    "실행 완료: plan 1d3dc07f (sim)",
+    "용접 검사: pass · 피복 100.0%(계획 100.0%) · 계획 대비 편차 0.09mm · 계획 외 공백 0.0mm",
+    "자율 임무 #3 완료 (67.6 s)",
+    "실행 완료: plan watch6003 (sim)"
+   ]
+  }
+ ],
+ "timeline": [
+  [
+   21.1,
+   "빈 지그 20 s 후 임무 0·상태 watching (기대 0·watching)"
+  ],
+  [
+   21.1,
+   "[사람] 필릿 올림"
+  ],
+  [
+   95.4,
+   "  → 트윈 fillet 중점 [0.2781, 0.0124], 비드 1041점, 실제 대비 피복 100.0%, 횡 0.14 mm"
+  ],
+  [
+   115.4,
+   "유지 20 s 후 임무 수 1 (기대 1)"
+  ],
+  [
+   115.4,
+   "[사람] 겹치기로 교체"
+  ],
+  [
+   197.7,
+   "  → 트윈 lap 중점 [0.2661, -0.0137], 비드 1041점, 실제 대비 피복 100.0%, 횡 0.11 mm"
+  ],
+  [
+   197.7,
+   "[사람] 치움"
+  ],
+  [
+   217.7,
+   "[사람] 같은 겹치기 재투입"
+  ],
+  [
+   290.0,
+   "  → 트윈 lap 중점 [0.2661, -0.0137], 비드 1041점, 실제 대비 피복 100.0%, 횡 0.11 mm"
+  ]
+ ]
+}

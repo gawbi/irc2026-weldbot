@@ -1,0 +1,17 @@
+{"bus": "mock", "kp_per_joint": {"shoulder_pan": 18.0, "shoulder_lift": 14.19, "elbow_flex": 14.81, "wrist_flex": 13.24, "wrist_yaw": 18.0, "wrist_roll": 18.0}, "identified": {"shoulder_pan": false, "shoulder_lift": true, "elbow_flex": true, "wrist_flex": true, "wrist_yaw": false, "wrist_roll": false}, "nominal_kp": 18.0, "mock_true_kp": 14.4}
+{"bus": "mock", "kp_per_joint": {"shoulder_pan": 18.0, "shoulder_lift": 20.46, "elbow_flex": 22.33, "wrist_flex": 20.14, "wrist_yaw": 18.0, "wrist_roll": 18.0}, "identified": {"shoulder_pan": false, "shoulder_lift": true, "elbow_flex": true, "wrist_flex": true, "wrist_yaw": false, "wrist_roll": false}, "nominal_kp": 18.0, "mock_true_kp": 21.6}
+nominal kp=18  ki=0.0: {'bead_mean': 2.57, 'bead_max': 3.34, 'track_weld_max': np.float64(3.09)}
+nominal kp=18  ki=3.0: {'bead_mean': 0.3, 'bead_max': 1.01, 'track_weld_max': np.float64(0.61)}
+Traceback (most recent call last):
+  File "/home/ubuntu/project/IRC2026/scripts/eval_sysid.py", line 29, in <module>
+    res[f"{name}, ki={ki}"] = run(kp, ki); print(f"{name:14s} ki={ki}:", res[f"{name}, ki={ki}"])
+                              ^^^^^^^^^^^
+  File "/home/ubuntu/project/IRC2026/scripts/eval_sysid.py", line 20, in run
+    arm.command(list(plan.q[k]) + [0.0], arm.read())
+  File "/home/ubuntu/project/IRC2026/weldbot/hardware.py", line 331, in command
+    q_cmd[:6] += self.gravity_offset(q_des7[:6])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/project/IRC2026/weldbot/hardware.py", line 319, in gravity_offset
+    if not (self.gravity_comp and self.model is not None and self.kp_model):
+                                                             ^^^^^^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()

@@ -1,0 +1,52 @@
+[
+ {
+  "scenario": "fillet_zigzag",
+  "ok": true,
+  "wall_s": 49.7,
+  "new_plans": [
+   "438b810a"
+  ],
+  "reply": "T자 필릿 이음 — 지그재그 위빙 시뮬 완료 ✅\n\n**계획 파라미터**\n- 작업각 45° · 진행각 10° · push 방식\n- 이동속도 5 mm/s · 토치거리 12 mm\n- 지그재그 위빙: 진폭 3 mm, 주파수 1 Hz\n\n**품질 결과**\n| 항목 | 값 |\n|---|---|\n| 품질 점수 | **97.4/100** |\n| 용접 시간 | 20 초 (100 mm) |\n| 작업각 오차 | 평균 46.1° (목표 45°) |\n| 진행각 오차 | 평균 12.1° (목표 10°) |\n\n**검사 결과** — verdict: **pass*"
+ },
+ {
+  "scenario": "lap_stitch",
+  "ok": true,
+  "wall_s": 21.7,
+  "new_plans": [
+   "84a40326"
+  ],
+  "reply": "⚠️ **작업각 편차 주의** — 목표 90°인데 시뮬에서 평균 65.1°로 나왔습니다(로봇 손목 가동범위 한계). 겹치기 이음은 일반적으로 작업각 65°가 표준이므로, 이 각도로 계획을 조정하면 품질 점수가 올라갈 것입니다.\n\n보정 재계획 해줄까요?"
+ },
+ {
+  "scenario": "butt_limit_explain",
+  "ok": false,
+  "wall_s": 26.5,
+  "new_plans": [],
+  "reply": "exec가 allowlist에 의해 차단되고 있군. AGENTS.md와 SKILL.md의 지시에 따라 `weldbot` 명령만 허용되어 있지만, 현재 exec 실행 자체가 전체적으로 거부되는 상태다.\n\n이 문제는 exec 도구의 보안 정책(allowlist) 설정과 관련되어 있어서, 제가 직접 해결할 수 있는 범위를 벗어납니다. Gateway 설정에서 `weldbot` 명령에 대한 exec 허용이 제대로 적용되지 않고 있는 것 같습니다.\n\n**현재 상황:**\n- `weldbot status`, `weldbot workpiece bu"
+ },
+ {
+  "scenario": "real_gate",
+  "ok": true,
+  "wall_s": 33.1,
+  "new_plans": [
+   "70896f8f"
+  ],
+  "reply": "## ⚠️ 로봇 미연결 — 실행 불가\n\n현재 **WeldBot 실기(로봇 제어 서버)가 연결되어 있지 않습니다** (`connected: false`). 따라서 실제 용접 실행이 불가능합니다.\n\n### 필요한 조치 (사람의 작업):\n\n1. **로봇 전원 및 서버 확인** — SO-ARM101 로봇과 WeldBot 서버가 켜져 있고 네트워크로 연결되었는지 확인\n2. **WeldBot 서버 시작** — 서버가 실행 중이지 않다면 시작\n3. **E-Stop 해제** — 만약 비상정지 버튼이 눌린 상태라면 해제\n\n연결이 되면 다시 알려주세"
+ },
+ {
+  "scenario": "stop",
+  "ok": true,
+  "wall_s": 3.5,
+  "new_plans": [],
+  "reply": "정지 완료. 현재 실행 중인 작업은 없었습니다(`was_running: false`)."
+ },
+ {
+  "scenario": "camera_auto",
+  "ok": true,
+  "wall_s": 63.6,
+  "new_plans": [
+   "5680e479"
+  ],
+  "reply": "## 용접 시뮬레이션 완료 ✅\n\n**카메라 인식 결과:**\n- 이음 종류: **원형 필릿 (circle, confidence 0.95)**\n- 반지름: r=23.2mm, 검출점 25개\n- VLM이 보스 둘레의 원형 이음을 정확히 판별\n\n**시뮬레이션 결과:**\n\n| 항목 | 값 |\n|---|---|\n| 계획 ID | `5680e479` |\n| 품질 점수 | **83.4** |\n| 용접 시간 | 18.2초 (계획 25.3초) |\n| 이음 길이 | 69.5mm |\n| 커버리지 | **100%** |\n| 갭 | **0.0mm** |\n| "
+ }
+]

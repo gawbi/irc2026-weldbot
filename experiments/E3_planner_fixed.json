@@ -1,0 +1,346 @@
+[
+ {
+  "kind": "fillet",
+  "weave": "none",
+  "ok": false,
+  "score": 64.1,
+  "dur": 25.1,
+  "plan_s": 3.15,
+  "maxpe_mm": 0.0,
+  "work": {
+   "target": 45.0,
+   "mean": 46.1,
+   "min": 37.3,
+   "max": 47.9
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 16.3,
+   "min": 15.5,
+   "max": 17.1
+  },
+  "vmax": 2.03,
+  "ncol": 5,
+  "issues": [
+   "shoulder_pan 속도 1.88 rad/s > 한계 1.6",
+   "shoulder_lift 속도 2.03 rad/s > 한계 1.6",
+   "wrist_yaw 속도 1.98 rad/s > 한계 1.6",
+   "충돌 29건 (예: shoulder_link<->wrist_yaw_link @ move)"
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "fillet",
+  "weave": "zigzag",
+  "ok": false,
+  "score": 63.9,
+  "dur": 25.2,
+  "plan_s": 2.83,
+  "maxpe_mm": 0.01,
+  "work": {
+   "target": 45.0,
+   "mean": 46.2,
+   "min": 37.3,
+   "max": 48.8
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 16.4,
+   "min": 15.5,
+   "max": 17.6
+  },
+  "vmax": 2.12,
+  "ncol": 5,
+  "issues": [
+   "shoulder_pan 속도 1.80 rad/s > 한계 1.6",
+   "shoulder_lift 속도 2.12 rad/s > 한계 1.6",
+   "wrist_yaw 속도 1.87 rad/s > 한계 1.6",
+   "충돌 30건 (예: shoulder_link<->wrist_yaw_link @ move)"
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "fillet",
+  "weave": "triangle",
+  "ok": false,
+  "score": 63.9,
+  "dur": 25.1,
+  "plan_s": 2.86,
+  "maxpe_mm": 0.01,
+  "work": {
+   "target": 45.0,
+   "mean": 46.1,
+   "min": 37.0,
+   "max": 48.8
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 16.5,
+   "min": 15.8,
+   "max": 17.6
+  },
+  "vmax": 2.0,
+  "ncol": 5,
+  "issues": [
+   "shoulder_pan 속도 1.90 rad/s > 한계 1.6",
+   "shoulder_lift 속도 1.98 rad/s > 한계 1.6",
+   "wrist_yaw 속도 2.00 rad/s > 한계 1.6",
+   "충돌 28건 (예: shoulder_link<->wrist_yaw_link @ move)"
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "butt",
+  "weave": "none",
+  "ok": true,
+  "score": 74.4,
+  "dur": 23.4,
+  "plan_s": 2.36,
+  "maxpe_mm": 0.01,
+  "work": {
+   "target": 90.0,
+   "mean": 57.0,
+   "min": 55.4,
+   "max": 61.3
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 10.8,
+   "min": 4.5,
+   "max": 16.2
+  },
+  "vmax": 1.27,
+  "ncol": 0,
+  "issues": [],
+  "warnings": [
+   "S1: 작업각 편차 33° (목표 90.0°, 실제 평균 57.0°) - 로봇 손목 가동범위 한계"
+  ]
+ },
+ {
+  "kind": "butt",
+  "weave": "zigzag",
+  "ok": true,
+  "score": 74.0,
+  "dur": 23.5,
+  "plan_s": 2.59,
+  "maxpe_mm": 0.03,
+  "work": {
+   "target": 90.0,
+   "mean": 56.9,
+   "min": 53.3,
+   "max": 61.8
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 11.2,
+   "min": 4.5,
+   "max": 16.9
+  },
+  "vmax": 1.28,
+  "ncol": 0,
+  "issues": [],
+  "warnings": [
+   "S1: 작업각 편차 33° (목표 90.0°, 실제 평균 56.9°) - 로봇 손목 가동범위 한계"
+  ]
+ },
+ {
+  "kind": "butt",
+  "weave": "triangle",
+  "ok": true,
+  "score": 74.1,
+  "dur": 23.5,
+  "plan_s": 2.64,
+  "maxpe_mm": 0.03,
+  "work": {
+   "target": 90.0,
+   "mean": 56.9,
+   "min": 53.4,
+   "max": 62.0
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 11.1,
+   "min": 4.9,
+   "max": 16.8
+  },
+  "vmax": 1.27,
+  "ncol": 0,
+  "issues": [],
+  "warnings": [
+   "S1: 작업각 편차 33° (목표 90.0°, 실제 평균 56.9°) - 로봇 손목 가동범위 한계"
+  ]
+ },
+ {
+  "kind": "lap",
+  "weave": "none",
+  "ok": false,
+  "score": 57.9,
+  "dur": 24.8,
+  "plan_s": 2.52,
+  "maxpe_mm": 0.01,
+  "work": {
+   "target": 65.0,
+   "mean": 53.7,
+   "min": 48.3,
+   "max": 59.1
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 13.8,
+   "min": 10.1,
+   "max": 16.8
+  },
+  "vmax": 1.96,
+  "ncol": 5,
+  "issues": [
+   "shoulder_pan 속도 1.81 rad/s > 한계 1.6",
+   "wrist_yaw 속도 1.96 rad/s > 한계 1.6",
+   "충돌 8건 (예: shoulder_link<->wrist_yaw_link @ retract)"
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "lap",
+  "weave": "zigzag",
+  "ok": false,
+  "score": 57.0,
+  "dur": 24.8,
+  "plan_s": 2.69,
+  "maxpe_mm": 0.02,
+  "work": {
+   "target": 65.0,
+   "mean": 53.2,
+   "min": 48.3,
+   "max": 58.8
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 14.4,
+   "min": 10.0,
+   "max": 18.5
+  },
+  "vmax": 1.75,
+  "ncol": 5,
+  "issues": [
+   "wrist_yaw 속도 1.75 rad/s > 한계 1.6",
+   "충돌 10건 (예: shoulder_link<->wrist_yaw_link @ retract)"
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "lap",
+  "weave": "triangle",
+  "ok": false,
+  "score": 57.0,
+  "dur": 24.8,
+  "plan_s": 2.74,
+  "maxpe_mm": 0.02,
+  "work": {
+   "target": 65.0,
+   "mean": 53.2,
+   "min": 48.1,
+   "max": 58.3
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 14.4,
+   "min": 10.2,
+   "max": 18.4
+  },
+  "vmax": 2.03,
+  "ncol": 5,
+  "issues": [
+   "shoulder_pan 속도 1.87 rad/s > 한계 1.6",
+   "wrist_yaw 속도 2.03 rad/s > 한계 1.6",
+   "충돌 7건 (예: shoulder_link<->wrist_yaw_link @ retract)"
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "circle",
+  "weave": "none",
+  "ok": false,
+  "score": 59.8,
+  "dur": 18.4,
+  "plan_s": 1.9,
+  "maxpe_mm": 0.03,
+  "work": {
+   "target": 45.0,
+   "mean": 49.8,
+   "min": 23.1,
+   "max": 113.8
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 18.0,
+   "min": -35.3,
+   "max": 67.0
+  },
+  "vmax": 3.03,
+  "ncol": 5,
+  "issues": [
+   "shoulder_pan 속도 2.64 rad/s > 한계 1.6",
+   "wrist_yaw 속도 3.03 rad/s > 한계 1.6",
+   "충돌 49건 (예: shoulder_link<->wrist_yaw_link @ weld)"
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "circle",
+  "weave": "zigzag",
+  "ok": false,
+  "score": 59.8,
+  "dur": 18.4,
+  "plan_s": 1.87,
+  "maxpe_mm": 0.03,
+  "work": {
+   "target": 45.0,
+   "mean": 49.8,
+   "min": 23.1,
+   "max": 114.5
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 18.0,
+   "min": -35.2,
+   "max": 67.0
+  },
+  "vmax": 2.84,
+  "ncol": 5,
+  "issues": [
+   "shoulder_pan 속도 2.47 rad/s > 한계 1.6",
+   "wrist_yaw 속도 2.84 rad/s > 한계 1.6",
+   "충돌 48건 (예: shoulder_link<->wrist_yaw_link @ weld)"
+  ],
+  "warnings": []
+ },
+ {
+  "kind": "circle",
+  "weave": "triangle",
+  "ok": false,
+  "score": 59.7,
+  "dur": 18.3,
+  "plan_s": 1.74,
+  "maxpe_mm": 0.03,
+  "work": {
+   "target": 45.0,
+   "mean": 49.8,
+   "min": 23.1,
+   "max": 115.4
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 18.1,
+   "min": -35.0,
+   "max": 67.5
+  },
+  "vmax": 3.53,
+  "ncol": 5,
+  "issues": [
+   "shoulder_pan 속도 3.08 rad/s > 한계 1.6",
+   "wrist_yaw 속도 3.53 rad/s > 한계 1.6",
+   "충돌 48건 (예: shoulder_link<->wrist_yaw_link @ weld)"
+  ],
+  "warnings": []
+ }
+]

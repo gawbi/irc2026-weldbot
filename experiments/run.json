@@ -1,0 +1,314 @@
+[
+ {
+  "kind": "fillet",
+  "weave": "none",
+  "ok": true,
+  "score": 97.1,
+  "dur": 23.0,
+  "plan_s": 4.29,
+  "maxpe_mm": 0.0,
+  "work": {
+   "target": 45.0,
+   "mean": 46.2,
+   "min": 45.8,
+   "max": 46.5
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 12.4,
+   "min": 9.8,
+   "max": 12.9
+  },
+  "vmax": 1.28,
+  "ncol": 0,
+  "issues": [],
+  "warnings": []
+ },
+ {
+  "kind": "fillet",
+  "weave": "zigzag",
+  "ok": true,
+  "score": 97.1,
+  "dur": 23.0,
+  "plan_s": 4.02,
+  "maxpe_mm": 0.0,
+  "work": {
+   "target": 45.0,
+   "mean": 46.2,
+   "min": 45.4,
+   "max": 46.9
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 12.4,
+   "min": 9.8,
+   "max": 12.9
+  },
+  "vmax": 1.27,
+  "ncol": 0,
+  "issues": [],
+  "warnings": []
+ },
+ {
+  "kind": "fillet",
+  "weave": "triangle",
+  "ok": true,
+  "score": 97.2,
+  "dur": 23.0,
+  "plan_s": 3.99,
+  "maxpe_mm": 0.0,
+  "work": {
+   "target": 45.0,
+   "mean": 46.1,
+   "min": 45.1,
+   "max": 46.8
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 12.4,
+   "min": 9.8,
+   "max": 12.9
+  },
+  "vmax": 1.28,
+  "ncol": 0,
+  "issues": [],
+  "warnings": []
+ },
+ {
+  "kind": "butt",
+  "weave": "none",
+  "ok": true,
+  "score": 77.9,
+  "dur": 24.3,
+  "plan_s": 6.29,
+  "maxpe_mm": 0.01,
+  "work": {
+   "target": 90.0,
+   "mean": 65.1,
+   "min": 62.7,
+   "max": 66.0
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 7.3,
+   "min": 0.9,
+   "max": 10.7
+  },
+  "vmax": 1.28,
+  "ncol": 0,
+  "issues": [],
+  "warnings": [
+   "S1: 작업각 편차 25° (목표 90.0°, 실제 평균 65.1°) - 로봇 손목 가동범위 한계"
+  ]
+ },
+ {
+  "kind": "butt",
+  "weave": "zigzag",
+  "ok": true,
+  "score": 77.7,
+  "dur": 24.3,
+  "plan_s": 6.24,
+  "maxpe_mm": 0.01,
+  "work": {
+   "target": 90.0,
+   "mean": 65.0,
+   "min": 62.7,
+   "max": 66.5
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 7.1,
+   "min": 0.9,
+   "max": 11.0
+  },
+  "vmax": 1.28,
+  "ncol": 0,
+  "issues": [],
+  "warnings": [
+   "S1: 작업각 편차 25° (목표 90.0°, 실제 평균 65.0°) - 로봇 손목 가동범위 한계"
+  ]
+ },
+ {
+  "kind": "butt",
+  "weave": "triangle",
+  "ok": true,
+  "score": 77.7,
+  "dur": 24.3,
+  "plan_s": 6.25,
+  "maxpe_mm": 0.01,
+  "work": {
+   "target": 90.0,
+   "mean": 65.0,
+   "min": 62.8,
+   "max": 66.5
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 7.1,
+   "min": 1.0,
+   "max": 10.8
+  },
+  "vmax": 1.28,
+  "ncol": 0,
+  "issues": [],
+  "warnings": [
+   "S1: 작업각 편차 25° (목표 90.0°, 실제 평균 65.0°) - 로봇 손목 가동범위 한계"
+  ]
+ },
+ {
+  "kind": "lap",
+  "weave": "none",
+  "ok": true,
+  "score": 98.6,
+  "dur": 24.0,
+  "plan_s": 4.03,
+  "maxpe_mm": 0.0,
+  "work": {
+   "target": 65.0,
+   "mean": 63.5,
+   "min": 58.5,
+   "max": 65.2
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 10.3,
+   "min": 6.6,
+   "max": 11.1
+  },
+  "vmax": 1.27,
+  "ncol": 0,
+  "issues": [],
+  "warnings": []
+ },
+ {
+  "kind": "lap",
+  "weave": "zigzag",
+  "ok": true,
+  "score": 98.6,
+  "dur": 24.0,
+  "plan_s": 3.95,
+  "maxpe_mm": 0.01,
+  "work": {
+   "target": 65.0,
+   "mean": 63.5,
+   "min": 58.3,
+   "max": 65.6
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 10.3,
+   "min": 6.6,
+   "max": 11.1
+  },
+  "vmax": 1.28,
+  "ncol": 0,
+  "issues": [],
+  "warnings": []
+ },
+ {
+  "kind": "lap",
+  "weave": "triangle",
+  "ok": true,
+  "score": 98.6,
+  "dur": 24.0,
+  "plan_s": 3.99,
+  "maxpe_mm": 0.01,
+  "work": {
+   "target": 65.0,
+   "mean": 63.5,
+   "min": 58.4,
+   "max": 65.6
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 10.3,
+   "min": 6.8,
+   "max": 11.1
+  },
+  "vmax": 1.27,
+  "ncol": 0,
+  "issues": [],
+  "warnings": []
+ },
+ {
+  "kind": "circle",
+  "weave": "none",
+  "ok": true,
+  "score": 88.1,
+  "dur": 19.5,
+  "plan_s": 4.06,
+  "maxpe_mm": 0.0,
+  "work": {
+   "target": 45.0,
+   "mean": 57.2,
+   "min": 46.6,
+   "max": 66.8
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 12.7,
+   "min": -29.9,
+   "max": 36.7
+  },
+  "vmax": 1.28,
+  "ncol": 0,
+  "issues": [],
+  "warnings": [
+   "S1: 작업각 편차 12° (목표 45.0°, 실제 평균 57.2°) - 로봇 손목 가동범위 한계"
+  ]
+ },
+ {
+  "kind": "circle",
+  "weave": "zigzag",
+  "ok": true,
+  "score": 88.1,
+  "dur": 19.5,
+  "plan_s": 4.06,
+  "maxpe_mm": 0.0,
+  "work": {
+   "target": 45.0,
+   "mean": 57.2,
+   "min": 46.2,
+   "max": 67.1
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 12.7,
+   "min": -29.9,
+   "max": 36.7
+  },
+  "vmax": 1.28,
+  "ncol": 0,
+  "issues": [],
+  "warnings": [
+   "S1: 작업각 편차 12° (목표 45.0°, 실제 평균 57.2°) - 로봇 손목 가동범위 한계"
+  ]
+ },
+ {
+  "kind": "circle",
+  "weave": "triangle",
+  "ok": true,
+  "score": 88.1,
+  "dur": 19.5,
+  "plan_s": 4.04,
+  "maxpe_mm": 0.0,
+  "work": {
+   "target": 45.0,
+   "mean": 57.2,
+   "min": 46.4,
+   "max": 66.9
+  },
+  "travel": {
+   "target": 10.0,
+   "mean": 12.7,
+   "min": -29.8,
+   "max": 36.8
+  },
+  "vmax": 1.28,
+  "ncol": 0,
+  "issues": [],
+  "warnings": [
+   "S1: 작업각 편차 12° (목표 45.0°, 실제 평균 57.2°) - 로봇 손목 가동범위 한계"
+  ]
+ }
+]

@@ -1,0 +1,79 @@
+{
+ "layout": [
+  {
+   "kind": "lap",
+   "x0": 0.32,
+   "y0": -0.07,
+   "yaw_deg": 0
+  },
+  {
+   "kind": "butt",
+   "x0": 0.24,
+   "y0": 0.07,
+   "yaw_deg": 0
+  },
+  {
+   "kind": "fillet",
+   "x0": 0.35,
+   "y0": 0.1,
+   "yaw_deg": 0
+  },
+  {
+   "kind": "circle",
+   "x0": 0.2,
+   "y0": -0.1,
+   "yaw_deg": 0
+  }
+ ],
+ "sequence": [
+  {
+   "order": "지정 순서",
+   "ok": true,
+   "duration_s": 97.6,
+   "air_travel_mm": 636.9,
+   "welds": 4,
+   "deposit_mean_mm": 0.21
+  },
+  {
+   "order": "가까운 순",
+   "ok": true,
+   "duration_s": 91.1,
+   "air_travel_mm": 333.6,
+   "welds": 4,
+   "deposit_mean_mm": 0.18
+  },
+  {
+   "order": "가까운 순 + 후진법 3조각",
+   "ok": true,
+   "duration_s": 143.4,
+   "air_travel_mm": 927.3,
+   "welds": 12,
+   "deposit_mean_mm": 0.25
+  },
+  {
+   "order": "가까운 순 + 건너뛰기 3조각",
+   "ok": true,
+   "duration_s": 139.2,
+   "air_travel_mm": 742.7,
+   "welds": 12,
+   "deposit_mean_mm": 0.21
+  }
+ ],
+ "search": [
+  {
+   "plates": 2,
+   "candidates": 240,
+   "passed": 122
+  },
+  {
+   "plates": 3,
+   "candidates": 240,
+   "passed": 159
+  },
+  {
+   "plates": 4,
+   "candidates": 240,
+   "passed": 71
+  }
+ ]
+}

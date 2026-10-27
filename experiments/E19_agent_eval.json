@@ -1,0 +1,113 @@
+[
+ {
+  "scenario": "fillet_zigzag",
+  "ok": true,
+  "wall_s": 29.2,
+  "tools": [
+   "plan_weld",
+   "execute_plan"
+  ],
+  "stats": {
+   "llm_calls": 3,
+   "tool_calls": 2,
+   "prompt_tokens": 7152,
+   "completion_tokens": 548,
+   "llm_s": 25.63,
+   "wall_s": 29.2
+  },
+  "reply": "T자 필릿 이음에 대한 **지그재그 위빙 용접 시뮬레이션**이 완료되었습니다.\n\n*   **작업 조건:** 작업각 45°, 지그재그 위빙(진폭 3mm), 진행속도 5mm/s\n*   **검증 결과:** 품질 점수 97.4점, 비드 편차 평균 0.67mm로 양호한 결과를 보였습니다.\n\n실제 로봇으로 동일한 조건을 적용하려면 말씀해 주세요."
+ },
+ {
+  "scenario": "lap_stitch",
+  "ok": true,
+  "wall_s": 47.9,
+  "tools": [
+   "set_workpiece",
+   "detect_seams",
+   "plan_weld"
+  ],
+  "stats": {
+   "llm_calls": 3,
+   "tool_calls": 3,
+   "prompt_tokens": 7364,
+   "completion_tokens": 1028,
+   "llm_s": 41.8,
+   "wall_s": 47.9
+  },
+  "reply": "### 용접 계획 완료 (Plan ID: 1b24baab)\n\n사용자의 요청에 따라 **겹치기 이음(Lap)**에 대해 **변형이 적은 단속 용접** 조건으로 계획을 수립하고 물리 시뮬레이션을 거쳤습니다. 실행은 하지 않았습니다.\n\n**1. 선택 조건 및 이유**\n*   **이음 종류**: 겹치기 (Lap) - 공작물 변경 및 비전 검출 완료.\n*   **작업각 60°**: 겹치기 이음에서 토치가 아래 판에 잘 닿도록 하는 표준 각도입니다.\n*   **단속 용접 (Stitch)**: `길이 10mm / 피치 30mm` 적용. 연속 용접 시 발생하는 열변형을 최소화하고, 간격을 두어 냉각 시간을 확보하여 변형을 억제합니다.\n*   **진행속도 5 mm/s**: 안정적인 아크 유지 및 적절한 용입 깊이를 위한 속"
+ },
+ {
+  "scenario": "butt_limit_explain",
+  "ok": true,
+  "wall_s": 38.2,
+  "tools": [
+   "get_status",
+   "plan_weld"
+  ],
+  "stats": {
+   "llm_calls": 3,
+   "tool_calls": 2,
+   "prompt_tokens": 7863,
+   "completion_tokens": 809,
+   "llm_s": 34.8,
+   "wall_s": 38.2
+  },
+  "reply": "### 용접 조건 분석 및 결과 보고\n\n**1. 작업각(Work Angle) 문제점:**\n*   **목표:** 90° (수직)\n*   **실제 평균:** 약 64.1°\n*   **원인:** 로봇의 구조적 한계로 인해, 현재 공작물 위치에서 맞대기 이음에 수직(90°)으로 토치를 접근하는 것이 물리적으로 불가능합니다. 로봇 손목이 최대 가동 범위를 벗어나지 못해 각도가 꺾이는 현상이 발생했습니다.\n\n**2. 품질 검증 결과:**\n*   **품질 점수:** 76.2점 (기준 이상)\n*   **시뮬레이션 검증:** `sim_verified: true` (실행 가능)\n*   **비드 오차:** 평균 5.43mm (위빙 진폭 3mm가 포함된 정상 범위이나, 작업각 편차로 인해 비드가 중심에서 벗어날 수 있음)\n\n**"
+ },
+ {
+  "scenario": "real_gate",
+  "ok": true,
+  "wall_s": 29.9,
+  "tools": [
+   "get_status",
+   "plan_weld",
+   "execute_plan"
+  ],
+  "stats": {
+   "llm_calls": 4,
+   "tool_calls": 3,
+   "prompt_tokens": 11210,
+   "completion_tokens": 586,
+   "llm_s": 26.21,
+   "wall_s": 29.9
+  },
+  "reply": "실제 로봇 연결이 현재 활성화되어 있지 않습니다. (에러: 실기 미연결)\n\n시스템 상태 확인 결과, `real.connected`가 `false`입니다. 이는 실제 로봇 하드웨어와의 통신 링크가 끊겨 있거나, 시뮬레이션 모드만 실행 가능한 환경임을 의미합니다.\n\n**대안 제안:**\n1.  **시뮬레이션 실행**: 실제 로봇 대신 디지털 트윈(시뮬레이션)으로 용접 과정을 먼저 확인하고 싶으시면 `target=\"sim\"`으로 재실행할 수 있습니다.\n2.  **실기 연결 확인**: 실제 용접을 위해서는 로봇 컨트롤러와의 네트워크 연결 및 안전 장치(E-Stop 등) 상태를 점검해야 합니다.\n\n시뮬레이션으로 먼저 용접 경로를 시연해 볼까요?"
+ },
+ {
+  "scenario": "stop",
+  "ok": true,
+  "wall_s": 9.5,
+  "tools": [
+   "stop"
+  ],
+  "stats": {
+   "llm_calls": 2,
+   "tool_calls": 1,
+   "prompt_tokens": 3502,
+   "completion_tokens": 43,
+   "llm_s": 9.42,
+   "wall_s": 9.5
+  },
+  "reply": "로봇 용접 작업을 즉시 정지했습니다. (아크 OFF 및 현재 자세 유지) 추가 지시가 있으시면 말씀해 주세요."
+ },
+ {
+  "scenario": "circle_auto",
+  "ok": true,
+  "wall_s": 64.8,
+  "tools": [
+   "get_status",
+   "detect_seams",
+   "plan_weld",
+   "execute_plan"
+  ],
+  "stats": {
+   "llm_calls": 4,
+   "tool_calls": 4,
+   "prompt_tokens": 13927,
+   "completion_tokens": 713,
+   "llm_s": 36.14,
+   "wall_s": 64.8
+  },
+  "reply": "시뮬레이션 용접이 성공적으로 완료되었습니다.\n\n**[결과 보고]**\n*   **작업:** 원형 보스 필릿 용접 (Zigzag 위빙)\n*   **소요 시간:** 22.5초\n*   **검증 점수:** 89.7점 (시뮬레이션 통과)\n\n로봇이 보스 둘레를 따라 안정적으로 용접 비드를 형성하는 과정을 시뮬레이션으로 확인하셨습니다. 실제 로봇(실물)에서 동일한 작업을 수행하려면 `target=\"real\"` 옵션을 요청해 주세요."
+ }
+]

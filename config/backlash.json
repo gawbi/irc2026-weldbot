@@ -1,0 +1,12 @@
+{
+ "backlash_deg": {
+  "shoulder_pan": 0.87,
+  "shoulder_lift": 0.87,
+  "elbow_flex": 0.87,
+  "wrist_flex": 0.87,
+  "wrist_yaw": 0.87,
+  "wrist_roll": 0.87
+ },
+ "source": "문헌값(실물 없음): Robo9 'Testing of Feetech STS3215 Servomotor: Backlash, Repeatability, and Torque' 다이얼 게이지 0.0151 rad = 0.87° (https://robonine.com/testing-of-feetech-sts3215-servomotor-backlash-repeatability-and-torque/). 같은 저자 무부하 0.62°·부하 1.30° (https://robonine.com/backlash-compensation-in-sts3215-servo-actuators/). Feetech 데이터시트는 ≤0.5° (C001/C018).",
+ "note": "실물이 생기면 scripts/measure_backlash.py 로 측정해 이 파일을 덮어쓸 것. 서버 계획 검증 시뮬이 이 값을 넣고 돈다(weldbot/backlash.py)."
+}

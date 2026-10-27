@@ -1,0 +1,21 @@
+{
+ "bus": "mock",
+ "kp_per_joint": {
+  "shoulder_pan": 18.0,
+  "shoulder_lift": 20.46,
+  "elbow_flex": 22.33,
+  "wrist_flex": 20.14,
+  "wrist_yaw": 18.0,
+  "wrist_roll": 18.0
+ },
+ "identified": {
+  "shoulder_pan": false,
+  "shoulder_lift": true,
+  "elbow_flex": true,
+  "wrist_flex": true,
+  "wrist_yaw": false,
+  "wrist_roll": false
+ },
+ "nominal_kp": 18.0,
+ "mock_true_kp": 21.6
+}

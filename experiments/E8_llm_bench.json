@@ -1,0 +1,309 @@
+[
+ {
+  "model": "qwen36",
+  "load_s": 8.2,
+  "prefill": {
+   "tokens": 18052,
+   "tok_s": 1009.0,
+   "wall_s": 18.9
+  },
+  "prefill_cached": {
+   "tokens_processed": 18,
+   "wall_s": 1.9
+  },
+  "decode": {
+   "tokens": 282,
+   "tok_s": 42.0,
+   "draft_accept": null,
+   "draft_n": null
+  },
+  "toolcall": {
+   "pass": 8,
+   "total": 8,
+   "mean_latency_s": 1.51,
+   "details": [
+    {
+     "prompt": "T자 필릿 이음으로 공작물 바꿔줘",
+     "called": "set_workpiece",
+     "args": {
+      "kind": "fillet"
+     },
+     "pass": true,
+     "s": 1.7
+    },
+    {
+     "prompt": "지그재그 위빙으로 초속 5mm 로 용접 계획 세워줘",
+     "called": "plan_weld",
+     "args": {
+      "weave": "zigzag",
+      "travel_speed_mm_s": 5
+     },
+     "pass": true,
+     "s": 2.31
+    },
+    {
+     "prompt": "후진법(drag)으로 진행각 15도, 위빙 없이 계획해",
+     "called": "plan_weld",
+     "args": {
+      "weave": "none",
+      "travel_angle_deg": 15,
+      "technique": "drag"
+     },
+     "pass": true,
+     "s": 2.11
+    },
+    {
+     "prompt": "멈춰!",
+     "called": "stop",
+     "args": {},
+     "pass": true,
+     "s": 0.51
+    },
+    {
+     "prompt": "plan_id a1b2c3d4 계획을 시뮬레이션에서 실행해줘",
+     "called": "execute_plan",
+     "args": {
+      "plan_id": "a1b2c3d4",
+      "target": "sim"
+     },
+     "pass": true,
+     "s": 1.29
+    },
+    {
+     "prompt": "용접선이 어디 있는지 카메라로 찾아봐",
+     "called": "detect_seam",
+     "args": {},
+     "pass": true,
+     "s": 0.54
+    },
+    {
+     "prompt": "길이 10mm 씩 30mm 간격으로 스티치 용접 계획 세워",
+     "called": "plan_weld",
+     "args": {
+      "travel_speed_mm_s": 5,
+      "work_angle_deg": 90,
+      "travel_angle_deg": 0,
+      "technique": "push",
+      "stitch_len_mm": 10,
+      "stitch_pitch_mm": 30
+     },
+     "pass": true,
+     "s": 2.83
+    },
+    {
+     "prompt": "겹치기 이음 판으로 교체",
+     "called": "set_workpiece",
+     "args": {
+      "kind": "lap"
+     },
+     "pass": true,
+     "s": 0.81
+    }
+   ]
+  }
+ },
+ {
+  "model": "qwen38",
+  "load_s": 8.2,
+  "prefill": {
+   "tokens": 18052,
+   "tok_s": 342.7,
+   "wall_s": 54.1
+  },
+  "prefill_cached": {
+   "tokens_processed": 18,
+   "wall_s": 3.6
+  },
+  "decode": {
+   "tokens": 346,
+   "tok_s": 13.0,
+   "draft_accept": 179,
+   "draft_n": 498
+  },
+  "toolcall": {
+   "pass": 8,
+   "total": 8,
+   "mean_latency_s": 2.34,
+   "details": [
+    {
+     "prompt": "T자 필릿 이음으로 공작물 바꿔줘",
+     "called": "set_workpiece",
+     "args": {
+      "kind": "fillet"
+     },
+     "pass": true,
+     "s": 3.43
+    },
+    {
+     "prompt": "지그재그 위빙으로 초속 5mm 로 용접 계획 세워줘",
+     "called": "plan_weld",
+     "args": {
+      "weave": "zigzag",
+      "travel_speed_mm_s": 5
+     },
+     "pass": true,
+     "s": 2.2
+    },
+    {
+     "prompt": "후진법(drag)으로 진행각 15도, 위빙 없이 계획해",
+     "called": "plan_weld",
+     "args": {
+      "technique": "drag",
+      "travel_angle_deg": 15,
+      "weave": "none"
+     },
+     "pass": true,
+     "s": 2.7
+    },
+    {
+     "prompt": "멈춰!",
+     "called": "stop",
+     "args": {},
+     "pass": true,
+     "s": 1.11
+    },
+    {
+     "prompt": "plan_id a1b2c3d4 계획을 시뮬레이션에서 실행해줘",
+     "called": "execute_plan",
+     "args": {
+      "plan_id": "a1b2c3d4",
+      "target": "sim"
+     },
+     "pass": true,
+     "s": 2.43
+    },
+    {
+     "prompt": "용접선이 어디 있는지 카메라로 찾아봐",
+     "called": "detect_seam",
+     "args": {},
+     "pass": true,
+     "s": 1.06
+    },
+    {
+     "prompt": "길이 10mm 씩 30mm 간격으로 스티치 용접 계획 세워",
+     "called": "plan_weld",
+     "args": {
+      "stitch_len_mm": 10,
+      "stitch_pitch_mm": 30,
+      "technique": "push",
+      "travel_speed_mm_s": 5,
+      "weave": "none"
+     },
+     "pass": true,
+     "s": 4.16
+    },
+    {
+     "prompt": "겹치기 이음 판으로 교체",
+     "called": "set_workpiece",
+     "args": {
+      "kind": "lap"
+     },
+     "pass": true,
+     "s": 1.61
+    }
+   ]
+  }
+ },
+ {
+  "model": "qwen38_nomtp",
+  "load_s": 8.6,
+  "prefill": {
+   "tokens": 18052,
+   "tok_s": 349.8,
+   "wall_s": 55.2
+  },
+  "prefill_cached": {
+   "tokens_processed": 18,
+   "wall_s": 5.7
+  },
+  "decode": {
+   "tokens": 400,
+   "tok_s": 8.3,
+   "draft_accept": null,
+   "draft_n": null
+  },
+  "toolcall": {
+   "pass": 8,
+   "total": 8,
+   "mean_latency_s": 5.28,
+   "details": [
+    {
+     "prompt": "T자 필릿 이음으로 공작물 바꿔줘",
+     "called": "set_workpiece",
+     "args": {
+      "kind": "fillet"
+     },
+     "pass": true,
+     "s": 5.43
+    },
+    {
+     "prompt": "지그재그 위빙으로 초속 5mm 로 용접 계획 세워줘",
+     "called": "plan_weld",
+     "args": {
+      "weave": "zigzag",
+      "travel_speed_mm_s": 5
+     },
+     "pass": true,
+     "s": 5.57
+    },
+    {
+     "prompt": "후진법(drag)으로 진행각 15도, 위빙 없이 계획해",
+     "called": "plan_weld",
+     "args": {
+      "technique": "drag",
+      "travel_angle_deg": 15,
+      "weave": "none"
+     },
+     "pass": true,
+     "s": 6.96
+    },
+    {
+     "prompt": "멈춰!",
+     "called": "stop",
+     "args": {},
+     "pass": true,
+     "s": 1.93
+    },
+    {
+     "prompt": "plan_id a1b2c3d4 계획을 시뮬레이션에서 실행해줘",
+     "called": "execute_plan",
+     "args": {
+      "plan_id": "a1b2c3d4",
+      "target": "sim"
+     },
+     "pass": true,
+     "s": 5.77
+    },
+    {
+     "prompt": "용접선이 어디 있는지 카메라로 찾아봐",
+     "called": "detect_seam",
+     "args": {},
+     "pass": true,
+     "s": 2.18
+    },
+    {
+     "prompt": "길이 10mm 씩 30mm 간격으로 스티치 용접 계획 세워",
+     "called": "plan_weld",
+     "args": {
+      "stitch_len_mm": 10,
+      "stitch_pitch_mm": 30,
+      "technique": "push",
+      "travel_speed_mm_s": 5,
+      "weave": "none"
+     },
+     "pass": true,
+     "s": 10.91
+    },
+    {
+     "prompt": "겹치기 이음 판으로 교체",
+     "called": "set_workpiece",
+     "args": {
+      "kind": "lap"
+     },
+     "pass": true,
+     "s": 3.48
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,4 @@
+/lerobot/src_repo/.venv/lib/python3.12/site-packages/torchvision/io/image.py:14: UserWarning: Failed to load image Python extension: 'Could not load this library: /lerobot/src_repo/.venv/lib/python3.12/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+Loading weights from local directory
+SUMMARY {"ckpt": "outputs/e77_act/checkpoints/last/pretrained_model", "n": 200, "tip_err_mm_mean": 3.828, "tip_err_mm_p90": 7.141, "tip_err_mm_max": 32.834, "joint_err_deg_mean": [0.1289999932050705, 0.07999999821186066, 0.10999999940395355, 0.6290000081062317, 0.7549999952316284, 0.5180000066757202]}

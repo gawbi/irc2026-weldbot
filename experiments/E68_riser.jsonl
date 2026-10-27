@@ -1,0 +1,1080 @@
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.0}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.0}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.1}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.0}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.2}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.3}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 5.2}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 5.5}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.8}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 3.8}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.0}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.2}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 3.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.4}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 4.7}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.2}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 6.1}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 3.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.2}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.7}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.4}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.8}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.1}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.5}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.3}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.3}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.1}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.3}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.4}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.1}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.8}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.8}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.6}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 6.3}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.2}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.8}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.6}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.5}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.3}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 7.2}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 7.2}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 7.2}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 10.6}
+{"tool": "mock_torch", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 9.4}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 7.4}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 7.3}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 6.8}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 7.4}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 7.5}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.8}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 7.0}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.8}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.0, "kind": "circle", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.7}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "circle", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.0, "kind": "circle", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 7.4}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 7.0}
+{"tool": "mock_torch", "h": 0.0, "kind": "circle", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.0, "kind": "circle", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 12.1}
+{"tool": "mock_torch", "h": 0.0, "kind": "circle", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 12.4}
+{"tool": "mock_torch", "h": 0.0, "kind": "circle", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.0, "kind": "circle", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.32, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.0, "kind": "circle", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 11.8}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.9}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 5.0}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.0}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.4}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.7}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.8}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.9}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.2}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.2}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 4.2}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.2}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.7}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.9}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.3}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.2}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.3}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 4.2}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.3}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.5}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.2}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.3}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.2}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.4}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 1.45, "issue": "도달 불가 구간: 최대 위치오차 9.5mm (>1.5mm)", "wall_s": 8.8}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.7}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 0.96, "issue": "충돌 32건 (예: base_plate<->jaw_link @ weld)", "wall_s": 8.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 9.2}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.7}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.4}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 6.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.0}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.7}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.7}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 6.7}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 1.15, "issue": "도달 불가 구간: 최대 위치오차 8.3mm (>1.5mm)", "wall_s": 10.7}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 7.0}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 10.2}
+{"tool": "mock_torch", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 1.17, "issue": "도달 불가 구간: 최대 위치오차 8.3mm (>1.5mm)", "wall_s": 10.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 7.0}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 6.7}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 6.8}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 7.3}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 7.0}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 7.0}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 6.8}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 6.8}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 6.0}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 7.2}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 7.0}
+{"tool": "mock_torch", "h": 0.03, "kind": "circle", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "circle", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.3, "issue": "", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.03, "kind": "circle", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.03, "kind": "circle", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "circle", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "circle", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "circle", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "circle", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.3, "issue": "", "wall_s": 4.7}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 1.16, "issue": "도달 불가 구간: 최대 위치오차 8.3mm (>1.5mm)", "wall_s": 12.4}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.9}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.8}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 12.6}
+{"tool": "mock_torch", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 1.63, "issue": "도달 불가 구간: 최대 위치오차 2.0mm (>1.5mm)", "wall_s": 12.7}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.8}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.9}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.8}
+{"tool": "mock_torch", "h": 0.03, "kind": "circle", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.3, "issue": "", "wall_s": 8.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.8}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.8}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.6}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.8}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 1.58, "issue": "도달 불가 구간: 최대 위치오차 9.7mm (>1.5mm)", "wall_s": 8.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.4}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.4}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.42, "issue": "", "wall_s": 5.6}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 1.58, "issue": "도달 불가 구간: 최대 위치오차 9.7mm (>1.5mm)", "wall_s": 8.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.8}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 0.3, "issue": "도달 불가 구간: 최대 위치오차 1.6mm (>1.5mm)", "wall_s": 10.3}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 0.31, "issue": "도달 불가 구간: 최대 위치오차 1.6mm (>1.5mm)", "wall_s": 10.3}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 6.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 8.8}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 3.8}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 6.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.0}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 5.1}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.0}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.4}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.0}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 6.1}
+{"tool": "mock_torch", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 8.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.3}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.7}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.6}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.8}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.5}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.7}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.7}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.6}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 6.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.3}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.0}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 1.29, "issue": "도달 불가 구간: 최대 위치오차 8.6mm (>1.5mm)", "wall_s": 8.9}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 1.31, "issue": "도달 불가 구간: 최대 위치오차 8.6mm (>1.5mm)", "wall_s": 9.0}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.1}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.7}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 9.4}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.3}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 6.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 9.8}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 6.9}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 6.8}
+{"tool": "mock_torch", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 10.0}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 7.0}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 6.8}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 7.3}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 7.1}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 7.5}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 7.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 8.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 8.1}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 9.7}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 1.26, "issue": "도달 불가 구간: 최대 위치오차 8.6mm (>1.5mm)", "wall_s": 11.8}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 8.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 9.9}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 9.1}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 8.9}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 9.0}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 1.26, "issue": "도달 불가 구간: 최대 위치오차 8.6mm (>1.5mm)", "wall_s": 15.7}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 9.4}
+{"tool": "mock_torch", "h": 0.06, "kind": "circle", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.3, "issue": "", "wall_s": 6.0}
+{"tool": "mock_torch", "h": 0.06, "kind": "circle", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 5.9}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 15.6}
+{"tool": "mock_torch", "h": 0.06, "kind": "circle", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.3, "issue": "", "wall_s": 6.3}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 7.4}
+{"tool": "mock_torch", "h": 0.06, "kind": "circle", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 6.7}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 9.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 15.1}
+{"tool": "mock_torch", "h": 0.06, "kind": "circle", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 7.0}
+{"tool": "mock_torch", "h": 0.06, "kind": "circle", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.3, "issue": "", "wall_s": 6.5}
+{"tool": "mock_torch", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 17.2}
+{"tool": "mock_torch", "h": 0.06, "kind": "circle", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 2.07, "issue": "충돌 12건 (예: torch_body<->boss @ weld)", "wall_s": 9.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 7.7}
+{"tool": "mock_torch", "h": 0.06, "kind": "circle", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 2.85, "issue": "충돌 18건 (예: torch_body<->boss @ weld)", "wall_s": 13.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 3.28, "issue": "도달 불가 구간: 최대 위치오차 14.4mm (>1.5mm)", "wall_s": 12.4}
+{"tool": "mock_torch", "h": 0.06, "kind": "circle", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 2.04, "issue": "충돌 13건 (예: torch_body<->boss @ weld)", "wall_s": 13.7}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 3.29, "issue": "도달 불가 구간: 최대 위치오차 14.4mm (>1.5mm)", "wall_s": 10.5}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 1.15, "issue": "도달 불가 구간: 최대 위치오차 6.5mm (>1.5mm)", "wall_s": 13.4}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 0.76, "issue": "도달 불가 구간: 최대 위치오차 4.2mm (>1.5mm)", "wall_s": 15.7}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 1.14, "issue": "도달 불가 구간: 최대 위치오차 6.5mm (>1.5mm)", "wall_s": 14.2}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 1.12, "issue": "도달 불가 구간: 최대 위치오차 5.8mm (>1.5mm)", "wall_s": 15.9}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 6.8}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 1.14, "issue": "도달 불가 구간: 최대 위치오차 5.8mm (>1.5mm)", "wall_s": 12.0}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 9.2}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 1.88, "issue": "도달 불가 구간: 최대 위치오차 10.1mm (>1.5mm)", "wall_s": 7.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 0.75, "issue": "도달 불가 구간: 최대 위치오차 4.2mm (>1.5mm)", "wall_s": 13.1}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 12.81, "issue": "도달 불가 구간: 최대 위치오차 24.5mm (>1.5mm)", "wall_s": 8.0}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.4}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 12.81, "issue": "도달 불가 구간: 최대 위치오차 24.5mm (>1.5mm)", "wall_s": 7.7}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.0}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 6.2}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 1.7, "issue": "도달 불가 구간: 최대 위치오차 9.5mm (>1.5mm)", "wall_s": 7.4}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.4}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 10.5}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 8.7}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 6.4}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.2}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 6.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 6.1}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 6.2}
+{"tool": "mock_torch", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 2.9, "issue": "도달 불가 구간: 최대 위치오차 13.5mm (>1.5mm)", "wall_s": 6.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 2.9, "issue": "도달 불가 구간: 최대 위치오차 13.5mm (>1.5mm)", "wall_s": 7.2}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 0.87, "issue": "도달 불가 구간: 최대 위치오차 5.5mm (>1.5mm)", "wall_s": 10.1}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.0}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 0.55, "issue": "도달 불가 구간: 최대 위치오차 3.1mm (>1.5mm)", "wall_s": 11.1}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 0.82, "issue": "도달 불가 구간: 최대 위치오차 4.7mm (>1.5mm)", "wall_s": 10.9}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 0.86, "issue": "도달 불가 구간: 최대 위치오차 5.5mm (>1.5mm)", "wall_s": 10.0}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 8.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 14.46, "issue": "도달 불가 구간: 최대 위치오차 31.1mm (>1.5mm)", "wall_s": 7.5}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 11.7, "issue": "도달 불가 구간: 최대 위치오차 23.4mm (>1.5mm)", "wall_s": 7.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 0.82, "issue": "도달 불가 구간: 최대 위치오차 4.7mm (>1.5mm)", "wall_s": 10.8}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 0.53, "issue": "도달 불가 구간: 최대 위치오차 3.1mm (>1.5mm)", "wall_s": 11.2}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.8}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.4}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.4}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 9.7}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 11.7, "issue": "도달 불가 구간: 최대 위치오차 23.4mm (>1.5mm)", "wall_s": 7.8}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 14.46, "issue": "도달 불가 구간: 최대 위치오차 31.1mm (>1.5mm)", "wall_s": 7.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.1}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 6.2}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 4.9}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 6.2}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 7.8}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 2.87, "issue": "도달 불가 구간: 최대 위치오차 13.5mm (>1.5mm)", "wall_s": 9.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 0.84, "issue": "도달 불가 구간: 최대 위치오차 5.5mm (>1.5mm)", "wall_s": 9.8}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 0.53, "issue": "도달 불가 구간: 최대 위치오차 3.1mm (>1.5mm)", "wall_s": 10.5}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.5}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 2.86, "issue": "도달 불가 구간: 최대 위치오차 13.5mm (>1.5mm)", "wall_s": 9.8}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 0.83, "issue": "도달 불가 구간: 최대 위치오차 4.7mm (>1.5mm)", "wall_s": 9.9}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 0.54, "issue": "도달 불가 구간: 최대 위치오차 3.1mm (>1.5mm)", "wall_s": 10.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 9.7}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 0.84, "issue": "도달 불가 구간: 최대 위치오차 4.7mm (>1.5mm)", "wall_s": 14.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 2.45, "issue": "도달 불가 구간: 최대 위치오차 11.8mm (>1.5mm)", "wall_s": 9.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.5}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 0.85, "issue": "도달 불가 구간: 최대 위치오차 5.5mm (>1.5mm)", "wall_s": 14.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 11.69, "issue": "도달 불가 구간: 최대 위치오차 23.4mm (>1.5mm)", "wall_s": 9.9}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 9.5}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 6.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 1.59, "issue": "도달 불가 구간: 최대 위치오차 7.3mm (>1.5mm)", "wall_s": 9.7}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 2.2, "issue": "도달 불가 구간: 최대 위치오차 11.2mm (>1.5mm)", "wall_s": 9.8}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 6.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 7.2}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 6.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.4}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 6.2}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 6.5}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 6.2}
+{"tool": "mock_torch", "h": 0.09, "kind": "circle", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.8}
+{"tool": "mock_torch", "h": 0.09, "kind": "circle", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.7}
+{"tool": "mock_torch", "h": 0.09, "kind": "circle", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.3, "issue": "", "wall_s": 4.8}
+{"tool": "mock_torch", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 6.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "circle", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 0.38, "issue": "wrist_yaw 속도 2.31 rad/s > 한계 1.6", "wall_s": 4.5}
+{"tool": "mock_torch", "h": 0.09, "kind": "circle", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 10.76, "issue": "도달 불가 구간: 최대 위치오차 15.6mm (>1.5mm)", "wall_s": 5.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "circle", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 4.6}
+{"tool": "mock_torch", "h": 0.09, "kind": "circle", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 6.68, "issue": "도달 불가 구간: 최대 위치오차 12.1mm (>1.5mm)", "wall_s": 6.3}
+{"tool": "mock_torch", "h": 0.09, "kind": "circle", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.34, "issue": "", "wall_s": 4.7}
+{"tool": "mock_torch", "h": 0.09, "kind": "circle", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 6.3, "issue": "도달 불가 구간: 최대 위치오차 11.4mm (>1.5mm)", "wall_s": 6.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 26.3, "issue": "충돌 189건 (예: torch_body<->table @ move)", "wall_s": 10.0}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 33.83, "issue": "도달 불가 구간: 최대 위치오차 16.7mm (>1.5mm)", "wall_s": 9.0}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 53.54, "issue": "도달 불가 구간: 최대 위치오차 13.2mm (>1.5mm)", "wall_s": 9.8}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 33.84, "issue": "충돌 157건 (예: torch_body<->web_plate @ move)", "wall_s": 10.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 49.98, "issue": "도달 불가 구간: 최대 위치오차 12.2mm (>1.5mm)", "wall_s": 9.0}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 47.3, "issue": "충돌 242건 (예: torch_body<->table @ move)", "wall_s": 10.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 36.71, "issue": "도달 불가 구간: 최대 위치오차 17.7mm (>1.5mm)", "wall_s": 10.0}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 14.36, "issue": "충돌 155건 (예: torch_body<->table @ move)", "wall_s": 9.9}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 9.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 50.78, "issue": "충돌 236건 (예: torch_body<->table @ move)", "wall_s": 11.4}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 0.25, "issue": "충돌 28건 (예: shoulder_link<->wrist_yaw_link @ retract)", "wall_s": 9.7}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 0.81, "issue": "충돌 28건 (예: torch_body<->table @ move)", "wall_s": 9.9}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 0.59, "issue": "충돌 27건 (예: torch_body<->table @ move)", "wall_s": 9.7}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 3.9}
+{"tool": "smaw_32", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 37.52, "issue": "도달 불가 구간: 최대 위치오차 18.4mm (>1.5mm)", "wall_s": 9.9}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 30.3, "issue": "도달 불가 구간: 최대 위치오차 3.0mm (>1.5mm)", "wall_s": 11.2}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 56.07, "issue": "도달 불가 구간: 최대 위치오차 14.0mm (>1.5mm)", "wall_s": 10.1}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 55.63, "issue": "도달 불가 구간: 최대 위치오차 3.0mm (>1.5mm)", "wall_s": 10.3}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 55.65, "issue": "도달 불가 구간: 최대 위치오차 14.0mm (>1.5mm)", "wall_s": 10.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 30.81, "issue": "충돌 162건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 12.1}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 40.32, "issue": "도달 불가 구간: 최대 위치오차 19.4mm (>1.5mm)", "wall_s": 10.7}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 32.0, "issue": "도달 불가 구간: 최대 위치오차 3.0mm (>1.5mm)", "wall_s": 12.0}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 28.93, "issue": "충돌 150건 (예: torch_body<->table @ move)", "wall_s": 11.9}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_32", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 35.29, "issue": "도달 불가 구간: 최대 위치오차 19.4mm (>1.5mm)", "wall_s": 10.3}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 46.38, "issue": "도달 불가 구간: 최대 위치오차 14.0mm (>1.5mm)", "wall_s": 10.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 44.07, "issue": "도달 불가 구간: 최대 위치오차 15.0mm (>1.5mm)", "wall_s": 10.2}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 55.04, "issue": "도달 불가 구간: 최대 위치오차 3.0mm (>1.5mm)", "wall_s": 11.2}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 36.67, "issue": "도달 불가 구간: 최대 위치오차 18.4mm (>1.5mm)", "wall_s": 10.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 30.39, "issue": "도달 불가 구간: 최대 위치오차 3.0mm (>1.5mm)", "wall_s": 12.0}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 29.45, "issue": "충돌 156건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 12.9}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.15, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 30.71, "issue": "도달 불가 구간: 최대 위치오차 3.0mm (>1.5mm)", "wall_s": 12.4}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 28.91, "issue": "충돌 151건 (예: torch_body<->table @ move)", "wall_s": 12.9}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.0, "kind": "circle", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 3.9}
+{"tool": "smaw_32", "h": 0.0, "kind": "circle", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 63.97, "issue": "도달 불가 구간: 최대 위치오차 22.8mm (>1.5mm)", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.0, "kind": "circle", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 64.75, "issue": "도달 불가 구간: 최대 위치오차 18.1mm (>1.5mm)", "wall_s": 6.7}
+{"tool": "smaw_32", "h": 0.0, "kind": "circle", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.32, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_32", "h": 0.0, "kind": "circle", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 67.67, "issue": "도달 불가 구간: 최대 위치오차 18.1mm (>1.5mm)", "wall_s": 6.5}
+{"tool": "smaw_32", "h": 0.0, "kind": "circle", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.34, "issue": "", "wall_s": 3.8}
+{"tool": "smaw_32", "h": 0.0, "kind": "circle", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 6.6, "issue": "충돌 44건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 8.9}
+{"tool": "smaw_32", "h": 0.0, "kind": "circle", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 14.59, "issue": "충돌 56건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 9.0}
+{"tool": "smaw_32", "h": 0.0, "kind": "circle", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 6.4, "issue": "충돌 34건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 8.9}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 1.62, "issue": "충돌 37건 (예: torch_body<->table @ move)", "wall_s": 9.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 1.81, "issue": "충돌 41건 (예: torch_body<->web_plate @ move)", "wall_s": 10.0}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 11.94, "issue": "도달 불가 구간: 최대 위치오차 1.8mm (>1.5mm)", "wall_s": 9.3}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 36.09, "issue": "충돌 52건 (예: torch_body<->base_plate @ move)", "wall_s": 9.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 8.17, "issue": "충돌 59건 (예: torch_body<->table @ move)", "wall_s": 9.7}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 1.43, "issue": "충돌 36건 (예: torch_body<->table @ move)", "wall_s": 9.1}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 4.26, "issue": "충돌 48건 (예: torch_body<->table @ move)", "wall_s": 9.7}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 2.03, "issue": "충돌 42건 (예: torch_body<->web_plate @ move)", "wall_s": 9.9}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 14.05, "issue": "도달 불가 구간: 최대 위치오차 2.7mm (>1.5mm)", "wall_s": 10.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 3.9}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.15, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 4.38, "issue": "충돌 73건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 10.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 12.96, "issue": "도달 불가 구간: 최대 위치오차 3.4mm (>1.5mm)", "wall_s": 10.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 8.9, "issue": "충돌 83건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 10.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 15.39, "issue": "도달 불가 구간: 최대 위치오차 4.3mm (>1.5mm)", "wall_s": 11.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.15, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 13.6, "issue": "도달 불가 구간: 최대 위치오차 3.4mm (>1.5mm)", "wall_s": 10.9}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 8.59, "issue": "충돌 76건 (예: torch_body<->table @ move)", "wall_s": 11.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 4.95, "issue": "충돌 63건 (예: torch_body<->table @ move)", "wall_s": 11.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 23.12, "issue": "도달 불가 구간: 최대 위치오차 3.4mm (>1.5mm)", "wall_s": 11.8}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "circle", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.32, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.03, "kind": "circle", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.34, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.03, "kind": "circle", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.34, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.03, "kind": "circle", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.34, "issue": "", "wall_s": 3.7}
+{"tool": "smaw_32", "h": 0.03, "kind": "circle", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.32, "issue": "", "wall_s": 3.8}
+{"tool": "smaw_32", "h": 0.03, "kind": "circle", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 3.7}
+{"tool": "smaw_32", "h": 0.03, "kind": "circle", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 43.79, "issue": "도달 불가 구간: 최대 위치오차 3.2mm (>1.5mm)", "wall_s": 7.6}
+{"tool": "smaw_32", "h": 0.03, "kind": "circle", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 53.35, "issue": "도달 불가 구간: 최대 위치오차 7.5mm (>1.5mm)", "wall_s": 7.2}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.03, "kind": "circle", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 44.33, "issue": "도달 불가 구간: 최대 위치오차 3.2mm (>1.5mm)", "wall_s": 7.7}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 0.22, "issue": "충돌 24건 (예: shoulder_link<->wrist_yaw_link @ retract)", "wall_s": 9.3}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 1.77, "issue": "충돌 38건 (예: torch_body<->table @ move)", "wall_s": 9.1}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 1.57, "issue": "충돌 38건 (예: torch_body<->table @ move)", "wall_s": 8.8}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 8.7}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 0.24, "issue": "충돌 24건 (예: shoulder_link<->wrist_yaw_link @ retract)", "wall_s": 9.2}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.8}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 6.5}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 6.3}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.06, "kind": "circle", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.4, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.06, "kind": "circle", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.41, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.06, "kind": "circle", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.37, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 6.3}
+{"tool": "smaw_32", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.33, "issue": "", "wall_s": 6.5}
+{"tool": "smaw_32", "h": 0.06, "kind": "circle", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.36, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.06, "kind": "circle", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.38, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.06, "kind": "circle", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.32, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "circle", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.34, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_32", "h": 0.06, "kind": "circle", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.32, "issue": "", "wall_s": 3.9}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.06, "kind": "circle", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 13.24, "issue": "충돌 58건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 8.6}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 3.9}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 3.9}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.16, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 3.9}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 3.7}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 3.8}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 3.7}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 3.8}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.3, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 5.9}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 5.8}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.3, "issue": "", "wall_s": 6.3}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 6.5}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.5}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 6.4}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 6.3}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 6.5}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.32, "issue": "", "wall_s": 6.5}
+{"tool": "smaw_32", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 6.3}
+{"tool": "smaw_32", "h": 0.09, "kind": "circle", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.35, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "circle", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.32, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "circle", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.4, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_32", "h": 0.09, "kind": "circle", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.34, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_32", "h": 0.09, "kind": "circle", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.35, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_32", "h": 0.09, "kind": "circle", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.34, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_32", "h": 0.09, "kind": "circle", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.36, "issue": "", "wall_s": 8.5}
+{"tool": "smaw_32", "h": 0.09, "kind": "circle", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 3.49, "issue": "충돌 22건 (예: riser<->gripper_link @ weld)", "wall_s": 8.4}
+{"tool": "smaw_32", "h": 0.09, "kind": "circle", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.41, "issue": "", "wall_s": 8.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 82.41, "issue": "도달 불가 구간: 최대 위치오차 37.8mm (>1.5mm)", "wall_s": 6.3}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 83.21, "issue": "도달 불가 구간: 최대 위치오차 40.2mm (>1.5mm)", "wall_s": 6.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 94.76, "issue": "도달 불가 구간: 최대 위치오차 55.7mm (>1.5mm)", "wall_s": 6.3}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 95.36, "issue": "도달 불가 구간: 최대 위치오차 51.2mm (>1.5mm)", "wall_s": 6.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 81.18, "issue": "도달 불가 구간: 최대 위치오차 51.2mm (>1.5mm)", "wall_s": 6.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 84.94, "issue": "도달 불가 구간: 최대 위치오차 40.2mm (>1.5mm)", "wall_s": 6.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 97.65, "issue": "도달 불가 구간: 최대 위치오차 55.7mm (>1.5mm)", "wall_s": 6.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 87.98, "issue": "도달 불가 구간: 최대 위치오차 37.8mm (>1.5mm)", "wall_s": 6.1}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 81.94, "issue": "도달 불가 구간: 최대 위치오차 40.2mm (>1.5mm)", "wall_s": 6.3}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 74.02, "issue": "도달 불가 구간: 최대 위치오차 12.0mm (>1.5mm)", "wall_s": 8.7}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 67.89, "issue": "도달 불가 구간: 최대 위치오차 12.7mm (>1.5mm)", "wall_s": 8.6}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 55.43, "issue": "도달 불가 구간: 최대 위치오차 28.6mm (>1.5mm)", "wall_s": 8.8}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 81.58, "issue": "도달 불가 구간: 최대 위치오차 12.7mm (>1.5mm)", "wall_s": 7.4}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 79.58, "issue": "도달 불가 구간: 최대 위치오차 24.5mm (>1.5mm)", "wall_s": 8.1}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 85.8, "issue": "도달 불가 구간: 최대 위치오차 25.5mm (>1.5mm)", "wall_s": 8.4}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 72.84, "issue": "도달 불가 구간: 최대 위치오차 13.0mm (>1.5mm)", "wall_s": 8.1}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 58.45, "issue": "도달 불가 구간: 최대 위치오차 29.6mm (>1.5mm)", "wall_s": 9.1}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 60.84, "issue": "도달 불가 구간: 최대 위치오차 12.7mm (>1.5mm)", "wall_s": 8.6}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 0.22, "issue": "충돌 29건 (예: shoulder_link<->wrist_yaw_link @ retract)", "wall_s": 10.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 9.44, "issue": "충돌 70건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 9.9}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 10.7}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 75.67, "issue": "도달 불가 구간: 최대 위치오차 39.7mm (>1.5mm)", "wall_s": 6.3}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 10.26, "issue": "충돌 76건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 10.4}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 85.37, "issue": "도달 불가 구간: 최대 위치오차 42.0mm (>1.5mm)", "wall_s": 6.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 77.18, "issue": "도달 불가 구간: 최대 위치오차 57.4mm (>1.5mm)", "wall_s": 6.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 7.63, "issue": "충돌 70건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 10.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 95.53, "issue": "도달 불가 구간: 최대 위치오차 53.0mm (>1.5mm)", "wall_s": 6.3}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 0.2, "issue": "충돌 28건 (예: shoulder_link<->wrist_flex_link @ retract)", "wall_s": 10.1}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 11.46, "issue": "도달 불가 구간: 최대 위치오차 1.9mm (>1.5mm)", "wall_s": 11.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 0.2, "issue": "충돌 25건 (예: shoulder_link<->wrist_yaw_link @ retract)", "wall_s": 10.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 83.09, "issue": "도달 불가 구간: 최대 위치오차 53.0mm (>1.5mm)", "wall_s": 5.9}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 91.46, "issue": "도달 불가 구간: 최대 위치오차 42.0mm (>1.5mm)", "wall_s": 6.1}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 95.44, "issue": "도달 불가 구간: 최대 위치오차 57.4mm (>1.5mm)", "wall_s": 6.4}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 76.28, "issue": "도달 불가 구간: 최대 위치오차 42.0mm (>1.5mm)", "wall_s": 6.3}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 88.81, "issue": "도달 불가 구간: 최대 위치오차 39.7mm (>1.5mm)", "wall_s": 6.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 65.67, "issue": "도달 불가 구간: 최대 위치오차 15.6mm (>1.5mm)", "wall_s": 8.3}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.16, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 61.97, "issue": "도달 불가 구간: 최대 위치오차 13.8mm (>1.5mm)", "wall_s": 8.6}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 81.79, "issue": "도달 불가 구간: 최대 위치오차 14.6mm (>1.5mm)", "wall_s": 7.4}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 60.55, "issue": "도달 불가 구간: 최대 위치오차 30.3mm (>1.5mm)", "wall_s": 9.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 81.25, "issue": "도달 불가 구간: 최대 위치오차 26.4mm (>1.5mm)", "wall_s": 8.6}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 66.02, "issue": "도달 불가 구간: 최대 위치오차 14.8mm (>1.5mm)", "wall_s": 8.1}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 34.69, "issue": "도달 불가 구간: 최대 위치오차 27.4mm (>1.5mm)", "wall_s": 8.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 61.44, "issue": "도달 불가 구간: 최대 위치오차 14.6mm (>1.5mm)", "wall_s": 8.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 63.49, "issue": "도달 불가 구간: 최대 위치오차 31.3mm (>1.5mm)", "wall_s": 9.7}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.16, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 74.35, "issue": "도달 불가 구간: 최대 위치오차 39.7mm (>1.5mm)", "wall_s": 6.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 86.15, "issue": "도달 불가 구간: 최대 위치오차 42.0mm (>1.5mm)", "wall_s": 6.4}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 76.85, "issue": "도달 불가 구간: 최대 위치오차 57.4mm (>1.5mm)", "wall_s": 6.4}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 12.0, "issue": "도달 불가 구간: 최대 위치오차 2.6mm (>1.5mm)", "wall_s": 11.0}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 94.03, "issue": "도달 불가 구간: 최대 위치오차 53.0mm (>1.5mm)", "wall_s": 5.9}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 89.2, "issue": "도달 불가 구간: 최대 위치오차 42.0mm (>1.5mm)", "wall_s": 6.1}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 6.81, "issue": "충돌 69건 (예: torch_body<->bottom_plate @ move)", "wall_s": 11.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 4.74, "issue": "충돌 62건 (예: torch_body<->bottom_plate @ move)", "wall_s": 11.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 78.49, "issue": "도달 불가 구간: 최대 위치오차 53.0mm (>1.5mm)", "wall_s": 6.3}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 14.17, "issue": "도달 불가 구간: 최대 위치오차 3.6mm (>1.5mm)", "wall_s": 12.0}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 74.38, "issue": "도달 불가 구간: 최대 위치오차 42.0mm (>1.5mm)", "wall_s": 6.1}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 95.48, "issue": "도달 불가 구간: 최대 위치오차 57.4mm (>1.5mm)", "wall_s": 6.3}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 86.13, "issue": "도달 불가 구간: 최대 위치오차 39.7mm (>1.5mm)", "wall_s": 6.0}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 65.3, "issue": "도달 불가 구간: 최대 위치오차 15.6mm (>1.5mm)", "wall_s": 8.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 78.69, "issue": "도달 불가 구간: 최대 위치오차 14.6mm (>1.5mm)", "wall_s": 7.7}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 61.53, "issue": "도달 불가 구간: 최대 위치오차 13.8mm (>1.5mm)", "wall_s": 9.1}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 75.29, "issue": "도달 불가 구간: 최대 위치오차 26.4mm (>1.5mm)", "wall_s": 8.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 51.6, "issue": "도달 불가 구간: 최대 위치오차 31.3mm (>1.5mm)", "wall_s": 9.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.16, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 64.44, "issue": "도달 불가 구간: 최대 위치오차 27.4mm (>1.5mm)", "wall_s": 8.6}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 59.05, "issue": "도달 불가 구간: 최대 위치오차 30.3mm (>1.5mm)", "wall_s": 9.4}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 65.8, "issue": "도달 불가 구간: 최대 위치오차 14.8mm (>1.5mm)", "wall_s": 8.6}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 60.72, "issue": "도달 불가 구간: 최대 위치오차 14.6mm (>1.5mm)", "wall_s": 9.2}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "circle", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 85.53, "issue": "도달 불가 구간: 최대 위치오차 57.1mm (>1.5mm)", "wall_s": 4.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "circle", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 87.62, "issue": "도달 불가 구간: 최대 위치오차 61.7mm (>1.5mm)", "wall_s": 4.5}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.9}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "circle", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 83.99, "issue": "도달 불가 구간: 최대 위치오차 57.1mm (>1.5mm)", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 9.55, "issue": "도달 불가 구간: 최대 위치오차 2.6mm (>1.5mm)", "wall_s": 11.3}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "circle", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 69.54, "issue": "도달 불가 구간: 최대 위치오차 34.8mm (>1.5mm)", "wall_s": 4.9}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "circle", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 74.0, "issue": "도달 불가 구간: 최대 위치오차 30.6mm (>1.5mm)", "wall_s": 5.1}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "circle", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 67.6, "issue": "도달 불가 구간: 최대 위치오차 30.6mm (>1.5mm)", "wall_s": 5.1}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 9.11, "issue": "도달 불가 구간: 최대 위치오차 2.6mm (>1.5mm)", "wall_s": 11.3}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 6.86, "issue": "충돌 70건 (예: torch_body<->table @ move)", "wall_s": 12.0}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 4.75, "issue": "충돌 62건 (예: torch_body<->table @ move)", "wall_s": 12.0}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 68.33, "issue": "도달 불가 구간: 최대 위치오차 23.8mm (>1.5mm)", "wall_s": 5.9}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 82.37, "issue": "도달 불가 구간: 최대 위치오차 26.0mm (>1.5mm)", "wall_s": 5.8}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "circle", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 49.66, "issue": "도달 불가 구간: 최대 위치오차 7.2mm (>1.5mm)", "wall_s": 8.0}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "circle", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 38.15, "issue": "도달 불가 구간: 최대 위치오차 3.3mm (>1.5mm)", "wall_s": 8.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 71.23, "issue": "도달 불가 구간: 최대 위치오차 26.0mm (>1.5mm)", "wall_s": 5.8}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 74.5, "issue": "도달 불가 구간: 최대 위치오차 36.4mm (>1.5mm)", "wall_s": 6.2}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 75.68, "issue": "도달 불가 구간: 최대 위치오차 40.6mm (>1.5mm)", "wall_s": 7.0}
+{"tool": "smaw_40_long", "h": 0.0, "kind": "circle", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 35.86, "issue": "도달 불가 구간: 최대 위치오차 3.3mm (>1.5mm)", "wall_s": 8.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 64.97, "issue": "도달 불가 구간: 최대 위치오차 36.4mm (>1.5mm)", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 79.91, "issue": "도달 불가 구간: 최대 위치오차 23.8mm (>1.5mm)", "wall_s": 5.8}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 79.0, "issue": "도달 불가 구간: 최대 위치오차 26.0mm (>1.5mm)", "wall_s": 6.1}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 81.15, "issue": "도달 불가 구간: 최대 위치오차 41.5mm (>1.5mm)", "wall_s": 7.0}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 24.42, "issue": "충돌 155건 (예: torch_body<->web_plate @ move)", "wall_s": 9.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 30.02, "issue": "도달 불가 구간: 최대 위치오차 15.0mm (>1.5mm)", "wall_s": 8.8}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 44.33, "issue": "도달 불가 구간: 최대 위치오차 11.2mm (>1.5mm)", "wall_s": 8.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 47.8, "issue": "도달 불가 구간: 최대 위치오차 12.1mm (>1.5mm)", "wall_s": 8.9}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 27.5, "issue": "충돌 118건 (예: torch_body<->table @ move)", "wall_s": 10.1}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 31.76, "issue": "충돌 202건 (예: torch_body<->table @ move)", "wall_s": 9.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 32.94, "issue": "도달 불가 구간: 최대 위치오차 16.0mm (>1.5mm)", "wall_s": 9.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 15.57, "issue": "충돌 150건 (예: torch_body<->table @ move)", "wall_s": 10.1}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 8.85, "issue": "충돌 112건 (예: torch_body<->table @ move)", "wall_s": 9.5}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 0.23, "issue": "충돌 23건 (예: shoulder_link<->wrist_yaw_link @ retract)", "wall_s": 9.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 63.0, "issue": "도달 불가 구간: 최대 위치오차 25.5mm (>1.5mm)", "wall_s": 6.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 82.66, "issue": "도달 불가 구간: 최대 위치오차 27.8mm (>1.5mm)", "wall_s": 6.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 1.11, "issue": "충돌 24건 (예: torch_body<->table @ move)", "wall_s": 9.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 65.64, "issue": "도달 불가 구간: 최대 위치오차 27.8mm (>1.5mm)", "wall_s": 6.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 86.21, "issue": "도달 불가 구간: 최대 위치오차 38.1mm (>1.5mm)", "wall_s": 6.5}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 8.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 82.68, "issue": "도달 불가 구간: 최대 위치오차 42.2mm (>1.5mm)", "wall_s": 7.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 0.24, "issue": "충돌 23건 (예: shoulder_link<->wrist_yaw_link @ retract)", "wall_s": 9.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 0.81, "issue": "충돌 23건 (예: torch_body<->table @ move)", "wall_s": 9.8}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 66.13, "issue": "도달 불가 구간: 최대 위치오차 38.1mm (>1.5mm)", "wall_s": 6.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 63.44, "issue": "도달 불가 구간: 최대 위치오차 27.8mm (>1.5mm)", "wall_s": 6.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 85.76, "issue": "도달 불가 구간: 최대 위치오차 43.1mm (>1.5mm)", "wall_s": 7.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 81.89, "issue": "도달 불가 구간: 최대 위치오차 25.5mm (>1.5mm)", "wall_s": 6.1}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 34.03, "issue": "도달 불가 구간: 최대 위치오차 16.6mm (>1.5mm)", "wall_s": 9.8}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 38.51, "issue": "도달 불가 구간: 최대 위치오차 13.9mm (>1.5mm)", "wall_s": 9.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 60.69, "issue": "도달 불가 구간: 최대 위치오차 12.9mm (>1.5mm)", "wall_s": 10.3}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 22.48, "issue": "충돌 130건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 11.9}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 23.08, "issue": "도달 불가 구간: 최대 위치오차 1.7mm (>1.5mm)", "wall_s": 11.2}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 36.84, "issue": "도달 불가 구간: 최대 위치오차 17.6mm (>1.5mm)", "wall_s": 10.9}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 43.48, "issue": "도달 불가 구간: 최대 위치오차 1.7mm (>1.5mm)", "wall_s": 11.5}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 23.43, "issue": "도달 불가 구간: 최대 위치오차 1.7mm (>1.5mm)", "wall_s": 11.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 21.95, "issue": "충돌 116건 (예: torch_body<->table @ move)", "wall_s": 11.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 61.47, "issue": "도달 불가 구간: 최대 위치오차 25.5mm (>1.5mm)", "wall_s": 7.0}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 79.28, "issue": "도달 불가 구간: 최대 위치오차 27.8mm (>1.5mm)", "wall_s": 7.0}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 82.62, "issue": "도달 불가 구간: 최대 위치오차 38.1mm (>1.5mm)", "wall_s": 6.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 63.73, "issue": "도달 불가 구간: 최대 위치오차 27.8mm (>1.5mm)", "wall_s": 6.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 67.94, "issue": "도달 불가 구간: 최대 위치오차 43.1mm (>1.5mm)", "wall_s": 7.8}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 65.73, "issue": "도달 불가 구간: 최대 위치오차 38.1mm (>1.5mm)", "wall_s": 6.8}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 61.56, "issue": "도달 불가 구간: 최대 위치오차 27.8mm (>1.5mm)", "wall_s": 6.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 83.16, "issue": "도달 불가 구간: 최대 위치오차 42.2mm (>1.5mm)", "wall_s": 7.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 78.64, "issue": "도달 불가 구간: 최대 위치오차 25.5mm (>1.5mm)", "wall_s": 6.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 30.76, "issue": "도달 불가 구간: 최대 위치오차 17.6mm (>1.5mm)", "wall_s": 10.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 23.04, "issue": "도달 불가 구간: 최대 위치오차 1.7mm (>1.5mm)", "wall_s": 12.1}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.8}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 21.59, "issue": "충돌 120건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 12.5}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 46.18, "issue": "도달 불가 구간: 최대 위치오차 12.9mm (>1.5mm)", "wall_s": 10.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 37.57, "issue": "도달 불가 구간: 최대 위치오차 13.9mm (>1.5mm)", "wall_s": 10.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 36.48, "issue": "도달 불가 구간: 최대 위치오차 16.6mm (>1.5mm)", "wall_s": 10.9}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 42.54, "issue": "도달 불가 구간: 최대 위치오차 1.7mm (>1.5mm)", "wall_s": 12.0}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 21.9, "issue": "충돌 116건 (예: torch_body<->table @ move)", "wall_s": 12.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 22.55, "issue": "도달 불가 구간: 최대 위치오차 1.7mm (>1.5mm)", "wall_s": 13.3}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.9}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "circle", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 75.04, "issue": "도달 불가 구간: 최대 위치오차 41.9mm (>1.5mm)", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "circle", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 72.6, "issue": "도달 불가 구간: 최대 위치오차 46.3mm (>1.5mm)", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "circle", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 75.67, "issue": "도달 불가 구간: 최대 위치오차 41.9mm (>1.5mm)", "wall_s": 4.6}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "circle", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 68.06, "issue": "도달 불가 구간: 최대 위치오차 17.8mm (>1.5mm)", "wall_s": 6.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "circle", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 67.56, "issue": "도달 불가 구간: 최대 위치오차 20.9mm (>1.5mm)", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "circle", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 65.2, "issue": "도달 불가 구간: 최대 위치오차 16.9mm (>1.5mm)", "wall_s": 6.3}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 53.94, "issue": "도달 불가 구간: 최대 위치오차 9.3mm (>1.5mm)", "wall_s": 6.3}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 43.55, "issue": "도달 불가 구간: 최대 위치오차 9.3mm (>1.5mm)", "wall_s": 7.2}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 66.3, "issue": "도달 불가 구간: 최대 위치오차 7.2mm (>1.5mm)", "wall_s": 7.8}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "circle", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.33, "issue": "", "wall_s": 8.8}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 44.34, "issue": "도달 불가 구간: 최대 위치오차 23.0mm (>1.5mm)", "wall_s": 7.9}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 73.85, "issue": "도달 불가 구간: 최대 위치오차 19.9mm (>1.5mm)", "wall_s": 7.7}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "circle", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 5.49, "issue": "충돌 28건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 9.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 70.45, "issue": "도달 불가 구간: 최대 위치오차 19.1mm (>1.5mm)", "wall_s": 7.4}
+{"tool": "smaw_40_long", "h": 0.03, "kind": "circle", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 13.54, "issue": "충돌 50건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 9.1}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 48.01, "issue": "도달 불가 구간: 최대 위치오차 23.8mm (>1.5mm)", "wall_s": 8.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 83.62, "issue": "도달 불가 구간: 최대 위치오차 10.2mm (>1.5mm)", "wall_s": 8.1}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 69.43, "issue": "도달 불가 구간: 최대 위치오차 8.1mm (>1.5mm)", "wall_s": 7.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 0.24, "issue": "충돌 26건 (예: shoulder_link<->wrist_yaw_link @ retract)", "wall_s": 9.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 1.71, "issue": "충돌 39건 (예: torch_body<->table @ move)", "wall_s": 9.3}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 5.93, "issue": "충돌 60건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 9.2}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 39.8, "issue": "충돌 60건 (예: torch_body<->web_plate @ move)", "wall_s": 9.2}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 3.05, "issue": "충돌 42건 (예: torch_body<->table @ move)", "wall_s": 9.3}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 3.49, "issue": "충돌 43건 (예: torch_body<->table @ move)", "wall_s": 9.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 7.85, "issue": "충돌 63건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 9.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 1.66, "issue": "충돌 35건 (예: torch_body<->table @ move)", "wall_s": 9.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 0.25, "issue": "충돌 20건 (예: shoulder_link<->wrist_yaw_link @ retract)", "wall_s": 9.7}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 53.82, "issue": "도달 불가 구간: 최대 위치오차 10.9mm (>1.5mm)", "wall_s": 7.6}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 47.89, "issue": "도달 불가 구간: 최대 위치오차 8.8mm (>1.5mm)", "wall_s": 8.9}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 48.03, "issue": "도달 불가 구간: 최대 위치오차 24.5mm (>1.5mm)", "wall_s": 9.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 76.02, "issue": "도달 불가 구간: 최대 위치오차 20.6mm (>1.5mm)", "wall_s": 8.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 51.89, "issue": "도달 불가 구간: 최대 위치오차 11.8mm (>1.5mm)", "wall_s": 9.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 53.65, "issue": "도달 불가 구간: 최대 위치오차 21.5mm (>1.5mm)", "wall_s": 8.6}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 75.16, "issue": "도달 불가 구간: 최대 위치오차 10.9mm (>1.5mm)", "wall_s": 8.7}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 51.28, "issue": "도달 불가 구간: 최대 위치오차 25.3mm (>1.5mm)", "wall_s": 9.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 57.75, "issue": "도달 불가 구간: 최대 위치오차 9.7mm (>1.5mm)", "wall_s": 9.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.16, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 6.18, "issue": "충돌 58건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 10.5}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.16, "issue": "", "wall_s": 10.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.5}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 10.6}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 8.62, "issue": "충돌 63건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 11.2}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 47.49, "issue": "도달 불가 구간: 최대 위치오차 8.8mm (>1.5mm)", "wall_s": 9.8}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 51.28, "issue": "도달 불가 구간: 최대 위치오차 11.8mm (>1.5mm)", "wall_s": 10.2}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 53.74, "issue": "도달 불가 구간: 최대 위치오차 10.9mm (>1.5mm)", "wall_s": 7.9}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 70.68, "issue": "도달 불가 구간: 최대 위치오차 20.6mm (>1.5mm)", "wall_s": 9.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 42.21, "issue": "도달 불가 구간: 최대 위치오차 25.3mm (>1.5mm)", "wall_s": 9.6}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 53.02, "issue": "도달 불가 구간: 최대 위치오차 21.5mm (>1.5mm)", "wall_s": 9.5}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 53.23, "issue": "도달 불가 구간: 최대 위치오차 24.5mm (>1.5mm)", "wall_s": 9.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 71.79, "issue": "도달 불가 구간: 최대 위치오차 10.9mm (>1.5mm)", "wall_s": 9.6}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 56.76, "issue": "도달 불가 구간: 최대 위치오차 9.7mm (>1.5mm)", "wall_s": 10.3}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 5.9}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 5.03, "issue": "충돌 50건 (예: torch_body<->table @ move)", "wall_s": 10.8}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.3, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.3, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 11.5}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 3.73, "issue": "충돌 43건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 11.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "circle", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 59.34, "issue": "도달 불가 구간: 최대 위치오차 28.3mm (>1.5mm)", "wall_s": 4.7}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "circle", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 70.38, "issue": "도달 불가 구간: 최대 위치오차 24.2mm (>1.5mm)", "wall_s": 5.0}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.33, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "circle", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 56.85, "issue": "도달 불가 구간: 최대 위치오차 24.2mm (>1.5mm)", "wall_s": 4.9}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "circle", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.41, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "circle", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.42, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "circle", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.35, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "circle", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 50.53, "issue": "도달 불가 구간: 최대 위치오차 4.5mm (>1.5mm)", "wall_s": 7.5}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "circle", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 43.5, "issue": "충돌 103건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 7.7}
+{"tool": "smaw_40_long", "h": 0.06, "kind": "circle", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 46.05, "issue": "충돌 109건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 7.9}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": false, "deposit_mean": 5.37, "issue": "충돌 68건 (예: shoulder_link<->wrist_yaw_link @ approach)", "wall_s": 8.5}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 4.58, "issue": "충돌 53건 (예: torch_body<->web_plate @ move)", "wall_s": 8.5}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 9.27, "issue": "충돌 109건 (예: torch_body<->table @ move)", "wall_s": 8.7}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 14.31, "issue": "도달 불가 구간: 최대 위치오차 3.4mm (>1.5mm)", "wall_s": 8.9}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 70.96, "issue": "충돌 238건 (예: torch_body<->table @ move)", "wall_s": 9.7}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 6.48, "issue": "충돌 54건 (예: torch_body<->table @ move)", "wall_s": 8.8}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 48.03, "issue": "충돌 58건 (예: torch_body<->web_plate @ move)", "wall_s": 8.5}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": false, "deposit_mean": 4.65, "issue": "충돌 74건 (예: torch_body<->table @ move)", "wall_s": 8.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 18.3, "issue": "도달 불가 구간: 최대 위치오차 4.1mm (>1.5mm)", "wall_s": 10.1}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 0.18, "issue": "충돌 22건 (예: shoulder_link<->wrist_yaw_link @ retract)", "wall_s": 9.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 1.71, "issue": "충돌 29건 (예: torch_body<->table @ move)", "wall_s": 9.0}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.8}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 9.3}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 0.21, "issue": "충돌 23건 (예: shoulder_link<->wrist_yaw_link @ retract)", "wall_s": 9.3}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "fillet", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.25, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.18, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.4}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.17, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 13.65, "issue": "도달 불가 구간: 최대 위치오차 4.7mm (>1.5mm)", "wall_s": 9.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 11.62, "issue": "충돌 71건 (예: torch_body<->table @ move)", "wall_s": 9.7}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 9.18, "issue": "충돌 72건 (예: riser<->jaw_link @ weld)", "wall_s": 10.4}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.7}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 18.19, "issue": "도달 불가 구간: 최대 위치오차 5.5mm (>1.5mm)", "wall_s": 10.4}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.35, "issue": "", "wall_s": 5.0}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.33, "issue": "", "wall_s": 4.9}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "lap", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 4.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.3}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.2, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.21, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.15, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.34, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": -0.05, "yaw": 20, "verified": false, "deposit_mean": 16.46, "issue": "도달 불가 구간: 최대 위치오차 5.5mm (>1.5mm)", "wall_s": 10.4}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.19, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.3, "issue": "", "wall_s": 5.8}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.27, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": -20, "verified": false, "deposit_mean": 9.06, "issue": "충돌 69건 (예: riser<->jaw_link @ weld)", "wall_s": 11.8}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.0, "yaw": 20, "verified": false, "deposit_mean": 11.18, "issue": "충돌 70건 (예: torch_body<->table @ move)", "wall_s": 10.8}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.24, "y0": 0.05, "yaw": -20, "verified": false, "deposit_mean": 34.41, "issue": "도달 불가 구간: 최대 위치오차 4.7mm (>1.5mm)", "wall_s": 10.8}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.22, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.33, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.29, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.27, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.26, "issue": "", "wall_s": 5.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": -20, "verified": true, "deposit_mean": 0.33, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": -0.05, "yaw": 20, "verified": true, "deposit_mean": 0.24, "issue": "", "wall_s": 5.2}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": -20, "verified": true, "deposit_mean": 0.28, "issue": "", "wall_s": 5.5}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.0, "yaw": 20, "verified": true, "deposit_mean": 0.23, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": -20, "verified": true, "deposit_mean": 0.34, "issue": "", "wall_s": 5.7}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "butt", "x0": 0.3, "y0": 0.05, "yaw": 20, "verified": true, "deposit_mean": 0.31, "issue": "", "wall_s": 5.1}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "circle", "x0": 0.27, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.47, "issue": "", "wall_s": 4.4}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "circle", "x0": 0.27, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.41, "issue": "", "wall_s": 4.3}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "circle", "x0": 0.3, "y0": 0.05, "yaw": 0, "verified": true, "deposit_mean": 0.36, "issue": "", "wall_s": 4.0}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "circle", "x0": 0.3, "y0": 0.0, "yaw": 0, "verified": true, "deposit_mean": 0.42, "issue": "", "wall_s": 4.1}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "circle", "x0": 0.3, "y0": -0.05, "yaw": 0, "verified": true, "deposit_mean": 0.42, "issue": "", "wall_s": 4.2}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "circle", "x0": 0.24, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 60.05, "issue": "도달 불가 구간: 최대 위치오차 8.3mm (>1.5mm)", "wall_s": 7.0}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "circle", "x0": 0.24, "y0": -0.05, "yaw": 0, "verified": false, "deposit_mean": 51.35, "issue": "도달 불가 구간: 최대 위치오차 4.5mm (>1.5mm)", "wall_s": 7.6}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "circle", "x0": 0.24, "y0": 0.05, "yaw": 0, "verified": false, "deposit_mean": 55.86, "issue": "도달 불가 구간: 최대 위치오차 5.3mm (>1.5mm)", "wall_s": 7.4}
+{"tool": "smaw_40_long", "h": 0.09, "kind": "circle", "x0": 0.27, "y0": 0.0, "yaw": 0, "verified": false, "deposit_mean": 6.9, "issue": "충돌 31건 (예: shoulder_link<->wrist_yaw_link @ weld)", "wall_s": 8.6}

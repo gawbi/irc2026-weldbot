@@ -1,0 +1,4 @@
+SUMMARY fillet: detect 5/5, type_ok 5/5, mean dev 1.15mm, max 3.64mm
+SUMMARY butt: detect 5/5, type_ok 3/5, mean dev 1.04mm, max 1.77mm
+SUMMARY lap: detect 5/5, type_ok 5/5, mean dev 0.49mm, max 0.82mm
+SUMMARY circle: detect 5/5, type_ok 5/5, mean dev 0.68mm, max 2.24mm

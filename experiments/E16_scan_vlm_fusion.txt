@@ -1,0 +1,4 @@
+butt CV lap | VLM butt 0.95 -> butt vlm | err_mm 1.88 | 29.8s 
+fillet CV fillet | VLM fillet 0.95 -> fillet agree | err_mm 0.12 | 5.7s 
+lap CV lap | VLM lap 0.95 -> lap agree | err_mm 0.94 | 7.0s 
+circle CV fillet | VLM circle 0.95 -> circle vlm | err_mm 0.87 | 4.9s 

@@ -1,0 +1,21 @@
+fillet 0 cv: fillet | vlm: lap 0.95 (2.7s) | fused: fillet cv
+fillet 1 cv: fillet | vlm: butt 0.95 (3.2s) | fused: fillet cv
+fillet 2 cv: fillet | vlm: butt 0.95 (3.5s) | fused: fillet cv
+fillet 3 cv: fillet | vlm: lap 0.95 (3.5s) | fused: fillet cv
+fillet 4 cv: fillet | vlm: lap 0.95 (3.5s) | fused: fillet cv
+butt 0 cv: fillet | vlm: lap 0.95 (3.4s) | fused: fillet cv
+butt 1 cv: butt | vlm: lap 0.95 (3.5s) | fused: lap vlm
+butt 2 cv: butt | vlm: lap 0.95 (3.0s) | fused: lap vlm
+butt 3 cv: fillet | vlm: lap 0.95 (2.7s) | fused: fillet cv
+butt 4 cv: butt | vlm: lap 0.95 (3.2s) | fused: lap vlm
+lap 0 cv: lap | vlm: lap 0.95 (3.6s) | fused: lap agree
+lap 1 cv: lap | vlm: lap 0.95 (3.3s) | fused: lap agree
+lap 2 cv: lap | vlm: lap 0.95 (3.4s) | fused: lap agree
+lap 3 cv: lap | vlm: lap 0.95 (3.3s) | fused: lap agree
+lap 4 cv: lap | vlm: lap 0.95 (3.1s) | fused: lap agree
+circle 0 cv: circle | vlm: lap 0.95 (3.3s) | fused: circle cv
+circle 1 cv: circle | vlm: circle 0.95 (3.5s) | fused: circle agree
+circle 2 cv: circle | vlm: circle 0.95 (3.0s) | fused: circle agree
+circle 3 cv: circle | vlm: lap 0.95 (3.0s) | fused: circle cv
+circle 4 cv: circle | vlm: circle 0.95 (3.1s) | fused: circle agree
+SUMMARY {"n": 20, "cv_acc": 18, "vlm_acc": 8, "fused_acc": 15, "vlm_mean_s": 3.24, "fillet": {"cv": 5, "vlm": 0, "fused": 5}, "butt": {"cv": 3, "vlm": 0, "fused": 0}, "lap": {"cv": 5, "vlm": 5, "fused": 5}, "circle": {"cv": 5, "vlm": 3, "fused": 5}}

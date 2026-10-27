@@ -1,0 +1,785 @@
+[
+ {
+  "kind": "blocks_butt",
+  "yaw": 0,
+  "x0": 0.22,
+  "y0": 0.0,
+  "cells": [
+   [
+    5,
+    3,
+    3,
+    2
+   ],
+   [
+    5,
+    5,
+    3,
+    2
+   ]
+  ],
+  "seam": [
+   [
+    0.21,
+    0.023,
+    0.039
+   ],
+   [
+    0.21,
+    -0.045,
+    0.039
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 86.8,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.6
+ },
+ {
+  "kind": "blocks_butt",
+  "yaw": 0,
+  "x0": 0.25,
+  "y0": 0.0,
+  "cells": [
+   [
+    5,
+    5,
+    3,
+    2
+   ],
+   [
+    5,
+    7,
+    3,
+    2
+   ]
+  ],
+  "seam": [
+   [
+    0.26,
+    0.023,
+    0.039
+   ],
+   [
+    0.26,
+    -0.045,
+    0.039
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 79.2,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.6
+ },
+ {
+  "kind": "blocks_butt",
+  "yaw": 0,
+  "x0": 0.28,
+  "y0": 0.0,
+  "cells": [
+   [
+    5,
+    6,
+    3,
+    2
+   ],
+   [
+    5,
+    8,
+    3,
+    2
+   ]
+  ],
+  "seam": [
+   [
+    0.285,
+    0.023,
+    0.039
+   ],
+   [
+    0.285,
+    -0.045,
+    0.039
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 72.3,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.7
+ },
+ {
+  "kind": "blocks_butt",
+  "yaw": 0,
+  "x0": 0.25,
+  "y0": 0.06,
+  "cells": [
+   [
+    2,
+    5,
+    3,
+    2
+   ],
+   [
+    2,
+    7,
+    3,
+    2
+   ]
+  ],
+  "seam": [
+   [
+    0.26,
+    0.091,
+    0.039
+   ],
+   [
+    0.26,
+    0.023,
+    0.039
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 71.8,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.6
+ },
+ {
+  "kind": "blocks_butt",
+  "yaw": 0,
+  "x0": 0.25,
+  "y0": -0.06,
+  "cells": [
+   [
+    7,
+    5,
+    3,
+    2
+   ],
+   [
+    7,
+    7,
+    3,
+    2
+   ]
+  ],
+  "seam": [
+   [
+    0.26,
+    -0.023,
+    0.039
+   ],
+   [
+    0.26,
+    -0.091,
+    0.039
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 80.9,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.6
+ },
+ {
+  "kind": "blocks_butt",
+  "yaw": 90,
+  "x0": 0.22,
+  "y0": 0.0,
+  "cells": [
+   [
+    4,
+    4,
+    2,
+    3
+   ],
+   [
+    6,
+    4,
+    2,
+    3
+   ]
+  ],
+  "seam": [
+   [
+    0.185,
+    0.0,
+    0.039
+   ],
+   [
+    0.26,
+    0.0,
+    0.039
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 92.3,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 4.5
+ },
+ {
+  "kind": "blocks_butt",
+  "yaw": 90,
+  "x0": 0.25,
+  "y0": 0.0,
+  "cells": [
+   [
+    4,
+    5,
+    2,
+    3
+   ],
+   [
+    6,
+    5,
+    2,
+    3
+   ]
+  ],
+  "seam": [
+   [
+    0.21,
+    0.0,
+    0.039
+   ],
+   [
+    0.285,
+    0.0,
+    0.039
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 89.6,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.0
+ },
+ {
+  "kind": "blocks_butt",
+  "yaw": 90,
+  "x0": 0.28,
+  "y0": 0.0,
+  "cells": [
+   [
+    4,
+    6,
+    2,
+    3
+   ],
+   [
+    6,
+    6,
+    2,
+    3
+   ]
+  ],
+  "seam": [
+   [
+    0.235,
+    0.0,
+    0.039
+   ],
+   [
+    0.31,
+    0.0,
+    0.039
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 86.5,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.5
+ },
+ {
+  "kind": "blocks_butt",
+  "yaw": 90,
+  "x0": 0.25,
+  "y0": 0.06,
+  "cells": [
+   [
+    1,
+    5,
+    2,
+    3
+   ],
+   [
+    3,
+    5,
+    2,
+    3
+   ]
+  ],
+  "seam": [
+   [
+    0.21,
+    0.068,
+    0.039
+   ],
+   [
+    0.285,
+    0.068,
+    0.039
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 86.1,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.7
+ },
+ {
+  "kind": "blocks_butt",
+  "yaw": 90,
+  "x0": 0.25,
+  "y0": -0.06,
+  "cells": [
+   [
+    7,
+    5,
+    2,
+    3
+   ],
+   [
+    9,
+    5,
+    2,
+    3
+   ]
+  ],
+  "seam": [
+   [
+    0.21,
+    -0.068,
+    0.039
+   ],
+   [
+    0.285,
+    -0.068,
+    0.039
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 86.2,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.6
+ },
+ {
+  "kind": "blocks_step",
+  "yaw": 0,
+  "x0": 0.22,
+  "y0": 0.0,
+  "cells": [
+   [
+    5,
+    3,
+    3,
+    2
+   ],
+   [
+    5,
+    5,
+    3,
+    2
+   ]
+  ],
+  "seam": [
+   [
+    0.21,
+    0.023,
+    0.029
+   ],
+   [
+    0.21,
+    -0.045,
+    0.029
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 93.0,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 4.7
+ },
+ {
+  "kind": "blocks_step",
+  "yaw": 0,
+  "x0": 0.25,
+  "y0": 0.0,
+  "cells": [
+   [
+    5,
+    5,
+    3,
+    2
+   ],
+   [
+    5,
+    7,
+    3,
+    2
+   ]
+  ],
+  "seam": [
+   [
+    0.26,
+    0.023,
+    0.029
+   ],
+   [
+    0.26,
+    -0.045,
+    0.029
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 96.7,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 4.0
+ },
+ {
+  "kind": "blocks_step",
+  "yaw": 0,
+  "x0": 0.28,
+  "y0": 0.0,
+  "cells": [
+   [
+    5,
+    6,
+    3,
+    2
+   ],
+   [
+    5,
+    8,
+    3,
+    2
+   ]
+  ],
+  "seam": [
+   [
+    0.285,
+    0.023,
+    0.029
+   ],
+   [
+    0.285,
+    -0.045,
+    0.029
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 97.3,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 4.0
+ },
+ {
+  "kind": "blocks_step",
+  "yaw": 0,
+  "x0": 0.25,
+  "y0": 0.06,
+  "cells": [
+   [
+    2,
+    5,
+    3,
+    2
+   ],
+   [
+    2,
+    7,
+    3,
+    2
+   ]
+  ],
+  "seam": [
+   [
+    0.26,
+    0.091,
+    0.029
+   ],
+   [
+    0.26,
+    0.023,
+    0.029
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 98.6,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 3.6
+ },
+ {
+  "kind": "blocks_step",
+  "yaw": 0,
+  "x0": 0.25,
+  "y0": -0.06,
+  "cells": [
+   [
+    7,
+    5,
+    3,
+    2
+   ],
+   [
+    7,
+    7,
+    3,
+    2
+   ]
+  ],
+  "seam": [
+   [
+    0.26,
+    -0.023,
+    0.029
+   ],
+   [
+    0.26,
+    -0.091,
+    0.029
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 97.0,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 3.7
+ },
+ {
+  "kind": "blocks_step",
+  "yaw": 90,
+  "x0": 0.22,
+  "y0": 0.0,
+  "cells": [
+   [
+    4,
+    4,
+    2,
+    3
+   ],
+   [
+    6,
+    4,
+    2,
+    3
+   ]
+  ],
+  "seam": [
+   [
+    0.185,
+    0.0,
+    0.029
+   ],
+   [
+    0.26,
+    0.0,
+    0.029
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 73.1,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.3
+ },
+ {
+  "kind": "blocks_step",
+  "yaw": 90,
+  "x0": 0.25,
+  "y0": 0.0,
+  "cells": [
+   [
+    4,
+    5,
+    2,
+    3
+   ],
+   [
+    6,
+    5,
+    2,
+    3
+   ]
+  ],
+  "seam": [
+   [
+    0.21,
+    0.0,
+    0.029
+   ],
+   [
+    0.285,
+    0.0,
+    0.029
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 68.4,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.8
+ },
+ {
+  "kind": "blocks_step",
+  "yaw": 90,
+  "x0": 0.28,
+  "y0": 0.0,
+  "cells": [
+   [
+    4,
+    6,
+    2,
+    3
+   ],
+   [
+    6,
+    6,
+    2,
+    3
+   ]
+  ],
+  "seam": [
+   [
+    0.235,
+    0.0,
+    0.029
+   ],
+   [
+    0.31,
+    0.0,
+    0.029
+   ]
+  ],
+  "ok": false,
+  "sim_verified": false,
+  "q": 5.1,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [
+   "도달 불가 구간: 최대 위치오차 43.8mm (>1.5mm)",
+   "충돌 90건 (예: block_a<->jaw_link @ weld)"
+  ],
+  "s": 9.8
+ },
+ {
+  "kind": "blocks_step",
+  "yaw": 90,
+  "x0": 0.25,
+  "y0": 0.06,
+  "cells": [
+   [
+    1,
+    5,
+    2,
+    3
+   ],
+   [
+    3,
+    5,
+    2,
+    3
+   ]
+  ],
+  "seam": [
+   [
+    0.21,
+    0.068,
+    0.029
+   ],
+   [
+    0.285,
+    0.068,
+    0.029
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 60.0,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.8
+ },
+ {
+  "kind": "blocks_step",
+  "yaw": 90,
+  "x0": 0.25,
+  "y0": -0.06,
+  "cells": [
+   [
+    7,
+    5,
+    2,
+    3
+   ],
+   [
+    9,
+    5,
+    2,
+    3
+   ]
+  ],
+  "seam": [
+   [
+    0.21,
+    -0.068,
+    0.029
+   ],
+   [
+    0.285,
+    -0.068,
+    0.029
+   ]
+  ],
+  "ok": true,
+  "sim_verified": true,
+  "q": 77.0,
+  "track_max": null,
+  "dep_mean": null,
+  "issues": [],
+  "s": 5.7
+ }
+]

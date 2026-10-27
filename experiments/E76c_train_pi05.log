@@ -1,0 +1,171 @@
+/lerobot/src_repo/.venv/lib/python3.12/site-packages/torchvision/io/image.py:14: UserWarning: Failed to load image Python extension: 'Could not load this library: /lerobot/src_repo/.venv/lib/python3.12/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+INFO 2026-10-23 01:55:11 ot_train.py:212 {'batch_size': 16,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': False,
+ 'dataset': {'episodes': None,
+             'image_transforms': {'enable': False,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'weldbot/weld_multi',
+             'return_uint8': False,
+             'revision': None,
+             'root': '/workspace/IRC2026/datasets/weldbot/weld_multi',
+             'streaming': False,
+             'use_imagenet_stats': True,
+             'video_backend': 'torchcodec'},
+ 'env': None,
+ 'eval': {'batch_size': 9, 'n_episodes': 50, 'use_async_envs': True},
+ 'eval_freq': 0,
+ 'job_name': 'vla_pi05',
+ 'log_freq': 100,
+ 'num_workers': 8,
+ 'optimizer': {'betas': [0.9, 0.95],
+               'eps': 1e-08,
+               'grad_clip_norm': 1.0,
+               'lr': 2.5e-05,
+               'type': 'adamw',
+               'weight_decay': 0.01},
+ 'output_dir': '/workspace/IRC2026/outputs/vla_pi05',
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'action_expert_variant': 'gemma_300m',
+            'action_feature_names': None,
+            'chunk_size': 50,
+            'compile_mode': 'max-autotune',
+            'compile_model': False,
+            'device': 'cuda',
+            'dtype': 'bfloat16',
+            'empty_cameras': 0,
+            'freeze_vision_encoder': True,
+            'gradient_checkpointing': True,
+            'image_resolution': [224, 224],
+            'input_features': {'observation.images.base_0_rgb': {'shape': [3,
+                                                                           224,
+                                                                           224],
+                                                                 'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.left_wrist_0_rgb': {'shape': [3,
+                                                                                 224,
+                                                                                 224],
+                                                                       'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.right_wrist_0_rgb': {'shape': [3,
+                                                                                  224,
+                                                                                  224],
+                                                                        'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [32],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'max_action_dim': 32,
+            'max_period': 4.0,
+            'max_state_dim': 32,
+            'min_period': 0.004,
+            'n_action_steps': 50,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.QUANTILES: 'QUANTILES'>,
+                                      'STATE': <NormalizationMode.QUANTILES: 'QUANTILES'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_inference_steps': 10,
+            'optimizer_betas': [0.9, 0.95],
+            'optimizer_eps': 1e-08,
+            'optimizer_grad_clip_norm': 1.0,
+            'optimizer_lr': 2.5e-05,
+            'optimizer_weight_decay': 0.01,
+            'output_features': {'action': {'shape': [32],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'paligemma_variant': 'gemma_2b',
+            'pretrained_path': '/workspace/IRC2026/models/pi05_base_local',
+            'private': None,
+            'push_to_hub': False,
+            'relative_exclude_joints': ['gripper'],
+            'repo_id': None,
+            'rtc_config': None,
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 30000,
+            'scheduler_warmup_steps': 1000,
+            'tags': None,
+            'time_sampling_beta_alpha': 1.5,
+            'time_sampling_beta_beta': 1.0,
+            'time_sampling_offset': 0.001,
+            'time_sampling_scale': 0.999,
+            'tokenizer_max_length': 200,
+            'train_expert_only': True,
+            'type': 'pi05',
+            'use_amp': False,
+            'use_peft': False,
+            'use_relative_actions': False},
+ 'prefetch_factor': 4,
+ 'rename_map': {'observation.images.front': 'observation.images.base_0_rgb',
+                'observation.images.wrist': 'observation.images.left_wrist_0_rgb'},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_freq': 4000,
+ 'scheduler': {'decay_lr': 2.5e-06,
+               'num_decay_steps': 30000,
+               'num_warmup_steps': 1000,
+               'peak_lr': 2.5e-05,
+               'type': 'cosine_decay_with_warmup'},
+ 'seed': 1000,
+ 'steps': 8000,
+ 'tolerance_s': 0.0001,
+ 'use_policy_training_preset': True,
+ 'wandb': {'add_tags': True,
+           'disable_artifact': False,
+           'enable': False,
+           'entity': None,
+           'mode': None,
+           'notes': None,
+           'project': 'lerobot',
+           'run_id': None}}
+INFO 2026-10-23 01:55:11 ot_train.py:220 Logs will be saved locally.
+INFO 2026-10-23 01:55:11 ot_train.py:236 Creating dataset
+INFO 2026-10-23 01:55:11 ot_train.py:270 Creating policy
+INFO 2026-10-23 01:58:26 ing_pi05.py:599 Enabled gradient checkpointing for PI05Pytorch model
+WARNING 2026-10-23 01:58:27 ng_pi05.py:1098 Vision embedding key might need handling: paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.bias
+WARNING 2026-10-23 01:58:27 ng_pi05.py:1098 Vision embedding key might need handling: paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.weight
+INFO 2026-10-23 01:58:41 ot_train.py:347 Creating optimizer and scheduler
+INFO 2026-10-23 01:58:41 hedulers.py:111 Auto-scaling LR scheduler: num_training_steps (8000) < num_decay_steps (30000). Scaling warmup: 1000 → 266, decay: 30000 → 8000 (scale factor: 0.267)
+INFO 2026-10-23 01:58:41 ot_train.py:374 Output dir: /workspace/IRC2026/outputs/vla_pi05
+INFO 2026-10-23 01:58:41 ot_train.py:381 cfg.steps=8000 (8K)
+INFO 2026-10-23 01:58:41 ot_train.py:382 dataset.num_frames=205798 (206K)
+INFO 2026-10-23 01:58:41 ot_train.py:383 dataset.num_episodes=480
+INFO 2026-10-23 01:58:41 ot_train.py:386 Effective batch size: 16 x 1 = 16
+INFO 2026-10-23 01:58:41 ot_train.py:387 num_learnable_params=693422112 (693M)
+INFO 2026-10-23 01:58:41 ot_train.py:388 num_total_params=4143404816 (4B)
+Training:   0%|          | 0/8000 [00:00<?, ?step/s]INFO 2026-10-23 01:58:41 ot_train.py:453 Start offline training on a fixed dataset, with effective batch size: 16
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+Loading model from: /workspace/IRC2026/models/pi05_base_local
+✓ Loaded state dict from model.safetensors
+Remapped 812 state dict keys
+All keys loaded successfully!
+Training:   0%|          | 1/8000 [12:27<1660:45:43, 747.44s/step]Training:   0%|          | 2/8000 [25:46<1727:58:44, 777.78s/step]Training:   0%|          | 3/8000 [25:56<948:38:27, 427.05s/step] Training:   0%|          | 4/8000 [26:11<587:11:17, 264.37s/step]Training:   0%|          | 5/8000 [26:18<381:37:28, 171.84s/step]Training:   0%|          | 6/8000 [26:26<257:43:20, 116.06s/step]Training:   0%|          | 7/8000 [26:34<179:06:27, 80.67s/step] Training:   0%|          | 8/8000 [26:42<127:36:56, 57.48s/step]Training:   0%|          | 9/8000 [26:50<93:10:05, 41.97s/step] Training:   0%|          | 10/8000 [26:58<69:57:19, 31.52s/step]Training:   0%|          | 11/8000 [27:06<54:01:18, 24.34s/step]Training:   0%|          | 12/8000 [27:16<44:11:24, 19.92s/step]Training:   0%|          | 13/8000 [27:23<35:58:41, 16.22s/step]Training:   0%|          | 14/8000 [27:31<30:14:06, 13.63s/step]Training:   0%|          | 15/8000 [27:39<26:28:57, 11.94s/step]Training:   0%|          | 16/8000 [27:47<23:52:10, 10.76s/step]Training:   0%|          | 17/8000 [27:55<21:53:29,  9.87s/step]Training:   0%|          | 18/8000 [28:03<20:28:40,  9.24s/step]Training:   0%|          | 19/8000 [28:11<19:37:20,  8.85s/step]Training:   0%|          | 20/8000 [28:19<19:26:14,  8.77s/step]Training:   0%|          | 21/8000 [28:27<18:53:28,  8.52s/step]Training:   0%|          | 22/8000 [28:35<18:40:15,  8.43s/step]Training:   0%|          | 23/8000 [28:44<18:40:33,  8.43s/step]Training:   0%|          | 24/8000 [28:56<21:11:41,  9.57s/step]Training:   0%|          | 25/8000 [29:08<23:06:34, 10.43s/step]Training:   0%|          | 26/8000 [29:21<24:25:06, 11.02s/step]Training:   0%|          | 27/8000 [29:33<25:28:34, 11.50s/step]Training:   0%|          | 28/8000 [29:45<25:49:21, 11.66s/step]Training:   0%|          | 29/8000 [29:53<23:12:30, 10.48s/step]Training:   0%|          | 30/8000 [30:01<21:15:03,  9.60s/step]Training:   0%|          | 31/8000 [30:08<19:53:04,  8.98s/step]Training:   0%|          | 32/8000 [30:16<18:55:18,  8.55s/step]Training:   0%|          | 33/8000 [30:23<18:15:28,  8.25s/step]Training:   0%|          | 34/8000 [30:31<17:49:35,  8.06s/step]Training:   0%|          | 35/8000 [30:39<17:28:55,  7.90s/step]Training:   0%|          | 36/8000 [30:46<17:14:19,  7.79s/step]

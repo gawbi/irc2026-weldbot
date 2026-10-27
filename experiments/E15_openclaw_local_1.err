@@ -1,0 +1,9 @@
+[skills] ~/.agents/skills shadows 1 skills from ~/.npm-global/lib/node_modules/openclaw/skills (skill-creator)
+[agent/embedded] tool-search: cataloged 52 tools behind compact prompt surface
+[provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=2620 dispatcher=new contentType=text/event-stream
+[provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=3426 dispatcher=reused contentType=text/event-stream
+[provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=1917 dispatcher=reused contentType=text/event-stream
+[agents/agent-command] [agent] run 845a3264-e8ac-41e3-b0e7-a406b517421b ended with stopReason=stop
+[state/agent-db] agent database clean-close receipt: active-leases
+[session-sqlite] SQLite reclamation Worker failed pid=239479 threadId=0 isMainThread=true reclamationKind=maintenance-plan elapsedMs=152 outcome=rejected error="Session mutation and executor cleanup failed | SQLite mutation Worker request was revoked | Agent database execution admission is closed" errorFrame="at createSqliteLifecycleAggregateError (file:///home/ubuntu/.npm-global/lib/node_modules/openclaw/dist/sqlite-lifecycle-errors-DuOygjcn.mjs:28:9)"
+[state/agent-db] agent database clean-close receipt: written

@@ -1,0 +1,133 @@
+{
+ "summary": {
+  "ckpt": "outputs/act_weld_v6/checkpoints/006000/pretrained_model",
+  "n": 10,
+  "n_action_steps": "ensemble",
+  "coverage_mean": 0.681,
+  "success_rate(cov>=0.8)": 0.6,
+  "lateral_mm_mean": 1.17,
+  "collision_episodes": 0
+ },
+ "episodes": [
+  {
+   "coverage": 0.0,
+   "lateral_mm": null,
+   "n_arc": 0,
+   "collision_frames": 0,
+   "wall_s": 5.2,
+   "pose": {
+    "x0": 0.2629007513487664,
+    "y0": -0.029487381234231787,
+    "yaw_deg": -6.018345189769452
+   }
+  },
+  {
+   "coverage": 1.0,
+   "lateral_mm": 0.94,
+   "n_arc": 256,
+   "collision_frames": 0,
+   "wall_s": 4.9,
+   "pose": {
+    "x0": 0.2626643311631251,
+    "y0": -0.022346795954629337,
+    "yaw_deg": -11.350282589273618
+   }
+  },
+  {
+   "coverage": 1.0,
+   "lateral_mm": 0.91,
+   "n_arc": 283,
+   "collision_frames": 0,
+   "wall_s": 4.9,
+   "pose": {
+    "x0": 0.27121020198697915,
+    "y0": 0.01354349104200226,
+    "yaw_deg": 9.61676398617525
+   }
+  },
+  {
+   "coverage": 1.0,
+   "lateral_mm": 0.74,
+   "n_arc": 276,
+   "collision_frames": 0,
+   "wall_s": 5.0,
+   "pose": {
+    "x0": 0.26518346672528653,
+    "y0": -0.007557854247609956,
+    "yaw_deg": 5.6136602544422765
+   }
+  },
+  {
+   "coverage": 1.0,
+   "lateral_mm": 0.57,
+   "n_arc": 273,
+   "collision_frames": 0,
+   "wall_s": 4.8,
+   "pose": {
+    "x0": 0.27901736573776903,
+    "y0": 0.011907087124624342,
+    "yaw_deg": 9.223118886183535
+   }
+  },
+  {
+   "coverage": 0.81,
+   "lateral_mm": 1.17,
+   "n_arc": 235,
+   "collision_frames": 0,
+   "wall_s": 4.7,
+   "pose": {
+    "x0": 0.2813087427866528,
+    "y0": 0.01894736143587105,
+    "yaw_deg": -1.483877742318576
+   }
+  },
+  {
+   "coverage": 0.0,
+   "lateral_mm": null,
+   "n_arc": 0,
+   "collision_frames": 0,
+   "wall_s": 4.7,
+   "pose": {
+    "x0": 0.27879051016888723,
+    "y0": 0.013823752431197496,
+    "yaw_deg": 0.060260906187846075
+   }
+  },
+  {
+   "coverage": 1.0,
+   "lateral_mm": 0.94,
+   "n_arc": 256,
+   "collision_frames": 0,
+   "wall_s": 4.8,
+   "pose": {
+    "x0": 0.28256254253359425,
+    "y0": -0.014366278258922345,
+    "yaw_deg": -9.106708283472264
+   }
+  },
+  {
+   "coverage": 0.45,
+   "lateral_mm": 2.24,
+   "n_arc": 284,
+   "collision_frames": 0,
+   "wall_s": 4.7,
+   "pose": {
+    "x0": 0.2840023330899972,
+    "y0": 0.004718811463158279,
+    "yaw_deg": 10.653662814277432
+   }
+  },
+  {
+   "coverage": 0.55,
+   "lateral_mm": 1.87,
+   "n_arc": 298,
+   "collision_frames": 0,
+   "wall_s": 4.9,
+   "pose": {
+    "x0": 0.2823250950288682,
+    "y0": 0.023255982632184154,
+    "yaw_deg": 10.18433780790468
+   }
+  }
+ ]
+}

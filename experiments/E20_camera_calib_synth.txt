@@ -1,0 +1,1 @@
+reproj 0.488 px, camera pos err 12.78 mm, plane point err 0.22 mm

@@ -1,0 +1,18 @@
+[PASS] 플랫폼: Jetson AGX Thor GPU                  0.0s  NVIDIA Thor | # R39 (release), REVISION: 2.0, GCID: 45
+[FAIL] 로컬 LLM 툴콜 (llama.cpp)                     2.0s  model=weldbot-llm, tool=plan_weld {'weave': '삼각'}, 2.0s, decode 21 tok/s
+[PASS] 제어 서버 상태 API                              0.0s  workpiece=fillet, real=False
+[PASS] 웹 UI 제공                                   0.0s  5629 bytes
+[PASS] 3D 모델 기하 API                              0.1s  bodies=8
+[PASS] 공작물 설정 (T-필릿)                             0.0s  fillet y0=10mm yaw=5°
+[PASS] 용접선 비전 인식                                 3.9s  type=fillet, 횡오차 0.19 mm
+[PASS] 용접 계획 + 물리 시뮬 검증                          3.6s  plan=474a6939 score=96.3 sim_verified=True deposit=0.4 mm
+[PASS] 시뮬 우선 게이트 (미연결 실기 거부)                     0.0s  HTTP 400: 실기 미연결
+[PASS] 디지털 트윈 실시간 실행 (sim)                      18.2s  duration 17.8 s, bead points 625
+[PASS] 용접 후 검사 (/api/inspect)                    4.1s  verdict=pass, coverage=96.0%, lateral=1.26 mm
+[PASS] 실기 제어 경로 (Mock 서보, 게이트 통과 후)             19.3s  mock real q=[-0.0015, -0.0077, 0.7961]
+[PASS] OpenClaw 에이전트 E2E (자연어→실행)               80.3s  backend=openclaw, workpiece=lap, 80s, reply: 실행 완료. 결과 요약:  **겹치기 이음 · 위빙 없음 · 6mm/s · 시뮬 결과**  - **계획 점수:** 98.6 / sim_verified ✓ - **검사 결과:** pass -
+[PASS] OpenClaw CLI 설치                           0.1s  OpenClaw 2026.10.3 (59cb447)
+[FAIL] ROS 2 브리지 (/joint_states, 서비스)           16.8s  average rate: 24.995, services=0
+[PASS] 회귀 테스트 (pytest)                          94.2s  15 passed in 93.57s (0:01:33)
+
+인수 시험: 14/16 통과

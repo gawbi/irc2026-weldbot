@@ -1,0 +1,11 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  10%|█         | 1/10 [00:00<00:05,  1.61it/s]Fetching 10 files:  40%|████      | 4/10 [00:08<00:13,  2.24s/it]Fetching 10 files:  60%|██████    | 6/10 [00:20<00:15,  3.94s/it]Fetching 10 files: 100%|██████████| 10/10 [00:20<00:00,  2.07s/it]
+lerobot/smolvla_base /workspace/IRC2026/.docker_home/cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:03,  1.62it/s]Fetching 7 files:  71%|███████▏  | 5/7 [02:04<00:53, 26.52s/it]Fetching 7 files: 100%|██████████| 7/7 [02:04<00:00, 17.84s/it]
+lerobot/pi05_base /workspace/IRC2026/.docker_home/cache/huggingface/hub/models--lerobot--pi05_base/snapshots/22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0
+/lerobot/src_repo/.venv/lib/python3.12/site-packages/torchvision/io/image.py:14: UserWarning: Failed to load image Python extension: 'Could not load this library: /lerobot/src_repo/.venv/lib/python3.12/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+/workspace/IRC2026/.docker_home/cache/huggingface/hub/models--google--paligemma-3b-pt-224/snapshots/35e4f46485b4d07967e7e9935bc3786aad50687c/tokenizer.json
+/workspace/IRC2026/.docker_home/cache/huggingface/hub/models--google--paligemma-3b-pt-224/snapshots/35e4f46485b4d07967e7e9935bc3786aad50687c/tokenizer_config.json
+/workspace/IRC2026/.docker_home/cache/huggingface/hub/models--google--paligemma-3b-pt-224/snapshots/35e4f46485b4d07967e7e9935bc3786aad50687c/special_tokens_map.json
+/workspace/IRC2026/.docker_home/cache/huggingface/hub/models--google--paligemma-3b-pt-224/snapshots/35e4f46485b4d07967e7e9935bc3786aad50687c/tokenizer.model
+smolvlm2 cfg+processor ok

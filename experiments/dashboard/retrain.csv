@@ -1,0 +1,5 @@
+tool,length_mm,act_coverage_pct,act_success,planner_coverage_pct,planner_success,retrained_coverage_pct,retrained_success,multitool_coverage_pct,multitool_success,multitool_seen
+"모의 토치(LED/레이저, 현재)",135,98.7,10,100.0,10,,,42.8,1,학습에 포함
+소형 MIG 토치(노즐 Ø12),150,1.0,0,100.0,10,84.2,7,73.8,6,학습에 포함
+피복아크 용접봉 Ø2.6 (돌출 짧게),170,0.6,0,100.0,10,,,64.8,6,학습에 포함
+피복아크 용접봉 Ø3.2,200,0.0,0,96.7,9,,,0.4,0,처음 보는 길이

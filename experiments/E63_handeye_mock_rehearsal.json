@@ -1,0 +1,13 @@
+{
+ "poses_used": 15,
+ "reproj_rms_px": 0.212,
+ "p_link_cam_mm": [
+  19.41,
+  -3.65,
+  63.94
+ ],
+ "mock_error_vs_truth": {
+  "pos_mm": 1.07,
+  "rot_deg": 0.055
+ }
+}

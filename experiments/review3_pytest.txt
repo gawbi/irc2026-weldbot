@@ -1,0 +1,60 @@
+.................................FF.......................               [100%]
+=================================== FAILURES ===================================
+_______ test_live_connect_blocked_during_exec_and_disconnect_aborts_real _______
+
+    def test_live_connect_blocked_during_exec_and_disconnect_aborts_real():
+        with _c() as c:
+            c.post("/api/stop"); _idle(c); c.post("/api/real/disconnect")
+            pid = c.post("/api/plan", json={"params": {}, "source": "cad"}).json()["plan_id"]
+            c.post("/api/execute", json={"plan_id": pid, "target": "sim"})
+            assert c.post("/api/real/connect", json={"bus": "mock"}).status_code == 409   # H2
+            c.post("/api/stop"); _idle(c)
+            assert c.post("/api/real/connect", json={"bus": "mock"}).json()["ok"]
+            c.post("/api/real/reset_estop")
+            c.post("/api/home", params={"target": "real"}); _idle(c)
+            # 이미 시뮬로 재생한 계획 → 바로 실기 실행, 도중 해제하면 실행 중단
+            c.post("/api/home", params={"target": "sim"}); _idle(c)
+            pid = c.post("/api/plan", json={"params": {}, "source": "cad"}).json()["plan_id"]
+            c.post("/api/execute", json={"plan_id": pid, "target": "sim"}); _idle(c)
+            r = c.post("/api/execute", json={"plan_id": pid, "target": "real"})
+>           assert r.status_code == 200 and r.json()["target"] == "real"
+E           assert (403 == 200)
+E            +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests/test_safety_fixes.py:135: AssertionError
+_________ test_live_home_plan_cannot_run_as_real_and_target_validated __________
+
+    def test_live_home_plan_cannot_run_as_real_and_target_validated():
+        with _c() as c:
+            c.post("/api/stop"); _idle(c); c.post("/api/real/disconnect")
+            assert c.post("/api/real/connect", json={"bus": "mock"}).json()["ok"]
+            c.post("/api/real/reset_estop")
+>           hid = c.post("/api/home", params={"target": "sim"}).json()["plan_id"]; _idle(c)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'plan_id'
+
+tests/test_safety_fixes.py:147: KeyError
+=============================== warnings summary ===============================
+tests/test_safety_fixes.py::test_sse_safe_is_valid_json
+  /home/ubuntu/project/IRC2026/weldbot/server.py:939: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+tests/test_safety_fixes.py::test_sse_safe_is_valid_json
+  /home/ubuntu/project/IRC2026/.venv/lib/python3.12/site-packages/fastapi/applications.py:4745: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_safety_fixes.py::test_live_connect_blocked_during_exec_and_disconnect_aborts_real
+FAILED tests/test_safety_fixes.py::test_live_home_plan_cannot_run_as_real_and_target_validated
+2 failed, 56 passed, 2 warnings in 320.04s (0:05:20)

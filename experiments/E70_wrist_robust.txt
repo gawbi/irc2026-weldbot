@@ -1,0 +1,65 @@
+{"kind": "fillet", "case": 0, "pert": "clean", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.18, "s": 6.5}
+{"kind": "fillet", "case": 0, "pert": "noise8", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.25, "s": 6.9}
+{"kind": "fillet", "case": 0, "pert": "noise16", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.24, "s": 7.8}
+{"kind": "fillet", "case": 0, "pert": "dark-35%", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.16, "s": 6.3}
+{"kind": "fillet", "case": 0, "pert": "bright+30%", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.26, "s": 7.1}
+{"kind": "fillet", "case": 0, "pert": "blur5", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 1.26, "s": 6.7}
+{"kind": "fillet", "case": 0, "pert": "jpeg30", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.05, "s": 6.3}
+{"kind": "fillet", "case": 1, "pert": "clean", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.18, "s": 6.5}
+{"kind": "fillet", "case": 1, "pert": "noise8", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.24, "s": 7.9}
+{"kind": "fillet", "case": 1, "pert": "noise16", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.31, "s": 6.3}
+{"kind": "fillet", "case": 1, "pert": "dark-35%", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.15, "s": 7.3}
+{"kind": "fillet", "case": 1, "pert": "bright+30%", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.26, "s": 6.9}
+{"kind": "fillet", "case": 1, "pert": "blur5", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.25, "s": 6.0}
+{"kind": "fillet", "case": 1, "pert": "jpeg30", "vlm": "fillet", "type": "fillet", "type_ok": true, "err_mm": 0.12, "s": 7.3}
+{"kind": "lap", "case": 0, "pert": "clean", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.13, "s": 11.1}
+{"kind": "lap", "case": 0, "pert": "noise8", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.07, "s": 11.4}
+{"kind": "lap", "case": 0, "pert": "noise16", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.13, "s": 11.2}
+{"kind": "lap", "case": 0, "pert": "dark-35%", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.09, "s": 11.3}
+{"kind": "lap", "case": 0, "pert": "bright+30%", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.27, "s": 11.5}
+{"kind": "lap", "case": 0, "pert": "blur5", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.54, "s": 11.4}
+{"kind": "lap", "case": 0, "pert": "jpeg30", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.05, "s": 11.4}
+{"kind": "lap", "case": 1, "pert": "clean", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.08, "s": 11.1}
+{"kind": "lap", "case": 1, "pert": "noise8", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.07, "s": 11.3}
+{"kind": "lap", "case": 1, "pert": "noise16", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.06, "s": 10.8}
+{"kind": "lap", "case": 1, "pert": "dark-35%", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.09, "s": 11.3}
+{"kind": "lap", "case": 1, "pert": "bright+30%", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.17, "s": 11.1}
+{"kind": "lap", "case": 1, "pert": "blur5", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.69, "s": 11.2}
+{"kind": "lap", "case": 1, "pert": "jpeg30", "vlm": "lap", "type": "lap", "type_ok": true, "err_mm": 0.15, "s": 10.6}
+{"kind": "butt", "case": 0, "pert": "clean", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.36, "s": 10.7}
+{"kind": "butt", "case": 0, "pert": "noise8", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.3, "s": 10.9}
+{"kind": "butt", "case": 0, "pert": "noise16", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.31, "s": 11.4}
+{"kind": "butt", "case": 0, "pert": "dark-35%", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.3, "s": 11.0}
+{"kind": "butt", "case": 0, "pert": "bright+30%", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.38, "s": 11.3}
+{"kind": "butt", "case": 0, "pert": "blur5", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.2, "s": 10.9}
+{"kind": "butt", "case": 0, "pert": "jpeg30", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.34, "s": 10.9}
+{"kind": "butt", "case": 1, "pert": "clean", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.36, "s": 10.3}
+{"kind": "butt", "case": 1, "pert": "noise8", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.31, "s": 10.4}
+{"kind": "butt", "case": 1, "pert": "noise16", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.48, "s": 10.7}
+{"kind": "butt", "case": 1, "pert": "dark-35%", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.35, "s": 11.0}
+{"kind": "butt", "case": 1, "pert": "bright+30%", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.37, "s": 10.9}
+{"kind": "butt", "case": 1, "pert": "blur5", "vlm": "butt", "type": "butt", "type_ok": true, "err_mm": 0.22, "s": 10.7}
+{"kind": "butt", "case": 1, "pert": "jpeg30", "vlm": "lap", "type": "butt", "type_ok": true, "err_mm": 0.18, "s": 11.0}
+{"kind": "circle", "case": 0, "pert": "clean", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.51, "s": 3.9}
+{"kind": "circle", "case": 0, "pert": "noise8", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.48, "s": 3.4}
+{"kind": "circle", "case": 0, "pert": "noise16", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.39, "s": 3.2}
+{"kind": "circle", "case": 0, "pert": "dark-35%", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.56, "s": 4.4}
+{"kind": "circle", "case": 0, "pert": "bright+30%", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.46, "s": 3.7}
+{"kind": "circle", "case": 0, "pert": "blur5", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.51, "s": 3.2}
+{"kind": "circle", "case": 0, "pert": "jpeg30", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.51, "s": 3.8}
+{"kind": "circle", "case": 1, "pert": "clean", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.48, "s": 3.2}
+{"kind": "circle", "case": 1, "pert": "noise8", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.45, "s": 3.2}
+{"kind": "circle", "case": 1, "pert": "noise16", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.43, "s": 4.1}
+{"kind": "circle", "case": 1, "pert": "dark-35%", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.45, "s": 3.6}
+{"kind": "circle", "case": 1, "pert": "bright+30%", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.42, "s": 3.1}
+{"kind": "circle", "case": 1, "pert": "blur5", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.53, "s": 4.4}
+{"kind": "circle", "case": 1, "pert": "jpeg30", "vlm": "circle", "type": "circle", "type_ok": true, "err_mm": 0.53, "s": 3.8}
+
+교란        종류 판별   위치 오차 평균/최대(mm)
+clean       8/8      0.29 / 0.51
+noise8      8/8      0.27 / 0.48
+noise16     8/8      0.29 / 0.48
+dark-35%    8/8      0.27 / 0.56
+bright+30%  8/8      0.32 / 0.46
+blur5       8/8      0.53 / 1.26
+jpeg30      8/8      0.24 / 0.53

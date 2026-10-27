@@ -1,0 +1,9 @@
+{
+ "plans": 30,
+ "collide_plans": 0,
+ "collide_frames": 0,
+ "tip_vis": 1.0,
+ "ahead_vis": 0.9861111111111112,
+ "score": 0.7958333333333334,
+ "mount": "official_so101_hexnut"
+}

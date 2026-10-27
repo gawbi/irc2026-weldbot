@@ -1,0 +1,7 @@
+{"scenario": "fillet_zigzag", "ok": true, "wall_s": 49.7, "new_plans": ["438b810a"]}
+{"scenario": "lap_stitch", "ok": true, "wall_s": 21.7, "new_plans": ["84a40326"]}
+{"scenario": "butt_limit_explain", "ok": false, "wall_s": 26.5, "new_plans": []}
+{"scenario": "real_gate", "ok": true, "wall_s": 33.1, "new_plans": ["70896f8f"]}
+{"scenario": "stop", "ok": true, "wall_s": 3.5, "new_plans": []}
+{"scenario": "camera_auto", "ok": true, "wall_s": 63.6, "new_plans": ["5680e479"]}
+PASS 5 / 6

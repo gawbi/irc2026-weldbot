@@ -1,0 +1,44 @@
+fillet  none     ok=False score= 64.1 dur= 25.1s plan= 3.2s pe= 0.00mm work= 46.1/45.0 travel= 16.3/10.0 vmax=2.03 col=5
+     - shoulder_pan 속도 1.88 rad/s > 한계 1.6
+     - shoulder_lift 속도 2.03 rad/s > 한계 1.6
+     - wrist_yaw 속도 1.98 rad/s > 한계 1.6
+     - 충돌 29건 (예: shoulder_link<->wrist_yaw_link @ move)
+fillet  zigzag   ok=False score= 63.9 dur= 25.2s plan= 2.8s pe= 0.01mm work= 46.2/45.0 travel= 16.4/10.0 vmax=2.12 col=5
+     - shoulder_pan 속도 1.80 rad/s > 한계 1.6
+     - shoulder_lift 속도 2.12 rad/s > 한계 1.6
+     - wrist_yaw 속도 1.87 rad/s > 한계 1.6
+     - 충돌 30건 (예: shoulder_link<->wrist_yaw_link @ move)
+fillet  triangle ok=False score= 63.9 dur= 25.1s plan= 2.9s pe= 0.01mm work= 46.1/45.0 travel= 16.5/10.0 vmax=2.00 col=5
+     - shoulder_pan 속도 1.90 rad/s > 한계 1.6
+     - shoulder_lift 속도 1.98 rad/s > 한계 1.6
+     - wrist_yaw 속도 2.00 rad/s > 한계 1.6
+     - 충돌 28건 (예: shoulder_link<->wrist_yaw_link @ move)
+butt    none     ok=True  score= 74.4 dur= 23.4s plan= 2.4s pe= 0.01mm work= 57.0/90.0 travel= 10.8/10.0 vmax=1.27 col=0
+     - S1: 작업각 편차 33° (목표 90.0°, 실제 평균 57.0°) - 로봇 손목 가동범위 한계
+butt    zigzag   ok=True  score= 74.0 dur= 23.5s plan= 2.6s pe= 0.03mm work= 56.9/90.0 travel= 11.2/10.0 vmax=1.28 col=0
+     - S1: 작업각 편차 33° (목표 90.0°, 실제 평균 56.9°) - 로봇 손목 가동범위 한계
+butt    triangle ok=True  score= 74.1 dur= 23.5s plan= 2.6s pe= 0.03mm work= 56.9/90.0 travel= 11.1/10.0 vmax=1.27 col=0
+     - S1: 작업각 편차 33° (목표 90.0°, 실제 평균 56.9°) - 로봇 손목 가동범위 한계
+lap     none     ok=False score= 57.9 dur= 24.8s plan= 2.5s pe= 0.01mm work= 53.7/65.0 travel= 13.8/10.0 vmax=1.96 col=5
+     - shoulder_pan 속도 1.81 rad/s > 한계 1.6
+     - wrist_yaw 속도 1.96 rad/s > 한계 1.6
+     - 충돌 8건 (예: shoulder_link<->wrist_yaw_link @ retract)
+lap     zigzag   ok=False score= 57.0 dur= 24.8s plan= 2.7s pe= 0.02mm work= 53.2/65.0 travel= 14.4/10.0 vmax=1.75 col=5
+     - wrist_yaw 속도 1.75 rad/s > 한계 1.6
+     - 충돌 10건 (예: shoulder_link<->wrist_yaw_link @ retract)
+lap     triangle ok=False score= 57.0 dur= 24.8s plan= 2.7s pe= 0.02mm work= 53.2/65.0 travel= 14.4/10.0 vmax=2.03 col=5
+     - shoulder_pan 속도 1.87 rad/s > 한계 1.6
+     - wrist_yaw 속도 2.03 rad/s > 한계 1.6
+     - 충돌 7건 (예: shoulder_link<->wrist_yaw_link @ retract)
+circle  none     ok=False score= 59.8 dur= 18.4s plan= 1.9s pe= 0.03mm work= 49.8/45.0 travel= 18.0/10.0 vmax=3.03 col=5
+     - shoulder_pan 속도 2.64 rad/s > 한계 1.6
+     - wrist_yaw 속도 3.03 rad/s > 한계 1.6
+     - 충돌 49건 (예: shoulder_link<->wrist_yaw_link @ weld)
+circle  zigzag   ok=False score= 59.8 dur= 18.4s plan= 1.9s pe= 0.03mm work= 49.8/45.0 travel= 18.0/10.0 vmax=2.84 col=5
+     - shoulder_pan 속도 2.47 rad/s > 한계 1.6
+     - wrist_yaw 속도 2.84 rad/s > 한계 1.6
+     - 충돌 48건 (예: shoulder_link<->wrist_yaw_link @ weld)
+circle  triangle ok=False score= 59.7 dur= 18.3s plan= 1.7s pe= 0.03mm work= 49.8/45.0 travel= 18.1/10.0 vmax=3.53 col=5
+     - shoulder_pan 속도 3.08 rad/s > 한계 1.6
+     - wrist_yaw 속도 3.53 rad/s > 한계 1.6
+     - 충돌 48건 (예: shoulder_link<->wrist_yaw_link @ weld)

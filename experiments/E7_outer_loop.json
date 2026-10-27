@@ -1,0 +1,22 @@
+{
+ "0.0": {
+  "bead_dev_mean": 2.48,
+  "bead_dev_worst": 6.6,
+  "track_weld_max_worst": 7.19
+ },
+ "2.0": {
+  "bead_dev_mean": 0.41,
+  "bead_dev_worst": 0.44,
+  "track_weld_max_worst": 1.78
+ },
+ "5.0": {
+  "bead_dev_mean": 0.44,
+  "bead_dev_worst": 0.45,
+  "track_weld_max_worst": 1.56
+ },
+ "10.0": {
+  "bead_dev_mean": 0.78,
+  "bead_dev_worst": 0.94,
+  "track_weld_max_worst": 4.09
+ }
+}

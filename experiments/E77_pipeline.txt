@@ -1,0 +1,7 @@
+[10-23 11:43] E77 act 학습 30000
+[10-23 13:43] act 오프라인 SUMMARY {"ckpt": "outputs/e77_act/checkpoints/last/pretrained_model", "n": 200, "tip_err_mm_mean": 3.828, "tip_err_mm_p90": 7.141, "tip_err_mm_max": 32.834, "joint_err_deg_mean": [0.1289999932050705, 
+[10-23 13:54] act 폐루프 SUMMARY {"all": {"n": 40, "success": 0.35, "coverage": 0.825, "weave_ok": 0.5, "collision_eps": 0}, "in": {"n": 24, "success": 0.375, "coverage": 0.865, "weave_ok": 0.5, "collision_eps": 0}, "holdout": {"n": 16, "success": 0.312, "coverage": 0.766, "weave_ok": 0.5, "collision_eps": 0}, "fillet/none"
+[10-23 13:54] E77 smolvla 학습 12000
+[10-23 16:59] smolvla 오프라인 SUMMARY {"ckpt": "outputs/e77_smolvla/checkpoints/last/pretrained_model", "n": 200, "tip_err_mm_mean": 3.079, "tip_err_mm_p90": 6.033, "tip_err_mm_max": 23.255, "joint_err_deg_mean": [0.07800000160932
+[10-23 17:13] smolvla 폐루프 SUMMARY {"all": {"n": 40, "success": 0.275, "coverage": 0.626, "weave_ok": 0.55, "collision_eps": 0}, "in": {"n": 24, "success": 0.417, "coverage": 0.735, "weave_ok": 0.583, "collision_eps": 0}, "holdout": {"n": 16, "success": 0.062, "coverage": 0.464, "weave_ok": 0.5, "collision_eps": 0}, "fillet/n
+[10-23 17:13] E77 완료

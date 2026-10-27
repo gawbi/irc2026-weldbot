@@ -1,0 +1,241 @@
+[
+ {
+  "kind": "fillet",
+  "backlash_deg": 0.5,
+  "history": [
+   {
+    "pass": 0,
+    "tip_err_mean_mm": 0.136,
+    "tip_err_max_mm": 0.704,
+    "deposit_mean_mm": 0.14,
+    "best": true
+   },
+   {
+    "pass": 1,
+    "tip_err_mean_mm": 0.197,
+    "tip_err_max_mm": 1.193,
+    "deposit_mean_mm": 0.52,
+    "best": false
+   },
+   {
+    "pass": 2,
+    "tip_err_mean_mm": 0.138,
+    "tip_err_max_mm": 1.111,
+    "deposit_mean_mm": 0.48,
+    "best": false
+   }
+  ]
+ },
+ {
+  "kind": "fillet",
+  "backlash_deg": 1.0,
+  "history": [
+   {
+    "pass": 0,
+    "tip_err_mean_mm": 0.17,
+    "tip_err_max_mm": 1.156,
+    "deposit_mean_mm": 0.19,
+    "best": true
+   },
+   {
+    "pass": 1,
+    "tip_err_mean_mm": 0.256,
+    "tip_err_max_mm": 1.309,
+    "deposit_mean_mm": 0.55,
+    "best": false
+   },
+   {
+    "pass": 2,
+    "tip_err_mean_mm": 0.152,
+    "tip_err_max_mm": 1.236,
+    "deposit_mean_mm": 0.49,
+    "best": false
+   }
+  ]
+ },
+ {
+  "kind": "lap",
+  "backlash_deg": 0.5,
+  "history": [
+   {
+    "pass": 0,
+    "tip_err_mean_mm": 0.156,
+    "tip_err_max_mm": 1.017,
+    "deposit_mean_mm": 0.17,
+    "best": false
+   },
+   {
+    "pass": 1,
+    "tip_err_mean_mm": 0.207,
+    "tip_err_max_mm": 0.612,
+    "deposit_mean_mm": 0.36,
+    "best": false
+   },
+   {
+    "pass": 2,
+    "tip_err_mean_mm": 0.125,
+    "tip_err_max_mm": 0.408,
+    "deposit_mean_mm": 0.32,
+    "best": true
+   },
+   {
+    "pass": 3,
+    "tip_err_mean_mm": 0.143,
+    "tip_err_max_mm": 0.629,
+    "deposit_mean_mm": 0.34,
+    "best": false
+   },
+   {
+    "pass": 4,
+    "tip_err_mean_mm": 0.153,
+    "tip_err_max_mm": 0.739,
+    "deposit_mean_mm": 0.36,
+    "best": false
+   }
+  ]
+ },
+ {
+  "kind": "lap",
+  "backlash_deg": 1.0,
+  "history": [
+   {
+    "pass": 0,
+    "tip_err_mean_mm": 0.238,
+    "tip_err_max_mm": 1.649,
+    "deposit_mean_mm": 0.25,
+    "best": false
+   },
+   {
+    "pass": 1,
+    "tip_err_mean_mm": 0.252,
+    "tip_err_max_mm": 1.121,
+    "deposit_mean_mm": 0.45,
+    "best": false
+   },
+   {
+    "pass": 2,
+    "tip_err_mean_mm": 0.162,
+    "tip_err_max_mm": 0.62,
+    "deposit_mean_mm": 0.36,
+    "best": false
+   },
+   {
+    "pass": 3,
+    "tip_err_mean_mm": 0.117,
+    "tip_err_max_mm": 0.406,
+    "deposit_mean_mm": 0.33,
+    "best": true
+   },
+   {
+    "pass": 4,
+    "tip_err_mean_mm": 0.122,
+    "tip_err_max_mm": 0.454,
+    "deposit_mean_mm": 0.34,
+    "best": false
+   },
+   {
+    "pass": 5,
+    "tip_err_mean_mm": 0.143,
+    "tip_err_max_mm": 0.642,
+    "deposit_mean_mm": 0.35,
+    "best": false
+   }
+  ]
+ },
+ {
+  "kind": "circle",
+  "backlash_deg": 0.5,
+  "history": [
+   {
+    "pass": 0,
+    "tip_err_mean_mm": 0.377,
+    "tip_err_max_mm": 2.561,
+    "deposit_mean_mm": 0.4,
+    "best": false
+   },
+   {
+    "pass": 1,
+    "tip_err_mean_mm": 0.343,
+    "tip_err_max_mm": 1.926,
+    "deposit_mean_mm": 1.68,
+    "best": false
+   },
+   {
+    "pass": 2,
+    "tip_err_mean_mm": 0.188,
+    "tip_err_max_mm": 1.173,
+    "deposit_mean_mm": 1.64,
+    "best": false
+   },
+   {
+    "pass": 3,
+    "tip_err_mean_mm": 0.158,
+    "tip_err_max_mm": 0.871,
+    "deposit_mean_mm": 1.63,
+    "best": false
+   },
+   {
+    "pass": 4,
+    "tip_err_mean_mm": 0.128,
+    "tip_err_max_mm": 0.575,
+    "deposit_mean_mm": 1.62,
+    "best": false
+   },
+   {
+    "pass": 5,
+    "tip_err_mean_mm": 0.117,
+    "tip_err_max_mm": 0.609,
+    "deposit_mean_mm": 1.61,
+    "best": true
+   }
+  ]
+ },
+ {
+  "kind": "circle",
+  "backlash_deg": 1.0,
+  "history": [
+   {
+    "pass": 0,
+    "tip_err_mean_mm": 0.51,
+    "tip_err_max_mm": 3.319,
+    "deposit_mean_mm": 0.53,
+    "best": false
+   },
+   {
+    "pass": 1,
+    "tip_err_mean_mm": 0.457,
+    "tip_err_max_mm": 2.678,
+    "deposit_mean_mm": 1.78,
+    "best": false
+   },
+   {
+    "pass": 2,
+    "tip_err_mean_mm": 0.243,
+    "tip_err_max_mm": 1.708,
+    "deposit_mean_mm": 1.67,
+    "best": false
+   },
+   {
+    "pass": 3,
+    "tip_err_mean_mm": 0.199,
+    "tip_err_max_mm": 1.235,
+    "deposit_mean_mm": 1.65,
+    "best": false
+   },
+   {
+    "pass": 4,
+    "tip_err_mean_mm": 0.159,
+    "tip_err_max_mm": 0.99,
+    "deposit_mean_mm": 1.64,
+    "best": false
+   },
+   {
+    "pass": 5,
+    "tip_err_mean_mm": 0.14,
+    "tip_err_max_mm": 0.703,
+    "deposit_mean_mm": 1.62,
+    "best": true
+   }
+  ]
+ }
+]

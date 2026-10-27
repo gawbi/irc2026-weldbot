@@ -1,0 +1,73 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "port": 18789,
+    "auth": {
+      "mode": "token",
+      "token": "__TOKEN__"
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "llamacpp/weldbot-llm"
+      },
+      "workspace": "~/.openclaw/workspace",
+      "timeoutSeconds": 240
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "llamacpp": {
+        "baseUrl": "http://127.0.0.1:8080/v1",
+        "apiKey": "llamacpp-local",
+        "api": "openai-completions",
+        "timeoutSeconds": 300,
+        "models": [
+          {
+            "id": "weldbot-llm",
+            "name": "Qwen3.6-35B-A3B Q8_0 (Jetson Thor, llama.cpp)",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 65536,
+            "maxTokens": 4096,
+            "compat": {
+              "supportsTools": true,
+              "toolSchemaProfile": "llamacpp"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "tools": {
+    "exec": {
+      "mode": "allowlist"
+    },
+    "deny": [
+      "group:web",
+      "browser"
+    ],
+    "loopDetection": {
+      "enabled": true
+    }
+  }
+}

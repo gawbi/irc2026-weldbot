@@ -1,0 +1,8 @@
+/lerobot/src_repo/.venv/lib/python3.12/site-packages/torchvision/io/image.py:14: UserWarning: Failed to load image Python extension: 'Could not load this library: /lerobot/src_repo/.venv/lib/python3.12/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  51%|█████     | 249/489 [00:00<00:00, 2430.27it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3474.44it/s]
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+SUMMARY {"ckpt": "outputs/e77_smolvla/checkpoints/last/pretrained_model", "n": 200, "tip_err_mm_mean": 3.079, "tip_err_mm_p90": 6.033, "tip_err_mm_max": 23.255, "joint_err_deg_mean": [0.07800000160932541, 0.0729999989271164, 0.11299999803304672, 0.41499999165534973, 0.7450000047683716, 0.4099999964237213]}

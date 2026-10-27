@@ -1,0 +1,9 @@
+episodes 480/480, frames 206771, 762s
+  fillet none   n=60 frames/ep=439 bead dev 1.43 mm
+  fillet zigzag n=60 frames/ep=445 bead dev 2.30 mm
+  lap    none   n=60 frames/ep=446 bead dev 1.35 mm
+  lap    zigzag n=60 frames/ep=464 bead dev 2.41 mm
+  butt   none   n=60 frames/ep=457 bead dev 1.40 mm
+  butt   zigzag n=60 frames/ep=459 bead dev 2.57 mm
+  circle none   n=60 frames/ep=369 bead dev 1.47 mm
+  circle zigzag n=60 frames/ep=367 bead dev 2.27 mm

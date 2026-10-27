@@ -1,0 +1,11 @@
+continuous {"verdict": "pass", "coverage_pct": 100.0, "planned_cov_pct": 100.0, "max_gap_mm": 0.0, "unplanned_gap_mm": 0.0, "lateral_mm": {"mean": 0.03, "p95": 0.22, "max": 0.67}, "vlm": {"verdict": "pass", "continuity": "stitched", "on_seam": true, "reason": "용접 비드가 두 판의 경계를 따라 일정 간격으로 끊겨 있으나 단속 용접으로 정상적인 패턴을 보인다."}} 3.8s
+stitch {"verdict": "pass", "coverage_pct": 56.2, "planned_cov_pct": 54.2, "max_gap_mm": 11.0, "unplanned_gap_mm": 0.0, "lateral_mm": {"mean": 0.06, "p95": 0.32, "max": 0.67}, "vlm": {"verdict": "pass", "continuity": "stitched", "on_seam": true, "reason": "용접 비드가 두 판의 경계를 따라 일정 간격으로 끊김 없이 이어져 있어 단속 용접으로 정상임."}} 4.0s
+stopped_midway {"verdict": "fail", "coverage_pct": 66.7, "planned_cov_pct": 100.0, "max_gap_mm": 33.5, "unplanned_gap_mm": 33.5, "lateral_mm": {"mean": 0.04, "p95": 0.3, "max": 0.67}, "vlm": {"verdict": "pass", "continuity": "stitched", "on_seam": true, "reason": "용접 비드가 두 판의 경계를 따라 일정 간격으로 끊겨 있어 단속 용접으로 판단되며, 용접선에서 벗어나거나 비정상적인 끊김은 관찰되지 않음."}} 3.8s
+--- v2: 촘촘·굵은 비드 + 계획 기대패턴 제시 ---
+continuous quant: pass 100.0 0.0 | VLM: {"verdict": "fail", "continuity": "broken", "on_seam": false, "reason": "용접 비드가 강판 경계선에서 벗어나 있으며, 중간에 끊김이 있어 연속 용접 계획과 일치하지 않음."}
+stitch quant: pass 56.2 0.0 | VLM: {"verdict": "pass", "continuity": "stitched", "on_seam": true, "reason": "주황색 용접 비드가 강판 경계선을 따라 일정 간격으로 끊겨 있으며 계획된 25mm 간격의 단속 용접과 일치함."}
+stopped_midway quant: fail 67.2 33.0 | VLM: {"verdict": "fail", "continuity": "broken", "on_seam": false, "reason": "용접 비드가 강판 경계선에서 벗어나 있으며, 중간에 끊김이 있어 연속 용접 계획과 일치하지 않음."}
+--- v3: 판정 기준 = 계획 증착경로 대비 편차(track_mm) ---
+zigzag3 {'verdict': 'pass', 'coverage_pct': 100.0, 'planned_cov_pct': 100.0, 'unplanned_gap_mm': 0.0, 'lateral_mm': {'mean': 1.48, 'p95': 2.26, 'max': 2.4}, 'track_mm': {'mean': 0.31, 'p95': 0.6, 'max': 0.83}}
+continuous {'verdict': 'pass', 'coverage_pct': 100.0, 'planned_cov_pct': 100.0, 'unplanned_gap_mm': 0.0, 'lateral_mm': {'mean': 0.03, 'p95': 0.22, 'max': 0.67}, 'track_mm': {'mean': 0.06, 'p95': 0.22, 'max': 0.67}}
+zigzag_stopped {'verdict': 'fail', 'coverage_pct': 65.2, 'planned_cov_pct': 100.0, 'unplanned_gap_mm': 35.0, 'lateral_mm': {'mean': 1.48, 'p95': 2.26, 'max': 2.4}, 'track_mm': {'mean': 0.32, 'p95': 0.6, 'max': 0.81}}

@@ -1,0 +1,15 @@
+{
+ "ckpt": "outputs/e77_act/checkpoints/last/pretrained_model",
+ "n": 200,
+ "tip_err_mm_mean": 3.828,
+ "tip_err_mm_p90": 7.141,
+ "tip_err_mm_max": 32.834,
+ "joint_err_deg_mean": [
+  0.1289999932050705,
+  0.07999999821186066,
+  0.10999999940395355,
+  0.6290000081062317,
+  0.7549999952316284,
+  0.5180000066757202
+ ]
+}

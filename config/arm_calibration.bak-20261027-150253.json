@@ -1,0 +1,61 @@
+{
+ "note": "zero_tick = URDF q=0 자세에서 읽은 Present_Position. sign 은 관절별 jog 로 확인.",
+ "joints": [
+  {
+   "name": "shoulder_pan",
+   "id": 1,
+   "sign": 1,
+   "zero_tick": 2048,
+   "min_tick": 0,
+   "max_tick": 4095
+  },
+  {
+   "name": "shoulder_lift",
+   "id": 2,
+   "sign": 1,
+   "zero_tick": 2048,
+   "min_tick": 0,
+   "max_tick": 4095
+  },
+  {
+   "name": "elbow_flex",
+   "id": 3,
+   "sign": 1,
+   "zero_tick": 2048,
+   "min_tick": 0,
+   "max_tick": 4095
+  },
+  {
+   "name": "wrist_flex",
+   "id": 4,
+   "sign": 1,
+   "zero_tick": 2048,
+   "min_tick": 0,
+   "max_tick": 4095
+  },
+  {
+   "name": "wrist_yaw",
+   "id": 5,
+   "sign": 1,
+   "zero_tick": 2048,
+   "min_tick": 0,
+   "max_tick": 4095
+  },
+  {
+   "name": "wrist_roll",
+   "id": 6,
+   "sign": 1,
+   "zero_tick": 2048,
+   "min_tick": 0,
+   "max_tick": 4095
+  },
+  {
+   "name": "gripper",
+   "id": 7,
+   "sign": 1,
+   "zero_tick": 2048,
+   "min_tick": 0,
+   "max_tick": 4095
+  }
+ ]
+}

@@ -1,0 +1,373 @@
+[gateway] startup phase: entry.run-main-import starting total=130.6ms
+[gateway] startup phase: entry.run-main-import 32.2ms total=162.8ms start=130.6ms
+[gateway] startup phase: cli.main.gateway-run-select-environment starting total=470.5ms
+[gateway] startup phase: cli.main.gateway-run-select-environment 248.3ms total=718.9ms start=470.5ms
+[gateway] startup phase: cli.main.gateway-run-imports starting total=739.1ms
+[gateway] startup phase: cli.main.gateway-run-imports 5.1ms total=744.2ms start=739.1ms
+[gateway] startup phase: cli.main.gateway-run-pre-bootstrap starting total=761.4ms
+[gateway] startup phase: cli.main.gateway-run-pre-bootstrap 8.1ms total=769.5ms start=761.4ms
+[gateway] startup phase: cli.main.gateway-run-bootstrap starting total=769.7ms
+[gateway] startup phase: cli.bootstrap.admission.database-readiness starting total=829.3ms
+[gateway] startup phase: cli.bootstrap.admission.database-readiness 845.2ms total=1674.5ms start=829.3ms agentCount=1 schemaProcessCount=1 schemaInspectionCount=1 schemaSnapshotCount=0
+[gateway] startup phase: cli.bootstrap.admission.database-readiness starting total=3788.8ms
+[gateway] startup phase: cli.bootstrap.admission.database-readiness 549.8ms total=4338.5ms start=3788.8ms agentCount=1 schemaProcessCount=1 schemaInspectionCount=1 schemaSnapshotCount=0
+[gateway] startup phase: cli.main.gateway-run-bootstrap 5929.4ms total=6699.1ms start=769.7ms
+2026-10-14T02:33:20.885+09:00 [gateway] loading configuration…
+2026-10-14T02:33:20.906+09:00 [gateway] resolving authentication…
+2026-10-14T02:33:20.910+09:00 [gateway] starting...
+2026-10-14T02:33:21.315+09:00 [gateway] shutdown budget at startup: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=Gateway stop policy=330000ms
+2026-10-14T02:33:21.446+09:00 [gateway] spawn broker ready pid=239846
+[gateway] startup phase: gateway.server-start-import starting total=7539.8ms
+[gateway] startup phase: gateway.server-start-import 448.4ms total=7988.2ms start=7539.8ms
+2026-10-14T02:33:21.965+09:00 [gateway] startup phase: process.bootstrap 8054.3ms total=8054.3ms
+2026-10-14T02:33:22.370+09:00 [gateway] startup phase: state.schema-preflight starting total=8461.0ms
+2026-10-14T02:33:22.645+09:00 [gateway] startup phase: state.schema-preflight 274.6ms total=8735.6ms
+2026-10-14T02:33:22.685+09:00 [gateway] startup phase: config.auth starting total=8775.5ms
+2026-10-14T02:33:22.841+09:00 [gateway] startup phase: config.auth 155.7ms total=8931.2ms
+2026-10-14T02:33:23.707+09:00 [gateway] startup phase: startup.maintenance starting total=9798.4ms
+[state/agent-db] agent database clean-close receipt: written
+2026-10-14T02:33:24.735+09:00 [session-sqlite] reclamation worker retired reason=exclusive-handoff kind=canonical-validation ageMs=958 opsServed=2
+2026-10-14T02:33:25.176+09:00 [gateway] startup phase: startup.maintenance 1469.1ms total=11267.4ms
+2026-10-14T02:33:25.595+09:00 [gateway] starting HTTP server...
+2026-10-14T02:33:25.839+09:00 [health-monitor] started (interval: 300s, startup-grace: 60s, channel-connect-grace: 120s)
+2026-10-14T02:33:27.430+09:00 [gateway] startup phase: http.bound 0.0ms total=13520.8ms
+2026-10-14T02:33:27.892+09:00 [gateway] agent model: llamacpp/weldbot-llm (thinking=off, fast=off)
+2026-10-14T02:33:27.893+09:00 [gateway] http server listening (14 plugins: anthropic, browser, canvas, cua-computer, device-pair, file-transfer, geolocation, github, linux-node, memory-core, ollama, openai, talk-voice, xai; 6.6s)
+2026-10-14T02:33:27.894+09:00 [gateway] log file: /tmp/openclaw/openclaw-2026-10-14.log
+2026-10-14T02:33:27.894+09:00 [gateway] Older local CLI/SDK versions can bypass Gateway state mutation routing. Use matching CLI/SDK and Gateway versions; legacy direct writers remain supported.
+2026-10-14T02:33:27.895+09:00 [gateway] native runtime: {"pid":239688,"platform":"linux","arch":"arm64","node":"24.21.0","v8":"13.6.233.17-node.53","uv":"1.52.1","openssl":"3.5.8","sqlite":"3.53.4","sqliteClose":{"explicitSqliteCloseReleasesNativeResources":true,"decided":true,"reason":"Node runtime"}}
+2026-10-14T02:33:27.896+09:00 [gateway] worker startup state: {"workerCount":8,"workerLifecycle":[{"script":"other","started":1,"retired":[{"reason":"exit","count":1}]},{"script":"sqlite-store.worker.js","started":1,"retired":[]},{"script":"gateway-state-owner-heartbeat.worker.js","started":1,"retired":[]},{"script":"openclaw-state-lease-heartbeat.worker.js","started":1,"retired":[]},{"script":"worker-native-lifecycle.worker.js","started":1,"retired":[]},{"script":"openclaw-state-read.worker.js","started":2,"retired":[]},{"script":"session-accessor.sqlite-archive.worker.js","started":1,"retired":[{"reason":"closed","count":1}]},{"script":"session-transcript.worker.js","started":2,"retired":[]}],"compute":{"limit":13,"active":0,"waitingPools":0,"pendingTasks":0,"pendingBytes":0}}
+2026-10-14T02:33:27.974+09:00 [gateway] starting channels and sidecars...
+2026-10-14T02:33:29.020+09:00 [plugins] memory-core: created managed dreaming cron job.
+2026-10-14T02:33:29.025+09:00 [gateway] startup outcomes: internal-hooks=skipped (not-configured); internal-startup-hook=skipped (no-handlers-loaded); gateway-start-hooks=scheduled; gmail-watcher=skipped (hooks-disabled); gmail-model=skipped (not-configured)
+2026-10-14T02:33:29.028+09:00 [gateway] ready
+2026-10-14T02:33:29.040+09:00 [gateway] startup phase: ready 7.2ms total=15132.1ms
+2026-10-14T02:33:29.071+09:00 [heartbeat] started
+2026-10-14T02:33:29.450+09:00 [state/database-verify] database integrity verification passed
+2026-10-14T02:33:30.568+09:00 [gateway] remote model catalog applied
+2026-10-14T02:33:31.399+09:00 [skills] ~/.agents/skills shadows 1 skills from ~/.npm-global/lib/node_modules/openclaw/skills (skill-creator)
+2026-10-14T02:33:47.690+09:00 [session-sqlite] slow SQLite reclamation Worker operation pid=239688 threadId=0 isMainThread=true reclamationKind=maintenance-plan workerThreadId=17 elapsedMs=1196 outcome=resolved
+2026-10-14T02:33:48.083+09:00 [agent/embedded] tool-search: cataloged 52 tools behind compact prompt surface
+2026-10-14T02:34:28.016+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=3849 dispatcher=reused contentType=text/event-stream
+2026-10-14T02:36:26.150+09:00 시뮬레이션 완료. 결과를 정리해 드립니다.
+
+---
+
+## ✅ 겹치기 이음 — 단속 용접 시뮬 결과
+
+### 공작물 변경
+- **T-필릿 → 겹치기(Lap) 이음**으로 변경 완료
+
+### 계획 조건 (변형 최소화용 단속 용접)
+
+| 항목 | 설정 | 이유 |
+|---|---|---|
+| 작업각(work_angle) | **70°** | 겹치기 이음 표준 60~70° |
+| 진행각(travel_angle) | **10° push** | 적절한 용입 + 변형 제어 |
+| 용접속도 | **5 mm/s** | 중간 속도, 열입력 절충 |
+| 토치거리 | **12 mm** | 안정적 아크 유지 |
+| **단속 용접(stitch)** | **길이 10mm / 피치 25mm** | 불연속 용접으로 열입력 분산 → 변형 감소 |
+
+### 검증 결과
+
+- **점수: 94.5/100** ✅
+- **시뮬 검증(sim_verified): true** ✅
+- **비드 오차: 평균 1.2mm, 최대 2.72mm**
+- **용접 시간: 20초 (총 시뮬 27초)**
+- **이음 길이: 100mm**, 단속 용접으로 10mm 용접 → 25mm 간격 반복
+
+### 단속 용접의 효과
+ stitch_len=10 / pitch=25 로 끊어 찍는 방식이라 **연속 용접 대비 열입력이 약 60% 감소**. 공작물의 뒤틀림(warping)과 수축 변형을 크게 줄일 수 있습니다. 실제 전장은 이 시뮬 조건으로 tack weld 후, 필요시 full pass 를 추가하면 됩니다.
+2026-10-14T02:36:26.153+09:00 [agents/agent-command] [agent] run chatcmpl_df97b373-23d1-4302-a534-b7e8eed4d93f ended with stopReason=stop
+2026-10-14T02:36:57.030+09:00 [agent/embedded] tool-search: cataloged 49 tools behind compact prompt surface
+2026-10-14T02:37:40.384+09:00 [agent/embedded] [prompt-cache] cache read dropped 20610 -> 0 runId=skill-workshop-review:51e531b4-dde0-4192-a6a7-bd0c0e14f2fb request=1 for llamacpp/weldbot-llm via boundary-aware:openai-completions; systemPrompt(system prompt digest changed), systemPromptSuffix(system prompt suffix digest changed)
+2026-10-14T02:37:40.448+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":65,"sha256":"836112959480d7b7"},"title":"List all skill files"}
+2026-10-14T02:37:44.541+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=4043 dispatcher=reused contentType=text/event-stream
+2026-10-14T02:37:50.399+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=3859 dispatcher=reused contentType=text/event-stream
+2026-10-14T02:37:53.622+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":87,"sha256":"2a55d89cc10f2633"},"title":"List all files and dirs in workshop-skills"}
+2026-10-14T02:37:57.541+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=3889 dispatcher=reused contentType=text/event-stream
+2026-10-14T02:38:02.601+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=3196 dispatcher=reused contentType=text/event-stream
+2026-10-14T02:38:06.953+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":61,"sha256":"282750555de64318"},"title":"Find all SKILL.md files in workspace"}
+2026-10-14T02:38:14.662+09:00 [tools] tool_call failed: Unavailable in this run. Continue with the tools permitted by the run's instructions. raw_params={"id":"openclaw:core:skill_workshop","args":{"action":"list","limit":50}}
+2026-10-14T02:38:21.687+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":214,"sha256":"b39646bdc57b63e4"},"title":"Find all skill files across workspace and project"}
+2026-10-14T02:38:23.411+09:00 [tools] ls failed: Path escapes sandbox root (~/.openclaw/agents/main/agent/workshop-skills): /home/ubuntu/.openclaw/workspace/skills. Use a relative path under `.openclaw/tmp/` inside the workspace for scratch/temp/meta files that file tools need to read or write later. raw_params={"path":"/home/ubuntu/.openclaw/workspace/skills"}
+2026-10-14T02:38:29.151+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":236,"sha256":"ba27841c6da05fae"},"title":"Find weldbot skill and project files"}
+2026-10-14T02:38:31.529+09:00 [tools] read failed: Path escapes sandbox root (~/.openclaw/agents/main/agent/workshop-skills): /home/ubuntu/.openclaw/agents/main/agent/workshop-skills/../skills/weldbot/SKILL.md. Use a relative path under `.openclaw/tmp/` inside the workspace for scratch/temp/meta files that file tools need to read or write later. raw_params={"path":"~/.openclaw/agents/main/agent/workshop-skills/../skills/weldbot/SKILL.md"}
+2026-10-14T02:38:34.688+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":67,"sha256":"2e14b260340f0ad1"},"title":"Find all SKILL.md files"}
+2026-10-14T02:38:39.671+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":206,"sha256":"8a546e2bf2698d77"},"title":"List all files in workshop-skills"}
+2026-10-14T02:38:41.042+09:00 [tools] computer failed: Unavailable in this run. Continue with the tools permitted by the run's instructions. raw_params={"action":"screenshot"}
+2026-10-14T02:39:11.708+09:00 [skills/workshop] skill experience review failed: Computer failed.
+2026-10-14T03:00:03.055+09:00 [plugins] memory-core: normalized recall artifacts before dreaming (rewrote recall store) [workspace=/home/ubuntu/.openclaw/workspace].
+2026-10-14T03:00:03.102+09:00 [plugins] memory-core: dreaming promotion complete (workspaces=1, candidates=0, applied=0, failed=0, degraded=0, narrativesPending=2).
+2026-10-14T03:00:04.487+09:00 [session-sqlite] slow SQLite reclamation Worker operation pid=239688 threadId=0 isMainThread=true reclamationKind=deletion-plan workerThreadId=23 elapsedMs=1261 outcome=resolved
+2026-10-14T03:00:04.666+09:00 [sessions/lifecycle] slow session lifecycle operation pid=239688 threadId=0 isMainThread=true diagnosticEpoch=abbbcf4c9f15fc06 omittedObservations=0 operationId=4 operation=mutation mutationKind=cron-cleanup sessionScopeHash=bb44e959d5fa3ce99b35f8cddc061c5fb047e96b91ec8d2b01a9ab4fdae0b3bc identityCount=2 operationTraceId=321e82553519b84eadff8cf05730bb14 operationSpanId=a042d965d9b56726 elapsedMs=1475 completionDelayMs=1 mutationQueueWaitMs=0 lifecycleQueueWaitMs=0 phaseDurationsMs={"prepare":0,"run":1474,"finalize":0} signalAborted=false
+2026-10-14T03:00:05.296+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=2464 dispatcher=new contentType=text/event-stream
+2026-10-14T03:00:16.649+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=13657 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:00:16.665+09:00 [plugins] memory-core: dream diary entry written for light phase [workspace=/home/ubuntu/.openclaw/workspace].
+2026-10-14T03:00:26.320+09:00 [plugins] memory-core: dream diary entry written for rem phase [workspace=/home/ubuntu/.openclaw/workspace].
+2026-10-14T03:09:56.621+09:00 [agent/embedded] tool-search: cataloged 52 tools behind compact prompt surface
+2026-10-14T03:10:31.343+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":26,"sha256":"776098954cbee444"},"timeoutSeconds":90}
+2026-10-14T03:10:39.346+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":26,"sha256":"e8a60ca279b35b1f"},"timeoutSeconds":60}
+2026-10-14T03:10:41.871+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":26,"sha256":"a9ab1f8f2c461ded"},"timeoutSeconds":60}
+2026-10-14T03:10:50.682+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":26,"sha256":"a9ab1f8f2c461ded"},"timeoutSeconds":60}
+2026-10-14T03:10:59.180+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":26,"sha256":"e8a60ca279b35b1f"},"timeoutSeconds":60}
+2026-10-14T03:11:08.321+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":26,"sha256":"d2862ea5a96f1b3f"},"timeoutSeconds":50}
+2026-10-14T03:11:12.021+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=3628 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:11:17.619+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=3289 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:11:22.898+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":26,"sha256":"d2862ea5a96f1b3f"},"timeoutSeconds":50}
+2026-10-14T03:11:26.521+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=3551 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:11:32.476+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=3509 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:11:43.721+09:00 실기 용접 완료! ✅
+
+**결과 요약:**
+
+| 항목 | 값 |
+|---|---|
+| plan_id | `9b5e53e1` |
+| 품질 점수 | **98.7** |
+| sim_verified | true |
+| 시뮬 비드 오차 (mean) | 0.42 mm |
+| 용접 시간 | 약 26.9초 |
+| 최종 로봇 자세 | 홈 위치 복귀 완료 |
+
+**선택 조건:**
+- 작업각 65° (겹치기 이음 표준), push 방식, 진행각 10°
+- 속도 5 mm/s, 토치거리 12 mm
+- 위빙 zigzag 진폭 3 mm / 주파수 1.0 Hz
+
+시뮬 트윈 미리보기 → 실기 자동 시작, 전체 완료까지 약 54초 걸림. 로봇 현재 상태 estop=false, 홈 복귀 완료.
+2026-10-14T03:11:43.724+09:00 [agents/agent-command] [agent] run chatcmpl_d0dbb3cf-cabd-425a-b5f0-43199a05af2b ended with stopReason=stop
+2026-10-14T03:12:14.498+09:00 [agent/embedded] tool-search: cataloged 49 tools behind compact prompt surface
+2026-10-14T03:12:38.555+09:00 [agent/embedded] [prompt-cache] cache read dropped 24062 -> 11412 runId=skill-workshop-review:8874b2fb-6526-431c-a9da-9aeeae9df429 request=1 for llamacpp/weldbot-llm via boundary-aware:openai-completions; systemPrompt(system prompt digest changed), systemPromptSuffix(system prompt suffix digest changed)
+2026-10-14T03:12:38.600+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":60,"sha256":"725e7c0d6b31ac40"}}
+2026-10-14T03:12:44.997+09:00 [tools] read failed: Path escapes sandbox root (~/.openclaw/agents/main/agent/workshop-skills): /home/ubuntu/.openclaw/workspace/skills/weldbot/SKILL.md. Use a relative path under `.openclaw/tmp/` inside the workspace for scratch/temp/meta files that file tools need to read or write later. raw_params={"path":"/home/ubuntu/.openclaw/workspace/skills/weldbot/SKILL.md"}
+2026-10-14T03:12:52.253+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":173,"sha256":"998e425f49e7f2d6"},"timeoutSeconds":10}
+2026-10-14T03:13:00.210+09:00 [tools] exec failed: exec host=node requires a paired node (none available). This requires a companion app or node host. raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":173,"sha256":"998e425f49e7f2d6"},"timeoutSeconds":10,"host":"node"}
+2026-10-14T03:13:03.095+09:00 [tools] read failed: File not found: /home/ubuntu/.openclaw/agents/main/agent/workshop-skills/.openclaw/tmp/skills-audit.txt. raw_params={"path":".openclaw/tmp/skills-audit.txt"}
+2026-10-14T03:13:08.279+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":119,"sha256":"a218f5d36657c18a"},"timeoutSeconds":10}
+2026-10-14T03:13:13.595+09:00 [tools] exec failed: elevated is not available right now (runtime=direct).
+Failing gates: enabled (tools.elevated.enabled / agents.entries.*.tools.elevated.enabled)
+Context: provider=webchat session=agent:main:openai-user:weldbot-oc-real-1791914996
+Fix-it keys:
+- tools.elevated.enabled
+- tools.elevated.allowFrom.<provider>
+- agents.entries.*.tools.elevated.enabled
+- agents.entries.*.tools.elevated.allowFrom.<provider> raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":119,"sha256":"a218f5d36657c18a"},"timeoutSeconds":10,"elevated":true}
+2026-10-14T03:13:24.348+09:00 [tools] exec failed: exec host=sandbox requires a sandbox runtime for this session.
+Enable sandbox mode (`agents.defaults.sandbox.mode="non-main"` or `"all"`) or use host=auto/gateway/node. raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":119,"sha256":"a218f5d36657c18a"},"timeoutSeconds":10,"host":"sandbox"}
+2026-10-14T03:13:28.558+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":119,"sha256":"a218f5d36657c18a"},"timeoutSeconds":10,"host":"auto"}
+2026-10-14T03:13:45.772+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":96,"sha256":"662b7ce5de993094"},"timeoutSeconds":10,"host":"gateway"}
+2026-10-14T03:13:49.935+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":96,"sha256":"662b7ce5de993094"},"timeoutSeconds":10,"host":"auto"}
+2026-10-14T03:14:00.186+09:00 [tools] ls failed: Path escapes sandbox root (~/.openclaw/agents/main/agent/workshop-skills): /home/ubuntu/.openclaw/workspace/skills/. Use a relative path under `.openclaw/tmp/` inside the workspace for scratch/temp/meta files that file tools need to read or write later. raw_params={"path":"/home/ubuntu/.openclaw/workspace/skills/"}
+2026-10-14T03:14:02.177+09:00 [tools] ls failed: Path escapes sandbox root (~/.openclaw/agents/main/agent/workshop-skills): ../... Use a relative path under `.openclaw/tmp/` inside the workspace for scratch/temp/meta files that file tools need to read or write later. raw_params={"path":"../.."}
+2026-10-14T03:14:04.101+09:00 [tools] ls failed: directory not found raw_params={"path":".openclaw/tmp"}
+2026-10-14T03:14:24.976+09:00 [tools] sessions_yield failed: Unavailable in this run. Continue with the tools permitted by the run's instructions. raw_params={}
+2026-10-14T03:14:28.173+09:00 [skills/workshop] skill experience review failed: Yield failed.
+2026-10-14T03:22:10.349+09:00 [agent/embedded] tool-search: cataloged 52 tools behind compact prompt surface
+2026-10-14T03:22:25.126+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":19,"sha256":"5a47138def4f61d1"},"timeoutSeconds":15}
+2026-10-14T03:22:28.006+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":61,"sha256":"bb6ed791b85f7b72"},"timeoutSeconds":15}
+2026-10-14T03:22:30.590+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":40,"sha256":"fcf15ad5f02105c2"},"timeoutSeconds":10}
+2026-10-14T03:22:32.034+09:00 [tools] computer failed: no connected computer-capable node (a node must advertise computer.act and screen.snapshot; enable Computer Control in the OpenClaw app and approve the pairing update) raw_params={"action":"screenshot"}
+2026-10-14T03:22:35.215+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":77,"sha256":"db016dd181aa4f5e"},"timeoutSeconds":5}
+2026-10-14T03:22:53.955+09:00 exec 도구가 allowlist에 의해 차단되어 있습니다. `weldbot` 바이너리는 존재하지만 직접 실행할 권한이 없습니다. 노드 연결도 되어 있지 않은 상태입니다.
+
+현재 상황을 정리하면:
+
+**WeldBot 상태 확인 불가** — 다음 두 가지 제한으로 인해:
+1. **exec 허용 목록 미설정**: `weldbot status` 명령을 실행할 수 없음 (바이너리는 `/home/ubuntu/project/IRC2026/openclaw/bin/weldbot` 에 존재함)
+2. **연결된 노드 없음**:paired node 가 연결되어 있지 않아 원격으로 로봇 상태를 확인할 수 없음
+
+**해결 방법:**
+- Gateway 설정에서 `weldbot` 명령을 exec allowlist 에 추가해야 합니다.
+- 또는 WeldBot 서버가 실행 중인 호스트에 노드를 페어링하면 해당 노드에서 `weldbot status`를 실행할 수 있습니다.
+
+설정 변경이 필요하시면 알려주세요.
+2026-10-14T03:22:53.958+09:00 [agents/agent-command] [agent] run chatcmpl_3dc53bc1-9b71-4f01-b3f0-af2e64aa9d7d ended with stopReason=stop
+2026-10-14T03:22:54.275+09:00 [agent/embedded] tool-search: cataloged 52 tools behind compact prompt surface
+2026-10-14T03:23:25.741+09:00 계획 완료. 요약:
+
+**T-필릿 표준 조건 — 계획 결과**
+
+| 항목 | 값 |
+|---|---|
+| plan_id | `b681df2a` |
+| 작업각 (work_angle) | 45° (목표 45°, 시뮬 평균 46.0°) |
+| 진행각 (travel_angle) | 10° push (평균 12.1°) |
+| 용접 속도 | 5 mm/s |
+| 토치 거리 (standoff) | 12 mm |
+| 위빙 | none (직진) |
+| 품질 점수 | **97.5** |
+| sim_verified | ✅ true |
+|deposit_err_mm mean | 0.13 mm |
+| 용접 시간 | 20.0 s (비드 길이 100mm) |
+
+모든 검증 기준 통과 — 점수 97.5 (>70), deposit_err 0.13mm (<1.0mm), sim_verified=true. plan_id `b681df2a` 로 시뮬/실기 실행 가능하지만, 요청대로 계획만 하고 실행은 하지 않았습니다.
+2026-10-14T03:23:25.744+09:00 [agents/agent-command] [agent] run chatcmpl_ad97f70a-443f-4c4d-ad04-deea66cfbbcc ended with stopReason=stop
+2026-10-14T03:23:54.186+09:00 [agent/embedded] tool-search: cataloged 49 tools behind compact prompt surface
+2026-10-14T03:24:13.091+09:00 [agent/embedded] [prompt-cache] cache read dropped 18749 -> 11412 runId=skill-workshop-review:bb0c42c0-1720-471b-aba9-2d0ce548ff91 request=1 for llamacpp/weldbot-llm via boundary-aware:openai-completions; systemPrompt(system prompt digest changed), systemPromptSuffix(system prompt suffix digest changed)
+2026-10-14T03:24:16.371+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":104,"sha256":"1a6367ed1711d802"},"timeoutSeconds":10}
+2026-10-14T03:24:18.325+09:00 [tools] ls failed: directory not found raw_params={"path":"/home/ubuntu/.openclaw/agents/main/agent/workshop-skills/skills"}
+2026-10-14T03:24:22.374+09:00 [agent/embedded] tool-search: cataloged 52 tools behind compact prompt surface
+2026-10-14T03:24:22.604+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":175,"sha256":"2aeb425caf459776"},"timeoutSeconds":10}
+2026-10-14T03:24:25.650+09:00 [tools] computer failed: no connected computer-capable node (a node must advertise computer.act and screen.snapshot; enable Computer Control in the OpenClaw app and approve the pairing update) raw_params={"action":"screenshot"}
+2026-10-14T03:24:25.716+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=3078 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:24:27.376+09:00 [tools] ls failed: Path escapes sandbox root (~/.openclaw/agents/main/agent/workshop-skills): /home/ubuntu/.openclaw/workspace/skills. Use a relative path under `.openclaw/tmp/` inside the workspace for scratch/temp/meta files that file tools need to read or write later. raw_params={"path":"/home/ubuntu/.openclaw/workspace/skills"}
+2026-10-14T03:24:27.527+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=1815 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:24:29.513+09:00 [tools] computer failed: no connected computer-capable node (a node must advertise computer.act and screen.snapshot; enable Computer Control in the OpenClaw app and approve the pairing update) raw_params={"action":"screenshot","target":"node"}
+2026-10-14T03:24:29.596+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=2180 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:24:31.858+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=2275 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:24:35.152+09:00 [tools] exec failed: exec denied: allowlist miss raw_params={"command":{"omitted":true,"reason":"exec command may contain credentials","type":"string","chars":142,"sha256":"5a62525cbd039648"}}
+2026-10-14T03:24:35.256+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=3497 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:24:39.390+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=4180 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:24:41.249+09:00 [tools] tool_call failed: Invalid arguments for tool "openclaw:core:nodes": action: must have required property 'action'. Expected input: { action: string; bins?: Array<string>; body?: string; delayMs?: number /* integer, >= 0 */; delivery?: "system" | "overlay" | "auto"; desiredAccuracy?: "coarse" | "balanced" | "precise"; deviceId?: string; duration?: string; durationMs?: number /* integer, >= 1, <= 300000 */; ... }. raw_params={"id":"nodes","args":{}}
+2026-10-14T03:24:41.279+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=1992 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:24:48.193+09:00 [tools] tool_call failed: Unavailable in this run. Continue with the tools permitted by the run's instructions. raw_params={"id":"openclaw:core:skill_workshop","args":{"action":"list","limit":50}}
+2026-10-14T03:24:48.276+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=6975 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:24:50.714+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=2479 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:24:50.719+09:00 [tools] tool_call failed: Invalid arguments for tool "openclaw:core:nodes": action: must be equal to one of the allowed values (allowed: "status", "describe", "pending", "approve", "reject", "notify", "camera_snap", "camera_list", "camera_clip", "camera_ptz", "photos_latest", "screen_record", ... (+10 more)). Expected input: { action: string; bins?: Array<string>; body?: string; delayMs?: number /* integer, >= 0 */; delivery?: "system" | "overlay" | "auto"; desiredAccuracy?: "coarse" | "balanced" | "precise"; deviceId?: string; duration?: string; durationMs?: number /* integer, >= 1, <= 300000 */; ... }. raw_params={"id":"nodes","args":{"action":"list"}}
+2026-10-14T03:24:52.380+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=1601 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:24:55.008+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=2727 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:25:04.457+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=9404 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:25:06.625+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=2268 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:25:07.396+09:00 [tools] sessions_yield failed: Unavailable in this run. Continue with the tools permitted by the run's instructions. raw_params={}
+2026-10-14T03:25:11.854+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=4408 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:25:17.262+09:00 [skills/workshop] skill experience review failed: Yield failed.
+2026-10-14T03:25:17.295+09:00 [provider-transport-fetch] [model-fetch] response provider=llamacpp api=openai-completions model=weldbot-llm status=200 elapsedMs=5274 dispatcher=reused contentType=text/event-stream
+2026-10-14T03:25:33.414+09:00 ## WeldBot 현재 상태
+
+### 📐 공작물 (Workpiece)
+- **종류:** T-필릿(Fillet) 이음 — 수직판 (수평 자세, 2F)
+- **이음선:** S1 (fillet joint)
+
+### 📋 최근 계획 (Plans)
+4개 계획이 등록되어 있으며, 모두 시뮬 검증 통과(sim_verified=true):
+
+| plan_id | 점수 | 비드오차 |
+|---------|------|---------|
+| `9b5e53e1` | **98.7** ⭐ | 1.61 mm |
+| `b681df2a` | 97.5 | 0.10 mm |
+| `c57e15d7` | 97.4 | 1.48 mm |
+| `0b9bbbab` | 97.5 | — |
+
+### ⚙️ 실행 이력
+- **plan `9b5e53e1`(점수 98.7)**이 가장 최근: 시뮬 미리보기 → 실기 실행 완료 ✅
+- 현재 대기 상태 (exec=null)
+
+### 🔌 실물 연결
+- **연결:** ❌ disconnected
+- **E-Stop:** 정상 (누름 아님)
+
+> 가장 높은 점수(plan `9b5e53e1`)의 실기 용접은 이미 완료됨. 다음 작업을 원하시면 말씀해 주세요.
+2026-10-14T03:25:33.417+09:00 [agents/agent-command] [agent] run chatcmpl_5eb479ba-50e3-4dc9-b5ef-11032124d8c0 ended with stopReason=stop
+2026-10-14T03:25:33.787+09:00 [agent/embedded] tool-search: cataloged 52 tools behind compact prompt surface
+2026-10-14T03:25:40.553+09:00 [tools] computer failed: no connected computer-capable node (a node must advertise computer.act and screen.snapshot; enable Computer Control in the OpenClaw app and approve the pairing update) raw_params={"action":"screenshot"}
+2026-10-14T03:26:13.639+09:00 계획 완료. 결과를 정리한다.
+
+---
+
+## T자 필릿 용접 계획 결과
+
+**plan_id:** `d1edd39d`
+
+### 적용 조건
+| 파라미터 | 값 | 비고 |
+|---|---|---|
+| 작업각 (work_angle) | 45° | T-필릿 표준 |
+| 진행각 (travel_angle) | 10° push | 기본 push 방식 |
+| 이동속도 | 5 mm/s | 표준 범위 내 |
+| 토치거리 (standoff) | 12 mm | 10~15mm 중간값 |
+| 위빙 | zigzag | 3mm 진폭, 1Hz |
+
+### 검증 결과 ✅
+- **quality_score:** 97.4점
+- **sim_verified:** true
+- **issues / warnings:** 없음
+- **deposit_err_mm:** mean 0.54mm (허용 기준 1.0mm 이내)
+- **비드 편차:** mean 1.48mm — 위빙 진폭 3mm에 따른 정상치
+- **공작물 길이:** 100mm / 용접시간: 20초
+
+모든 항목을 통과했으며, sim_verified=true 이므로 시뮬/실기 실행 가능한 상태다.
+
+> ⚠️ **실행하지 않음** — 요청대로 계획만 진행했다. `exec` 하려면 알려줘.
+2026-10-14T03:26:13.642+09:00 [agents/agent-command] [agent] run chatcmpl_21ecbca3-b227-4644-a428-74ae940029ed ended with stopReason=stop
+2026-10-14T03:26:14.115+09:00 [agent/embedded] tool-search: cataloged 52 tools behind compact prompt surface
+2026-10-14T03:26:50.896+09:00 ## WeldBot 현재 상태
+
+### 📐 공작물 (Workpiece)
+- **종류:** T-필릿(Fillet) 이음 — 수직판
+- **자세:** 수평 자세(2F)
+- **이음선:** S1 (fillet)
+- 설정 좌표: x0=0.270, y0=0.000, yaw=0°
+
+### 🤖 실기 연결
+- **연결 상태:** ❌ 미연결 (`connected: false`)
+- **E-Stop:** 정상 (닫힘 아님)
+
+### 📋 최근 계획 (Plans)
+현재 5개의 검증 통과된 plan이 저장되어 있음:
+
+| Plan ID | 점수 | 시뮬검증 | 비드오차 |
+|---------|------|----------|----------|
+| `9b5e53e1` | **98.7** | ✅ | — |
+| `0b9bbbab` | 97.5 | ✅ | — |
+| `b681df2a` | 97.5 | ✅ | 0.1mm |
+| `c57e15d7` | 97.4 | ✅ | 1.48mm |
+| `d1edd39d` | 97.4 | ✅ | 1.48mm |
+
+### 🎬 최근 실행 이력
+- **가장 최근:** plan `9b5e53e1` — 시뮬 → 실기 모두 완료 (점수 98.7)
+- 이후 새로운 plan 3개 생성 (`b681df2a`, `c57e15d7`, `d1edd39d`)되었으나 아직 실행은 안 함
+
+### 요약
+현재 공작물은 **T-필릿 이음(수직판)**이며, 실기 로봇은 연결되어 있지 않음. 가장 좋은 점수(98.7)를 받은 plan `9b5e53e1`로 실기 실행 가능하고, 새로운 plan 3개도 sim_verified 통과 상태임.
+
+다음 작업 알려줘 — 새로운 계획 생성, 시뮬/실기 실행, 공작물 변경 등.
+2026-10-14T03:26:50.899+09:00 [agents/agent-command] [agent] run chatcmpl_9799183f-6cf4-47de-a9f1-de856ddb0dae ended with stopReason=stop
+2026-10-14T03:26:51.177+09:00 [agent/embedded] tool-search: cataloged 52 tools behind compact prompt surface
+2026-10-14T03:27:58.040+09:00 계획 완료. 결과를 정리합니다:
+
+---
+
+## T자 필릿 용접 계획 결과
+
+**Plan ID:** `5b948ed4`
+
+### 설정 조건
+| 항목 | 값 |
+|---|---|
+| 작업각 (work_angle) | 45° (T-필릿 표준) |
+| 진행각 (travel_angle) | 10° push |
+| 속도 (travel_speed) | 5 mm/s |
+| 토치거리 (standoff) | 12 mm |
+| 위빙 (weave) | none |
+
+### 검증 결과
+- **ok:** ✅ true
+- **품질 점수:** 97.5점
+- **시뮬 검증:** ✅ sim_verified=true
+- **이슈/경고:** 없음
+- **비드 오차:** mean 0.13 mm (threshold 1.0mm 이내)
+- **용접 시간:** 20초 (총 계산 25.9초)
+- **작업각 실제:** 목표 45° → 평균 46.0°, 범위 45.7~46.3°
+- **진행각 실제:** 목표 10° → 평균 12.1°, 범위 9.8~12.4°
+
+### 요약
+모든 기준을 통과했습니다. 점수 97.5, 시뮬 검증 완료, 비드 오차 mean 0.13mm로 매우 양호한 수치입니다. 작업각이 약간 (+1°) 벌어지는 것은 로봇의 실제 동작 특성상 정상 범위입니다.
+
+**실행은 하지 않았습니다.** 필요하면 `weldbot exec 5b948ed4 sim` 또는 `real` 명령으로 실행할 수 있습니다.
+2026-10-14T03:27:58.042+09:00 [agents/agent-command] [agent] run chatcmpl_cbd30493-d6fd-4a8a-8d7d-774db87f3398 ended with stopReason=stop
+2026-10-14T03:28:11.707+09:00 [reload] config change detected; evaluating reload (agents.defaults.experimental, meta)
+2026-10-14T03:28:11.728+09:00 (node:239688) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 exit listeners added to [process]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-10-14T03:28:11.752+09:00 [reload] config hot reload applied (agents.defaults.experimental)
+2026-10-14T03:28:11.770+09:00 [reload] config source revision 1 accepted (file)
+2026-10-14T03:28:14.456+09:00 [admission] closed: stop (SIGTERM)
+2026-10-14T03:28:14.457+09:00 [gateway] received SIGTERM; shutting down
+2026-10-14T03:28:14.462+09:00 [gateway] shutdown budget at shutdown: drain=315000ms shutdown=325000ms reserve=10000ms exitMargin=5000ms; source=Gateway stop policy=330000ms
+2026-10-14T03:28:14.481+09:00 [gateway] active-work drain settled; beginning server close
+2026-10-14T03:28:14.524+09:00 [gmail-watcher] gmail watcher stopped
+[state/agent-db] agent database clean-close receipt: active-leases
+[state/agent-db] agent database clean-close receipt: active-leases
+2026-10-14T03:28:14.538+09:00 [session-sqlite] reclamation worker retired reason=revoked kind=entry ageMs=1691315 opsServed=2
+2026-10-14T03:28:14.585+09:00 [state/agent-db] agent database clean-close receipt: active-leases
+2026-10-14T03:28:14.662+09:00 [shutdown] completed cleanly in 176ms

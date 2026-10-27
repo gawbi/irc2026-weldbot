@@ -1,0 +1,194 @@
+/lerobot/src_repo/.venv/lib/python3.12/site-packages/torchvision/io/image.py:14: UserWarning: Failed to load image Python extension: 'Could not load this library: /lerobot/src_repo/.venv/lib/python3.12/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+INFO 2026-10-22 22:34:24 ot_train.py:212 {'batch_size': 16,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': False,
+ 'dataset': {'episodes': None,
+             'image_transforms': {'enable': False,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'weldbot/weld_multi',
+             'return_uint8': False,
+             'revision': None,
+             'root': '/workspace/IRC2026/datasets/weldbot/weld_multi',
+             'streaming': False,
+             'use_imagenet_stats': True,
+             'video_backend': 'torchcodec'},
+ 'env': None,
+ 'eval': {'batch_size': 9, 'n_episodes': 50, 'use_async_envs': True},
+ 'eval_freq': 0,
+ 'job_name': 'vla_pi05',
+ 'log_freq': 100,
+ 'num_workers': 8,
+ 'optimizer': {'betas': [0.9, 0.95],
+               'eps': 1e-08,
+               'grad_clip_norm': 1.0,
+               'lr': 2.5e-05,
+               'type': 'adamw',
+               'weight_decay': 0.01},
+ 'output_dir': '/workspace/IRC2026/outputs/vla_pi05',
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'action_expert_variant': 'gemma_300m',
+            'action_feature_names': None,
+            'chunk_size': 50,
+            'compile_mode': 'max-autotune',
+            'compile_model': False,
+            'device': 'cuda',
+            'dtype': 'bfloat16',
+            'empty_cameras': 0,
+            'freeze_vision_encoder': True,
+            'gradient_checkpointing': True,
+            'image_resolution': [224, 224],
+            'input_features': {'observation.images.base_0_rgb': {'shape': [3,
+                                                                           224,
+                                                                           224],
+                                                                 'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.left_wrist_0_rgb': {'shape': [3,
+                                                                                 224,
+                                                                                 224],
+                                                                       'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.right_wrist_0_rgb': {'shape': [3,
+                                                                                  224,
+                                                                                  224],
+                                                                        'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [32],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'max_action_dim': 32,
+            'max_period': 4.0,
+            'max_state_dim': 32,
+            'min_period': 0.004,
+            'n_action_steps': 50,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.QUANTILES: 'QUANTILES'>,
+                                      'STATE': <NormalizationMode.QUANTILES: 'QUANTILES'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_inference_steps': 10,
+            'optimizer_betas': [0.9, 0.95],
+            'optimizer_eps': 1e-08,
+            'optimizer_grad_clip_norm': 1.0,
+            'optimizer_lr': 2.5e-05,
+            'optimizer_weight_decay': 0.01,
+            'output_features': {'action': {'shape': [32],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'paligemma_variant': 'gemma_2b',
+            'pretrained_path': 'lerobot/pi05_base',
+            'private': None,
+            'push_to_hub': False,
+            'relative_exclude_joints': ['gripper'],
+            'repo_id': None,
+            'rtc_config': None,
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 30000,
+            'scheduler_warmup_steps': 1000,
+            'tags': None,
+            'time_sampling_beta_alpha': 1.5,
+            'time_sampling_beta_beta': 1.0,
+            'time_sampling_offset': 0.001,
+            'time_sampling_scale': 0.999,
+            'tokenizer_max_length': 200,
+            'train_expert_only': True,
+            'type': 'pi05',
+            'use_amp': False,
+            'use_peft': False,
+            'use_relative_actions': False},
+ 'prefetch_factor': 4,
+ 'rename_map': {'observation.images.front': 'observation.images.base_0_rgb',
+                'observation.images.wrist': 'observation.images.left_wrist_0_rgb'},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_freq': 4000,
+ 'scheduler': {'decay_lr': 2.5e-06,
+               'num_decay_steps': 30000,
+               'num_warmup_steps': 1000,
+               'peak_lr': 2.5e-05,
+               'type': 'cosine_decay_with_warmup'},
+ 'seed': 1000,
+ 'steps': 8000,
+ 'tolerance_s': 0.0001,
+ 'use_policy_training_preset': True,
+ 'wandb': {'add_tags': True,
+           'disable_artifact': False,
+           'enable': False,
+           'entity': None,
+           'mode': None,
+           'notes': None,
+           'project': 'lerobot',
+           'run_id': None}}
+INFO 2026-10-22 22:34:24 ot_train.py:220 Logs will be saved locally.
+INFO 2026-10-22 22:34:24 ot_train.py:236 Creating dataset
+INFO 2026-10-22 22:34:24 ot_train.py:270 Creating policy
+INFO 2026-10-22 22:39:03 ing_pi05.py:599 Enabled gradient checkpointing for PI05Pytorch model
+WARNING 2026-10-22 22:39:05 ng_pi05.py:1098 Vision embedding key might need handling: paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.bias
+WARNING 2026-10-22 22:39:05 ng_pi05.py:1098 Vision embedding key might need handling: paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.weight
+Traceback (most recent call last):
+  File "/lerobot/src_repo/src/lerobot/processor/pipeline.py", line 834, in _resolve_step_class
+    step_class = ProcessorStepRegistry.get(step_entry["registry_name"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lerobot/src_repo/src/lerobot/processor/pipeline.py", line 117, in get
+    raise KeyError(
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+Loading model from: lerobot/pi05_base
+✓ Loaded state dict from model.safetensors
+Remapped 812 state dict keys
+All keys loaded successfully!
+KeyError: "Processor step 'relative_actions_processor' not found in registry. Available steps: ['to_batch_processor_action', 'to_batch_processor_observation', 'to_batch_processor_complementary_data', 'to_batch_processor', 'map_tensor_to_delta_action_dict', 'map_delta_action_to_robot_action', 'device_processor', 'libero_processor', 'isaaclab_arena_processor', 'add_teleop_action_as_complementary_data', 'add_teleop_action_as_info', 'image_crop_resize_processor', 'time_limit_processor', 'gym_hil_adapter_processor', 'gripper_penalty_processor', 'intervention_action_processor', 'reward_classifier_processor', 'torch2numpy_action_processor', 'numpy2torch_action_processor', 'smolvla_new_line_processor', 'normalizer_processor', 'unnormalizer_processor', 'observation_processor', 'robot_action_to_policy_action_processor', 'policy_action_to_robot_action_processor', 'delta_actions_processor', 'absolute_actions_processor', 'rename_observations_processor', 'tokenizer_processor', 'action_tokenizer_processor', 'eo1_conversation_template_processor', 'eo1_qwen_processor', 'groot_pack_inputs_v3', 'groot_eagle_encode_v3', 'groot_eagle_collate_v3', 'groot_action_unpack_unnormalize_v1', 'pi0_new_line_processor', 'pi05_prepare_state_tokenizer_processor_step', 'wall_x_task_processor', 'xvla_image_scale', 'xvla_image_to_float', 'xvla_imagenet_normalize', 'xvla_add_domain_id', 'xvla_rotation_6d_to_axis_angle', 'pi0_fast_prepare_state_tokenizer_processor_step']. Make sure the step is registered using @ProcessorStepRegistry.register()"
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/lerobot/src_repo/.venv/bin/lerobot-train", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/lerobot/src_repo/src/lerobot/scripts/lerobot_train.py", line 595, in main
+    train()
+  File "/lerobot/src_repo/src/lerobot/configs/parser.py", line 315, in wrapper_inner
+    response = fn(cfg, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lerobot/src_repo/src/lerobot/scripts/lerobot_train.py", line 339, in train
+    preprocessor, postprocessor = make_pre_post_processors(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lerobot/src_repo/src/lerobot/policies/factory.py", line 288, in make_pre_post_processors
+    preprocessor = PolicyProcessorPipeline.from_pretrained(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lerobot/src_repo/src/lerobot/processor/pipeline.py", line 572, in from_pretrained
+    steps, validated_overrides = cls._build_steps_with_overrides(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lerobot/src_repo/src/lerobot/processor/pipeline.py", line 774, in _build_steps_with_overrides
+    step_class, step_key = cls._resolve_step_class(step_entry)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lerobot/src_repo/src/lerobot/processor/pipeline.py", line 837, in _resolve_step_class
+    raise ImportError(f"Failed to load processor step from registry. {str(e)}") from e
+ImportError: Failed to load processor step from registry. "Processor step 'relative_actions_processor' not found in registry. Available steps: ['to_batch_processor_action', 'to_batch_processor_observation', 'to_batch_processor_complementary_data', 'to_batch_processor', 'map_tensor_to_delta_action_dict', 'map_delta_action_to_robot_action', 'device_processor', 'libero_processor', 'isaaclab_arena_processor', 'add_teleop_action_as_complementary_data', 'add_teleop_action_as_info', 'image_crop_resize_processor', 'time_limit_processor', 'gym_hil_adapter_processor', 'gripper_penalty_processor', 'intervention_action_processor', 'reward_classifier_processor', 'torch2numpy_action_processor', 'numpy2torch_action_processor', 'smolvla_new_line_processor', 'normalizer_processor', 'unnormalizer_processor', 'observation_processor', 'robot_action_to_policy_action_processor', 'policy_action_to_robot_action_processor', 'delta_actions_processor', 'absolute_actions_processor', 'rename_observations_processor', 'tokenizer_processor', 'action_tokenizer_processor', 'eo1_conversation_template_processor', 'eo1_qwen_processor', 'groot_pack_inputs_v3', 'groot_eagle_encode_v3', 'groot_eagle_collate_v3', 'groot_action_unpack_unnormalize_v1', 'pi0_new_line_processor', 'pi05_prepare_state_tokenizer_processor_step', 'wall_x_task_processor', 'xvla_image_scale', 'xvla_image_to_float', 'xvla_imagenet_normalize', 'xvla_add_domain_id', 'xvla_rotation_6d_to_axis_angle', 'pi0_fast_prepare_state_tokenizer_processor_step']. Make sure the step is registered using @ProcessorStepRegistry.register()"

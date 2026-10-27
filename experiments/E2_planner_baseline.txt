@@ -1,0 +1,38 @@
+HOME candidate [ 1.112 -0.158  0.126 -1.1   -1.414  0.   ] pe 0.041855956469702485 ae 54.54261535198817
+fillet  none    ok=False score=66.4 dur=28.8s plan=2.7s maxpe=0.01mm work=47.1/45.0 travel=12.4/10.0 vmax=2.95 col=5
+    - shoulder_pan 속도 2.72 rad/s > 한계 1.6
+    - shoulder_lift 속도 2.48 rad/s > 한계 1.6
+    - wrist_yaw 속도 2.95 rad/s > 한계 1.6
+    - 충돌 288건 (예: base_link<->shoulder_link @ move)
+fillet  zigzag  ok=False score=66.4 dur=28.7s plan=3.0s maxpe=0.01mm work=47.1/45.0 travel=12.4/10.0 vmax=2.48 col=5
+    - shoulder_pan 속도 2.22 rad/s > 한계 1.6
+    - shoulder_lift 속도 2.48 rad/s > 한계 1.6
+    - wrist_yaw 속도 2.40 rad/s > 한계 1.6
+    - 충돌 288건 (예: base_link<->shoulder_link @ move)
+butt    none    ok=False score=44.9 dur=27.4s plan=2.3s maxpe=0.01mm work=57.1/90.0 travel=9.9/10.0 vmax=1.28 col=5
+    - 충돌 274건 (예: base_link<->shoulder_link @ move)
+    - S1: 작업각 편차 33° (목표 90.0°, 실제 평균 57.1°) - 로봇 손목 가동범위 한계
+butt    zigzag  ok=False score=44.8 dur=27.5s plan=2.8s maxpe=0.04mm work=57.0/90.0 travel=10.2/10.0 vmax=1.28 col=5
+    - 충돌 275건 (예: base_link<->shoulder_link @ move)
+    - S1: 작업각 편차 33° (목표 90.0°, 실제 평균 57.0°) - 로봇 손목 가동범위 한계
+lap     none    ok=False score=59.0 dur=28.7s plan=2.8s maxpe=0.01mm work=53.7/65.0 travel=12.4/10.0 vmax=2.06 col=5
+    - shoulder_pan 속도 1.89 rad/s > 한계 1.6
+    - wrist_yaw 속도 2.06 rad/s > 한계 1.6
+    - 충돌 287건 (예: base_link<->shoulder_link @ move)
+lap     zigzag  ok=False score=59.0 dur=28.7s plan=2.9s maxpe=0.03mm work=53.7/65.0 travel=12.4/10.0 vmax=1.71 col=5
+    - wrist_yaw 속도 1.71 rad/s > 한계 1.6
+    - 충돌 287건 (예: base_link<->shoulder_link @ move)
+circle  none    ok=False score=48.4 dur=30.5s plan=3.3s maxpe=0.1mm work=71.5/45.0 travel=10.5/10.0 vmax=17.57 col=5
+    - shoulder_pan 속도 16.19 rad/s > 한계 1.6
+    - shoulder_lift 속도 10.60 rad/s > 한계 1.6
+    - elbow_flex 속도 4.33 rad/s > 한계 1.6
+    - wrist_yaw 속도 17.57 rad/s > 한계 1.6
+    - 충돌 306건 (예: base_link<->shoulder_link @ move)
+    - S1: 작업각 편차 26° (목표 45.0°, 실제 평균 71.5°) - 로봇 손목 가동범위 한계
+circle  zigzag  ok=False score=48.6 dur=30.5s plan=3.2s maxpe=0.09mm work=71.3/45.0 travel=10.5/10.0 vmax=17.19 col=5
+    - shoulder_pan 속도 15.90 rad/s > 한계 1.6
+    - shoulder_lift 속도 9.22 rad/s > 한계 1.6
+    - elbow_flex 속도 4.98 rad/s > 한계 1.6
+    - wrist_yaw 속도 17.19 rad/s > 한계 1.6
+    - 충돌 306건 (예: base_link<->shoulder_link @ move)
+    - S1: 작업각 편차 26° (목표 45.0°, 실제 평균 71.3°) - 로봇 손목 가동범위 한계

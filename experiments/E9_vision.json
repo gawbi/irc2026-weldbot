@@ -1,0 +1,222 @@
+[
+ {
+  "kind": "fillet",
+  "trial": 0,
+  "ok": true,
+  "det_type": "fillet",
+  "mean": 0.83,
+  "max": 1.47,
+  "angle_deg": 0.99,
+  "len_ratio": 0.971,
+  "type_ok": true
+ },
+ {
+  "kind": "fillet",
+  "trial": 1,
+  "ok": true,
+  "det_type": "fillet",
+  "mean": 0.64,
+  "max": 0.9,
+  "angle_deg": 0.31,
+  "len_ratio": 0.977,
+  "type_ok": true
+ },
+ {
+  "kind": "fillet",
+  "trial": 2,
+  "ok": true,
+  "det_type": "fillet",
+  "mean": 0.21,
+  "max": 0.27,
+  "angle_deg": 0.07,
+  "len_ratio": 0.97,
+  "type_ok": true
+ },
+ {
+  "kind": "fillet",
+  "trial": 3,
+  "ok": true,
+  "det_type": "fillet",
+  "mean": 0.28,
+  "max": 0.42,
+  "angle_deg": 0.16,
+  "len_ratio": 0.937,
+  "type_ok": true
+ },
+ {
+  "kind": "fillet",
+  "trial": 4,
+  "ok": true,
+  "det_type": "fillet",
+  "mean": 2.67,
+  "max": 3.5,
+  "angle_deg": 0.96,
+  "len_ratio": 0.99,
+  "type_ok": true
+ },
+ {
+  "kind": "butt",
+  "trial": 0,
+  "ok": true,
+  "det_type": "butt",
+  "mean": 1.1,
+  "max": 1.7,
+  "angle_deg": 1.28,
+  "len_ratio": 0.987,
+  "type_ok": true
+ },
+ {
+  "kind": "butt",
+  "trial": 1,
+  "ok": true,
+  "det_type": "lap",
+  "mean": 0.69,
+  "max": 0.72,
+  "angle_deg": 0.03,
+  "len_ratio": 1.001,
+  "type_ok": false
+ },
+ {
+  "kind": "butt",
+  "trial": 2,
+  "ok": true,
+  "det_type": "lap",
+  "mean": 0.49,
+  "max": 0.51,
+  "angle_deg": 0.03,
+  "len_ratio": 0.984,
+  "type_ok": false
+ },
+ {
+  "kind": "butt",
+  "trial": 3,
+  "ok": true,
+  "det_type": "lap",
+  "mean": 1.9,
+  "max": 2.11,
+  "angle_deg": 0.38,
+  "len_ratio": 0.651,
+  "type_ok": false
+ },
+ {
+  "kind": "butt",
+  "trial": 4,
+  "ok": true,
+  "det_type": "butt",
+  "mean": 0.81,
+  "max": 1.55,
+  "angle_deg": 0.91,
+  "len_ratio": 1.016,
+  "type_ok": true
+ },
+ {
+  "kind": "lap",
+  "trial": 0,
+  "ok": true,
+  "det_type": "lap",
+  "mean": 0.37,
+  "max": 0.51,
+  "angle_deg": 0.4,
+  "len_ratio": 1.055,
+  "type_ok": true
+ },
+ {
+  "kind": "lap",
+  "trial": 1,
+  "ok": true,
+  "det_type": "lap",
+  "mean": 0.36,
+  "max": 0.43,
+  "angle_deg": 0.08,
+  "len_ratio": 1.069,
+  "type_ok": true
+ },
+ {
+  "kind": "lap",
+  "trial": 2,
+  "ok": true,
+  "det_type": "lap",
+  "mean": 0.67,
+  "max": 0.77,
+  "angle_deg": 0.11,
+  "len_ratio": 1.092,
+  "type_ok": true
+ },
+ {
+  "kind": "lap",
+  "trial": 3,
+  "ok": true,
+  "det_type": "lap",
+  "mean": 0.42,
+  "max": 0.59,
+  "angle_deg": 0.18,
+  "len_ratio": 1.097,
+  "type_ok": true
+ },
+ {
+  "kind": "lap",
+  "trial": 4,
+  "ok": true,
+  "det_type": "lap",
+  "mean": 0.42,
+  "max": 0.52,
+  "angle_deg": 0.11,
+  "len_ratio": 1.048,
+  "type_ok": true
+ },
+ {
+  "kind": "circle",
+  "trial": 0,
+  "ok": true,
+  "det_type": "fillet",
+  "mean": 0.42,
+  "p95": 1.27,
+  "max": 1.56,
+  "len_ratio": 1.043,
+  "type_ok": true
+ },
+ {
+  "kind": "circle",
+  "trial": 1,
+  "ok": true,
+  "det_type": "fillet",
+  "mean": 0.76,
+  "p95": 1.57,
+  "max": 1.58,
+  "len_ratio": 1.033,
+  "type_ok": true
+ },
+ {
+  "kind": "circle",
+  "trial": 2,
+  "ok": true,
+  "det_type": "fillet",
+  "mean": 0.95,
+  "p95": 1.56,
+  "max": 1.69,
+  "len_ratio": 1.007,
+  "type_ok": true
+ },
+ {
+  "kind": "circle",
+  "trial": 3,
+  "ok": true,
+  "det_type": "fillet",
+  "mean": 0.78,
+  "p95": 1.8,
+  "max": 2.24,
+  "len_ratio": 1.064,
+  "type_ok": true
+ },
+ {
+  "kind": "circle",
+  "trial": 4,
+  "ok": true,
+  "det_type": "fillet",
+  "mean": 0.49,
+  "p95": 1.3,
+  "max": 1.46,
+  "len_ratio": 1.033,
+  "type_ok": true
+ }
+]

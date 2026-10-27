@@ -1,0 +1,106 @@
+{
+ "summary": {
+  "backend": "openclaw",
+  "pass_real": "8/8",
+  "total_min": 13.2,
+  "wall_s_mean": 94.2
+ },
+ "rows": [
+  {
+   "i": 1,
+   "kind": "fillet",
+   "wall_s": 100.6,
+   "target": "real",
+   "error": null,
+   "verdict": "pass",
+   "coverage_pct": 100.0,
+   "track_mm": 0.3,
+   "real_estop": false,
+   "reply_head": "## 자율 용접 보고서 (T-필릿 이음)\n\n### 공작물 및 용접선\n- **공작물**: T-필릿(Fillet) 이음 - 수직판\n- **용접선**: V1, 길이 90.4mm (비전 검출: CV fillet / VLM fillet 0.95 → 일치, 정답 대비 횡오차 0.85mm)\n\n###"
+  },
+  {
+   "i": 2,
+   "kind": "lap",
+   "wall_s": 88.2,
+   "target": "real",
+   "error": null,
+   "verdict": "pass",
+   "coverage_pct": 100.0,
+   "track_mm": 0.35,
+   "real_estop": false,
+   "reply_head": "검사 완료. 결과를 보고합니다.\n\n---\n\n## 용접 임무 결과 보고\n\n**공작물:** 겹치기(Lap) 이음 — 윗판 모서리 (S1/V1, 길이 109.9mm)\n\n**선택 조건 및 이유:**\n- 작업각 65°, 진행각 10° push — 겹치기 이음 표준 각도\n- 용접 속도 5mm/s,"
+  },
+  {
+   "i": 3,
+   "kind": "butt",
+   "wall_s": 100.2,
+   "target": "real",
+   "error": null,
+   "verdict": "pass",
+   "coverage_pct": 100.0,
+   "track_mm": 0.41,
+   "real_estop": false,
+   "reply_head": "검사 완료. 결과 보고합니다.\n\n---\n\n## 자율 용접 임무 #4 — 보고서\n\n**공작물:** 맞대기(Butt) 이음, 판두께 4mm, 갭 1.5mm\n**용접선 감지:** V1 (길이 100.6mm, VLM 신뢰도 0.95)\n\n### 선택 조건 및 이유\n\n| 파라미터 | 값 | 근거 "
+  },
+  {
+   "i": 4,
+   "kind": "circle",
+   "wall_s": 80.5,
+   "target": "real",
+   "error": null,
+   "verdict": "pass",
+   "coverage_pct": 100.0,
+   "track_mm": 0.26,
+   "real_estop": false,
+   "reply_head": "검사 완료. 결과를 보고합니다.\n\n---\n\n**자율 용접 임무 #5 결과 보고**\n\n| 항목 | 값 |\n|------|-----|\n| 공작물 | 원형 필릿 - 보스 둘레(반원) |\n| 이음 종류 | fillet (필릿) |\n| 탐지 신뢰도 | VLM 0.95, circle_support"
+  },
+  {
+   "i": 5,
+   "kind": "fillet",
+   "wall_s": 90.0,
+   "target": "real",
+   "error": null,
+   "verdict": "pass",
+   "coverage_pct": 100.0,
+   "track_mm": 0.3,
+   "real_estop": false,
+   "reply_head": "검사 완료 — **pass**. 최종 보고:\n\n---\n\n## 자율 용접 임무 #6 — 결과 보고\n\n**공작물**: T-필릿(Fillet) 이음 수직판 (비전 검출 fillet, 신뢰도 0.95, seam 길이 90.4mm)\n\n**선택 조건 및 이유**:\n| 파라미터 | 값 | 근거 |\n"
+  },
+  {
+   "i": 6,
+   "kind": "lap",
+   "wall_s": 101.2,
+   "target": "real",
+   "error": null,
+   "verdict": "pass",
+   "coverage_pct": 100.0,
+   "track_mm": 0.3,
+   "real_estop": false,
+   "reply_head": "## 자율 용접 임무 #7 — 결과 보고\n\n**공작물:** 겹치기(Lap) 이음, 용접선 V1 (길이 100.6mm)\n\n**선택 조건:** 작업각 65°, 진행각 10°, push법, 이동속도 5mm/s, 토치거리 12mm, 지그재그 위빙(진폭 3mm)\n→ 첫 계획(작업각 90°)은 품"
+  },
+  {
+   "i": 7,
+   "kind": "butt",
+   "wall_s": 105.6,
+   "target": "real",
+   "error": null,
+   "verdict": "pass",
+   "coverage_pct": 100.0,
+   "track_mm": 0.2,
+   "real_estop": false,
+   "reply_head": "검사 완료. 결과 요약:\n\n---\n\n**자율 용접 임무 #8 — 보고서**\n\n**공작물:** 맞대기(Butt) 이음, 판두께 4mm, 갭 1.5mm\n\n**선택 조건:** 작업각 65°, 진행각 10°(push), 토치거리 12mm, 속도 5mm/s, 위빙 없음\n\n**선택 이유:** 기본"
+  },
+  {
+   "i": 8,
+   "kind": "circle",
+   "wall_s": 87.2,
+   "target": "real",
+   "error": null,
+   "verdict": "pass",
+   "coverage_pct": 100.0,
+   "track_mm": 0.3,
+   "real_estop": false,
+   "reply_head": "실기 실행 완료, 검사 결과 pass. 보고한다.\n\n---\n\n**자율 용접 임무 #9 — 완료**\n\n| 항목 | 수치 |\n|------|------|\n| 이음 종류 | 필릿 (원형 보스 둘레) |\n| 선택 조건 | 작업각 45°, 진행각 10°, push, 속도 5mm/s, 토치거리 1"
+  }
+ ]
+}

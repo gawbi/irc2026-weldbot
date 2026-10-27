@@ -1,0 +1,9 @@
+[00:02] 1) 전문가 시연 60 (공구 mig_mini)
+skipped(existing): 0
+episodes 60/60, frames 24872, 68s
+expert bead dev mean(mm): 0.09
+[00:03] 2) DAgger 60 (v6 정책을 새 공구로 실행, 전문가 정답)
+[00:13] 3) LeRobot 데이터셋 변환
+[00:16] 4) 미세조정 6k
+[00:46] 5) 평가
+[00:49] 완료

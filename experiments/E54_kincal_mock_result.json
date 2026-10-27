@@ -1,0 +1,23 @@
+{
+ "pos": [
+  0.000333,
+  -4e-06,
+  0.000477
+ ],
+ "quat": [
+  0.99999957,
+  -0.00018465,
+  -0.00065318,
+  0.0006338
+ ],
+ "length": 0.135,
+ "joint_zero_offset_rad": {
+  "shoulder_pan": 0.000297,
+  "shoulder_lift": 0.006287,
+  "elbow_flex": -0.008268,
+  "wrist_flex": -0.000418,
+  "wrist_yaw": -0.001496,
+  "wrist_roll": -0.0
+ },
+ "fit_rms_mm": 0.66
+}

@@ -1,0 +1,15 @@
+/lerobot/src_repo/.venv/lib/python3.12/site-packages/torchvision/io/image.py:14: UserWarning: Failed to load image Python extension: 'Could not load this library: /lerobot/src_repo/.venv/lib/python3.12/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+Loading weights from local directory
+time feature: True seam feature: True
+0 {"coverage": 0.0, "lateral_mm": null, "n_arc": 0, "collision_frames": 0, "wall_s": 5.2, "pose": {"x0": 0.27333281789840913, "y0": -0.007031004572950309, "yaw_deg": 2.4016926107760526}}
+1 {"coverage": 0.0, "lateral_mm": null, "n_arc": 0, "collision_frames": 0, "wall_s": 5.0, "pose": {"x0": 0.2839067360231703, "y0": -0.01823024625440711, "yaw_deg": -3.9110058752029495}}
+2 {"coverage": 0.0, "lateral_mm": null, "n_arc": 0, "collision_frames": 0, "wall_s": 4.9, "pose": {"x0": 0.2720542494604398, "y0": 0.0023755262058980514, "yaw_deg": 5.665162227090413}}
+3 {"coverage": 0.0, "lateral_mm": null, "n_arc": 0, "collision_frames": 0, "wall_s": 4.9, "pose": {"x0": 0.26792456403177406, "y0": -0.026548385360098924, "yaw_deg": -8.014598375485187}}
+4 {"coverage": 0.0, "lateral_mm": null, "n_arc": 0, "collision_frames": 0, "wall_s": 4.8, "pose": {"x0": 0.27772220297924105, "y0": 0.010796316170788245, "yaw_deg": 4.8366953089687925}}
+5 {"coverage": 0.0, "lateral_mm": null, "n_arc": 0, "collision_frames": 0, "wall_s": 4.8, "pose": {"x0": 0.25815780971492747, "y0": -0.027215311349783854, "yaw_deg": 10.365742393256856}}
+6 {"coverage": 0.0, "lateral_mm": null, "n_arc": 0, "collision_frames": 0, "wall_s": 5.9, "pose": {"x0": 0.267650381086387, "y0": -0.02796927039364401, "yaw_deg": -6.724063322312551}}
+7 {"coverage": 0.0, "lateral_mm": null, "n_arc": 0, "collision_frames": 0, "wall_s": 7.2, "pose": {"x0": 0.26969389773149866, "y0": -0.010611945085820248, "yaw_deg": -9.522394696537631}}
+8 {"coverage": 0.0, "lateral_mm": null, "n_arc": 0, "collision_frames": 0, "wall_s": 5.2, "pose": {"x0": 0.2797968546549233, "y0": -0.022320538233305383, "yaw_deg": -7.199550602532114}}
+9 {"coverage": 0.0, "lateral_mm": null, "n_arc": 0, "collision_frames": 0, "wall_s": 6.9, "pose": {"x0": 0.2601020989277007, "y0": 0.023520861983960223, "yaw_deg": 5.728628945728516}}
+SUMMARY {"tool": "mock_torch", "ckpt": "outputs/act_weld_mig_mini/checkpoints/006000/pretrained_model", "n": 10, "n_action_steps": "ensemble", "coverage_mean": 0.0, "success_rate(cov>=0.8)": 0.0, "lateral_mm_mean": null, "collision_episodes": 0}
