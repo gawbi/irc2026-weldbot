@@ -121,6 +121,8 @@
 
     <div class="pane" id="pane-cam">
       <div class="btnrow"><button data-cam="scan">스캔 결과</button><button data-cam="top_cam">상단 카메라</button><button data-cam="demo_cam">데모 카메라</button><button data-cam="wrist_cam_real">손목 카메라</button><button data-cam="inspect">용접 검사</button></div>
+      <div class="btnrow"><label title="시뮬 카메라 영상에 YOLO-seg 용접선 검출(seamdet) 겹쳐 보기"><input type="checkbox" id="cam-yolo"> YOLO 용접선</label><label title="선택한 카메라를 계속 갱신(텔레옵·트윈 움직임 따라감) — 카메라 탭이 보일 때만"><input type="checkbox" id="cam-live" checked> 실시간</label><label title="트윈 렌더를 실물 색으로: 검은 블록·보라 그리퍼(YOLO 학습 조건)"><input type="checkbox" id="cam-realcol"> 실물 색상</label><span id="cam-yolo-info" class="mono"></span></div>
+      <p class="note">키보드 조종(트윈): Q/A 어깨 회전 · W/S 어깨 들기 · E/D 팔꿈치 · R/F 손목 굽힘 · T/G 손목 요 · Y/H 손목 롤 — 누르는 동안 30°/s, Shift 는 90°/s. 실물 연결·텔레옵 미러링 중에는 꺼집니다.</p>
       <img id="cam-img" alt="카메라">
       <div id="cam-info" class="mono"></div>
     </div>

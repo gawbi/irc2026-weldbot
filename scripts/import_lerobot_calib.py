@@ -19,7 +19,7 @@ import time
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from weldbot.hardware import CALIB_PATH, JointCalib, save_calibration  # noqa: E402
+from weldbot.hardware import CALIB_PATH, JointCalib, load_calibration, save_calibration  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URDF = os.path.join(ROOT, "soarm101_7dof_description", "urdf", "soarm101_7dof.urdf")
@@ -49,13 +49,17 @@ if __name__ == "__main__":
     data, name = load_follower(src)
     data = data.get("motors", data)                         # 플러그인 저장 형식(schema 1)이면 motors 아래
     lim = urdf_limits()
+    # sign·scale 은 서보 장착 방향·기구라 재보정해도 그대로 → 실물로 확인한 기존 값을 유지(10-30: drive_mode 로 덮어써
+    # lift·elbow 가 +1 로 되돌아갔음). 기존 파일이 없을 때만 drive_mode 로 추정
+    prev = {c.name: c for c in load_calibration()} if os.path.exists(CALIB_PATH) else {}
     cal, rows = [], []
     for jn in ORDER:
         e = data[jn]
         mid = (e["range_min"] + e["range_max"]) / 2
-        c = JointCalib(jn, int(e["id"]), sign=1 if int(e["drive_mode"]) == 0 else -1, zero_tick=int(round(mid)),
+        sign = prev[jn].sign if jn in prev else (1 if int(e["drive_mode"]) == 0 else -1)
+        c = JointCalib(jn, int(e["id"]), sign=sign, zero_tick=int(round(mid)),
                        min_tick=int(e["range_min"]), max_tick=int(e["range_max"]), homing_offset=int(e["homing_offset"]),
-                       zero_verified=False)
+                       zero_verified=False, scale=prev[jn].scale if jn in prev else 1.0)
         cal.append(c)
         span = (e["range_max"] - e["range_min"]) * 360 / 4096
         lo, hi = lim.get(jn, (float("nan"), float("nan")))

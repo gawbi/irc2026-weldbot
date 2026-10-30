@@ -118,3 +118,21 @@ def test_mirror_roll_crossing_pi_does_not_spin_twin():
             assert abs(W.core.sim.q[k] - np.deg2rad(-179)) < np.deg2rad(15)    # 반대로 한 바퀴 도는 중이면 수십~백여 도 차이
         finally:
             W.core.teleop = None
+
+
+def test_keyboard_jog_moves_twin_only():
+    """키보드 조종(/api/sim/jog): 트윈 관절을 상대 이동하고 관절 범위로 자른다. 텔레옵 미러링 중에는 거부."""
+    import time
+    import numpy as np
+    import weldbot.server as W
+    with TestClient(W.app) as c:
+        try:
+            assert c.post("/api/sim/pose", json={"q": [0] * 7}).json()["ok"]
+            q = c.post("/api/sim/jog", json={"dq": [0.1, 0, 0.2, 0, 0, 0]}).json()["q"]
+            assert np.allclose(q[:3], [0.1, 0, 0.2])
+            lo, hi = W.core.m.joint("wrist_yaw").range
+            assert np.isclose(c.post("/api/sim/jog", json={"dq": [0, 0, 0, 0, 50, 0]}).json()["q"][4], hi, atol=1e-3)    # 범위로 자름
+            W.core.teleop = {"t": time.time() + 3600, "q": [0.3] * 7}
+            assert c.post("/api/sim/jog", json={"dq": [0.1]}).status_code == 409                          # 미러링 중 거부
+        finally:
+            W.core.teleop = None

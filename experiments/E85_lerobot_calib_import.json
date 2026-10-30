@@ -1,20 +1,20 @@
 {
- "source": "/home/ubuntu/project/IRC2026/so102_calibration.zip::robots/so102_follower/so102_follower.json",
- "imported_at": "2026-10-27 15:02:53",
+ "source": "C:\\Users\\user\\.cache\\huggingface\\lerobot\\calibration\\robots\\so102_follower\\so102_follower.json::C:/Users/user/.cache/huggingface/lerobot/calibration/robots/so102_follower/so102_follower.json",
+ "imported_at": "2026-10-30 16:07:16",
  "zero_verified": false,
  "joints": [
   {
    "joint": "shoulder_pan",
    "id": 1,
-   "homing_offset": 181,
+   "homing_offset": 145,
    "range_ticks": [
-    687,
-    3418
+    720,
+    3455
    ],
-   "range_span_deg": 240.0,
+   "range_span_deg": 240.4,
    "lerobot_deg": [
-    -120.0,
-    120.0
+    -120.2,
+    120.2
    ],
    "urdf_deg": [
     -172.0,
@@ -25,15 +25,15 @@
   {
    "joint": "shoulder_lift",
    "id": 2,
-   "homing_offset": -37,
+   "homing_offset": -26,
    "range_ticks": [
-    939,
-    3265
+    859,
+    3245
    ],
-   "range_span_deg": 204.4,
+   "range_span_deg": 209.7,
    "lerobot_deg": [
-    -102.2,
-    102.2
+    -104.9,
+    104.9
    ],
    "urdf_deg": [
     -80.0,
@@ -44,12 +44,12 @@
   {
    "joint": "elbow_flex",
    "id": 3,
-   "homing_offset": -945,
+   "homing_offset": -979,
    "range_ticks": [
-    743,
-    3067
+    778,
+    3101
    ],
-   "range_span_deg": 204.3,
+   "range_span_deg": 204.2,
    "lerobot_deg": [
     -102.1,
     102.1
@@ -63,15 +63,15 @@
   {
    "joint": "wrist_flex",
    "id": 4,
-   "homing_offset": -238,
+   "homing_offset": -218,
    "range_ticks": [
-    1033,
-    3026
+    1019,
+    2993
    ],
-   "range_span_deg": 175.2,
+   "range_span_deg": 173.5,
    "lerobot_deg": [
-    -87.6,
-    87.6
+    -86.7,
+    86.7
    ],
    "urdf_deg": [
     -66.0,
@@ -82,15 +82,15 @@
   {
    "joint": "wrist_yaw",
    "id": 5,
-   "homing_offset": -1725,
+   "homing_offset": -1719,
    "range_ticks": [
-    1185,
-    3066
+    1179,
+    3063
    ],
-   "range_span_deg": 165.3,
+   "range_span_deg": 165.6,
    "lerobot_deg": [
-    -82.7,
-    82.7
+    -82.8,
+    82.8
    ],
    "urdf_deg": [
     -84.0,
@@ -101,7 +101,7 @@
   {
    "joint": "wrist_roll",
    "id": 6,
-   "homing_offset": -1761,
+   "homing_offset": 220,
    "range_ticks": [
     0,
     4095
@@ -120,15 +120,15 @@
   {
    "joint": "gripper",
    "id": 7,
-   "homing_offset": -1962,
+   "homing_offset": -1925,
    "range_ticks": [
-    2017,
-    3533
+    2006,
+    3479
    ],
-   "range_span_deg": 133.2,
+   "range_span_deg": 129.5,
    "lerobot_deg": [
-    -66.6,
-    66.6
+    -64.7,
+    64.7
    ],
    "urdf_deg": [
     -8.0,

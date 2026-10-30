@@ -53,6 +53,7 @@ class JointCalib:
     homing_offset: int | None = None   # 영점 잡을 때 서보에 있던 Homing_Offset — 연결 때 같아야 함(바뀌면 영점 무효)
     zero_verified: bool = False        # zero_tick 을 실물 URDF q=0 자세에서 잰 값인가(setup_arm.py zero). LeRobot 보정에서 가져온
                                        # 임시값(가동 범위 중앙)은 False — 실기(실제 서보) 이동은 이것이 모두 True 일 때만(10-27)
+    scale: float = 1.0        # URDF 각 / 서보 각. 그리퍼: 실물 링크 기구라 서보 128° 가 URDF 0~36° (10-30) — 몸통 관절은 1
 
     @property
     def full_turn(self) -> bool:
@@ -60,13 +61,13 @@ class JointCalib:
         return self.max_tick - self.min_tick >= TICKS - 1
 
     def to_tick(self, q: float) -> int:
-        t = self.zero_tick + self.sign * q * TICKS / (2 * math.pi)
+        t = self.zero_tick + self.sign * q / self.scale * TICKS / (2 * math.pi)
         if self.full_turn:
             t %= TICKS
         return int(round(min(max(t, self.min_tick), self.max_tick)))
 
     def to_rad(self, tick: int) -> float:
-        q = self.sign * (tick - self.zero_tick) * 2 * math.pi / TICKS
+        q = self.sign * self.scale * (tick - self.zero_tick) * 2 * math.pi / TICKS
         if self.full_turn:
             q = (q + math.pi) % (2 * math.pi) - math.pi
         return q

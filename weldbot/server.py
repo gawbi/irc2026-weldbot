@@ -38,6 +38,8 @@ from .vision import detect_seams, fuse_joint_type, seam_error_mm, vlm_classify
 from .weld_planner import DT, WeldParams, WeldPlanner, plan_with_fallback
 
 SCAN_Q = [1.5, 0.0, 0.8, -1.0, 0.0, 0.0, 0.0]
+REAL_GRIPPER_RGBA = (0.45, 0.2, 0.65, 1)    # 실물 그리퍼 보라(seamdet 학습 색 중심값)
+REAL_WORKPIECE_RGBA = (0.06, 0.06, 0.07, 1)
 LEAD_STEPS = 6      # 명령 선행 스텝(50 Hz → 120 ms), E17 최적값
 START_TOL = 0.10    # 실기 시작 자세 허용 오차(rad). 남은 차이는 RealArm 스텝 제한(2.4 rad/s)으로 램프   # 팔을 카메라 시야 밖으로
 ROBOT_BODIES = ["base_link", "shoulder_link", "upper_arm_link", "lower_arm_link", "wrist_flex_link",
@@ -92,6 +94,7 @@ class Core:
         self.last_inspect = None    # 마지막 검사 결과(보고서·UI 신호등)
         self.detected = None        # 비전 검출 seam 목록(계획에 사용)
         self.cam = None
+        self.real_colors = os.environ.get("WELDBOT_REAL_COLORS", "0") == "1"   # 렌더만 실물 색(보라 그리퍼·검은 공작물)
         self.render_q = deque()
         from .tools import get_tool
         self.tool = get_tool()                 # 활성 용접봉/토치 프로파일(config/tools.json, E60)
@@ -295,7 +298,7 @@ class Core:
                     "arc": bool(ex["plan"].arc[min(ex["k"], len(ex["plan"].q) - 1)])},
                 "real": {"connected": bool(self.real and self.real.connected), **self.real_info,
                          "estop": bool(self.real and self.real.estop), "mirror": getattr(self, "teleop_mirror", True)},
-                "bead_seq": self.bead_seq, "bead_n": len(self.bead_live),
+                "bead_seq": self.bead_seq, "bead_n": len(self.bead_live), "real_colors": self.real_colors,
                 "auto": self.auto.status()["state"] if hasattr(self, "auto") else "idle",
                 "tool": {"name": self.tool["name"], "label": self.tool["label"], "type": self.tool.get("type"),
                          "length_mm": round(self.tool["length"] * 1000, 1)},
@@ -334,8 +337,27 @@ class Core:
             return s
 
     # ---------------------------------------------------------------- 비전
+    def _apply_colors(self):
+        """실물 색을 렌더에만 입힌다(geom 색은 물리와 무관). 모델을 새로 만들면 원래 색을 다시 저장한다.
+        기본 트윈은 회색 블록·흰 팔이라 실물(검은 블록·보라 그리퍼)·YOLO 학습 조건과 다르다."""
+        m = self.m
+        if getattr(self, "_color_m", None) is not m:
+            self._color_m, self._color_orig, self._color_on = m, (m.geom_rgba.copy(), m.geom_matid.copy()), False
+        if self._color_on == self.real_colors:
+            return
+        m.geom_rgba[:], m.geom_matid[:] = self._color_orig
+        if self.real_colors:
+            for i in range(m.ngeom):
+                body = m.body(m.geom_bodyid[i]).name
+                if body in ("gripper_link", "jaw_link") and not m.geom(i).name:          # 그리퍼 메시(카메라 브래킷 등 이름 있는 것 제외)
+                    m.geom_rgba[i], m.geom_matid[i] = REAL_GRIPPER_RGBA, -1
+                elif m.body(m.body_rootid[m.geom_bodyid[i]]).name == "workpiece" and m.geom_rgba[i, 3] > 0:
+                    m.geom_rgba[i], m.geom_matid[i] = REAL_WORKPIECE_RGBA, -1
+        self._color_on = self.real_colors
+
     def render(self, camera="top_cam", q=None, overlay=None):
         with self.lock:
+            self._apply_colors()
             if self.cam is None:
                 self.cam = CamRenderer(self.m, 640, 480)
             d = mujoco.MjData(self.m)
@@ -1347,6 +1369,47 @@ def camera(cam: str):
     return Response(_jpg(img), media_type="image/jpeg")
 
 
+SEAM_WEIGHTS = os.environ.get("WELDBOT_SEAM_WEIGHTS", os.path.join(ROOT, "outputs", "seamdet", "v12_s", "weights", "best.pt"))
+_seam = {"model": None, "lock": threading.Lock()}
+
+
+@app.get("/api/seam/{cam}.jpg")
+def seam_yolo(cam: str, conf: float = 0.25):
+    """시뮬 카메라 영상 + YOLO-seg 용접선 검출(seamdet) 겹쳐 보기. 결과 요약은 X-Seam-* 헤더."""
+    if cam not in ("top_cam", "demo_cam", "wrist_cam", "oblique_cam", "wrist_cam_real") or \
+            mujoco.mj_name2id(core.m, mujoco.mjtObj.mjOBJ_CAMERA, cam) < 0:
+        raise HTTPException(404)
+    img, _ = core.render(cam)
+    with _seam["lock"]:                             # 모델 1개를 여러 요청이 나눠 씀(CPU 추론 ~100 ms)
+        if _seam["model"] is None:
+            if not os.path.exists(SEAM_WEIGHTS):
+                raise HTTPException(503, f"용접선 모델 없음: {SEAM_WEIGHTS}")
+            import torch
+            from ultralytics import YOLO
+            torch.set_num_threads(int(os.environ.get("WELDBOT_SEAM_THREADS", "4")))   # OMP_NUM_THREADS=1(시뮬용)과 별개
+            _seam["model"] = YOLO(SEAM_WEIGHTS)
+        from seamdet.infer import predict_seams
+        t0 = time.time()
+        preds = predict_seams(_seam["model"], np.ascontiguousarray(img[:, :, ::-1]), conf)
+        ms = (time.time() - t0) * 1000
+    vis = img[:, :, ::-1].copy()                    # BGR 에서 그림
+    colors = {0: (40, 40, 255), 1: (255, 200, 40)}  # 필릿 = 빨강, 맞대기 = 하늘
+    for p in preds:
+        c = colors.get(p["cls"], (255, 255, 255))
+        m = p["mask"] > 0
+        vis[m] = (0.55 * vis[m] + 0.45 * np.array(c)).astype(np.uint8)
+        for pl in p["polylines"]:
+            cv2.polylines(vis, [pl.astype(np.int32)], False, c, 2, cv2.LINE_AA)
+        if p["polylines"]:
+            x, y = p["polylines"][0][0].astype(int)
+            cv2.putText(vis, f"{('fillet', 'butt')[p['cls']]} {p['conf']:.2f}", (x + 4, y - 4),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.45, c, 1, cv2.LINE_AA)
+    cv2.putText(vis, f"YOLO seams {len(preds)}  {ms:.0f} ms", (8, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1, cv2.LINE_AA)
+    summary = ", ".join(f"{('fillet', 'butt')[p['cls']]}:{p['conf']:.2f}" for p in preds)
+    return Response(_jpg(vis[:, :, ::-1]), media_type="image/jpeg",
+                    headers={"X-Seam-N": str(len(preds)), "X-Seam-Ms": f"{ms:.0f}", "X-Seam-List": summary or "-"})
+
+
 @app.get("/api/frames")
 def frames():
     """ROS TF 용 공구·카메라 프레임(E63): 활성 공구 끝(tcp, gripper_link 기준)과 실물 손목 카메라 광학 프레임
@@ -1625,6 +1688,42 @@ def sim_pose(req: PoseReq):
         core.integ[:] = 0
     core.log("sim", f"트윈 자세 설정: {np.round(np.rad2deg(q), 1).tolist()}°")
     return {"ok": True}
+
+
+@app.post("/api/sim/colors")
+def sim_colors(real: bool = True):
+    """트윈 카메라 렌더를 실물 색(보라 그리퍼·검은 공작물)으로. 시뮬 규칙 기반 스캔도 이 색으로 보게 된다."""
+    with core.lock:
+        core.real_colors = real
+    return {"ok": True, "real_colors": real}
+
+
+class JogReq(BaseModel):
+    dq: list[float]
+
+
+@app.post("/api/sim/jog")
+def sim_jog(req: JogReq):
+    """키보드 조종: 트윈 관절을 dq(rad)만큼 상대 이동(관절 범위로 자름). hold_q 는 실물 유지 목표이기도 해서
+    실물이 연결돼 있으면 거부한다 — 트윈 전용."""
+    if not 1 <= len(req.dq) <= 7:
+        raise HTTPException(400, "dq 는 관절 1~7개(rad)")
+    if _teleop_q() is not None:
+        raise HTTPException(409, "텔레옵 미러링 중 — 실기 탭에서 미러링을 끄세요")
+    with core.lock:
+        if core.exec is not None:
+            raise HTTPException(409, "실행 중")
+        if core.real is not None and core.real.connected:
+            raise HTTPException(409, "실물 연결 중에는 키보드 조종 불가(트윈 전용)")
+        q = np.array(core.hold_q, float)[:7].copy()
+        q[:len(req.dq)] += req.dq
+        rng = np.array([core.m.joint(j).range for j in ALL_JOINTS])
+        lim = rng[:, 1] > rng[:, 0]                 # 범위 없는 관절은 그대로
+        q[lim] = np.clip(q[lim], rng[lim, 0], rng[lim, 1])
+        core.sim.reset(q)
+        core.hold_q = q
+        core.integ[:] = 0
+    return {"ok": True, "q": q.round(4).tolist()}
 
 
 @app.post("/api/real/disconnect")

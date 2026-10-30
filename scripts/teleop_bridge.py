@@ -10,7 +10,9 @@ ZMQ PUB 으로 내보낸다. 서버(weldbot.server)는 SUB 으로 받아 트윈�
 from __future__ import annotations
 
 import argparse
+import collections
 import json
+import logging
 import os
 import sys
 import time
@@ -30,12 +32,31 @@ ap.add_argument("--fps", type=float, default=30)
 ap.add_argument("--max-step", type=float, default=2.0,
                 help="시작 램프 동안 스텝당 팔로워 최대 이동(°, SO-102 config max_step 과 같음) — 리더 자세로 튀지 않음")
 ap.add_argument("--ramp-s", type=float, default=3.0, help="시작 램프 시간(s)")
-ap.add_argument("--run-step", type=float, default=10.0,
-                help="램프 후 스텝당 최대 이동(°). 제한은 '현재 위치' 기준이라 너무 작으면 중력 처짐(~2°)을 못 넘어 목표에 못 감")
+ap.add_argument("--run-step", type=float, default=30.0,
+                help="램프 후 스텝당 최대 이동(°). 기본 30(10-30): 30 Hz 에서 900°/s 라 서보 최고 속도(12 V ≈270°/s)보다 커서 "
+                     "정상 조작엔 안 걸리고, 통신 오류 등으로 튄 목표만 한 스텝 30° 로 거른다. 10 은 빠른 조작에 팔로워가 "
+                     "뒤처지며 경고 폭주, 180 은 사실상 제한 없음. roll 경계 되감김은 roll_seam_guard 가 따로 막음. "
+                     "제한은 '현재 위치' 기준이라 너무 작으면 중력 처짐(~2°)을 못 넘어 목표에 못 감")
 ap.add_argument("--release-on-exit", action="store_true", help="종료 시 팔로워 토크 해제(기본: 마지막 자세 유지 → 낙하 없음)")
 ap.add_argument("--read-only", action="store_true",
                 help="팔로워 관절값만 읽어 방송(리더 없음, 명령·토크 변경 없음) — 손으로 움직이며 트윈 방향·영점 확인")
 a = ap.parse_args()
+
+# LeRobot 은 max_relative_target 로 자를 때마다 WARNING 을 찍어(30 Hz) 화면을 덮는다 → 관절별로 세어 10 s 보고에 한 줄로
+clamps = collections.Counter()
+
+
+class _ClampFilter(logging.Filter):
+    def filter(self, rec):
+        msg = rec.getMessage()
+        if "had to be clamped" not in msg:
+            return True
+        clamps.update(k for k in ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_yaw",
+                                  "wrist_roll", "gripper") if f"'{k}'" in msg)
+        return False
+
+
+logging.getLogger().addFilter(_ClampFilter())
 
 if a.read_only:
     fport = a.follower or _ports_by_usb_serial().get("follower")
@@ -155,8 +176,11 @@ try:
         pub.send_string(json.dumps({"t": time.time(), "pos": pos}))
         n += 1
         if time.time() - t_report >= 10:
-            print(f"{n / (time.time() - t_report):.1f} Hz", flush=True)
+            cl = ", ".join(f"{k} {v}" for k, v in clamps.most_common()) or "없음"
+            print(f"{n / (time.time() - t_report):.1f} Hz | 이동 제한(스텝당 {follower.config.max_relative_target:.0f}°) 걸린 횟수: {cl}",
+                  flush=True)
             n, t_report = 0, time.time()
+            clamps.clear()
         time.sleep(max(0.0, 1 / a.fps - (time.perf_counter() - t0)))
 except KeyboardInterrupt:
     pass

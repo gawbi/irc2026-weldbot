@@ -266,6 +266,7 @@ function connectWS() {
     $('#chip-real').className = 'chip ' + (rc.estop ? 'bad' : rc.connected ? 'on' : '');
     $('#chip-real').textContent = rc.estop ? 'REAL 비상정지' : rc.connected ? `REAL ${rc.bus || ''}` : rc.teleop ? 'REAL 텔레옵' : 'REAL 미연결';
     if (rc.mirror != null) $('#teleop-mirror').checked = rc.mirror;
+    if (s.real_colors != null) $('#cam-realcol').checked = s.real_colors;
     updateJoints(s);
     if (s.tool) { $('#chip-tool').textContent = `공구 ${s.tool.label.split(' (')[0]} ${s.tool.length_mm}mm`; }
     if (s.scene_version != null) {
@@ -420,6 +421,33 @@ $('#btn-home').onclick = (e) => busy(e.target, () => post('/api/home?target=sim'
 $('#btn-home-real').onclick = (e) => busy(e.target, () => post('/api/home?target=real'));
 $('#btn-stop').onclick = () => post('/api/stop');
 window.addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target.tagName !== 'INPUT') { e.preventDefault(); post('/api/stop'); } });
+// 키보드 조종(트윈 전용): Q/A 어깨 회전, W/S 어깨 들기, E/D 팔꿈치, R/F 손목 굽힘, T/G 손목 요, Y/H 손목 롤.
+// e.code 기준이라 한글 입력 상태에서도 동작. 누르고 있는 동안 30°/s, Shift 는 90°/s.
+const JOG_KEYS = { KeyQ: [0, 1], KeyA: [0, -1], KeyW: [1, 1], KeyS: [1, -1], KeyE: [2, 1], KeyD: [2, -1],
+  KeyR: [3, 1], KeyF: [3, -1], KeyT: [4, 1], KeyG: [4, -1], KeyY: [5, 1], KeyH: [5, -1] };
+const jogHeld = new Set();
+let jogFast = false, jogRunning = false;
+const typing = (t) => ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName) && t.type !== 'checkbox' || t.isContentEditable;
+async function jogLoop() {
+  if (jogRunning) return;
+  jogRunning = true;
+  let last = performance.now();
+  while (jogHeld.size) {
+    const now = performance.now(), dt = Math.min((now - last) / 1000, 0.1); last = now;
+    const dq = [0, 0, 0, 0, 0, 0];
+    jogHeld.forEach((k) => { const [j, s] = JOG_KEYS[k]; dq[j] += s * (jogFast ? 90 : 30) / DEG * dt; });
+    const r = await fetch('/api/sim/jog', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dq }) });
+    if (!r.ok) { sys(`키보드 조종 불가: ${(await r.json().catch(() => ({}))).detail || r.status}`); jogHeld.clear(); break; }
+    await new Promise((ok) => setTimeout(ok, 40));
+  }
+  jogRunning = false;
+}
+window.addEventListener('keydown', (e) => {
+  if (!JOG_KEYS[e.code] || typing(e.target) || e.ctrlKey || e.altKey || e.metaKey) return;
+  e.preventDefault(); jogFast = e.shiftKey; jogHeld.add(e.code); jogLoop();
+});
+window.addEventListener('keyup', (e) => { jogHeld.delete(e.code); jogFast = e.shiftKey; });
+window.addEventListener('blur', () => jogHeld.clear());
 $('#btn-connect').onclick = (e) => busy(e.target, async () => { const js = await post('/api/real/connect', { bus: $('#real-bus').value, port: $('#real-port').value || null }); sys(`실기 연결: ${JSON.stringify(js)}`); });
 // 실물 팔로워 바로 연결: feetech 버스 + 포트 자동(serial_ports.json 일련번호 / udev 별칭)
 $('#teleop-mirror').onchange = (e) => post(`/api/teleop/mirror?on=${e.target.checked}`);
@@ -459,10 +487,37 @@ function showScan(js) {
     js.error_vs_truth_mm ? `정답 대비 횡오차 ${js.error_vs_truth_mm.mean} mm (시뮬)` : ''].filter(Boolean);
   $('#cam-info').textContent = head.join('\n') + '\n\n' + JSON.stringify({ seams: js.seams }, null, 1);
 }
-document.querySelectorAll('[data-cam]').forEach((b) => (b.onclick = () => {
-  const c = b.dataset.cam;
-  $('#cam-img').src = c === 'scan' ? `/api/camera/scan.jpg?overlay=1&t=${Date.now()}` : `/api/camera/${c}.jpg?t=${Date.now()}`;
-}));
+// YOLO 용접선 겹쳐 보기 + 실시간 갱신(앞 프레임이 끝나면 다음 요청 → 서버 속도에 맞춰 자동 조절)
+const SIM_CAMS = ['top_cam', 'demo_cam', 'wrist_cam_real'];
+let curCam = 'top_cam', camBusy = false;
+async function refreshCam() {
+  const c = curCam;
+  if (c === 'scan') { $('#cam-img').src = `/api/camera/scan.jpg?overlay=1&t=${Date.now()}`; return; }
+  if (!$('#cam-yolo').checked || !SIM_CAMS.includes(c)) {
+    $('#cam-img').src = `/api/camera/${c}.jpg?t=${Date.now()}`; $('#cam-yolo-info').textContent = ''; return;
+  }
+  const r = await fetch(`/api/seam/${c}.jpg?t=${Date.now()}`);
+  if (!r.ok) { $('#cam-yolo-info').textContent = `YOLO 오류: ${(await r.json().catch(() => ({}))).detail || r.status}`; return; }
+  const old = $('#cam-img').src;
+  $('#cam-img').src = URL.createObjectURL(await r.blob());
+  if (old.startsWith('blob:')) URL.revokeObjectURL(old);
+  $('#cam-yolo-info').textContent = `용접선 ${r.headers.get('X-Seam-N')}개 · ${r.headers.get('X-Seam-Ms')} ms · ${r.headers.get('X-Seam-List')}`;
+}
+const camVisible = () => $('#pane-cam').classList.contains('active') && !document.hidden;
+async function camLoop() {
+  if (!$('#cam-live').checked || camBusy || !camVisible()) return;    // 카메라 탭이 안 보이면 멈춤(탭 전환 시 다시 시작)
+  camBusy = true;
+  try { await refreshCam(); await new Promise((ok) => { const im = $('#cam-img'); if (im.complete) ok(); else im.onload = im.onerror = ok; }); }
+  catch (err) { $('#cam-yolo-info').textContent = `오류: ${err.message}`; }
+  camBusy = false;
+  if ($('#cam-live').checked && camVisible()) setTimeout(camLoop, $('#cam-yolo').checked ? 30 : 150);
+}
+document.querySelectorAll('[data-cam]').forEach((b) => (b.onclick = () => { curCam = b.dataset.cam; refreshCam(); }));
+$('#cam-yolo').onchange = () => refreshCam();
+$('#cam-live').onchange = () => camLoop();
+$('#cam-realcol').onchange = async (e) => { await post(`/api/sim/colors?real=${e.target.checked}`); refreshCam(); };
+document.querySelector('.tab[data-tab="cam"]')?.addEventListener('click', () => setTimeout(camLoop, 0));
+document.addEventListener('visibilitychange', () => camLoop());
 
 // ------------------------------------------------------------------ 에이전트 채팅
 const chat = $('#chat');
