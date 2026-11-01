@@ -1,0 +1,37 @@
+{
+  "enabled": true,
+  "color_rgb": [
+    1.0,
+    0.01,
+    0.005
+  ],
+  "spot_radius_m": 0.002,
+  "beam_enabled": true,
+  "beam_radius_m": 0.00035,
+  "beam_opacity": 0.35,
+  "beam_emission": 6.0,
+  "max_visible_beam_length_m": 0.15,
+  "body_rgba": [
+    0.46,
+    0.48,
+    0.51,
+    1.0
+  ],
+  "nozzle_rgba": [
+    0.23,
+    0.24,
+    0.26,
+    1.0
+  ],
+  "max_ray_distance_m": 0.5,
+  "gripper_open_percent": 30.0,
+  "gripper_closed_percent": 2.0,
+  "on_threshold_percent": 5.0,
+  "gripper_speed_percent_s": 40.0,
+  "settle_s": 0.15,
+  "sensor_render": "surface_spot_and_visible_beam",
+  "web_render": "beam_direction_and_surface_spot",
+  "mechanism_measured": false,
+  "note": "시뮬 집게-레이저 스위치 가정. 용접 구간이면서 집게 실측값이 5% 이하일 때만 ON. 준비·이동·복귀는 OFF. 실제 포인터 스위치 값은 실물 확인 필요. 사용자 요청으로 점 지름 4 mm와 얇은 가시 빔을 RTX 영상에도 표시. 빔 가시성·크기·밝기는 관찰용 추정이며 실측 광학값이 아님.",
+  "on_requires_welding_phase": true
+}

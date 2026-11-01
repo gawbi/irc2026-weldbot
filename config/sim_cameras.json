@@ -1,0 +1,41 @@
+{
+  "measured": false,
+  "alignment_note": "실물 USB 참조 영상과 기존 SO101 카메라 마운트 설정을 바탕으로 구성. 수치 외부 보정 전이며 실물과 정확히 일치한다고 간주하지 않음.",
+  "top": {
+    "position_m": [
+      0.22,
+      0,
+      0.6
+    ],
+    "target_m": [
+      0.22,
+      0,
+      0.04
+    ],
+    "up": [
+      -1,
+      0,
+      0
+    ],
+    "horizontal_fov_deg": 60
+  },
+  "wrist": {
+    "position_in_gripper_m": [
+      0.01,
+      0,
+      0.1
+    ],
+    "direction_in_gripper": [
+      0.19,
+      0,
+      -0.1
+    ],
+    "up_in_gripper": [
+      0,
+      0,
+      1
+    ],
+    "horizontal_fov_deg": 30,
+    "source": "Provisional distant lens clear of gripper and fixture; fit from real USB image, extrinsics unmeasured, no robot masking."
+  }
+}

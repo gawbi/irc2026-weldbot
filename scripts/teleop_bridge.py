@@ -13,15 +13,20 @@ import argparse
 import collections
 import json
 import logging
+import math
 import os
+import signal
 import sys
 import time
+import uuid
+from pathlib import Path
 
 import zmq
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lerobot_robot_so102 import SO102Follower, SO102FollowerConfig, SO102Leader, SO102LeaderConfig  # noqa: E402
-from weldbot.hardware import _ports_by_usb_serial  # noqa: E402
+from weldbot.hardware import ALL_JOINTS, _ports_by_usb_serial  # noqa: E402
+from weldbot.teleop_setup import CommandSlew, connect_teleop, relative_target_limits, stop_requested  # noqa: E402
 
 TELEOP_ZMQ = os.environ.get("WELDBOT_TELEOP_ZMQ", "tcp://127.0.0.1:5557")
 
@@ -37,10 +42,31 @@ ap.add_argument("--run-step", type=float, default=30.0,
                      "정상 조작엔 안 걸리고, 통신 오류 등으로 튄 목표만 한 스텝 30° 로 거른다. 10 은 빠른 조작에 팔로워가 "
                      "뒤처지며 경고 폭주, 180 은 사실상 제한 없음. roll 경계 되감김은 roll_seam_guard 가 따로 막음. "
                      "제한은 '현재 위치' 기준이라 너무 작으면 중력 처짐(~2°)을 못 넘어 목표에 못 감")
+ap.add_argument("--speed-deg-s", type=float, help="별도 명령 속도 상한(팔 관절 °/s). 지정 시 실제 전송 목표를 기준으로 제한")
+ap.add_argument("--joint-step", action="append", default=[], metavar="JOINT=LIMIT",
+                help="램프 후 특정 관절의 상대 목표 한도만 변경(여러 번 지정 가능). 예: shoulder_lift=5")
+ap.add_argument("--gripper-percent-s", type=float, default=40.0, help="속도 제한 모드의 그리퍼 속도(열림 %%/s)")
+ap.add_argument("--record", type=Path, help="요청·전송 목표·실측 관절값을 JSONL로 기록(append)")
+ap.add_argument("--seconds", type=float, default=0, help="0이면 계속, 양수면 지정 시간 후 자세 유지 종료")
 ap.add_argument("--release-on-exit", action="store_true", help="종료 시 팔로워 토크 해제(기본: 마지막 자세 유지 → 낙하 없음)")
 ap.add_argument("--read-only", action="store_true",
                 help="팔로워 관절값만 읽어 방송(리더 없음, 명령·토크 변경 없음) — 손으로 움직이며 트윈 방향·영점 확인")
 a = ap.parse_args()
+for key in ("fps", "max_step", "run_step", "ramp_s", "gripper_percent_s", "speed_deg_s"):
+    value = getattr(a, key)
+    if value is not None and (not math.isfinite(value) or value <= 0):
+        ap.error(f"--{key.replace('_', '-')} must be finite and positive")
+try:
+    run_limits = relative_target_limits(a.run_step, a.joint_step, ALL_JOINTS)
+except ValueError as e:
+    ap.error(str(e))
+if not math.isfinite(a.seconds) or a.seconds < 0:
+    ap.error("--seconds must be finite and non-negative")
+session_id = uuid.uuid4().hex
+record = None
+if a.record:
+    a.record.parent.mkdir(parents=True, exist_ok=True)
+    record = a.record.open("a", encoding="utf-8", buffering=1)
 
 # LeRobot 은 max_relative_target 로 자를 때마다 WARNING 을 찍어(30 Hz) 화면을 덮는다 → 관절별로 세어 10 s 보고에 한 줄로
 clamps = collections.Counter()
@@ -67,20 +93,33 @@ if a.read_only:
     pub = zmq.Context.instance().socket(zmq.PUB)
     pub.bind(TELEOP_ZMQ)
     print(f"읽기 전용: 팔로워 {fport} 관절값 방송 {TELEOP_ZMQ} (명령·토크 변경 없음). Ctrl+C 로 종료", flush=True)
+    def _readonly_terminate(*_):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, _readonly_terminate)
+    readonly_start = time.monotonic()
     try:
-        while True:
+        while not a.seconds or time.monotonic()-readonly_start < a.seconds:
             t0 = time.perf_counter()
             try:
+                read_start_ns = time.monotonic_ns()
                 pos = {k: float(v) for k, v in follower.bus.sync_read("Present_Position").items()}
+                read_end_ns = time.monotonic_ns()
             except OSError:
                 time.sleep(1 / a.fps)
                 continue
-            pub.send_string(json.dumps({"t": time.time(), "pos": pos}))
+            message = {"t": time.time(), "pos": pos, "mode": "read_only", "session_id": session_id,
+                       "trace_schema": 2, "state_read_ns": [read_start_ns, read_end_ns]}
+            pub.send_string(json.dumps(message))
+            if record is not None:
+                record.write(json.dumps(message)+"\n")
             time.sleep(max(0.0, 1 / a.fps - (time.perf_counter() - t0)))
     except KeyboardInterrupt:
         pass
     finally:
         follower.bus.port_handler.closePort()
+        pub.close(linger=0)
+        if record is not None:
+            record.close()
     sys.exit(0)
 
 ports = _ports_by_usb_serial()
@@ -92,12 +131,7 @@ follower = SO102Follower(SO102FollowerConfig(port=fport, id="so102_follower", ma
                                              disable_torque_on_disconnect=a.release_on_exit))
 leader = SO102Leader(SO102LeaderConfig(port=lport, id="so102_leader"))
 # calibrate=False: 보정이 서보와 다르면 대화형 재보정으로 빠지지 않고 멈춘다(lerobot-calibrate 로 다시 할 것)
-leader.connect(calibrate=False)
-follower.connect(calibrate=False)
-for dev in (leader, follower):
-    if not dev.is_calibrated:
-        leader.disconnect(); follower.disconnect()
-        sys.exit(f"{dev} 보정이 서보 값과 다름 — lerobot-calibrate 를 다시 실행하세요")
+connect_teleop(leader, follower)
 
 
 
@@ -139,19 +173,52 @@ def roll_seam_guard(action, prev):
 
 n, t_report = 0, time.time()
 t_start = time.time()
+started_ns = time.time_ns()
+session_started_mono = time.monotonic()
 fails = 0
 roll_prev = None
+slew = None
+last_cmd_time = time.perf_counter()
+if a.speed_deg_s is not None:
+    initial = {f"{k}.pos": float(v) for k, v in follower.bus.sync_read("Present_Position").items()}
+    slew = CommandSlew(initial, a.speed_deg_s, a.gripper_percent_s, 2 / a.fps)
+
+
+def _terminate(*_):
+    raise KeyboardInterrupt
+
+
+signal.signal(signal.SIGTERM, _terminate)
 try:
-    while True:
+    while not a.seconds or time.monotonic()-session_started_mono < a.seconds:
+        if stop_requested(started_ns):
+            print("웹 ■ 정지 수신 — 팔로워 현재 자세 유지 후 텔레옵 종료", flush=True)
+            break
         t0 = time.perf_counter()
-        if follower.config.max_relative_target != a.run_step and time.time() - t_start > a.ramp_s:
-            follower.config.max_relative_target = a.run_step
-            print(f"램프 끝 → 스텝당 최대 {a.run_step:.0f}°", flush=True)
+        if follower.config.max_relative_target != run_limits and time.time() - t_start > a.ramp_s:
+            follower.config.max_relative_target = run_limits
+            print(f"램프 끝 → 실측 대비 목표 오차 한도 {run_limits}", flush=True)
         try:
+            leader_read_start = time.monotonic_ns()
             action = leader.get_action()
+            leader_read_end = time.monotonic_ns()
+            state_before_start = time.monotonic_ns()
+            state_before = follower.get_observation()
+            state_before_end = time.monotonic_ns()
             roll_prev = roll_seam_guard(action, roll_prev)
-            follower.send_action(action)
+            requested = dict(action)
+            if slew is not None:
+                now = time.perf_counter()
+                action = slew.limit(action, now - last_cmd_time)
+                last_cmd_time = now
+            command_start = time.monotonic_ns()
+            sent = follower.send_action(action)
+            command_end = time.monotonic_ns()
+            if slew is not None:
+                slew.accept(sent)
+            state_after_start = time.monotonic_ns()
             obs = follower.get_observation()
+            state_after_end = time.monotonic_ns()
         except OSError as e:                 # ConnectionError(패킷 누락)·SerialException(USB 끊김, 쓰기 시간 초과)
             # 10-27 실물: 같은 USB 허브(1-1.x)의 팔로워·리더 보드가 번갈아 잠깐 끊김 → 짧은 누락은 재시도,
             # 이어지면 포트를 다시 열고(최대 10 s) 램프부터 재개. 그래도 안 되면 종료(서보는 마지막 목표 유지)
@@ -164,6 +231,10 @@ try:
                     raise ConnectionError("USB 재연결 실패 — 케이블·허브·전원 확인 후 다시 실행") from e
                 follower.config.max_relative_target = a.max_step
                 t_start = time.time()
+                if slew is not None:
+                    initial = {f"{k}.pos": float(v) for k, v in follower.bus.sync_read("Present_Position").items()}
+                    slew.accept(initial)
+                    last_cmd_time = time.perf_counter()
                 print("포트 다시 열림 → 램프부터 재개", flush=True)
                 fails = 0
                 continue
@@ -173,11 +244,21 @@ try:
             print(f"통신 복구({fails}회 실패 후)", flush=True)
             fails = 0
         pos = {k.removesuffix(".pos"): float(v) for k, v in obs.items() if k.endswith(".pos")}
-        pub.send_string(json.dumps({"t": time.time(), "pos": pos}))
+        trace = {"t": time.time(), "pos": pos, "mode": "teleop", "session_id": session_id, "trace_schema": 2,
+                 "ramp_active": time.time()-t_start < a.ramp_s,
+                 "state_before": {k.removesuffix(".pos"):float(v) for k,v in state_before.items() if k.endswith(".pos")},
+                 "state_read_ns": [state_before_start,state_before_end], "command_ns": [command_start,command_end],
+                 "state_after_read_ns": [state_after_start,state_after_end],
+                 "leader_read_ns": [leader_read_start,leader_read_end], "sent": sent}
+        pub.send_string(json.dumps(trace))
+        if record is not None:
+            record.write(json.dumps({**trace, "requested": requested, "velocity_limited": action,
+                                     "sent": sent, "observed": pos,
+                                     "max_relative_target": follower.config.max_relative_target}) + "\n")
         n += 1
         if time.time() - t_report >= 10:
             cl = ", ".join(f"{k} {v}" for k, v in clamps.most_common()) or "없음"
-            print(f"{n / (time.time() - t_report):.1f} Hz | 이동 제한(스텝당 {follower.config.max_relative_target:.0f}°) 걸린 횟수: {cl}",
+            print(f"{n / (time.time() - t_report):.1f} Hz | 실측 대비 목표 오차 한도 {follower.config.max_relative_target} | 제한 횟수: {cl}",
                   flush=True)
             n, t_report = 0, time.time()
             clamps.clear()
@@ -185,9 +266,17 @@ try:
 except KeyboardInterrupt:
     pass
 finally:
+    if not a.release_on_exit:
+        try:
+            present = follower.bus.sync_read("Present_Position", normalize=False)
+            follower.bus.sync_write("Goal_Position", present, normalize=False)
+        except Exception as e:
+            print(f"현재 자세 유지 명령 실패: {e!r}", flush=True)
     for dev in (follower, leader):
         try:
             dev.disconnect()
         except Exception as e:           # 포트가 사라진 경우 등 — 서보는 마지막 목표를 유지
             print(f"{dev} 해제 실패: {e!r}", flush=True)
+    if record is not None:
+        record.close()
     print("텔레옵 종료" + ("(팔로워 토크 해제)" if a.release_on_exit else "(팔로워 마지막 자세 유지)"), flush=True)

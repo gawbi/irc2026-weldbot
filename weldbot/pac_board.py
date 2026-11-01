@@ -36,7 +36,7 @@ BLOCK_RGBA = [[0.62, 0.64, 0.68, 1], [0.50, 0.53, 0.58, 1]]
 
 
 def is_pac(wp) -> bool:
-    return wp is not None and str(getattr(wp, "name", "")).startswith(("blocks", "block_"))
+    return wp is not None and str(getattr(wp, "name", "")).startswith(("blocks", "block_", "t_plate_pac", "corner3_pac"))
 
 
 @lru_cache(maxsize=1)
@@ -205,7 +205,7 @@ def vision_geometry(wp) -> dict:
     roi = [to_irc([x, y, 0])[:2].round(4).tolist() for x, y in ((lo[0] + 3, lo[1] + 3), (hi[0] - 3, lo[1] + 3),
                                                                  (hi[0] - 3, wlo[1] - 3), (lo[0] + 3, wlo[1] - 3))]
     g = dict(z_base=z0, plate_t=tops[0] - z0, roi_xy=roi)       # 관심 영역 = 타공판 윗면(세로 벽 앞까지)
-    if wp.name == "blocks_step":
+    if wp.name in ("blocks_step", "t_plate_pac", "corner3_pac"):
         return dict(g, web_height=tops[-1] - tops[0], type_hint="fillet")
     return dict(g, type_hint="butt")
 

@@ -1,0 +1,9 @@
+{
+  "source": "Isaac RTX/PhysX simulated demonstrations",
+  "expected_episodes": 1,
+  "passed": 1,
+  "failed": [],
+  "frames": 69,
+  "physical_geometry_match_confirmed": false,
+  "real_task_success_validated": false
+}

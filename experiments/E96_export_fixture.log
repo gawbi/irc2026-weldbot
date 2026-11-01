@@ -1,0 +1,4 @@
+exit 0
+train 4 80 ['observation.state', 'action', 'observation.images.top', 'observation.images.wrist', 'timestamp', 'frame_index', 'episode_index', 'index', 'task_index']
+validation 1 20 ['observation.state', 'action', 'observation.images.top', 'observation.images.wrist', 'timestamp', 'frame_index', 'episode_index', 'index', 'task_index']
+Fixture data removed automatically. No actual demonstrations collected.

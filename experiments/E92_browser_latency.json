@@ -1,0 +1,14 @@
+{
+  "web_draw_fps": 3.9277968475159706,
+  "age_upper_at_draw_ms": {
+    "min": 84.43954099962775,
+    "max": 335.5715040002797
+  },
+  "web_frame_skip_count": 187,
+  "injected_response_delay_ms": 850,
+  "delayed_frames_rejected": 2,
+  "old_image_hidden": true,
+  "recovered_after_delay": true,
+  "browser_page_errors": [],
+  "metric": "driver timestamp to rAF image submission upper bound, not physical screen light"
+}

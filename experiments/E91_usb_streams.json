@@ -1,0 +1,16 @@
+{
+  "top": {
+    "all_connected": true,
+    "fps": 9.99,
+    "mean_brightness": 135.5,
+    "sharpness": 36.0,
+    "device": "/dev/v4l/by-id/usb-Generic_USB_Camera_YHTek-video-index0"
+  },
+  "wrist": {
+    "all_connected": true,
+    "fps": 9.99,
+    "mean_brightness": 135.2,
+    "sharpness": 8.0,
+    "device": "/dev/v4l/by-id/usb-Generic_USB_Camera_200901010001-video-index0"
+  }
+}

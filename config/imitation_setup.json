@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "created": "2026-11-01 18:43:38",
+  "stage1_report": "experiments/E95_stage1_camera_stability.json",
+  "physical_mount_and_focus_confirmed": false,
+  "raw_resolution": [
+    640,
+    480
+  ],
+  "pixel_format": "MJPG",
+  "capture_fps": 30,
+  "training_resize": [
+    320,
+    240
+  ],
+  "training_resize_method": "area",
+  "policy_baseline": "act",
+  "state_dim": 7,
+  "action_dim": 7,
+  "state_units": [
+    "deg",
+    "deg",
+    "deg",
+    "deg",
+    "deg",
+    "deg",
+    "percent"
+  ],
+  "action_semantics": "actual follower target sent after observation, including safety clamps",
+  "camera_age_budget_ms": 200,
+  "camera_state_skew_budget_ms": 80,
+  "cameras": {
+    "top": {
+      "device": "/dev/v4l/by-id/usb-Generic_USB_Camera_YHTek-video-index0",
+      "resolution": [
+        640,
+        480
+      ],
+      "negotiated_fps": 30.0,
+      "reference_image": "outputs/camera_setup/20261101_184337/top.jpg",
+      "reference_sha256": "35671b3d72d98c87d3c1c74711806f5f790dc5c93995df8c1257cd4ac6a320ac",
+      "focus_control": "not supported; physical lens adjustment/verification required",
+      "mount_verified": false,
+      "focus_verified": false
+    },
+    "wrist": {
+      "device": "/dev/v4l/by-id/usb-Generic_USB_Camera_200901010001-video-index0",
+      "resolution": [
+        640,
+        480
+      ],
+      "negotiated_fps": 30.0,
+      "reference_image": "outputs/camera_setup/20261101_184337/wrist.jpg",
+      "reference_sha256": "16c322c81f161a3ec4af194e181f210c3017cabcf1d6e78b752e76965c8b8bc2",
+      "focus_control": "not supported; physical lens adjustment/verification required",
+      "mount_verified": false,
+      "focus_verified": false
+    }
+  },
+  "workpiece": {
+    "kind": "corner3_pac",
+    "stl": "assets/workpieces/corner_3face_xyz.stl",
+    "seams": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "dimensions_mm": {
+      "width_mm": 90.6,
+      "depth_mm": 74.8,
+      "height_mm": 45.0,
+      "base_mm": 5.0,
+      "wall_mm": 6.0
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "note": "Same native RTX pose/cameras, no image brightness filter. USD relative intensities are not measured lux.",
+  "led_intensity_before": 25000,
+  "led_intensity_after": 150000,
+  "cameras": {
+    "top": {
+      "before": {
+        "mean_rgb": 76.89626953125,
+        "white_clipped_percent": 0.0
+      },
+      "after": {
+        "mean_rgb": 123.89686631944444,
+        "white_clipped_percent": 0.0
+      },
+      "mean_ratio": 1.6112207662960008
+    },
+    "wrist": {
+      "before": {
+        "mean_rgb": 42.25118489583333,
+        "white_clipped_percent": 0.0
+      },
+      "after": {
+        "mean_rgb": 83.23902777777778,
+        "white_clipped_percent": 0.0
+      },
+      "mean_ratio": 1.9700992524350844
+    }
+  }
+}

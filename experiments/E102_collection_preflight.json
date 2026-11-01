@@ -1,0 +1,12 @@
+{
+  "ready": false,
+  "ports": {
+    "follower": "/dev/ttyACM1",
+    "leader": "/dev/ttyACM0"
+  },
+  "blockers": [
+    "leader: serial port missing or permission required (/dev/ttyACM0)",
+    "follower: serial port missing or permission required (/dev/ttyACM1)",
+    "먼저 /setup 에서 카메라 장착/작업 거리 초점을 확인하세요."
+  ]
+}

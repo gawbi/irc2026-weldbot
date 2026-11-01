@@ -1,0 +1,85 @@
+{
+ "time": "2026-11-01 15:57",
+ "passed": 10,
+ "total": 13,
+ "results": [
+  {
+   "item": "플랫폼: Jetson AGX Thor GPU",
+   "pass": false,
+   "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/etc/nv_tegra_release'",
+   "s": 0.0
+  },
+  {
+   "item": "로컬 LLM 툴콜 (llama.cpp)",
+   "pass": false,
+   "detail": "ConnectError: [Errno 111] Connection refused",
+   "s": 0.0
+  },
+  {
+   "item": "제어 서버 상태 API",
+   "pass": true,
+   "detail": "workpiece=fillet, real=False",
+   "s": 0.0
+  },
+  {
+   "item": "웹 UI 제공",
+   "pass": true,
+   "detail": "9360 bytes",
+   "s": 0.0
+  },
+  {
+   "item": "3D 모델 기하 API",
+   "pass": true,
+   "detail": "bodies=9 (링크 8 + 토치)",
+   "s": 0.0
+  },
+  {
+   "item": "공작물 설정 (T-필릿)",
+   "pass": true,
+   "detail": "fillet y0=10mm yaw=5°",
+   "s": 0.1
+  },
+  {
+   "item": "용접선 비전 인식",
+   "pass": true,
+   "detail": "type=fillet, 횡오차 0.95 mm",
+   "s": 0.2
+  },
+  {
+   "item": "용접 계획 + 물리 시뮬 검증",
+   "pass": true,
+   "detail": "plan=d1698a5d score=96.2 sim_verified=True deposit=0.44 mm",
+   "s": 2.1
+  },
+  {
+   "item": "시뮬 우선 게이트 (미연결 실기 거부)",
+   "pass": true,
+   "detail": "HTTP 400: 실기 미연결",
+   "s": 0.0
+  },
+  {
+   "item": "디지털 트윈 실시간 실행 (sim)",
+   "pass": true,
+   "detail": "duration 18.1 s, bead points 620",
+   "s": 18.6
+  },
+  {
+   "item": "용접 후 검사 (/api/inspect)",
+   "pass": true,
+   "detail": "verdict=pass, coverage=90.0%, lateral=1.49 mm",
+   "s": 0.1
+  },
+  {
+   "item": "실기 제어 경로 (Mock 서보, 게이트 통과 후)",
+   "pass": true,
+   "detail": "가상카메라 계획 403 ✓, cad_jig 계획 실기 실행 ✓, mock real q=[0.0, -0.0061, 0.7961]",
+   "s": 52.3
+  },
+  {
+   "item": "회귀 테스트 (pytest)",
+   "pass": false,
+   "detail": "76 passed, 2 warnings in 356.07s (0:05:56)",
+   "s": 357.5
+  }
+ ]
+}

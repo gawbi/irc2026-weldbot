@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "role": "side",
+  "label": "고정 대각 카메라",
+  "position_m": [0.15, -0.18, 0.15],
+  "target_m": [0.287, 0.02, 0.033],
+  "up": [0, 0, 1],
+  "horizontal_fov_deg": 45,
+  "measured": false,
+  "policy_input": false,
+  "note": "열린 코너를 향한 고정 관찰/녹화용 후보 시점. 실물 카메라 추가를 의미하지 않음. ACT 입력 두 카메라는 유지."
+}

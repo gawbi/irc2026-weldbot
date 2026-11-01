@@ -1,0 +1,24 @@
+{
+  "experiment": "E89",
+  "status": "user_confirmed_improvement",
+  "samples": 4128,
+  "duration_s": 138.46,
+  "caps": {
+    "shoulder_pan": 2.0,
+    "shoulder_lift": 5.0,
+    "elbow_flex": 2.0,
+    "wrist_flex": 2.0,
+    "wrist_yaw": 2.0,
+    "wrist_roll": 2.0,
+    "gripper": 2.0
+  },
+  "arm_command_speed_deg_s": 10,
+  "shoulder_requested_span_deg": 42.64,
+  "shoulder_observed_span_deg": 32.79,
+  "last_requested_deg": -102.24175824175825,
+  "last_observed_deg": -99.6043956043956,
+  "last_error_deg": -2.64,
+  "note": "Window spans are not an accuracy measurement or full-range validation.",
+  "user_feedback": "이전보다 잘 올라옴",
+  "interpretation": "2-degree cap contributed to poor lifting; complete range and all-joint tracking remain unverified."
+}

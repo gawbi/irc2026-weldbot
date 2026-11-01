@@ -1,0 +1,69 @@
+{
+  "photo": "IMG_1933.jpeg",
+  "photo_time_kst": "2026-11-01T16:37:22.661+09:00",
+  "delta_s": 0.003581523895263672,
+  "sample": {
+    "t": 1793518642.6645815,
+    "requested": {
+      "shoulder_pan.pos": -3.4285714285714284,
+      "shoulder_lift.pos": -102.24175824175825,
+      "elbow_flex.pos": 18.065934065934066,
+      "wrist_flex.pos": 67.25274725274726,
+      "wrist_yaw.pos": -21.318681318681318,
+      "wrist_roll.pos": 83.82417582417582,
+      "gripper.pos": 0.3336113427856547
+    },
+    "velocity_limited": {
+      "shoulder_pan.pos": -3.4285714285714284,
+      "shoulder_lift.pos": -102.24175824175825,
+      "elbow_flex.pos": 92.39004963527223,
+      "wrist_flex.pos": 67.25274725274726,
+      "wrist_yaw.pos": -21.318681318681318,
+      "wrist_roll.pos": 83.82417582417582,
+      "gripper.pos": 0.3336113427856547
+    },
+    "sent": {
+      "shoulder_pan.pos": -3.4285714285714284,
+      "shoulder_lift.pos": -102.24175824175825,
+      "elbow_flex.pos": 92.72527472527473,
+      "wrist_flex.pos": 67.25274725274726,
+      "wrist_yaw.pos": -21.318681318681318,
+      "wrist_roll.pos": 83.82417582417582,
+      "gripper.pos": 0.33361134278565474
+    },
+    "observed": {
+      "shoulder_pan": -2.857142857142857,
+      "shoulder_lift": -99.6043956043956,
+      "elbow_flex": 94.72527472527473,
+      "wrist_flex": 68.48351648351648,
+      "wrist_yaw": -20.747252747252748,
+      "wrist_roll": 84.7032967032967,
+      "gripper": 0.8825526137135099
+    },
+    "max_relative_target": {
+      "shoulder_pan": 2.0,
+      "shoulder_lift": 5.0,
+      "elbow_flex": 2.0,
+      "wrist_flex": 2.0,
+      "wrist_yaw": 2.0,
+      "wrist_roll": 2.0,
+      "gripper": 2.0
+    }
+  },
+  "proposed_caps": {
+    "shoulder_pan": 2.0,
+    "shoulder_lift": 5.0,
+    "elbow_flex": 5.0,
+    "wrist_flex": 2.0,
+    "wrist_yaw": 2.0,
+    "wrist_roll": 2.0,
+    "gripper": 2.0
+  },
+  "proposed_command_speed_deg_s": 10,
+  "physical_retest_started": true,
+  "user_approved": true,
+  "record": "outputs/teleop_20261101_164512.jsonl",
+  "user_feedback": "잘 됨!!",
+  "status": "user_confirmed_tracking_success",
+  "launcher": "bash scripts/run_teleop.sh"
+}

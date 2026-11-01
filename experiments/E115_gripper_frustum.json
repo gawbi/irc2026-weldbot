@@ -1,0 +1,62 @@
+[
+  {
+    "gripper_percent": 2,
+    "body": "gripper_link",
+    "geometry": "wrist_roll_follower_so101",
+    "triangles_potentially_in_frustum": 0
+  },
+  {
+    "gripper_percent": 2,
+    "body": "gripper_link",
+    "geometry": "0_sts3215",
+    "triangles_potentially_in_frustum": 0
+  },
+  {
+    "gripper_percent": 2,
+    "body": "gripper_link",
+    "geometry": "wrist_cam_bracket",
+    "triangles_potentially_in_frustum": 0
+  },
+  {
+    "gripper_percent": 2,
+    "body": "gripper_link",
+    "geometry": "wrist_cam_body",
+    "triangles_potentially_in_frustum": 0
+  },
+  {
+    "gripper_percent": 2,
+    "body": "jaw_link",
+    "geometry": "moving_jaw_so101",
+    "triangles_potentially_in_frustum": 0
+  },
+  {
+    "gripper_percent": 30,
+    "body": "gripper_link",
+    "geometry": "wrist_roll_follower_so101",
+    "triangles_potentially_in_frustum": 0
+  },
+  {
+    "gripper_percent": 30,
+    "body": "gripper_link",
+    "geometry": "0_sts3215",
+    "triangles_potentially_in_frustum": 0
+  },
+  {
+    "gripper_percent": 30,
+    "body": "gripper_link",
+    "geometry": "wrist_cam_bracket",
+    "triangles_potentially_in_frustum": 0
+  },
+  {
+    "gripper_percent": 30,
+    "body": "gripper_link",
+    "geometry": "wrist_cam_body",
+    "triangles_potentially_in_frustum": 0
+  },
+  {
+    "gripper_percent": 30,
+    "body": "jaw_link",
+    "geometry": "moving_jaw_so101",
+    "triangles_potentially_in_frustum": 0
+  }
+]

@@ -1096,3 +1096,160 @@
 - `scripts/import_lerobot_calib.py`: 확실한 값(id, sign, homing_offset, min/max_tick=실측 범위)을 config/arm_calibration.json 으로(기존 백업 arm_calibration.bak-20261027-150253.json), zero_tick 은 범위 중앙 임시값 + **zero_verified=false**. 보고 experiments/E85_lerobot_calib_import.json.
 - 안전: `JointCalib.zero_verified`(기본 false, setup_arm.py zero 로 잴 때만 true). 실제 서보(mock 아님)로 연결했는데 미확인이면 연결·읽기는 허용, **실기 실행·홈 이동 403 거부**(연결 notes 에 안내). MockBus 는 보정 파일의 homing_offset 을 가진 서보로 시작(가져온 뒤 모의 연결이 '원점 바뀜'으로 거부되던 7개 시험 실패 해결). 시험 tests/test_zero_unverified.py 2건. pytest 67+2 통과.
 - 다음(실물에서 1회): 팔을 URDF q=0 자세(docs/figures/urdf_zero_pose.png: 위팔 뒤로 수평 접힘, 아래팔·토치 앞으로 수평, 토치 끝 x 0.30 m·z 0.15 m)에 두고 `python scripts/setup_arm.py zero` → 관절마다 jog 로 방향 확인. 그 뒤 실측 범위로 URDF·시뮬 관절 한계를 갱신하면 E82·E83 의 '어깨 들기 하한' 불가 판정이 줄어들 수 있음(실측 폭이 URDF 의 2배).
+
+### 2026-11-01 — E86 Ubuntu x86_64 개발 환경 인수·구조/규정 검토
+- 환경: Ubuntu 24.04.5 / Python 3.12.3 / RTX 5070 Laptop 8 GB(드라이버 595.99.02). `.venv` 생성 후 requirements.txt 고정 버전 21개 그대로 설치, pip check 통과. torch 2.11.0+cu130 CUDA 사용 가능, MuJoCo EGL 640×480 렌더 성공. 샌드박스의 DNS·GPU·포트 접근 제한은 승인된 외부 실행으로 확인·검증(드라이버 고장 아님).
+- 서버: `WELDBOT_TELEOP_ZMQ=tcp://127.0.0.1:59999 bash scripts/run_server.sh`, :8765 실행. Chromium 3D 화면·WebSocket 연결·pageerror 0 확인, 시뮬 미리보기→MockBus 실행 화면 캡처 `experiments/E86_ui_preview.png`. 종료 시 stop·mock disconnect·기본 block_pac 복구, UI 200·실기 미연결·실행 없음 확인.
+- pytest: 76 passed, 2 warnings, 358.41 s 출력 후 종료 정리에서 SIGSEGV(exit 139) — 전체 정상 통과 아님. 인수 시험 내부 재실행도 76 passed(356.07 s) 후 비정상 종료. FastAPI on_event deprecation 경고 2개는 별개.
+- 인수 시험: **10/13 통과**(`experiments/E86_acceptance_x86_64.json`). Thor 플랫폼(/etc/nv_tegra_release 없음)·LLM :8080 미설치 = 환경 실패 2, pytest 비정상 종료 = 코드 수명주기 문제 1. OpenClaw E2E·CLI 2개와 ROS 브리지 1개는 생략. CV 인식 횡오차 0.95 mm, 계획 증착오차 0.44 mm·sim_verified, sim 비드 620점, 검사 pass·피복90%, 가상카메라 실기403·cad_jig Mock 실행 통과. 기존 E24 결과는 저장 경로만 바꾸는 /tmp 래퍼로 보존(판정 로직 그대로).
+- 종료 결함 추적: 단일 EGL 카메라 시험은 exit0, `tests/test_zero_unverified.py`는 7 passed 후 exit139 재현. gdb에서 Python Finalize/GC와 MuJoCo 네이티브 호출에 남은 종료 스레드 확인. startup마다 새 Core daemon 제어 루프를 만들지만 shutdown/join 없음(server.py:105,172,1204). 저장소 수정 없는 대조 실행에서 남은 Core 루프6개를 정리하자 동일7개 시험 후 exit0(6.14 s). 후속 수정 우선순위=서버 수명주기 정리. 이 대조 결과를 원본 전체시험 통과로 대신 계산하지 않음.
+- 구조·데이터 흐름·안전 게이트·로컬 규정 PDF(p3~5) 대조: `docs/ONBOARDING_20261101.md`. 현재 PAC 블록 기본값과 옛 README/DEMO 차이, 대회모드 CSS 숨김만 있고 키보드 조그는 활성, 초기180×75cm 실제 설치·실제 AI 자율 시연 미검증을 기록. 기존 보정파일은7관절 zero_verified=true임을 읽기 확인했으며 보정파일·안전 게이트·의존성·애플리케이션 코드는 변경하지 않음.
+- LLM·OpenClaw·ROS·outputs/datasets 없음. 실물 팔/카메라 검증·학습·모델 다운로드 생략. CLAUDE.md 초안은 /tmp에서 검토용으로만 준비, 사용자 승인 전 저장하지 않음. 커밋 없음. 실행·종료진단 로그·설치목록은 experiments/E86_*에 보관.
+
+### 2026-11-01 — E87 Isaac Sim5.1 설치·실물 SO-102 텔레옵/보정 확인 (진행 중)
+- 사용자 선택: 리더→실물 팔로워+Isaac 동기화. Isaac 미설치 확인 후 conda Python3.11.18 `.venv-isaacsim`에 isaacsim[all,extscache]==5.1.0(배포5.1.0.0) 설치. 기존Python3.12 `.venv`와 분리. 두 환경pip check 통과. Isaac packaging23.0과 환경 기본wheel0.48의 충돌은 wheel0.45.1로 해결. SO-102 플러그인 commit d31dd576c3413ab032f54b1563aa58b27bfecfee·pyzmq27.2.0 설치, 기존requirements21개 고정값 유지. evdev빌드Python.h는 기존conda3.12헤더로 해결.
+- 실제장치: USB리더5AB0158890=/dev/ttyACM0, 팔로워5AE6053717=/dev/ttyACM1. 사용자ACL설정 후 읽기전용 검사에서 양쪽모터1~7 전부응답, EEPROM Homing_Offset·Min/Max범위가 기존so102_calibration.zip과 전부일치. 팔로워12.1~12.2V·29~32°C. 기존보정만 LeRobot캐시에복원, EEPROM·config/arm_calibration.json·영점플래그 수정없음. 근거 E87_hardware_readonly.json.
+- `scripts/isaac_twin.py`: 로컬URDF·공구·지그→PhysX관절·RTX카메라, HTTP관측수신·읽기전용 JPEG/상태출력. `/isaac` 웹페이지·상태/영상API, 오프라인/오래된영상503. 단, **실제 Isaac 실행검증 미완료**: RTX5070Laptop8GB/driver595.99.02에서 SimulationApp 생성중 librtx.scenedb.plugin.so carbOnPluginStartup native crash, URDF코드전 실패. NVIDIA공식이슈677과 동일서명, driver580검증baseline안내 확인. 드라이버교체·재부팅 미실행. VRAM도 공식최소16GB보다작음. 상세 docs/ISAACSIM.md.
+- 텔레옵보강: 양쪽보정확인→팔로워현재목표기록→configure/토크, 오래된목표로튀는초기이동방지. 웹■정지→파일신호→브리지현재자세유지·종료, SIGTERM도정리. 기존실물용접 sim_verified·zero_verified게이트 유지.
+- 사용자준비확인후30Hz/max-step2/run-step2로 실제텔레옵 시작,29.9~30.0Hz. ‘위로올리면끝까지안따라옴’보고로웹정지실행·정상종료·토크유지 확인(E87_teleop_stopped.json). 어깨들기2°클램프가매프레임기록되어 과도한제한·하중·보정영향을추적중(원인확정아님). 사용자영상촬영요청으로 같은설정재시작,영상대기. 새가동범위·영점재측정하지않음.
+- 검증: 새뷰·텔레옵시작/정지+기존Mock하드웨어12passed(3.74s),URDF36개메시경로확인·컴파일·diff check 통과. 실물추종문제및IsaacRTX충돌은미해결. 커밋없음,CLAUDE.md승인대기유지.
+
+### 2026-11-01 — E88 사용자 영상으로 텔레옵 상향 추종 부족 분석·재시험 준비
+- 입력: 사용자로컬 `/home/hsgawbi/Downloads/IMG_1932.mov`,3840×2160/30fps/2773프레임(약92.4s). 6초간격16장추출해비교,약45~65초리더를들어도팔로워가충분히올라오지않는현상확인. 분석시촬영세션이계속돌고있어웹■정지→현재자세유지·브리지종료확인. 보정·서보EEPROM은변경하지않음.
+- 근거: 영상촬영로그 shoulder_lift가10초당약300회 max_relative_target=2에걸림. LeRobot robots/utils.py ensure_safe_goal_position은 `present + clip(goal-present,±cap)`이므로2°는속도한도가아니라실측대비목표오차한도. 너무작으면부하관절이필요한서보힘을못낼수있음. 제가run-step2를상시유지한설정이유력원인후보. 영상/클램프횟수만으로하중·보정원인까지확정하지않음. 정지후읽기전용진단 E88_teleop_readonly.json(팔로워12.1~12.2V·30~34°C,팔6관절torque/maxlimit1000,P16).
+- 준비한변경: 선택옵션 `--speed-deg-s`/`--gripper-percent-s`로시간기준명령변화속도제한,LeRobot이실제보낸목표로다음기준갱신(클램프중목표누적방지),긴dt/NaN/Inf거부·복구후기준재설정. `--record`로요청/속도제한후/전송/실측 JSONL관절기록. 기존시뮬검증·영점·정지·roll경계가드유지.
+- 대조명령은시작3초2°상대오차→이후10°,별도명령속도20°/s,30Hz,그리퍼40%/s. 상대오차한도를늘리는실물재시험은사용자확인전실행하지않음. 보정재측정전명령제한원인부터분리.
+- 검증: 텔레옵속도/시작/정지+Mock하드웨어+Isaac뷰16passed(3.35s),컴파일·diff check통과. 실물상향추종개선은아직미검증. 로그 E88_teleop_video.log,영상발췌는/tmp에만저장(280MB원본미복사). IsaacRTX충돌은이전E87과같이미해결,이번영상분석에서드라이버변경없음.
+
+### 2026-11-01 — E89 어깨만5°·명령속도10°/s 단계적 텔레옵 재시험 (진행 중)
+- 사용자에게 ‘보정유지,어깨만2→5°,명령속도10°/s,요청/전송/실측기록’ 제안 후 ‘그래 알겠어’ 동의를 받아 실행. E88전체10°제안은실행하지않음.
+- `--joint-step JOINT=LIMIT` 추가: LeRobot이요구하는7개모터키 dict로구성, 지정관절만변경, 잘못된이름/중복/NaN/음수는모터연결전거부. 시작3초2°→shoulder_lift5°,나머지2(그리퍼2%),30Hz,팔명령속도10°/s·그리퍼40%/s. USB복구후에도관절별한도재적용. 보정파일·EEPROM·용접안전게이트변경없음.
+- 검증21passed(3.38s),CLI도움말·diff check통과. 실제실행약29.8~29.9Hz,7관절설정과JSONL기록확인. 초기약63초는리더어깨요청변화0.1°미만의정지데이터라상승추종개선은아직판정불가. 사용자가천천히위아래로움직이는재시험의피드백대기.
+- 원시기록 `outputs/teleop_e89_20261101.jsonl`(git제외),프로세스로그/tmp/irc2026-teleop-e89.log. 웹■정지연동유지. 커밋없음. Isaac5.1RTX충돌은E87과동일하게미해결.
+- 이후리더를움직인기록에서어깨요청변화약31.6°·실측변화약29.1° 확인(약103초시점). 실제관절이따라움직이기시작했으나범위폭비교를정확도나전체가동범위검증으로해석하지않음. 갱신요약 `experiments/E89_teleop_summary.json`,사용자체감피드백대기.
+- 사용자재시험응답 **“이전보다 잘 올라옴”** 확인. 어깨5°·명령10°/s조건유지,2°상시상대목표제한이상향추종저하에기여했다는근거확보. 전체가동범위·다른관절완전추종은미검증. 같은설정·KST시간별JSONL기록을재현하는 `bash scripts/run_teleop.sh` 추가(이번에중복실행하지않음). 요약에사용자확인결과반영. 보정파일수정없음.
+
+### 2026-11-01 — E90 사진 시각과 관절 로그 대조: 팔꿈치2° 한도에 의한 정체
+- 사용자IMG_1933.jpeg의EXIF촬영시각2026-11-01 16:37:22.661+09:00과E89 JSONL을대조. 가장가까운표본시간차3.6ms. 리더elbow_flex요청18.07°·속도제한후92.39°·실제전송92.73°·실측94.73°.16:37:07~22의약15초동안요청18~22°인데실측94.55~94.73°에머물고전송목표는실측대비약-2°에계속잘림. 명령제한에의한정체의직접근거이며실물모터고장이나새보정필요로단정하지않음.
+- 분석시웹■정지로텔레옵종료·현재자세유지확인. 근거experiments/E90_photo_aligned.json,E90_teleop_last.json. 보정/EEPROM변경없음.
+- 다음대조안: 어깨5°유지+팔꿈치만2→5°,다른관절기존2,명령속도10°/s유지. `bash scripts/run_teleop.sh --joint-step elbow_flex=5`로재현가능. 오프라인에서두관절만5이고나머지2인map검증. 실제한도추가완화재시험은사용자확인전시작하지않음. 전체관절을한꺼번에늘리지않음.
+- 사용자 ‘네’ 동의 후 위명령으로 재시작. 시작3초2°→어깨/팔꿈치5°·나머지2·명령10°/s·JSONL기록 유지. 중복텔레옵없음·웹서버실물미연결·두포트접근권한 확인후실행. 보정/EEPROM변경없음. 팔꿈치상향추종개선은새재시험피드백대기. 프로세스로그/tmp/irc2026-teleop-e90.log.
+- 사용자재시험결과 **“잘 됨!!”** 확인. `scripts/run_teleop.sh` 기본값을확인된어깨/팔꿈치5°·명령10°/s로갱신해다음실행에재현(기존세션중복실행/재시작없음). 나머지2·시작램프·roll가드·웹정지·기록·보정파일유지. bash구문검사·CLI도움말·diff check통과. 사용자동작확인이며전체관절/범위의정량성능으로확대해석하지않음.
+
+### 2026-11-01 — E91 검은 T판·포토부스·Isaac5.1 PhysX 웹 / 실물 카메라
+- 첨부 TalkFile_t_plate_black.stl을 assets/workpieces에 보존. mm 추정 기준90.6×74.8×53mm(아래핀8 포함), 밑판5·수직판6·밑판 위40mm. PAC 보드14.3mm 위 배치, 앞쪽 필릿80.6mm. 원본 메시와 분리 충돌 상자로 T 내부 빈 공간 보존. 기본 공작물 t_plate_pac. 부스 가로90×깊이80×높이70cm·천장 중앙패널30×20cm는 실측 전 가정(config/booth.json), 화면에도 표시. 실제7모터는 팔6관절+그리퍼1이며7축 팔의 redundancy로 간주하지 않음.
+- Isaac5.1 설치를 실제 PhysX 실행까지 검증. 공식 IsaacLab2.3.1 헤드리스 experience를 참고해 RTX 없이 URDF articulation 실행. R595 RTX 초기화 충돌은 해결/드라이버변경하지 않았고 GUI/RTX 카메라 경로는 남은 제약. PhysX 실제 link tensor pose(9개)·관절값(7개)을 /isaac 웹 Three.js에 표시. 정적 충돌체12개(테이블/PAC/T판/부스/조명), USD RectLight 천장광원. 관측용 중력0·드라이브, 실제 하중 모델 아님. 포트 열기/실물명령 없음.
+- 60Hz PhysX2서브스텝/30Hz입력/약10Hz상태 출력. 처음 추종편차11.83°에서 서브스텝 시간·관측 drive 조정 후 웹 sim 경로20.7s 동기화 최댓값0.70° 확인(250샘플,프레임256증가). 실제 팔 정확도 수치 아님. 증거 E91_isaac_sync.json, E91_web_plan.json. MuJoCo 앞쪽 필릿 계획96.7점·충돌0·실시간 전 검증통과. 기존 실물안전게이트 유지.
+- 사용자 추가 요구: 부스 천장 조명·오른쪽 상단/손목 실시간 영상·카메라 기반 테스트. USB by-id 2개 확인, 노트북 카메라 제외. 공유 캡처·MJPEG640×480·목표10fps·끊김재시도·2초 stale503. 초기 상단 USB 일시 끊김이 있었으며 MJPEG 적용 후10초 동안 양쪽연결유지,각9.99fps 확인(E91_usb_streams.json). 소스·밝기·선명도·보정파일유무 표시. 오른쪽 영상은 실물 원본이고 Isaac 합성 영상이 아님.
+- 영상기반 테스트 결과 **미완료/실패 구분**: 프레임은 양쪽HTTP200 JPEG, 상단 외부/손목내부/손-눈 보정파일 없음 → 실사 scan503. 명시적 MuJoCo camera scan은검은T판내부직선검출0. CAD 통과를 비전통과로 간주하지 않음. RTX 미실행으로 Isaac 카메라 영상의 조명/검출 테스트는 불가. 기존 CV+VLM 구성이고 학습된 제어정책을 새로연결/훈련하지 않았다고 사용자에게 설명.
+- T판 auto/vision 계획에검출없으면409, 실물계획에서가상검출거부, real 실행은 vision_camera만허용(CAD/가상403). auto scan은실사보정없을때가상영상으로대체하지 않음. 검출후공작물을 일반fillet로바꾸며지그/부스를잃는트윈재구성 방지. 명시적 CAD는시뮬시험용만유지. 증거 E91_camera_workflow.json.
+- 검증: T판배치/충돌·카메라 stale·비전출처gate·텔레옵시작·기존core 총32passed(16.93s); 웹브라우저콘솔오류없음, E91_isaac_cameras_lighting.png. 기존전체suite종료SIGSEGV는이번범위에서해결하지않았고전체회귀재통과라고하지않음. 보정/EEPROM/서보한도변경없음, 실물텔레옵은정지상태. 커밋없음. /isaac와서버구동유지.
+
+### 2026-11-01 — E92 카메라·버퍼·웹·모델 입력 시각/속도 분리
+- 사용자 지적에 따라 실제 producer/consumer 속도와 프레임 age를 분리. 이전10fps는 앱 read주기이며 손목카메라는V4L2 S_PARM응답30fps. 읽기 뒤 sleep을 제거하고Linux64 V4L2 MMAP(ABI buffer88/format208/req20/parm204 로컬헤더대조)로timestamp/sequence까지수집. 드라이버준비버퍼drain→최신1장만publish, 앱슬롯1개. OpenCV 내부캡처큐의촬영시각불명문제제거. 상단YHTek USB장치사라짐확인·사용자재연결요청, 노트북카메라대체없음.
+- JPEG에프레임ID/streamID/driverseq/age 헤더. 웹카메라별HTTP1개진행·디코드/rAF시각수집·500ms넘는프레임폐기·이전표시영상만료숨김. 표시age는브라우저draw요청까지상한, LCD발광측정아님. 실제FPS차이를웹에표시. 모델입력어댑터는웹과독립적인최신슬롯읽기·200ms/두카메라80ms/중복거부, 추론뒤재확인helper제공. 실제학습모델미연결을명시. 기존상단·손목snapshot은공유캡처로연결.
+- 실측손목30.002fps,2Hz/12초/24입력의age39.17~50.63ms(중앙40.23),프레임ID15씩건너뜀(E92_camera_latency.json). 웹약3.93fps,draw시age상한84.44~335.57ms;850ms응답지연주입→2프레임폐기/old영상숨김/회복,브라우저pageerror0(E92_browser_latency.json,E92_camera_timing.png). 실제모델처리속도나전체폐루프지연검증이라고하지않음.
+- 지연/출처/카메라보정관련13passed(0.32s),compile/diff검사통과. 드라이버버퍼drain·느린소비자의frame skip·stale/unknown/중복/카메라시각차거부·추론출력만료검사. 실물명령/보정/EEPROM변경없음. 서버와Isaac구동유지. 상단재연결후양안동기및실제모델부하/모터출력·물리타이머재측정필요.
+
+### 2026-11-01 — E93 Flask 프런트 서버 개방
+- 사용자 요청으로 Flask3.1.3/Flask-Sock0.7.0/Gunicorn26.2.0 별도 requirements-flask.txt 설치(pip check 통과). 기존 제어백엔드를 다시작성/중복기동하지 않고 Flask HTTP/SSE/상태WebSocket 프록시 구현. 모터/시뮬모듈 import없이 기존single owner 유지. Gunicorn1worker16threads/debugoff,0.0.0.0:5000.
+- 현재LAN주소 http://10.30.4.154:5000/isaac . 내부망/인터넷공개범위 비동기질문, 답변전내부망부터구동. 인터넷도메인/터널/라우터설정은만들지않음. 실제다른기기방화벽/무선단말격리는아직미확인.
+- LAN IP로Flaskhealth backend_reachable/isaac_running=true, /isaac HTTP200, /ws7관절수신, 손목JPEG200·ID/age헤더보존. 상단장치부재503그대로전달. HTTP바이트/헤더/POST409/백엔드장애502/스트리밍SSE 검사4passed(0.10s), requirements기존핀변경없음. 증거 E93_flask_tests.log,E93_flask_isaac.png. 실물팔정지·보정/EEPROM수정없음. Flask/백엔드/Isaac구동유지.
+
+### 2026-11-01 — E94 상단 카메라 USB 인식 장애 원인 조사
+- 웹오류와장치오류분리: 설정된 YHTek(0bda:5883)가 lsusb·/dev/v4l/by-id·video4/5 모두없고손목0bda:5844/video6는30fps정상. Flask503은OS장치부재의결과. 프로세스점유/ACL오류아님.
+- 커널로그:17:34~35 SS포트8-1.1 끊김/재열거·reset,17:35:17 'Cannot enable. Maybe the USB cable is bad?',17:46:20 마지막disconnect뒤USB2 companion7-1.1 재열거실패(-110 descriptor timeout, -62 setup/address timeout),17:47:27 unable to enumerate. 증거 experiments/E94_top_camera_usb.log. 이는웹/영상큐보다아래USB통신/장치응답문제. 케이블/허브/전원/카메라·펌웨어/컨트롤러중정확한단일부품은아직미확정.
+- 현재USB2허브active·같은허브의리더/팔로워시리얼과손목유지. USB3허브suspended이나SS자식장치가없어진뒤상태라절전이원인이라고단정하지않음. 허브전체reset·driverunload·전원설정변경은수행하지않음. 상단카메라만허브에서분리→PC직결,다른데이터케이블/포트순서로대조안내. by-id자동재연결루프는서버에유지됨.
+- E94 재연결후재확인:18:17:06 YHTek(0bda:5883)와video4/5복구·Flask상단JPEG200 및실제영상확인. 그러나6초20표본중새영상500ms이내8표본뿐,age45.6~2414ms·streamID4개로재시작반복. No valid V4L2 frame 오류와18:17:21/39 SS USBreset이있어안정복구로판정하지않음. 여전히8-1.1(같은허브1번포트)경유. 증거 E94_top_camera_reconnected.json. 카메라USB연결은복구,안정성미해결로사용자에게보고.
+
+### 2026-11-01 — E95 사용자 지정 4단계 ACT/SmolVLA 준비 시작
+- 1단계완료를사용자에게별도알림:60.20s 두USB카메라30fps,frames+1797/+1798,age최대70.41/66.76ms,오류/재시작/끊김0. evidence E95_stage1_camera_stability.json.
+- 2단계장치/해상도/실제fps/기준영상/학습전처리계획프로필config/imitation_setup.json저장. focus제어미지원 E95_camera_controls.json,손목작업면흐림확인→물리브래킷고정/작업거리초점확인요청. 사용자확인전physical_confirmed=false 유지.
+- 3단계준비:teleop trace schema2로리더/명령전실측/전송/명령후실측시간구간분리,읽기전용timestamp/record·--seconds종료추가. 관절벡터누락/NaN/이미지stale/future/시간차/명령선행거부순수검사·감사CLI준비.23passed(0.21s). 실제검사는USB재연결후포트접근권한없어미실행(sudo-n암호필요), 사용자setfacl복구요청. 안전한도·EEPROM변경/팔동작없음.
+- 4단계ACT로컬학습import/CUDA/CLI준비확인,실제새시연데이터와출력경로가필요한비파괴학습런처추가. 데이터수집/학습/모의용접평가는아직시작하지않음. 전체작업은2단계물리확인과포트권한을기다리며계속진행할예정. 상세docs/ISAACSIM.md E95.
+
+### 2026-11-01 — E96 단계별 작업 재개·수집 파이프라인 준비
+- 재확인두카메라30fps정상,손목sharpness약7/작업면흐림·물리확인미완료. ttyACM0/1 여전히접근불가(root:dialout0660,currentuser dialout아님,sudo암호필요). 2·3단계완료를임의로선언하지않고독립작업진행.
+- Flask/setup과설정확인API추가:사람이장착고정·작업거리초점을직접확인한후만프로필갱신,기준JPEG/hash저장·설정변경시수집거부. 초기false유지. 모터/관리자명령없음.
+- latest-frame JPEG/시간metadata 묶음API와실제텔레옵raw수집기추가. measured pre-command state7/native deg/%와실제clamped sent action7만라벨,readonly/ramp/시각위반거부. 처음학습승인false,성공/실패검토CLI·5개이상성공검토후episode분리train/val변환·causal20Hzresample/gap검사준비. raw영상원본보존·기존파일삭제없음. 실제수집/학습아직시작안함.
+- live2영상 packet20샘플 검증(시각차최대20.379ms/age67.54ms),관련33passed(0.27s),웹콘솔오류0. 임시fixture5episode로LeRobot v3변환실행확인(train4ep80frames/val1ep20frames),fixture자동삭제·실제학습데이터로계수안함. E96_camera_packet_check.json,E96_collection_tests.log,E96_export_fixture.log,E96_training_setup.png.
+- 실물exec/연결없음확인후백엔드/Flask기능반영재시작,Isaac유지. 권한/물리초점확인필요로다음하드웨어검사는대기. docs/ISAACSIM.md E96에명령/한계기록.
+
+### 2026-11-01 — E97 사진 기반 3면 코너 STL·Isaac 업로드·은색 금속
+- 사용자가 IMAGE.jpg의윗면/왼쪽면제거·XYZ3방향이음요청,이후기존STL과유사치수지정. 기존T판bounds90.6×74.8×53mm(z-8핀~45상판)실측을기준으로새형상90.6가로×74.8깊이×45높이,바닥5/벽6. 아래핀8mm는생략했다고설명. 바닥+뒷면+오른쪽면,앞/왼쪽/위개방. 단일watertight/consistent winding/체적72140.4/48tri 검증.
+- assets/workpieces/corner_3face_xyz.stl 및Downloads동명복사본SHA동일. 생성CLI/JSON치수·3상자충돌·XYZ안쪽seam(58.8/74.6/30mm)·PAC/포토부스/조명통합,기본corner3_pac. 새대상도기존CAD실물대체가드유지. 웹STL다운로드,XYZ색/라벨.
+- 사용자‘보라색대신은색금속’요청반영:웹PBR반사+IsaacUSD UsdPreviewSurface metal1/rough.4·color(.48,.51,.56)·평면normal적용. STL은형상전용,재질은장면별도. 기존RTX초기화제약은해결했다고하지않음. 실제PhysX기동과새workpiece status확인,USDexport(32MB)에SeamXYZ/metallic/roughness바인딩확인.
+- 관련12passed(최종4.59s),웹pageerrors0·연결됨,스크린샷E97_isaac_corner3_metal.png. 실물명령·보정·EEPROM변경없음. 형상/표시검증이며실제용접3축도달/학습성공은미검증. 원래단계별ACT준비는물리초점확인/포트권한대기유지,새대상task/프로필만갱신. 커밋없음.
+
+### 2026-11-01 — E98 사진 기반 천장 LED 바 교체
+- Downloads/light_off.jpg와 light_on.jpg를 확인해 기존 단일 확산 패널을 좌우 LED 바 2개로 교체. 각 바는 3열 교차 배열 26행(78개), 총156개로 추정 모델링. 치수64×5.5cm, 위치·5500K·광도는 실측값이 아니며 config/booth.json에 명시. 사진의 노출/시점 차이로 절대 조도는 추정하지 않음. 은색 측벽과 어두운 천장/뒷면 재질도 반영.
+- 공통 LED 좌표로 PCB/칩 형상, 웹 인스턴싱, USD RectLight156개와 emissive PBR을 생성. LED 칩은 충돌 제외, PCB2개는 충돌 포함(전체14개). 웹 광원은 성능상 6개 샘플로 근사하므로 USD와 동일한 광도 계산이 아님.
+- /isaac에 천장 LED 보기와 가상 ON/OFF 버튼 추가. /api/scene/lights는 시뮬 실행 중409, 현재 관절 자세 보존, 실물 조명/로봇에는 명령하지 않음. 백엔드와 Isaac 재기동 후 실제 PhysX 상태에서 bars2/emitters156 확인, USD export에 RectLight156개 확인.
+- 관련11tests통과(3.42s), compile/diff 검사 통과. Flask 경유 브라우저 ON/OFF 테스트 pageerrors0, on/off 간 관절값 동일, 두 카메라 수신 확인(E98_browser_lighting.json). E98_booth_led_bars.png 등 증거 저장. 현재 PhysX→웹3D이며 기존 RTX 초기화 문제와 RTX 카메라 조도 검증은 해결된 것으로 취급하지 않음. 실물 보정·EEPROM·속도한도 변경 없음.
+
+### 2026-11-01 — E99 용접판 XYZ 시각 가이드 제거
+- 사용자 요청으로 웹의 용접선/XYZ 알파벳과 Isaac USD의 SeamXYZ BasisCurves 생성을 제거. 내부 seam 좌표는 유지하여 작업 정의를 보존. STL은 원래부터 삼각형 형상만 포함하므로 변경 불필요하며 Downloads/asset SHA 동일 확인.
+- Isaac 관측 프로세스만 재기동, 새 USD에 seam 가이드0/LED RectLight156 확인. Flask 제공 JS에 선/라벨 렌더 코드 제거 확인, Python compile/diff 검사 통과. 실물 팔 명령 없음. 웹 반영은 새로고침 필요.
+
+### 2026-11-01 — E100 ACT 3조건 smoke test 수집 사전 점검
+- 사용자 시뮬 데이터 우선 수집 요청. 실물 판 형상 확인 질문을 보냈으며 답변 전 matching_geometry_confirmed=false 유지. config/act_smoke.json에 공통 2카메라/상태7/명령7/20Hz/단위·에피소드별 분리, mixed에서 sim-only/real-only 학습 split 그대로 재사용하는 비교 초안 저장. 실제 데이터 수집 완료로 취급하지 않음.
+- scripts/check_sim_collection.py 읽기 전용 점검 추가·실행. 실제 상태 PhysX/browser_3d, Isaac JPEG503, 동기화된 top/wrist 센서 수집기 부재, 실물 형상 미확인. experiments/E100_sim_collection_preflight.json에 collection_started=false/accepted_training_frames=0 기록. 웹 캡처·실물 USB 이미지를 Isaac 합성 데이터로 저장하지 않음.
+- 기존 서비스와 별도 output의 40초 제한 RTX probe 실행, 기존과 동일 librtx.scenedb.plugin.so carbOnPluginStartup native crash 재현(build/E100_rtx_probe.log). 기존 Flask/Isaac PhysX health 정상 유지, 실물 명령 없음. 단일 overview Camera 코드만 있는 현재 twin은 RTX가 고쳐져도 두 카메라·시각/동작 동기화 수집기 구현/검증이 추가로 필요.
+- 공식 이슈677에서6.0해결보고 확인했지만 현재 NVIDIA/PyPI pip index는5.1/5.0만 제공, 로컬Docker/Podman 없음. 버전 전환 실행 안 함. 현 드라이버595.99.02; apt 580-open 후보580.178.04 설치 dry-run 성공(16설치/16제거), SecureBoot disabled/현재 커널 headers 있음. 실제 드라이버 교체·재부팅 미실행. 이는 해결 보장이 아닌 검토 가능한 다음 조치이며 사용자 작업 중단·관리자 권한 필요.
+- 수집 조건 JSON/7차원 정합성·Python compile·git diff --check 통과. 유효 학습 에피소드0, ACT학습 미시작. 실제 RTX와 두 센서·명령 기록·작업 경로·성공 검토가 모두 검증된 후 수집해야 함.
+
+### 2026-11-01 — E101 NVIDIA 580 전환 설치 준비·관리자 권한 대기
+- 사용자 명시적으로 580 설치 요청. sudo -n true 재확인 결과 password required. 관리자 암호를 수집하거나 우회하지 않으며 실제 패키지 설치/드라이버 언로드/재부팅은 미실행.
+- nvidia-driver-580-open 후보580.178.04-0ubuntu0.24.04.1, 현595.99.02 확인. / 여유117GB, SecureBoot disabled, 실행 중 커널7.0.0-38 headers 존재. apt 설치 시뮬 성공:16개설치/16개제거, 전체업그레이드아님. build/driver_580/packages_before.tsv와 install_plan.txt에 기존상태/변경계획 저장.
+- 사용자 권한으로 apt download-only 수행, 공식 Ubuntu 저장소에서 의존성 포함16개/324MB 다운로드 완료(build/driver_580/archives, download.log). 시스템 드라이버는595.99.02유지. sudo apt-get -o Dir::Cache::archives=/home/hsgawbi/irc2026/build/driver_580/archives install nvidia-driver-580-open 을 사용자 터미널에서 실행하도록 안내. 설치 후 DKMS/패키지 상태 확인하고 저장·재부팅 후 nvidia-smi/실제 RTX 카메라 재검증 필요. 실패 시 드라이버 복구 후보는 nvidia-driver-595-open이며 아직 변경 전이므로 복구 작업은 하지 않음.
+
+### 2026-11-01 — E102 부재 중 실물 수집·ACT/SmolVLA 학습/추론 준비
+- 사용자 요청 범위는 수집 직전까지의 준비. 실물 팔 구동·시연 수집·성공 승인·카메라 물리 확인·드라이버 설치/재부팅은 수행하지 않음. 실물 카메라2개30fps 유지, ttyACM0/1 권한 없음/물리 초점 미확인 상태를 preflight에 보존.
+- collect_real_session.py 추가: 읽기 전용 --check, 사람이 --start --operator-ready 및 실물 판/작업을 명시해야만 기존 bounded teleop 시작. 포트 USB 일련번호/중복 소유·카메라 프로필·freshness 검사,10초 시각 감사 후 에피소드별Enter·Ctrl+C정리. 기존10°/s/어깨·팔꿈치5°/그외2°/3초램프 유지. recorder에 실물 판 종류 명시 옵션, 감사에서 중복 관절 표본 집계 제외. 수집 성공/학습 승인 자동 처리 없음.
+- 동일320×240 RGB top/wrist·state/action7·20Hz 규격 검증과 ACT/SmolVLA 통합 학습 CLI 추가. 기존ACT런처의 현LeRobot CLI와맞지않는 eval_freq를 env_eval_freq로 수정. 심층 관절/해상도/주기 오류 거부. pip lerobot[smolvla]==0.6.0,transformers5.5.4,accelerate1.15.0 설치·pip check 통과. SmolVLA/백본 processor/tokenizer·ACT ResNet 가중치 캐시.
+- SmolVLA 기본 checkpoint의6관절/3카메라와 native7/2 불일치를 실제 학습 검사에서 발견. CLI 빈 dict는 원본 설정을 지우지 않아 해결되지 않음. prepare_smolvla_local.py로 원본 가중치 무수정 symlink+revision/SHA provenance, 메타데이터만7/2로 조정. 다른 로봇의6차원정규화상태를 제거하고 train split 통계만주입. 전체checkpoint에백본가중치가포함되므로중복VLM로딩비활성화. 학습 안 된베이스를추론에쓰지않도록거부.
+- build/E102_fixture_dataset은 소프트웨어전용3ep120프레임이며 실제수집에집계하지않음. ACT/SmolVLA 각각 CUDA2업데이트·checkpoint저장·재로딩·5입력추론성공, 유한7목표출력. ACT 중앙8.00/max204.19ms,SmolVLA중앙123.07/max410.24ms. 작은fixture경로점검이며성능/실제20Hz폐루프검증아님. SmolVLA batch1/frozenvision/expert학습으로실행,로그할당memory약1.94GB.
+- predict_policy.py 저장영상 추론/관절별MAE/지연 보고, policy_shadow.py 실물영상+실측관절 ZMQ 관측전용 추론. 센서시각검사·추론완료시200ms초과결과폐기·policy상태리셋·모터출력없음. 실제자동팔구동은미구현/미검증으로명시. inspect_teleop_episode.py 원본JPEG샘플HTML로사람검토보조,성공판정은기존명시CLI.
+- /setup에 실제형상 선택·수집명령·라이브학습준비상태/데이터수 표시. Flask worker만 HUP해반영,백엔드/PhysX유지. 브라우저pageerrors0/물리확인미체크/카메라수신확인. 관련37tests(0.37s),compile/diff검사통과. 증거E102_learning_readiness.json,E102_collection_preflight.json,E102_*fixture_inference.json,E102_learning_setup.png. 상세복귀명령 docs/ISAACSIM.md E102. 커밋없음.
+
+### 2026-11-01 — E103 사용자 580 설치 완료·재부팅 대기
+- 사용자 터미널 설치 후 실제 확인: apt history20:54:41~20:55:18 정상종료, nvidia-driver/dkms/kernel-common-580-open 580.178.04 installed. dkms status에서 nvidia/580.178.04 커널7.0.0-38-generic installed, modinfo version580.178.04 확인.
+- 아직 /proc/driver/nvidia/version은 로드된595.99.02를 표시. 사용자공간NVML580과 커널595가 달라 nvidia-smi Driver/library version mismatch 발생. 설치 실패로 단정하지 않고 저장 후 재부팅 필요 안내. 현재 GUI GPU 모듈 강제 언로드·자동 재부팅은 하지 않음. RTX 재시험은 재부팅 후 loaded580/nvidia-smi 정상 확인 뒤 실행해야 함. Flask/기존PhysX health정상, 실물명령없음.
+
+### 2026-11-01 — E104 재부팅 후 580 적용·RTX 초기화 재시험·웹 복구
+- nvidia-smi와 /proc에서580.178.04 실제 적용 확인. 웹 backend/Flask 재기동. 별도 build/E104_rtx_probe에서 --rtx --seconds6 실행: 이전 scenedb native crash 없이 Vulkan/SimulationApp/PhysX 시작 통과. 그러나 frame.jpg 생성은 확인되지 않아 RTX 카메라 문제 전체 해결 또는 합성 데이터 수집 가능으로 취급하지 않음. 로그 build/E104_rtx_probe.log.
+- 사용자 웹 재개 요청에 기본 PhysX/browser_3d 프로세스를 outputs/isaacsim으로 다시 기동, Flask health backend_reachable/isaac_running true·LAN /isaac200. 주소10.30.4.154:5000. 실물 모터 연결/명령 없음. 현재 RTX 영상 출력과2카메라 수집기는 추가 검증 필요.
+
+### 2026-11-01 — E105 한 웹사이트의 공통 상단 메뉴
+- 사용자 상단 버튼으로 화면 이동 요청에 /, /isaac, /setup 공통 메뉴 추가: 로봇 제어 / Isaac Sim·카메라 / 데이터 수집·학습. 도메인 변경 없이 같은 서버의 경로로 이동, 상대링크로현재접속host유지. 현재페이지 aria-current·명확한 선택색·키보드포커스, 좁은화면에서도3개탭표시.
+- web/navigation.css/js 공유, 기존각페이지의중복이동링크정리. 준비페이지본문은기존너비유지하면서메뉴는전체너비. 제어/카메라/학습 동작/API/모터코드 변경 없음. 정적파일 반영으로 서비스 재시작 불필요.
+- Flask 경유 실제 브라우저3경로 클릭·현재탭·뒤/앞으로가기·390px모바일탭너비확인, pageerrors0, git diff --check통과. E105_navigation_check.json 및desktop/mobile PNG 저장. Flask/PhysX health정상.
+
+### 2026-11-01 — E106 로봇 제어 페이지 삭제
+- 사용자 요청에 따라 web/index.html과 해당 페이지 전용 app.js/style.css 삭제. 상단 메뉴는 Isaac Sim·카메라 / 데이터 수집·학습 2개만 남김. 브랜드도 /isaac으로 이동. 기본주소 /는 별도 제어페이지 없이 /isaac으로307리다이렉트.
+- 카메라/학습/관측에 필요한 백엔드API는 유지. 실물 disconnected/exec없음 확인 후 백엔드만 재기동, Flask/Isaac 유지. 과거 /static/index.html 및 app.js/style.css 직접접근404 확인. 브라우저기본주소이동·두메뉴·브랜드복귀 확인, pageerrors0, compile/diff검사통과. 증거E106_control_page_removed.json,E106_two_page_navigation.png. 실물명령없음.
+
+### 2026-11-01 — E107~E110 시뮬 수집 개발·사용자 작업 범위 정정 (진행 중)
+- 사용자 시뮬 data sample50개 요청, 단위 질문 후 답변 없음. 권장50에피소드로 준비했고 사용자에게 명시. **최신 지시: 일부 구간 반복 금지, X 전체→Y 전체→Z 전체를 한 에피소드에서 계속 수행. 이것이 현재 완료 조건이며 아직 충족하지 않았다.** 이전 부분 구간 데이터로50완료를 선언하면 안 됨.
+- 580에서 Replicator orchestrator.step(rt_subframes,delta_time=0,wait_for_render) RGB 실제출력 성공. 이전 Camera.get_rgba empty/기본viewport대기 경로 대신 disable_viewport_updates=True 및 USD camera+RGBannotator 사용. build/E107_rtx_cube_retry.log/png 증거. scripts/collect_sim_demonstrations.py 개발: source_scene USD/PhysX 로봇 + 실제 RTX top/wrist640×480, simulation-time20Hz, 상태후다음명령, native deg6+gripper% 변환, JPEG/JSONL 및웹preview 원자저장. 웹캡처나실물USB를합성데이터로대체하지않음.
+- 발견/수정: 헤드리스 USD export에는 로봇 base world 높이72.6mm가 bake되지않아 초기collector에서바닥충돌/최대1.85rad진동. /api/frames base_link.xyz를명시 적용해해결. 단순world.step(False) 대신렌더동기화/physics updateToUsd 활성화 및USD/PhysX gripper위치0.1mm검사. URDF visual prototype가카메라에서안보이는문제는 /api/model의동일canonical로컬메시를PhysX실측링크pose에따라USD표시하여해결(물리articulation은그대로). 단일시험69프레임,충돌0,추종최대0.0403°,FK일치0.0004mm수준. 이것은 부분X구간시험이며전체XYZ완료가아님.
+- 수집계획기 scripts/prepare_sim_demonstrations.py: 실제calibration에서물리범위교차시킨오프라인모델사용(EEPROM/물리보정변경없음). 기존URDF전체범위만쓰면팔회전150°해를선택해실제범위밖임을발견. 충돌/위치1.5mm/축20°/연속3초통과구간만준비했으나사용자가전체XYZ를요구해이방식은최종목표에부적합,현재생산중지.
+- 과거partial 배치 datasets/sim_corner3_50_20261101(흰로봇/yaw-90,완료9개)와 datasets/sim_corner3_purple_matched_50_20261101(보라/yaw0,완료18개)은각superseded.json으로학습제외. 파일삭제없음. 현재outputs/sim_collection/status.json phase=paused,전체XYZ검증중메시지. scripts/validate_sim_demonstrations.py는superseded배치거부하며단일부분구간용검증코드라전체XYZ조건에맞게갱신필요.
+- 실제미관측실내광: config/booth.json ambient_lighting 추가, 로봇뒤negativeX개방면외부RectLight(+X향),4500K·size.85×.65·relativeintensity4000·Dome800/수집시0.7~1.3배변화. 광도실측아님. native twin/collector/web모두반영. 광도조정전어두운시험은별도build만보관. config/robot_appearance.json로프린트링크보라,sts3215서보검정,용접판은은색유지. robot_appearance.render_rgba가server/api/model과collector공유.
+- 웹수정: /isaac는시뮬전용(오른쪽가상top/wrist)·/cameras는실물USB전용·/setup은학습준비. 공통nav3개(로봇제어복구안함). real_cameras.js로실물전용루프분리. 가상camera패널44%/최소480px(1400px화면실측598px)·전체화면버튼. 3D overlay문구삭제. E108_camera_split.json:pageerrors0/서로다른source API요청없음확인.
+- 웹수집모니터 /api/sim-collection/status,/frame/top|wrist.jpg,/model 추가, outputs/sim_collection의최신원자파일만읽음. actualcollection poses/model로왼쪽3D도수집장면동기화;일반nativeobserver별도유지. source는정지/완료시명시. 기존poll은화면오류도연결오류로취급해깜박임가능→연결/렌더오류분리/재시도backoff/cache bust. 신선브라우저에서는pageerrors0/상태정상. 실제관측:직전partialepisode017(sim3.2초)이wall8.654초,7.395imagepair/s/0.370×realtime. 웹preview1Hz였으므로250ms(최대4Hz)로변경. 데이터20Hz는시뮬시각이며실시간렌더20fps를주장하지않음.
+- 현재실행 중인검사: build/check_xyz_full_reach.py → build/E110_full_xyz_feasibility.log/json. yaw0/x.27/y0·실제cal범위에서Z/Y/X전체9점 quick_check를standOff12/8/5,work45/60/75/85/30/20,travel0/10/25,정/역으로탐색. 이결과를보고전체XYZ연속계획을구현/검증해야한다. 아직50전체시연수집완료아님. nativeheadless observer(PID6006)는유지,backend/Flask실행중. 실물팔미연결/구동없음,모든작업은시뮬전용. tests/test_sim_data.py+view/lighting9passed(0.80s),diff검사통과. 커밋없음.
+
+
+## E111–E116: 밝기·카메라·레이저 및 세 시점 연속 녹화 (2026-11-01)
+- 천장 LED 6배/실내 개방면 2.5배/Dome 3배로 증광. 실제 RTX 동일 자세 비교 E111_brightness_comparison.json. 실측 조도 아님. 캡슐 누락으로 안 보이던 회색 포인터 몸통 렌더링 추가.
+- 상단은 수직 하향/로봇이 위에 오는 화면 방향. 이전 검은 사각형은 렌즈 아래에 잘못 놓였던 상단 카메라 몸체였으며 렌즈 뒤로 재배치했다. 손목은 실물 USB 영상을 참고한 임시 외부 파라미터로 변경; 현재 집게/모터/마운트는 개도 2~30% 전 범위에서 시야 삼각형 0개(check_sim_gripper_view.py). 포인터 끝은 보인다. 수치 hand-eye 보정 전.
+- 용접 구간 AND 실제 집게 5% 이하에서만 레이저 ON. 목표는 용접 2%/이동·복귀 30%, 40%/s 개폐, 이음 사이 정지 개폐. 사용자 요청으로 점 지름 4mm/빔 지름 .7mm, 저장 RGB에도 빔 표시. PhysX raycast로 판에 닿는 실제 지점을 렌더링·기록.
+- 전체 XYZ는 25mm standoff에서 56.5초/1130프레임 연속 기록, 팔 10deg/s. 최종 3시점 녹화 outputs/sim_recordings/xyz_three_camera_20261101: 전체 경로/충돌/추종/실제 레이저 끝점/개폐/영상 검사 통과, 충돌0·최대 추종0.13444deg·TCP0.60445mm. 원본 셋 전 프레임으로 만든 H.264 MP4는 Downloads/isaac_xyz_three_cameras_20261101.mp4(1920×600,20fps,56.5초); 전체 디코딩 프레임 수 확인.
+- 고정 카메라는 사용자가 위치 의견만 물었을 때는 추가하지 않고 Downloads/welding_camera_position_guide.png만 저장했다. 이후 사용자가 해당 배치 시뮬/3화면 연속 영상 요청해 고정 대각 관찰용 시점을 추가했다. config/sim_observer_camera.json, 학습 입력은 기존 top/wrist 2개 유지. 고정 관찰 프레임은 observer_images에 별도로 기록. 웹 /isaac에 3 RTX 카드와 완성 MP4 재생/다운로드 추가, /api/sim-recording/latest 및 video.mp4는 완성 파일만 공개. Flask 5000 재기동.
+- 최신 요청은 영상 한 회이며 완료. 원래 50개 최종 데이터 요청은 미완료/별도 잔여 작업이다. 기존 부분 배치 및 집게 고정 배치는 superseded로 보존/학습 제외. E115 단회와 E116 영상용 단회를 50개 완료로 세면 안 된다. 실제 팔 제어 없음. 테스트 12개 통과, 브라우저 3프레임 표시·페이지 오류0.
+
+
+## E117: gawbi 브랜치 및 야간 ACT smoke 파이프라인 준비
+- 사용자 요청으로 Flask5000/백엔드8765 종료 및 포트 닫힘 확인, gawbi 신규 브랜치 생성. 영상/모델/데이터는 Git 제외 상태 유지. 추가 기능 단위 테스트63개 통과(3.52초). 전체 tests 실행은128통과/11라이브 서버 접속 거부, 종료 시 native SIGSEGV 관측; ROS2 별도 lint는 ament 모듈 미설치로 collection 실패. 이들 제한을 숨기고 전체 테스트 통과로 표기하지 않는다.
+- 임시 build/E107 모델 의존 제거: Isaac 트윈이 outputs/isaacsim/model.json 및 base world 위치를 내보냄. 이후 서버 없이 수집 가능. run_sim_act_smoke.py로 50회 수집→모두 검증→80/20 분리→ACT200업데이트(batch2)→held-out 전체 에피소드 추론→Downloads 모델/ZIP 저장을 자동 실행하도록 준비. 각 단계 실패 시 중단/오류 기록. 실행 결과는 outputs/act_sim_xyz_smoke_20261101/status.json 및 단계별 로그로 확인. 아직50회/학습 완료를 주장하지 않음.

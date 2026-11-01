@@ -1,0 +1,13 @@
+{
+  "diagnostic_only": true,
+  "frames": 23,
+  "laser_on_frames": 12,
+  "laser_off_frames": 11,
+  "non_welding_laser_on": 0,
+  "on_missing_spot": 0,
+  "off_visible_beam": 0,
+  "top_on_red_pixels": 24008,
+  "top_off_red_pixels": 25453,
+  "wrist_on_red_pixels": 829,
+  "wrist_off_red_pixels": 516
+}

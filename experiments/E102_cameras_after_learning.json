@@ -1,0 +1,142 @@
+[
+  {
+    "top": {
+      "connected": true,
+      "capture_fps": 29.98829866414223,
+      "age_ms": 58.924114,
+      "error": null
+    },
+    "wrist": {
+      "connected": true,
+      "capture_fps": 29.98923883038508,
+      "age_ms": 58.530502,
+      "error": null
+    }
+  },
+  {
+    "top": {
+      "connected": true,
+      "capture_fps": 29.987028160959767,
+      "age_ms": 64.242453,
+      "error": null
+    },
+    "wrist": {
+      "connected": true,
+      "capture_fps": 29.988801183691347,
+      "age_ms": 63.716678,
+      "error": null
+    }
+  },
+  {
+    "top": {
+      "connected": true,
+      "capture_fps": 29.9922677917346,
+      "age_ms": 36.233122,
+      "error": null
+    },
+    "wrist": {
+      "connected": true,
+      "capture_fps": 30.019316239317877,
+      "age_ms": 31.667679,
+      "error": null
+    }
+  },
+  {
+    "top": {
+      "connected": true,
+      "capture_fps": 29.98675264644778,
+      "age_ms": 40.230535,
+      "error": null
+    },
+    "wrist": {
+      "connected": true,
+      "capture_fps": 30.020031860199268,
+      "age_ms": 35.658542,
+      "error": null
+    }
+  },
+  {
+    "top": {
+      "connected": true,
+      "capture_fps": 29.989716682398548,
+      "age_ms": 43.624139,
+      "error": null
+    },
+    "wrist": {
+      "connected": true,
+      "capture_fps": 30.020569963356568,
+      "age_ms": 39.133897,
+      "error": null
+    }
+  },
+  {
+    "top": {
+      "connected": true,
+      "capture_fps": 29.989864476712206,
+      "age_ms": 47.520718,
+      "error": null
+    },
+    "wrist": {
+      "connected": true,
+      "capture_fps": 30.01611353509487,
+      "age_ms": 42.955982,
+      "error": null
+    }
+  },
+  {
+    "top": {
+      "connected": true,
+      "capture_fps": 29.992797083596994,
+      "age_ms": 51.659385,
+      "error": null
+    },
+    "wrist": {
+      "connected": true,
+      "capture_fps": 30.01704490652657,
+      "age_ms": 47.109399,
+      "error": null
+    }
+  },
+  {
+    "top": {
+      "connected": true,
+      "capture_fps": 29.995986073259914,
+      "age_ms": 55.970798,
+      "error": null
+    },
+    "wrist": {
+      "connected": true,
+      "capture_fps": 30.02252731506931,
+      "age_ms": 55.385813,
+      "error": null
+    }
+  },
+  {
+    "top": {
+      "connected": true,
+      "capture_fps": 29.99198208968755,
+      "age_ms": 59.789906,
+      "error": null
+    },
+    "wrist": {
+      "connected": true,
+      "capture_fps": 30.022312097957595,
+      "age_ms": 59.227487,
+      "error": null
+    }
+  },
+  {
+    "top": {
+      "connected": true,
+      "capture_fps": 29.993394106175312,
+      "age_ms": 63.936763,
+      "error": null
+    },
+    "wrist": {
+      "connected": true,
+      "capture_fps": 30.022796935398226,
+      "age_ms": 63.634297,
+      "error": null
+    }
+  }
+]

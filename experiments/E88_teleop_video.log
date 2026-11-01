@@ -1,0 +1,50 @@
+텔레옵 시작: 리더 /dev/ttyACM0 → 팔로워 /dev/ttyACM1, 방송 tcp://127.0.0.1:5557 (30 Hz). Ctrl+C 로 종료
+30.0 Hz | 이동 제한(스텝당 2°) 걸린 횟수: gripper 171, wrist_flex 8, wrist_yaw 3, shoulder_pan 2
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: 없음
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: gripper 257
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: wrist_roll 254, gripper 93
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: wrist_roll 297
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_lift 290, wrist_yaw 264, wrist_roll 81
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_lift 300, wrist_flex 189, wrist_yaw 85
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_lift 300, wrist_flex 164, elbow_flex 134
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_lift 293, wrist_flex 252, elbow_flex 238
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_lift 268, elbow_flex 112, shoulder_pan 86, wrist_flex 54
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.8 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.8 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.8 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.7 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.7 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.7 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.7 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 298
+29.7 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 298
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.7 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.7 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 298
+29.6 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 297
+29.8 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.8 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.8 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.8 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.8 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.8 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.8 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+29.8 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_pan 299
+웹 ■ 정지 수신 — 팔로워 현재 자세 유지 후 텔레옵 종료
+텔레옵 종료(팔로워 마지막 자세 유지)

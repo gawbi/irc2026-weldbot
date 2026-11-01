@@ -1,0 +1,17 @@
+{
+  "feature_tests_passed": 63,
+  "feature_test_exit_code": 0,
+  "full_project_tests": {
+    "passed": 128,
+    "failed_live_server_connection_refused": 11,
+    "process_exit_code": 139
+  },
+  "repository_wide_collection": "ROS2 ament lint dependencies unavailable",
+  "web_ports_closed": [
+    5000,
+    8765
+  ],
+  "branch": "gawbi",
+  "new_pipeline": "scripts/run_sim_act_smoke.py",
+  "dataset_or_model_completion_claimed": false
+}

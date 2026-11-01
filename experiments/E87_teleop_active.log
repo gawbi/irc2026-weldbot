@@ -1,0 +1,9 @@
+텔레옵 시작: 리더 /dev/ttyACM0 → 팔로워 /dev/ttyACM1, 방송 tcp://127.0.0.1:5557 (30 Hz). Ctrl+C 로 종료
+30.0 Hz | 이동 제한(스텝당 2°) 걸린 횟수: elbow_flex 300, shoulder_lift 230, wrist_roll 148, gripper 110, wrist_flex 104, wrist_yaw 5, shoulder_pan 4
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_lift 298, elbow_flex 241, wrist_flex 122, shoulder_pan 2
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_lift 299, elbow_flex 145, wrist_roll 72, wrist_flex 52
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_lift 299, wrist_yaw 160, wrist_roll 77
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_lift 300, wrist_yaw 140, wrist_flex 84, elbow_flex 5
+29.9 Hz | 이동 제한(스텝당 2°) 걸린 횟수: shoulder_lift 299, wrist_flex 270
+웹 ■ 정지 수신 — 팔로워 현재 자세 유지 후 텔레옵 종료
+텔레옵 종료(팔로워 마지막 자세 유지)

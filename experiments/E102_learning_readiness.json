@@ -1,0 +1,80 @@
+{
+  "time": 1793532603.0469205,
+  "physical_demonstrations_collected": 0,
+  "physical_task_training_completed": false,
+  "hardware_policy_execution_validated": false,
+  "packages": {
+    "lerobot": "0.6.0",
+    "torch": "2.11.0",
+    "transformers": "5.5.4",
+    "accelerate": "1.15.0"
+  },
+  "checks": {
+    "act": {
+      "fixture_only": true,
+      "optimizer_updates": 2,
+      "checkpoint_saved_and_reloaded": true,
+      "predictions": 5,
+      "output_dim": 7,
+      "image_roles": [
+        "top",
+        "wrist"
+      ],
+      "latency_ms_median": 8.004409999557538,
+      "latency_ms_max": 204.18782500019006,
+      "inference_report": "E102_act_fixture_inference.json"
+    },
+    "smolvla": {
+      "fixture_only": true,
+      "optimizer_updates": 2,
+      "checkpoint_saved_and_reloaded": true,
+      "predictions": 5,
+      "output_dim": 7,
+      "image_roles": [
+        "top",
+        "wrist"
+      ],
+      "latency_ms_median": 123.06517500110203,
+      "latency_ms_max": 410.24107200064464,
+      "inference_report": "E102_smolvla_fixture_inference.json"
+    }
+  },
+  "human_steps_remaining": [
+    "Confirm camera mounts and focus at working distance on /setup",
+    "Grant serial ACLs in user terminal",
+    "Declare actual workpiece and task; match simulator before sim/real comparison",
+    "Attend the arms for time-alignment audit and teleop demonstrations"
+  ],
+  "isaac_sim_camera_collection": "blocked: RTX startup crash; 580 driver installation awaits sudo",
+  "services": {
+    "backend_reachable": true,
+    "framework": "Flask",
+    "isaac_running": true
+  },
+  "setup": {
+    "episodes": [],
+    "export_min_successful_episodes": 5,
+    "live_inference_mode": "shadow_no_motor_commands",
+    "packages": {
+      "accelerate": "1.15.0",
+      "lerobot": "0.6.0",
+      "torch": "2.11.0",
+      "transformers": "5.5.4"
+    },
+    "reviewed_successes": 0,
+    "smolvla_weights_cached": true
+  },
+  "physical_execution_active": false,
+  "collection_preflight": {
+    "ready": false,
+    "ports": {
+      "follower": "/dev/ttyACM1",
+      "leader": "/dev/ttyACM0"
+    },
+    "blockers": [
+      "leader: serial port missing or permission required (/dev/ttyACM0)",
+      "follower: serial port missing or permission required (/dev/ttyACM1)",
+      "먼저 /setup 에서 카메라 장착/작업 거리 초점을 확인하세요."
+    ]
+  }
+}

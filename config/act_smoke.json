@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "status": "draft_waiting_for_matching_workpiece_and_sim_cameras",
+  "policy": "act",
+  "common": {
+    "camera_roles": [
+      "top",
+      "wrist"
+    ],
+    "raw_resolution": [
+      640,
+      480
+    ],
+    "training_resize": [
+      320,
+      240
+    ],
+    "fps": 20,
+    "joint_names": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_yaw",
+      "wrist_roll",
+      "gripper"
+    ],
+    "units": [
+      "deg",
+      "deg",
+      "deg",
+      "deg",
+      "deg",
+      "deg",
+      "percent"
+    ],
+    "state_semantics": "measured follower joints before the action",
+    "action_semantics": "follower target actually applied after observation, including clamps",
+    "sim_unit_conversion": "Must invert calibrated lerobot_pos_to_rad; do not convert the gripper with rad2deg.",
+    "episode_split_seed": 42,
+    "split_by": "episode and paired trajectory/scenario group",
+    "validation_fraction": 0.2,
+    "physical_workpiece_kind": null,
+    "matching_geometry_confirmed": false,
+    "task": "Trace complete X/Y/Z seams with the gripper closed and laser on; open the gripper and switch the laser off for transfers and return.",
+    "simulation_workpiece_yaw_deg": 0,
+    "random_workpiece_yaw_allowed": false,
+    "simulation_laser_config": "config/laser_pointer.json",
+    "simulation_camera_config": "config/sim_cameras.json"
+  },
+  "variants": {
+    "sim_only": {
+      "train_sources": [
+        "simulation"
+      ]
+    },
+    "mixed": {
+      "train_sources": [
+        "simulation",
+        "physical"
+      ],
+      "reuse_exact_sim_train_split_from": "sim_only",
+      "reuse_exact_physical_train_split_from": "real_only",
+      "sampling_fraction_sim": 0.5
+    },
+    "real_only": {
+      "train_sources": [
+        "physical"
+      ]
+    }
+  },
+  "comparison": {
+    "same_initial_weights_and_seed": true,
+    "same_optimizer_updates_and_batch_size": true,
+    "same_act_architecture_and_action_chunk": true,
+    "same_held_out_physical_evaluation": true,
+    "record_source_frame_exposure_counts": true,
+    "note": "Equal total updates do not equalize real-data exposures in mixed training. This is an initial practical comparison, not proof that source alone caused a difference."
+  },
+  "collection": {
+    "required_renderer": "Isaac RTX sensor cameras",
+    "browser_screenshots_allowed": false,
+    "real_usb_images_as_simulation_allowed": false,
+    "static_hold_frames_as_demonstrations_allowed": false,
+    "require_two_camera_frame_ids_and_sim_timestamps": true,
+    "require_causal_state_action_alignment": true,
+    "require_success_review_before_training": true,
+    "target_successful_episodes": 50,
+    "note": "Protocol configuration only. Actual collection/training completion is recorded in the pipeline status and quality reports.",
+    "require_full_xyz_in_each_episode": true
+  }
+}

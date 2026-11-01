@@ -1,0 +1,1 @@
+{"page_errors": [], "command": ".venv/bin/python scripts/collect_real_session.py --start --operator-ready --workpiece t_plate_pac --episodes 5 --seconds 30 --task \"Trace one fillet seam with a mock welding torch.\"", "status": "실물 시연: 0개 / 성공 검토: 0개\nSmolVLA 기본 가중치: 다운로드 완료\n환경: accelerate 1.15.0, lerobot 0.6.0, torch 2.11.0, transformers 5.5.4"}

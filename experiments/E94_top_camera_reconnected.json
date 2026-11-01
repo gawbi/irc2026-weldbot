@@ -1,0 +1,202 @@
+[
+  {
+    "connected": true,
+    "frames": 624,
+    "capture_fps": 12.773034396187361,
+    "age_ms": 431.097795,
+    "error": "No valid V4L2 frame",
+    "stream_id": "489e67cee2374389b9e6fc9cf45b8006",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": false,
+    "frames": 624,
+    "capture_fps": 12.773034396187361,
+    "age_ms": 735.330039,
+    "error": "No valid V4L2 frame",
+    "stream_id": "489e67cee2374389b9e6fc9cf45b8006",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": false,
+    "frames": 624,
+    "capture_fps": 12.773034396187361,
+    "age_ms": 1040.19708,
+    "error": "No valid V4L2 frame",
+    "stream_id": "489e67cee2374389b9e6fc9cf45b8006",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": true,
+    "frames": 627,
+    "capture_fps": 11.323653826590862,
+    "age_ms": 51.558745,
+    "error": null,
+    "stream_id": "417e19baad34404290a97d7bf21781e4",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": true,
+    "frames": 636,
+    "capture_fps": 12.779916224274823,
+    "age_ms": 54.673269,
+    "error": null,
+    "stream_id": "417e19baad34404290a97d7bf21781e4",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": true,
+    "frames": 640,
+    "capture_fps": 12.786174073333582,
+    "age_ms": 226.557911,
+    "error": "No valid V4L2 frame",
+    "stream_id": "417e19baad34404290a97d7bf21781e4",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": false,
+    "frames": 640,
+    "capture_fps": 12.786174073333582,
+    "age_ms": 530.380612,
+    "error": "No valid V4L2 frame",
+    "stream_id": "417e19baad34404290a97d7bf21781e4",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": false,
+    "frames": 640,
+    "capture_fps": 12.786174073333582,
+    "age_ms": 834.241861,
+    "error": "No valid V4L2 frame",
+    "stream_id": "417e19baad34404290a97d7bf21781e4",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": false,
+    "frames": 640,
+    "capture_fps": 12.786174073333582,
+    "age_ms": 1138.245351,
+    "error": "No valid V4L2 frame",
+    "stream_id": "417e19baad34404290a97d7bf21781e4",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": true,
+    "frames": 646,
+    "capture_fps": 11.329153185471414,
+    "age_ms": 45.622758,
+    "error": null,
+    "stream_id": "04df60bee9384a0cabde40829cb2d713",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": true,
+    "frames": 648,
+    "capture_fps": 11.329934896701198,
+    "age_ms": 285.1165,
+    "error": "No valid V4L2 frame",
+    "stream_id": "04df60bee9384a0cabde40829cb2d713",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": false,
+    "frames": 648,
+    "capture_fps": 11.329934896701198,
+    "age_ms": 588.810997,
+    "error": "No valid V4L2 frame",
+    "stream_id": "04df60bee9384a0cabde40829cb2d713",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": false,
+    "frames": 648,
+    "capture_fps": 11.329934896701198,
+    "age_ms": 894.499072,
+    "error": "No valid V4L2 frame",
+    "stream_id": "04df60bee9384a0cabde40829cb2d713",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": false,
+    "frames": 648,
+    "capture_fps": 11.329934896701198,
+    "age_ms": 1197.631474,
+    "error": "No valid V4L2 frame",
+    "stream_id": "04df60bee9384a0cabde40829cb2d713",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": false,
+    "frames": 648,
+    "capture_fps": 11.329934896701198,
+    "age_ms": 1500.825957,
+    "error": "No valid V4L2 frame",
+    "stream_id": "04df60bee9384a0cabde40829cb2d713",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": false,
+    "frames": 648,
+    "capture_fps": 11.329934896701198,
+    "age_ms": 1805.170103,
+    "error": "No valid V4L2 frame",
+    "stream_id": "04df60bee9384a0cabde40829cb2d713",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": false,
+    "frames": 648,
+    "capture_fps": 11.329934896701198,
+    "age_ms": 2108.825783,
+    "error": "No valid V4L2 frame",
+    "stream_id": "04df60bee9384a0cabde40829cb2d713",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": false,
+    "frames": 648,
+    "capture_fps": 11.329934896701198,
+    "age_ms": 2414.359655,
+    "error": "No valid V4L2 frame",
+    "stream_id": "04df60bee9384a0cabde40829cb2d713",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": true,
+    "frames": 656,
+    "capture_fps": 9.231228402214164,
+    "age_ms": 62.180688,
+    "error": null,
+    "stream_id": "c3a04cf2090a4a9abbea8b5b9095abfe",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  },
+  {
+    "connected": true,
+    "frames": 659,
+    "capture_fps": 9.232710107812355,
+    "age_ms": 266.179537,
+    "error": "No valid V4L2 frame",
+    "stream_id": "c3a04cf2090a4a9abbea8b5b9095abfe",
+    "driver_flags": 73729,
+    "negotiated_fps": 30.0
+  }
+]

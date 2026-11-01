@@ -1,0 +1,474 @@
+{
+  "passed": true,
+  "camera": {
+    "position_in_gripper_m": [
+      0.01,
+      0,
+      0.1
+    ],
+    "direction_in_gripper": [
+      0.19,
+      0,
+      -0.1
+    ],
+    "up_in_gripper": [
+      0,
+      0,
+      1
+    ],
+    "horizontal_fov_deg": 30,
+    "source": "Provisional distant lens clear of gripper and fixture; fit from real USB image, extrinsics unmeasured, no robot masking."
+  },
+  "checks": [
+    {
+      "gripper_percent": 2.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 2.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 2.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 2.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 2.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 4.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 4.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 4.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 4.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 4.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 6.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 6.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 6.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 6.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 6.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 8.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 8.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 8.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 8.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 8.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 10.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 10.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 10.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 10.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 10.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 12.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 12.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 12.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 12.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 12.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 14.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 14.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 14.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 14.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 14.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 16.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 16.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 16.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 16.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 16.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 18.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 18.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 18.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 18.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 18.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 20.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 20.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 20.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 20.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 20.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 22.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 22.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 22.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 22.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 22.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 24.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 24.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 24.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 24.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 24.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 26.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 26.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 26.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 26.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 26.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 28.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 28.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 28.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 28.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 28.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 30.0,
+      "body": "gripper_link",
+      "geometry": "wrist_roll_follower_so101",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 30.0,
+      "body": "gripper_link",
+      "geometry": "0_sts3215",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 30.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_bracket",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 30.0,
+      "body": "gripper_link",
+      "geometry": "wrist_cam_body",
+      "possible_visible_triangles": 0
+    },
+    {
+      "gripper_percent": 30.0,
+      "body": "jaw_link",
+      "geometry": "moving_jaw_so101",
+      "possible_visible_triangles": 0
+    }
+  ]
+}

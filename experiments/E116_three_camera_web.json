@@ -1,0 +1,26 @@
+{
+  "page_errors": [],
+  "cameras": [
+    {
+      "id": "sim-top",
+      "width": 640,
+      "height": 480,
+      "visible": true
+    },
+    {
+      "id": "sim-wrist",
+      "width": 640,
+      "height": 480,
+      "visible": true
+    },
+    {
+      "id": "sim-side",
+      "width": 640,
+      "height": 480,
+      "visible": true
+    }
+  ],
+  "video_api": {
+    "available": false
+  }
+}

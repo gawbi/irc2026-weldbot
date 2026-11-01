@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {
+      "path": "/",
+      "current": "로봇 제어"
+    },
+    {
+      "path": "/isaac",
+      "current": "Isaac Sim · 카메라"
+    },
+    {
+      "path": "/setup",
+      "current": "데이터 수집 · 학습"
+    }
+  ],
+  "history_back_forward": true,
+  "mobile_width": 390,
+  "page_errors": []
+}

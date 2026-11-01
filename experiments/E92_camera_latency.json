@@ -1,0 +1,207 @@
+{
+  "model": "NOT_CONNECTED",
+  "test": "2 Hz input adapter consumer against live USB capture; no inference/motor commands",
+  "samples": 24,
+  "source_fps_mean": 30.00241695227066,
+  "input_age_ms": {
+    "min": 39.174888,
+    "median": 40.226164499999996,
+    "max": 50.634976
+  },
+  "frame_id_steps": [
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15
+  ],
+  "all_below_200ms": true,
+  "rows": [
+    {
+      "frame_id": 1191,
+      "driver_sequence": 1191,
+      "age_ms": 50.634976,
+      "capture_fps": 29.989146121587776,
+      "driver_to_receive_ms": 32.102121
+    },
+    {
+      "frame_id": 1206,
+      "driver_sequence": 1206,
+      "age_ms": 39.174888,
+      "capture_fps": 29.980301284321893,
+      "driver_to_receive_ms": 32.100973
+    },
+    {
+      "frame_id": 1221,
+      "driver_sequence": 1221,
+      "age_ms": 39.297806,
+      "capture_fps": 29.99954473295946,
+      "driver_to_receive_ms": 32.097325
+    },
+    {
+      "frame_id": 1236,
+      "driver_sequence": 1236,
+      "age_ms": 39.597498,
+      "capture_fps": 29.995565853804628,
+      "driver_to_receive_ms": 32.075061
+    },
+    {
+      "frame_id": 1251,
+      "driver_sequence": 1251,
+      "age_ms": 39.287341,
+      "capture_fps": 29.99504264116435,
+      "driver_to_receive_ms": 32.089454
+    },
+    {
+      "frame_id": 1266,
+      "driver_sequence": 1266,
+      "age_ms": 39.604629,
+      "capture_fps": 29.993839575371577,
+      "driver_to_receive_ms": 32.073424
+    },
+    {
+      "frame_id": 1281,
+      "driver_sequence": 1281,
+      "age_ms": 39.494413,
+      "capture_fps": 29.991948981378094,
+      "driver_to_receive_ms": 32.090474
+    },
+    {
+      "frame_id": 1296,
+      "driver_sequence": 1296,
+      "age_ms": 39.361986,
+      "capture_fps": 29.98243390925797,
+      "driver_to_receive_ms": 32.758019
+    },
+    {
+      "frame_id": 1311,
+      "driver_sequence": 1311,
+      "age_ms": 39.603419,
+      "capture_fps": 29.989085676395465,
+      "driver_to_receive_ms": 32.10296
+    },
+    {
+      "frame_id": 1326,
+      "driver_sequence": 1326,
+      "age_ms": 39.927384,
+      "capture_fps": 29.99106838008779,
+      "driver_to_receive_ms": 32.085292
+    },
+    {
+      "frame_id": 1341,
+      "driver_sequence": 1341,
+      "age_ms": 40.374579,
+      "capture_fps": 29.994632956982155,
+      "driver_to_receive_ms": 32.08639
+    },
+    {
+      "frame_id": 1356,
+      "driver_sequence": 1356,
+      "age_ms": 40.479609,
+      "capture_fps": 29.988829659925482,
+      "driver_to_receive_ms": 32.103877
+    },
+    {
+      "frame_id": 1371,
+      "driver_sequence": 1371,
+      "age_ms": 39.912605,
+      "capture_fps": 29.996202614345556,
+      "driver_to_receive_ms": 32.104575
+    },
+    {
+      "frame_id": 1386,
+      "driver_sequence": 1386,
+      "age_ms": 40.663669,
+      "capture_fps": 29.984918561103555,
+      "driver_to_receive_ms": 32.136646
+    },
+    {
+      "frame_id": 1401,
+      "driver_sequence": 1401,
+      "age_ms": 40.250589,
+      "capture_fps": 29.984451673451613,
+      "driver_to_receive_ms": 32.075708
+    },
+    {
+      "frame_id": 1416,
+      "driver_sequence": 1416,
+      "age_ms": 40.195569,
+      "capture_fps": 30.029777913876543,
+      "driver_to_receive_ms": 28.116122
+    },
+    {
+      "frame_id": 1431,
+      "driver_sequence": 1431,
+      "age_ms": 40.557867,
+      "capture_fps": 30.02008165360293,
+      "driver_to_receive_ms": 28.119072
+    },
+    {
+      "frame_id": 1446,
+      "driver_sequence": 1446,
+      "age_ms": 40.45473,
+      "capture_fps": 30.024608454196684,
+      "driver_to_receive_ms": 28.089792
+    },
+    {
+      "frame_id": 1461,
+      "driver_sequence": 1461,
+      "age_ms": 40.20174,
+      "capture_fps": 30.020533520199162,
+      "driver_to_receive_ms": 28.069772
+    },
+    {
+      "frame_id": 1476,
+      "driver_sequence": 1476,
+      "age_ms": 40.540191,
+      "capture_fps": 30.01297275942566,
+      "driver_to_receive_ms": 28.114529
+    },
+    {
+      "frame_id": 1491,
+      "driver_sequence": 1491,
+      "age_ms": 40.771929,
+      "capture_fps": 30.016756324510695,
+      "driver_to_receive_ms": 28.108184
+    },
+    {
+      "frame_id": 1506,
+      "driver_sequence": 1506,
+      "age_ms": 41.12703,
+      "capture_fps": 30.028221509215925,
+      "driver_to_receive_ms": 28.127603
+    },
+    {
+      "frame_id": 1521,
+      "driver_sequence": 1521,
+      "age_ms": 40.555908,
+      "capture_fps": 30.023818121987066,
+      "driver_to_receive_ms": 28.104095
+    },
+    {
+      "frame_id": 1536,
+      "driver_sequence": 1536,
+      "age_ms": 40.735677,
+      "capture_fps": 30.024223975343837,
+      "driver_to_receive_ms": 28.126822
+    }
+  ]
+}

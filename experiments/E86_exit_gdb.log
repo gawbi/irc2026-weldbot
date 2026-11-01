@@ -1,0 +1,396 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+.[New Thread 0x7fffcc5ff6c0 (LWP 16142)]
+[New Thread 0x7fffcbdfe6c0 (LWP 16143)]
+[New Thread 0x7fffcb5fd6c0 (LWP 16144)]
+[New Thread 0x7fffcadfc6c0 (LWP 16145)]
+[New Thread 0x7fffca5fb6c0 (LWP 16146)]
+[New Thread 0x7fffc9dfa6c0 (LWP 16147)]
+[New Thread 0x7fffc95f96c0 (LWP 16148)]
+[New Thread 0x7fffc8df86c0 (LWP 16149)]
+[New Thread 0x7fffabfff6c0 (LWP 16150)]
+[New Thread 0x7fffab7fe6c0 (LWP 16151)]
+[New Thread 0x7fffaaffd6c0 (LWP 16152)]
+[Thread 0x7fffaaffd6c0 (LWP 16152) exited]
+[Thread 0x7fffab7fe6c0 (LWP 16151) exited]
+[Thread 0x7fffabfff6c0 (LWP 16150) exited]
+[Thread 0x7fffc8df86c0 (LWP 16149) exited]
+[Thread 0x7fffc95f96c0 (LWP 16148) exited]
+[Thread 0x7fffc9dfa6c0 (LWP 16147) exited]
+[Thread 0x7fffca5fb6c0 (LWP 16146) exited]
+[Thread 0x7fffcadfc6c0 (LWP 16145) exited]
+[Thread 0x7fffcb5fd6c0 (LWP 16144) exited]
+[Thread 0x7fffcbdfe6c0 (LWP 16143) exited]
+[New Thread 0x7fffaaffd6c0 (LWP 16153)]
+[New Thread 0x7fffab7fe6c0 (LWP 16154)]
+[New Thread 0x7fffabfff6c0 (LWP 16155)]
+[New Thread 0x7fffc8df86c0 (LWP 16156)]
+[New Thread 0x7fffcbdfe6c0 (LWP 16157)]
+[New Thread 0x7fffcb5fd6c0 (LWP 16158)]
+[New Thread 0x7fffcadfc6c0 (LWP 16159)]
+[New Thread 0x7fffca5fb6c0 (LWP 16160)]
+[New Thread 0x7fffc9dfa6c0 (LWP 16161)]
+[New Thread 0x7fffc95f96c0 (LWP 16162)]
+[Thread 0x7fffc95f96c0 (LWP 16162) exited]
+[Thread 0x7fffc9dfa6c0 (LWP 16161) exited]
+[Thread 0x7fffca5fb6c0 (LWP 16160) exited]
+[Thread 0x7fffcadfc6c0 (LWP 16159) exited]
+[Thread 0x7fffcb5fd6c0 (LWP 16158) exited]
+[Thread 0x7fffcbdfe6c0 (LWP 16157) exited]
+[Thread 0x7fffc8df86c0 (LWP 16156) exited]
+[Thread 0x7fffabfff6c0 (LWP 16155) exited]
+[Thread 0x7fffab7fe6c0 (LWP 16154) exited]
+[Thread 0x7fffaaffd6c0 (LWP 16153) exited]
+[New Thread 0x7fffc95f96c0 (LWP 16163)]
+[New Thread 0x7fffc9dfa6c0 (LWP 16164)]
+[New Thread 0x7fffca5fb6c0 (LWP 16165)]
+[New Thread 0x7fffcadfc6c0 (LWP 16166)]
+[New Thread 0x7fff98bff6c0 (LWP 16167)]
+[New Thread 0x7fff91fff6c0 (LWP 16168)]
+[New Thread 0x7fff917fe6c0 (LWP 16169)]
+[New Thread 0x7fff90ffd6c0 (LWP 16170)]
+[New Thread 0x7fff907fc6c0 (LWP 16171)]
+[New Thread 0x7fff8fffb6c0 (LWP 16172)]
+[Thread 0x7fff90ffd6c0 (LWP 16170) exited]
+[Thread 0x7fff8fffb6c0 (LWP 16172) exited]
+[Thread 0x7fff907fc6c0 (LWP 16171) exited]
+[Thread 0x7fff917fe6c0 (LWP 16169) exited]
+[Thread 0x7fff91fff6c0 (LWP 16168) exited]
+[Thread 0x7fff98bff6c0 (LWP 16167) exited]
+[Thread 0x7fffcadfc6c0 (LWP 16166) exited]
+[Thread 0x7fffca5fb6c0 (LWP 16165) exited]
+[Thread 0x7fffc9dfa6c0 (LWP 16164) exited]
+[Thread 0x7fffc95f96c0 (LWP 16163) exited]
+[New Thread 0x7fff8fffb6c0 (LWP 16173)]
+[New Thread 0x7fff907fc6c0 (LWP 16174)]
+[Thread 0x7fff907fc6c0 (LWP 16174) exited]
+[New Thread 0x7fff907fc6c0 (LWP 16175)]
+[New Thread 0x7fff90ffd6c0 (LWP 16176)]
+[New Thread 0x7fff917fe6c0 (LWP 16177)]
+[New Thread 0x7fffcacfc6c0 (LWP 16178)]
+[New Thread 0x7fffca4fb6c0 (LWP 16179)]
+[New Thread 0x7fffc9cfa6c0 (LWP 16180)]
+[New Thread 0x7fff98bff6c0 (LWP 16181)]
+[New Thread 0x7fff91fff6c0 (LWP 16182)]
+[New Thread 0x7fff8d7d16c0 (LWP 16183)]
+[New Thread 0x7fff8cfd06c0 (LWP 16184)]
+[New Thread 0x7fff87fff6c0 (LWP 16185)]
+[Thread 0x7fff87fff6c0 (LWP 16185) exited]
+[Thread 0x7fff8cfd06c0 (LWP 16184) exited]
+[Thread 0x7fff8d7d16c0 (LWP 16183) exited]
+[Thread 0x7fff91fff6c0 (LWP 16182) exited]
+[Thread 0x7fff98bff6c0 (LWP 16181) exited]
+[Thread 0x7fffc9cfa6c0 (LWP 16180) exited]
+[Thread 0x7fffca4fb6c0 (LWP 16179) exited]
+[Thread 0x7fffcacfc6c0 (LWP 16178) exited]
+[Thread 0x7fff917fe6c0 (LWP 16177) exited]
+[Thread 0x7fff90ffd6c0 (LWP 16176) exited]
+[New Thread 0x7fff87fff6c0 (LWP 16186)]
+[New Thread 0x7fff8cfd06c0 (LWP 16187)]
+[New Thread 0x7fff8d7d16c0 (LWP 16188)]
+[New Thread 0x7fff91fff6c0 (LWP 16189)]
+[New Thread 0x7fffcacfc6c0 (LWP 16190)]
+[New Thread 0x7fffca4fb6c0 (LWP 16191)]
+[New Thread 0x7fffc9cfa6c0 (LWP 16192)]
+[New Thread 0x7fff98bff6c0 (LWP 16193)]
+[New Thread 0x7fff917fe6c0 (LWP 16194)]
+[New Thread 0x7fff90ffd6c0 (LWP 16195)]
+[Thread 0x7fff90ffd6c0 (LWP 16195) exited]
+[Thread 0x7fff917fe6c0 (LWP 16194) exited]
+[Thread 0x7fff98bff6c0 (LWP 16193) exited]
+[Thread 0x7fffc9cfa6c0 (LWP 16192) exited]
+[Thread 0x7fffca4fb6c0 (LWP 16191) exited]
+[Thread 0x7fffcacfc6c0 (LWP 16190) exited]
+[Thread 0x7fff91fff6c0 (LWP 16189) exited]
+[Thread 0x7fff8d7d16c0 (LWP 16188) exited]
+[Thread 0x7fff8cfd06c0 (LWP 16187) exited]
+[Thread 0x7fff87fff6c0 (LWP 16186) exited]
+[New Thread 0x7fff90ffd6c0 (LWP 16217)]
+[New Thread 0x7fff917fe6c0 (LWP 16218)]
+[New Thread 0x7fff98bff6c0 (LWP 16219)]
+[New Thread 0x7fffc9cfa6c0 (LWP 16220)]
+[New Thread 0x7fffcaafc6c0 (LWP 16221)]
+[New Thread 0x7fff91fff6c0 (LWP 16222)]
+[New Thread 0x7fff8bdff6c0 (LWP 16223)]
+[New Thread 0x7fff8b5fe6c0 (LWP 16224)]
+[New Thread 0x7fff8adfd6c0 (LWP 16225)]
+[New Thread 0x7fff8a5fc6c0 (LWP 16226)]
+[Thread 0x7fff8a5fc6c0 (LWP 16226) exited]
+[Thread 0x7fff8adfd6c0 (LWP 16225) exited]
+[Thread 0x7fff8b5fe6c0 (LWP 16224) exited]
+[Thread 0x7fff8bdff6c0 (LWP 16223) exited]
+[Thread 0x7fff91fff6c0 (LWP 16222) exited]
+[Thread 0x7fffcaafc6c0 (LWP 16221) exited]
+[Thread 0x7fffc9cfa6c0 (LWP 16220) exited]
+[Thread 0x7fff98bff6c0 (LWP 16219) exited]
+[Thread 0x7fff917fe6c0 (LWP 16218) exited]
+[Thread 0x7fff90ffd6c0 (LWP 16217) exited]
+.[Thread 0x7fff907fc6c0 (LWP 16175) exited]
+[Thread 0x7fffcc5ff6c0 (LWP 16142) exited]
+[New Thread 0x7fffcc5ff6c0 (LWP 16227)]
+[New Thread 0x7fff907fc6c0 (LWP 16228)]
+[New Thread 0x7fff8a5fc6c0 (LWP 16229)]
+[New Thread 0x7fff8adfd6c0 (LWP 16230)]
+[New Thread 0x7fffcaafc6c0 (LWP 16231)]
+[New Thread 0x7fffca2fb6c0 (LWP 16232)]
+[New Thread 0x7fffc9afa6c0 (LWP 16233)]
+[New Thread 0x7fff98bff6c0 (LWP 16234)]
+[New Thread 0x7fff91fff6c0 (LWP 16235)]
+[New Thread 0x7fff917fe6c0 (LWP 16236)]
+[New Thread 0x7fff90ffd6c0 (LWP 16237)]
+[Thread 0x7fff90ffd6c0 (LWP 16237) exited]
+[Thread 0x7fff917fe6c0 (LWP 16236) exited]
+[Thread 0x7fff91fff6c0 (LWP 16235) exited]
+[Thread 0x7fff98bff6c0 (LWP 16234) exited]
+[Thread 0x7fffc9afa6c0 (LWP 16233) exited]
+[Thread 0x7fffca2fb6c0 (LWP 16232) exited]
+[Thread 0x7fffcaafc6c0 (LWP 16231) exited]
+[Thread 0x7fff8adfd6c0 (LWP 16230) exited]
+[Thread 0x7fff8a5fc6c0 (LWP 16229) exited]
+[Thread 0x7fff907fc6c0 (LWP 16228) exited]
+[New Thread 0x7fff90ffd6c0 (LWP 16238)]
+[New Thread 0x7fff917fe6c0 (LWP 16239)]
+[Thread 0x7fff917fe6c0 (LWP 16239) exited]
+[New Thread 0x7fff917fe6c0 (LWP 16240)]
+[New Thread 0x7fff91fff6c0 (LWP 16241)]
+[New Thread 0x7fff98bff6c0 (LWP 16242)]
+[New Thread 0x7fffcaafc6c0 (LWP 16243)]
+[New Thread 0x7fffca2fb6c0 (LWP 16244)]
+[New Thread 0x7fffc9afa6c0 (LWP 16245)]
+[New Thread 0x7fff907fc6c0 (LWP 16246)]
+[New Thread 0x7fff8f7fa6c0 (LWP 16247)]
+[New Thread 0x7fff8eff96c0 (LWP 16248)]
+[New Thread 0x7fff8e7f86c0 (LWP 16249)]
+[New Thread 0x7fff89dd66c0 (LWP 16250)]
+[Thread 0x7fff89dd66c0 (LWP 16250) exited]
+[Thread 0x7fff8e7f86c0 (LWP 16249) exited]
+[Thread 0x7fff8eff96c0 (LWP 16248) exited]
+[Thread 0x7fff8f7fa6c0 (LWP 16247) exited]
+[Thread 0x7fff907fc6c0 (LWP 16246) exited]
+[Thread 0x7fffc9afa6c0 (LWP 16245) exited]
+[Thread 0x7fffca2fb6c0 (LWP 16244) exited]
+[Thread 0x7fffcaafc6c0 (LWP 16243) exited]
+[Thread 0x7fff98bff6c0 (LWP 16242) exited]
+[Thread 0x7fff91fff6c0 (LWP 16241) exited]
+.[Thread 0x7fff917fe6c0 (LWP 16240) exited]
+[Thread 0x7fffcc5ff6c0 (LWP 16227) exited]
+[New Thread 0x7fffcc5ff6c0 (LWP 16251)]
+[New Thread 0x7fff917fe6c0 (LWP 16252)]
+[New Thread 0x7fff89dd66c0 (LWP 16253)]
+[New Thread 0x7fff8e7f86c0 (LWP 16254)]
+[New Thread 0x7fffcaafc6c0 (LWP 16255)]
+[New Thread 0x7fffca2fb6c0 (LWP 16256)]
+[New Thread 0x7fffc9afa6c0 (LWP 16257)]
+[New Thread 0x7fff98bff6c0 (LWP 16258)]
+[New Thread 0x7fff91fff6c0 (LWP 16259)]
+[New Thread 0x7fff907fc6c0 (LWP 16260)]
+[New Thread 0x7fff8f7fa6c0 (LWP 16261)]
+[Thread 0x7fff8f7fa6c0 (LWP 16261) exited]
+[Thread 0x7fff907fc6c0 (LWP 16260) exited]
+[Thread 0x7fff91fff6c0 (LWP 16259) exited]
+[Thread 0x7fff98bff6c0 (LWP 16258) exited]
+[Thread 0x7fffc9afa6c0 (LWP 16257) exited]
+[Thread 0x7fffca2fb6c0 (LWP 16256) exited]
+[Thread 0x7fffcaafc6c0 (LWP 16255) exited]
+[Thread 0x7fff8e7f86c0 (LWP 16254) exited]
+[Thread 0x7fff89dd66c0 (LWP 16253) exited]
+[Thread 0x7fff917fe6c0 (LWP 16252) exited]
+[New Thread 0x7fff8f7fa6c0 (LWP 16262)]
+[New Thread 0x7fff907fc6c0 (LWP 16263)]
+[Thread 0x7fff907fc6c0 (LWP 16263) exited]
+.[Thread 0x7fffcc5ff6c0 (LWP 16251) exited]
+[New Thread 0x7fffcc5ff6c0 (LWP 16264)]
+[New Thread 0x7fff907fc6c0 (LWP 16265)]
+[New Thread 0x7fff91fff6c0 (LWP 16266)]
+[New Thread 0x7fff98bff6c0 (LWP 16267)]
+[New Thread 0x7fffcaafc6c0 (LWP 16268)]
+[New Thread 0x7fffca2fb6c0 (LWP 16269)]
+[New Thread 0x7fffc9afa6c0 (LWP 16270)]
+[New Thread 0x7fff917fe6c0 (LWP 16271)]
+[New Thread 0x7fff8eff96c0 (LWP 16272)]
+[New Thread 0x7fff8e7f86c0 (LWP 16273)]
+[New Thread 0x7fff857d56c0 (LWP 16274)]
+[Thread 0x7fff857d56c0 (LWP 16274) exited]
+[Thread 0x7fff8e7f86c0 (LWP 16273) exited]
+[Thread 0x7fff8eff96c0 (LWP 16272) exited]
+[Thread 0x7fff917fe6c0 (LWP 16271) exited]
+[Thread 0x7fffc9afa6c0 (LWP 16270) exited]
+[Thread 0x7fffca2fb6c0 (LWP 16269) exited]
+[Thread 0x7fffcaafc6c0 (LWP 16268) exited]
+[Thread 0x7fff98bff6c0 (LWP 16267) exited]
+[Thread 0x7fff91fff6c0 (LWP 16266) exited]
+[Thread 0x7fff907fc6c0 (LWP 16265) exited]
+[New Thread 0x7fff857d56c0 (LWP 16275)]
+[New Thread 0x7fff8e7f86c0 (LWP 16276)]
+[Thread 0x7fff8e7f86c0 (LWP 16276) exited]
+[New Thread 0x7fff8e7f86c0 (LWP 16277)]
+[Thread 0x7fff8e7f86c0 (LWP 16277) exited]
+[Thread 0x7fffcc5ff6c0 (LWP 16264) exited]
+.[New Thread 0x7fffcc5ff6c0 (LWP 16278)]
+[New Thread 0x7fff8e7f86c0 (LWP 16279)]
+[New Thread 0x7fff8eff96c0 (LWP 16280)]
+[New Thread 0x7fff917fe6c0 (LWP 16281)]
+[New Thread 0x7fffcaafc6c0 (LWP 16282)]
+[New Thread 0x7fffca2fb6c0 (LWP 16283)]
+[New Thread 0x7fffc9afa6c0 (LWP 16284)]
+[New Thread 0x7fff98bff6c0 (LWP 16285)]
+[New Thread 0x7fff91fff6c0 (LWP 16286)]
+[New Thread 0x7fff907fc6c0 (LWP 16287)]
+[New Thread 0x7fff84fd46c0 (LWP 16288)]
+[Thread 0x7fff84fd46c0 (LWP 16288) exited]
+[Thread 0x7fff907fc6c0 (LWP 16287) exited]
+[Thread 0x7fff91fff6c0 (LWP 16286) exited]
+[Thread 0x7fff98bff6c0 (LWP 16285) exited]
+[Thread 0x7fffc9afa6c0 (LWP 16284) exited]
+[Thread 0x7fffca2fb6c0 (LWP 16283) exited]
+[Thread 0x7fffcaafc6c0 (LWP 16282) exited]
+[Thread 0x7fff917fe6c0 (LWP 16281) exited]
+[Thread 0x7fff8eff96c0 (LWP 16280) exited]
+[Thread 0x7fff8e7f86c0 (LWP 16279) exited]
+[New Thread 0x7fff84fd46c0 (LWP 16289)]
+[New Thread 0x7fff907fc6c0 (LWP 16290)]
+[Thread 0x7fff907fc6c0 (LWP 16290) exited]
+[Thread 0x7fffcc5ff6c0 (LWP 16278) exited]
+.[New Thread 0x7fffcc5ff6c0 (LWP 16304)]
+[New Thread 0x7fff907fc6c0 (LWP 16305)]
+[New Thread 0x7fff91fff6c0 (LWP 16306)]
+[New Thread 0x7fff98bff6c0 (LWP 16307)]
+[New Thread 0x7fffcaafc6c0 (LWP 16308)]
+[New Thread 0x7fffca2fb6c0 (LWP 16309)]
+[New Thread 0x7fffc9afa6c0 (LWP 16310)]
+[New Thread 0x7fff917fe6c0 (LWP 16311)]
+[New Thread 0x7fff8eff96c0 (LWP 16312)]
+[New Thread 0x7fff8e7f86c0 (LWP 16313)]
+[New Thread 0x7fff6dfd66c0 (LWP 16314)]
+[Thread 0x7fff6dfd66c0 (LWP 16314) exited]
+[Thread 0x7fff8e7f86c0 (LWP 16313) exited]
+[Thread 0x7fff8eff96c0 (LWP 16312) exited]
+[Thread 0x7fff917fe6c0 (LWP 16311) exited]
+[Thread 0x7fffc9afa6c0 (LWP 16310) exited]
+[Thread 0x7fffca2fb6c0 (LWP 16309) exited]
+[Thread 0x7fffcaafc6c0 (LWP 16308) exited]
+[Thread 0x7fff98bff6c0 (LWP 16307) exited]
+[Thread 0x7fff91fff6c0 (LWP 16306) exited]
+[Thread 0x7fff907fc6c0 (LWP 16305) exited]
+[New Thread 0x7fff6dfd66c0 (LWP 16315)]
+[New Thread 0x7fff8e7f86c0 (LWP 16316)]
+[Thread 0x7fff8e7f86c0 (LWP 16316) exited]
+[New Thread 0x7fff8e7f86c0 (LWP 16317)]
+[Thread 0x7fff8e7f86c0 (LWP 16317) exited]
+[Thread 0x7fffcc5ff6c0 (LWP 16304) exited]
+.                                                                  [100%]
+=============================== warnings summary ===============================
+tests/test_zero_unverified.py::test_real_moves_refused_when_zero_unverified
+  /home/hsgawbi/irc2026/weldbot/server.py:1204: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    @app.on_event("startup")
+
+tests/test_zero_unverified.py::test_real_moves_refused_when_zero_unverified
+  /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/fastapi/applications.py:4745: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 2 warnings in 6.55s
+[Thread 0x7fff6dfd66c0 (LWP 16315) exited]
+
+Thread 114 "python" received signal SIGSEGV, Segmentation fault.
+[Switching to Thread 0x7fff857d56c0 (LWP 16275)]
+0x00007fff857d46e0 in ?? ()
+
+Thread 128 (Thread 0x7fff84fd46c0 (LWP 16289) "python" (Exiting)):
+#0  0x00007fff84fd36b0 in ?? ()
+#1  0x00007fffee237c33 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#2  0x00007fffee2375c6 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#3  0x00007fffee23627e in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#4  0x00007fffee2360f4 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#5  0x00007ffff546bce5 in ?? () from /lib/x86_64-linux-gnu/libgcc_s.so.1
+#6  0x00007ffff546c3c0 in _Unwind_ForcedUnwind () from /lib/x86_64-linux-gnu/libgcc_s.so.1
+#7  0x00007ffff7ca5884 in __GI___pthread_unwind (buf=<optimized out>) at ./nptl/unwind.c:130
+#8  0x00007ffff7c9de02 in __do_cancel () at ../sysdeps/nptl/pthreadP.h:271
+#9  __GI___pthread_exit (value=0x0) at ./nptl/pthread_exit.c:36
+#10 0x00000000004bb3c0 in PyThread_exit_thread ()
+#11 0x00000000004a4ebb in ?? ()
+
+Thread 114 (Thread 0x7fff857d56c0 (LWP 16275) "python" (Exiting)):
+#0  0x00007fff857d46e0 in ?? ()
+#1  0x00007fffee237c33 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#2  0x00007fffee2375c6 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#3  0x00007fffee23627e in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#4  0x00007fffee2360f4 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#5  0x00007ffff546bce5 in ?? () from /lib/x86_64-linux-gnu/libgcc_s.so.1
+#6  0x00007ffff546c3c0 in _Unwind_ForcedUnwind () from /lib/x86_64-linux-gnu/libgcc_s.so.1
+#7  0x00007ffff7ca5884 in __GI___pthread_unwind (buf=<optimized out>) at ./nptl/unwind.c:130
+#8  0x00007ffff7c9de02 in __do_cancel () at ../sysdeps/nptl/pthreadP.h:271
+#9  __GI___pthread_exit (value=0x0) at ./nptl/pthread_exit.c:36
+#10 0x00000000004bb3c0 in PyThread_exit_thread ()
+#11 0x00000000004a4ebb in ?? ()
+
+Thread 101 (Thread 0x7fff8f7fa6c0 (LWP 16262) "python" (Exiting)):
+#0  0x00007fff8f7f96b0 in ?? ()
+#1  0x00007fffee237c33 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#2  0x00007fffee2375c6 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#3  0x00007fffee23627e in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#4  0x00007fffee2360f4 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#5  0x00007ffff546bce5 in ?? () from /lib/x86_64-linux-gnu/libgcc_s.so.1
+#6  0x00007ffff546c3c0 in _Unwind_ForcedUnwind () from /lib/x86_64-linux-gnu/libgcc_s.so.1
+#7  0x00007ffff7ca5884 in __GI___pthread_unwind (buf=<optimized out>) at ./nptl/unwind.c:130
+#8  0x00007ffff7c9de02 in __do_cancel () at ../sysdeps/nptl/pthreadP.h:271
+#9  __GI___pthread_exit (value=0x0) at ./nptl/pthread_exit.c:36
+#10 0x00000000004bb3c0 in PyThread_exit_thread ()
+#11 0x00000000004a4ebb in ?? ()
+
+Thread 77 (Thread 0x7fff90ffd6c0 (LWP 16238) "python" (Exiting)):
+#0  0x00007fff90ffc6b0 in ?? ()
+#1  0x00007fffee237c33 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#2  0x00007fffee2375c6 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#3  0x00007fffee23627e in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#4  0x00007fffee2360f4 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#5  0x00007ffff546bce5 in ?? () from /lib/x86_64-linux-gnu/libgcc_s.so.1
+#6  0x00007ffff546c3c0 in _Unwind_ForcedUnwind () from /lib/x86_64-linux-gnu/libgcc_s.so.1
+#7  0x00007ffff7ca5884 in __GI___pthread_unwind (buf=<optimized out>) at ./nptl/unwind.c:130
+#8  0x00007ffff7c9de02 in __do_cancel () at ../sysdeps/nptl/pthreadP.h:271
+#9  __GI___pthread_exit (value=0x0) at ./nptl/pthread_exit.c:36
+#10 0x00000000004bb3c0 in PyThread_exit_thread ()
+#11 0x00000000004a4ebb in ?? ()
+
+Thread 33 (Thread 0x7fff8fffb6c0 (LWP 16173) "python" (Exiting)):
+#0  0x00007fff8fffa6b0 in ?? ()
+#1  0x00007fffee237c33 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#2  0x00007fffee2375c6 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#3  0x00007fffee23627e in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#4  0x00007fffee2360f4 in ?? () from /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/mujoco/_functions.cpython-312-x86_64-linux-gnu.so
+#5  0x00007ffff546bce5 in ?? () from /lib/x86_64-linux-gnu/libgcc_s.so.1
+#6  0x00007ffff546c3c0 in _Unwind_ForcedUnwind () from /lib/x86_64-linux-gnu/libgcc_s.so.1
+#7  0x00007ffff7ca5884 in __GI___pthread_unwind (buf=<optimized out>) at ./nptl/unwind.c:130
+#8  0x00007ffff7c9de02 in __do_cancel () at ../sysdeps/nptl/pthreadP.h:271
+#9  __GI___pthread_exit (value=0x0) at ./nptl/pthread_exit.c:36
+#10 0x00000000004bb3c0 in PyThread_exit_thread ()
+#11 0x00000000004a4ebb in ?? ()
+
+Thread 1 (Thread 0x7ffff7e78080 (LWP 16139) "python"):
+#0  0x000000000061d988 in ?? ()
+#1  0x000000000055984c in ?? ()
+#2  0x000000000061cbe6 in ?? ()
+#3  0x000000000061c89c in ?? ()
+#4  0x00000000006bd158 in PyGC_Collect ()
+#5  0x00000000006b11dc in Py_FinalizeEx ()
+#6  0x00000000006bcba1 in Py_RunMain ()
+#7  0x00000000006bc7bd in Py_BytesMain ()
+#8  0x00007ffff7c2a1ca in __libc_start_call_main (main=main@entry=0x5188c0, argc=argc@entry=5, argv=argv@entry=0x7fffffffd4a8) at ../sysdeps/nptl/libc_start_call_main.h:58
+#9  0x00007ffff7c2a28b in __libc_start_main_impl (main=0x5188c0, argc=5, argv=0x7fffffffd4a8, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7fffffffd498) at ../csu/libc-start.c:360
+#10 0x0000000000657a05 in _start ()

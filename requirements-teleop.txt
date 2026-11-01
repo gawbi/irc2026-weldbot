@@ -1,0 +1,4 @@
+# Install into the existing Python 3.12 .venv, preserving project pins:
+# .venv/bin/python -m pip install -c requirements.txt -r requirements-teleop.txt
+lerobot_robot_so102 @ git+https://github.com/roboseasy/so-102.git@d31dd576c3413ab032f54b1563aa58b27bfecfee
+pyzmq==27.2.0

@@ -1,0 +1,49 @@
+Nov 01 17:34:22 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: USB disconnect, device number 3
+Nov 01 17:34:22 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: new high-speed USB device number 6 using xhci_hcd
+Nov 01 17:34:25 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: new SuperSpeed USB device number 4 using xhci_hcd
+Nov 01 17:34:25 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: New USB device found, idVendor=0bda, idProduct=5883, bcdDevice= 1.00
+Nov 01 17:34:25 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: New USB device strings: Mfr=3, Product=1, SerialNumber=2
+Nov 01 17:34:25 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: Product: USB Camera
+Nov 01 17:34:25 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: Manufacturer: Generic
+Nov 01 17:34:25 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: SerialNumber: YHTek
+Nov 01 17:34:36 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: reset SuperSpeed USB device number 4 using xhci_hcd
+Nov 01 17:34:48 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: reset SuperSpeed USB device number 4 using xhci_hcd
+Nov 01 17:35:00 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: Device not responding to setup address.
+Nov 01 17:35:01 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: Device not responding to setup address.
+Nov 01 17:35:01 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: device not accepting address 4, error -71
+Nov 01 17:35:01 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: reset SuperSpeed USB device number 4 using xhci_hcd
+Nov 01 17:35:14 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: USB disconnect, device number 4
+Nov 01 17:35:14 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: new high-speed USB device number 7 using xhci_hcd
+Nov 01 17:35:17 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1-port1: Cannot enable. Maybe the USB cable is bad?
+Nov 01 17:35:18 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: new high-speed USB device number 8 using xhci_hcd
+Nov 01 17:35:18 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: new SuperSpeed USB device number 5 using xhci_hcd
+Nov 01 17:35:19 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: New USB device found, idVendor=0bda, idProduct=5883, bcdDevice= 1.00
+Nov 01 17:35:19 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: New USB device strings: Mfr=3, Product=1, SerialNumber=2
+Nov 01 17:35:19 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: Product: USB Camera
+Nov 01 17:35:19 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: Manufacturer: Generic
+Nov 01 17:35:19 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: SerialNumber: YHTek
+Nov 01 17:41:05 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: USB disconnect, device number 5
+Nov 01 17:41:05 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: new high-speed USB device number 9 using xhci_hcd
+Nov 01 17:41:08 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: new SuperSpeed USB device number 6 using xhci_hcd
+Nov 01 17:41:08 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: New USB device found, idVendor=0bda, idProduct=5883, bcdDevice= 1.00
+Nov 01 17:41:08 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: New USB device strings: Mfr=3, Product=1, SerialNumber=2
+Nov 01 17:41:08 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: Product: USB Camera
+Nov 01 17:41:08 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: Manufacturer: Generic
+Nov 01 17:41:08 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: SerialNumber: YHTek
+Nov 01 17:46:20 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 8-1.1: USB disconnect, device number 6
+Nov 01 17:46:20 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: new high-speed USB device number 10 using xhci_hcd
+Nov 01 17:46:26 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: device descriptor read/64, error -110
+Nov 01 17:46:42 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: device descriptor read/64, error -110
+Nov 01 17:46:42 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: new high-speed USB device number 11 using xhci_hcd
+Nov 01 17:46:47 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: device descriptor read/64, error -110
+Nov 01 17:47:03 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: device descriptor read/64, error -110
+Nov 01 17:47:03 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1-port1: attempt power cycle
+Nov 01 17:47:05 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: new high-speed USB device number 12 using xhci_hcd
+Nov 01 17:47:10 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: xhci_hcd 0000:07:00.4: Timeout while waiting for setup device command
+Nov 01 17:47:16 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: xhci_hcd 0000:07:00.4: Timeout while waiting for setup device command
+Nov 01 17:47:16 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: device not accepting address 12, error -62
+Nov 01 17:47:16 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: new high-speed USB device number 13 using xhci_hcd
+Nov 01 17:47:21 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: xhci_hcd 0000:07:00.4: Timeout while waiting for setup device command
+Nov 01 17:47:27 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: xhci_hcd 0000:07:00.4: Timeout while waiting for setup device command
+Nov 01 17:47:27 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1.1: device not accepting address 13, error -62
+Nov 01 17:47:27 hsgawbi-OMEN-Gaming-Laptop-16-ap0xxx kernel: usb 7-1-port1: unable to enumerate USB device

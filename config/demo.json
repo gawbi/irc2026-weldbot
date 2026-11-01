@@ -1,11 +1,41 @@
 {
- "_doc": "시연 환경(10-26 사용자: '이제 검은색 판 위에서 할 것, 보조 카메라 못 씀 — 손목·상단만'). env=pac: PAC 타공판 지그. kinds = UI·에이전트가 고를 수 있는 공작물(서버 API 는 개발·시험용으로 열어 둠). aliases = 사용자 말 → 공작물.",
- "env": "pac",
- "kinds": ["block_pac", "blocks_butt", "blocks_step"],
- "default": "block_pac",
- "cameras": ["top_cam", "wrist_cam_real"],
- "aliases": {"박스": "block_pac", "상자": "block_pac", "블록": "block_pac", "블럭": "block_pac", "box": "block_pac", "block": "block_pac",
-             "큐브": "block_pac", "블록 밑동": "block_pac", "블록 하나": "block_pac",
-             "블록 맞대기": "blocks_butt", "블록 두 개": "blocks_butt", "블록 2개": "blocks_butt",
-             "단차": "blocks_step", "단차 필릿": "blocks_step", "블록 필릿": "blocks_step"}
+  "_doc": "시연 환경(10-26 사용자: '이제 검은색 판 위에서 할 것, 보조 카메라 못 씀 — 손목·상단만'). env=pac: PAC 타공판 지그. kinds = UI·에이전트가 고를 수 있는 공작물(서버 API 는 개발·시험용으로 열어 둠). aliases = 사용자 말 → 공작물.",
+  "env": "pac",
+  "kinds": [
+    "corner3_pac",
+    "t_plate_pac",
+    "block_pac",
+    "blocks_butt",
+    "blocks_step"
+  ],
+  "default": "corner3_pac",
+  "cameras": [
+    "top_cam",
+    "wrist_cam_real"
+  ],
+  "aliases": {
+    "박스": "block_pac",
+    "상자": "block_pac",
+    "블록": "block_pac",
+    "블럭": "block_pac",
+    "box": "block_pac",
+    "block": "block_pac",
+    "큐브": "block_pac",
+    "블록 밑동": "block_pac",
+    "블록 하나": "block_pac",
+    "블록 맞대기": "blocks_butt",
+    "블록 두 개": "blocks_butt",
+    "블록 2개": "blocks_butt",
+    "단차": "blocks_step",
+    "단차 필릿": "blocks_step",
+    "블록 필릿": "blocks_step",
+    "T판": "t_plate_pac",
+    "검은판": "t_plate_pac",
+    "T형 판": "t_plate_pac",
+    "t_plate": "t_plate_pac",
+    "3면": "corner3_pac",
+    "코너": "corner3_pac",
+    "3면 코너": "corner3_pac",
+    "xyz": "corner3_pac"
+  }
 }

@@ -282,6 +282,12 @@ def grab_wrist_camera(dev, cfg: dict | None = None, raw=False):
     cfg = cfg or load_config()
     intr = load_intrinsics()
     size = tuple(intr["size"]) if intr else (int(cfg.get("width", 640)), int(cfg.get("height", 480)))
+    from .live_cameras import shared_frame
+    handled, rgb = shared_frame(dev)
+    if handled:
+        if rgb is None:
+            return None
+        return rgb if raw else undistort(rgb, intr, cfg)
     cap = cv2.VideoCapture(dev)
     try:
         cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))       # U20CAM: YUY2 는 고해상도에서 5 fps

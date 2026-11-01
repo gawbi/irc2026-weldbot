@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-11-01T11:53:26.649630+00:00",
+  "collection_started": false,
+  "accepted_training_frames": 0,
+  "protocol": "config/act_smoke.json",
+  "blockers": [
+    "RTX sensor images unavailable; browser_3d is not an Isaac camera recording.",
+    "Isaac overview image endpoint is unavailable.",
+    "Verified top/wrist Isaac sensor pair and synchronized recorder are not available.",
+    "Physical workpiece identity and matching simulation geometry are not confirmed."
+  ],
+  "isaac": {
+    "running": true,
+    "engine": "Isaac Sim 5.1.0 / PhysX",
+    "visualization": "browser_3d",
+    "workpiece_name": "corner3_pac",
+    "source": "web_twin"
+  },
+  "overview_image_http_status": 503,
+  "simulation_workpiece": {
+    "name": "corner3_pac",
+    "seam_ids": [
+      "X",
+      "Y",
+      "Z"
+    ]
+  },
+  "camera_prerequisites_ready": false
+}

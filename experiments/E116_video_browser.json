@@ -1,0 +1,10 @@
+{
+  "page_errors": [],
+  "video": {
+    "duration": 56.5,
+    "width": 1920,
+    "height": 600,
+    "source": "http://127.0.0.1:5000/api/sim-recording/video.mp4"
+  },
+  "seek_30_seconds": true
+}

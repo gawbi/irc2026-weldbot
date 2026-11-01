@@ -1,0 +1,11 @@
+{
+  "samples": 20,
+  "both_jpeg_shapes": [
+    640,
+    480
+  ],
+  "pair_skew_max_ms": 20.379,
+  "age_max_ms": 67.542572,
+  "motor_commands": false,
+  "joint_alignment_measured": false
+}

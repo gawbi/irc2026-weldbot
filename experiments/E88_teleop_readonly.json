@@ -1,0 +1,200 @@
+{
+  "follower": {
+    "pos": {
+      "1": 2431,
+      "2": 903,
+      "3": 3056,
+      "4": 2773,
+      "5": 1924,
+      "6": 3066,
+      "7": 2020
+    },
+    "status": {
+      "1": {
+        "voltage_v": 12.2,
+        "temp_c": 32
+      },
+      "2": {
+        "voltage_v": 12.1,
+        "temp_c": 31
+      },
+      "3": {
+        "voltage_v": 12.1,
+        "temp_c": 30
+      },
+      "4": {
+        "voltage_v": 12.1,
+        "temp_c": 30
+      },
+      "5": {
+        "voltage_v": 12.1,
+        "temp_c": 31
+      },
+      "6": {
+        "voltage_v": 12.1,
+        "temp_c": 30
+      },
+      "7": {
+        "voltage_v": 12.1,
+        "temp_c": 34
+      }
+    },
+    "registers": {
+      "1": {
+        "goal": 2425,
+        "load_raw": 36,
+        "torque": 1,
+        "P": 16,
+        "torque_limit": 1000,
+        "max_torque": 1000
+      },
+      "2": {
+        "goal": 901,
+        "load_raw": 20,
+        "torque": 1,
+        "P": 16,
+        "torque_limit": 1000,
+        "max_torque": 1000
+      },
+      "3": {
+        "goal": 3049,
+        "load_raw": 40,
+        "torque": 1,
+        "P": 16,
+        "torque_limit": 1000,
+        "max_torque": 1000
+      },
+      "4": {
+        "goal": 2773,
+        "load_raw": 0,
+        "torque": 1,
+        "P": 16,
+        "torque_limit": 1000,
+        "max_torque": 1000
+      },
+      "5": {
+        "goal": 1924,
+        "load_raw": 0,
+        "torque": 1,
+        "P": 16,
+        "torque_limit": 1000,
+        "max_torque": 1000
+      },
+      "6": {
+        "goal": 3066,
+        "load_raw": 0,
+        "torque": 1,
+        "P": 16,
+        "torque_limit": 1000,
+        "max_torque": 1000
+      },
+      "7": {
+        "goal": 2019,
+        "load_raw": 0,
+        "torque": 1,
+        "P": 16,
+        "torque_limit": 500,
+        "max_torque": 500
+      }
+    }
+  },
+  "leader": {
+    "pos": {
+      "1": 2060,
+      "2": 928,
+      "3": 3097,
+      "4": 2740,
+      "5": 1910,
+      "6": 3069,
+      "7": 1955
+    },
+    "status": {
+      "1": {
+        "voltage_v": 5.3,
+        "temp_c": 24
+      },
+      "2": {
+        "voltage_v": 5.2,
+        "temp_c": 24
+      },
+      "3": {
+        "voltage_v": 5.2,
+        "temp_c": 25
+      },
+      "4": {
+        "voltage_v": 5.2,
+        "temp_c": 25
+      },
+      "5": {
+        "voltage_v": 5.2,
+        "temp_c": 25
+      },
+      "6": {
+        "voltage_v": 5.2,
+        "temp_c": 25
+      },
+      "7": {
+        "voltage_v": 5.2,
+        "temp_c": 25
+      }
+    },
+    "registers": {
+      "1": {
+        "goal": 0,
+        "load_raw": 0,
+        "torque": 0,
+        "P": 16,
+        "torque_limit": 1300,
+        "max_torque": 1300
+      },
+      "2": {
+        "goal": 0,
+        "load_raw": 0,
+        "torque": 0,
+        "P": 16,
+        "torque_limit": 1300,
+        "max_torque": 1300
+      },
+      "3": {
+        "goal": 0,
+        "load_raw": 0,
+        "torque": 0,
+        "P": 16,
+        "torque_limit": 1300,
+        "max_torque": 1300
+      },
+      "4": {
+        "goal": 0,
+        "load_raw": 0,
+        "torque": 0,
+        "P": 16,
+        "torque_limit": 1300,
+        "max_torque": 1300
+      },
+      "5": {
+        "goal": 0,
+        "load_raw": 0,
+        "torque": 0,
+        "P": 16,
+        "torque_limit": 1000,
+        "max_torque": 1000
+      },
+      "6": {
+        "goal": 0,
+        "load_raw": 0,
+        "torque": 0,
+        "P": 16,
+        "torque_limit": 1000,
+        "max_torque": 1000
+      },
+      "7": {
+        "goal": 0,
+        "load_raw": 0,
+        "torque": 0,
+        "P": 16,
+        "torque_limit": 500,
+        "max_torque": 500
+      }
+    }
+  }
+}

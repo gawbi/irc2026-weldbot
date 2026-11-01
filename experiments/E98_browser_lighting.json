@@ -1,0 +1,16 @@
+{
+  "errors": [],
+  "on": {
+    "bars": 2,
+    "emitters": 156,
+    "enabled": true
+  },
+  "off": {
+    "bars": 2,
+    "emitters": 156,
+    "enabled": false
+  },
+  "joint_positions_unchanged": true,
+  "top": "● 수신 중",
+  "wrist": "● 수신 중"
+}

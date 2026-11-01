@@ -1,0 +1,29 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+tests/test_zero_unverified.py::test_real_moves_refused_when_zero_unverified
+  /home/hsgawbi/irc2026/weldbot/server.py:1204: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    @app.on_event("startup")
+
+tests/test_zero_unverified.py::test_real_moves_refused_when_zero_unverified
+  /home/hsgawbi/irc2026/.venv/lib/python3.12/site-packages/fastapi/applications.py:4745: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 2 warnings in 6.22s
+Fatal Python error: Fatal Python error: Segmentation faultSegmentation fault
+
+
+
+Thread 0xThread 0x000070ade7e73080000070ade7e73080 (most recent call first):
+ (most recent call first):
+  <no Python frame>

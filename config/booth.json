@@ -1,0 +1,143 @@
+{
+  "_doc": "임시 포토부스 내측. 실측 후 bounds_m과 measured를 갱신. x=로봇 정면, y=좌우, z=상판 기준 위.",
+  "measured": false,
+  "bounds_m": {
+    "x": [
+      -0.15,
+      0.65
+    ],
+    "y": [
+      -0.45,
+      0.45
+    ],
+    "z": [
+      0.0,
+      0.7
+    ]
+  },
+  "wall_thickness_m": 0.01,
+  "open_front": true,
+  "ambient_lighting": {
+    "opening": "robot_back_side_negative_x",
+    "enabled": true,
+    "measured": false,
+    "position_m": [
+      -0.32,
+      0.0,
+      0.38
+    ],
+    "size_m": [
+      0.85,
+      0.65
+    ],
+    "color_temperature_k": 4500,
+    "intensity_usd": 10000,
+    "dome_intensity_usd": 2400,
+    "random_intensity_multiplier": [
+      0.7,
+      1.3
+    ],
+    "note": "로봇 등 뒤 열린 면으로 들어오는 실내광. 광원 면적·색온도·상대 세기는 추정이며 실측 lux가 아님."
+  },
+  "lights": [
+    {
+      "name": "ceiling_led_left",
+      "type": "led_strip",
+      "enabled": true,
+      "measured": false,
+      "position_m": [
+        0.25,
+        -0.31,
+        0.688
+      ],
+      "size_m": [
+        0.64,
+        0.055,
+        0.004
+      ],
+      "led_rows": 26,
+      "led_columns": 3,
+      "stagger_center_column": true,
+      "row_margin_m": 0.018,
+      "column_margin_m": 0.009,
+      "chip_size_m": [
+        0.004,
+        0.004,
+        0.001
+      ],
+      "color_temperature_k": 5500,
+      "intensity_usd": 150000,
+      "web_intensity": 3.6,
+      "note": "사진 기반 추정 3열 교차 LED 배열. 단일 확산 패널 아님. intensity는 LED 1개 기준 USD 상대값, 실측 조도 아님."
+    },
+    {
+      "name": "ceiling_led_right",
+      "type": "led_strip",
+      "enabled": true,
+      "measured": false,
+      "position_m": [
+        0.25,
+        0.31,
+        0.688
+      ],
+      "size_m": [
+        0.64,
+        0.055,
+        0.004
+      ],
+      "led_rows": 26,
+      "led_columns": 3,
+      "stagger_center_column": true,
+      "row_margin_m": 0.018,
+      "column_margin_m": 0.009,
+      "chip_size_m": [
+        0.004,
+        0.004,
+        0.001
+      ],
+      "color_temperature_k": 5500,
+      "intensity_usd": 150000,
+      "web_intensity": 3.6,
+      "note": "사진 기반 추정 3열 교차 LED 배열. 단일 확산 패널 아님. intensity는 LED 1개 기준 USD 상대값, 실측 조도 아님."
+    }
+  ],
+  "lighting_reference": {
+    "off": "/home/hsgawbi/Downloads/light_off.jpg",
+    "on": "/home/hsgawbi/Downloads/light_on.jpg",
+    "measured": false,
+    "note": "사진의 좌우 LED 바·3열 교차 배열을 모델링. 치수·LED 개수·색온도·광도는 추정. 사진으로 절대 조도 보정하지 않음.",
+    "brightness_adjustment": "2026-11-01: 가상 카메라 저조도 개선. 천장 LED 6배, 개방면 실내광 2.5배, 환경광 3배. 실제 lux 측정값 아님."
+  },
+  "finishes": {
+    "side": {
+      "rgba": [
+        0.45,
+        0.48,
+        0.52,
+        1
+      ],
+      "metallic": 0.8,
+      "roughness": 0.4
+    },
+    "back": {
+      "rgba": [
+        0.055,
+        0.06,
+        0.065,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.85
+    },
+    "ceiling": {
+      "rgba": [
+        0.035,
+        0.04,
+        0.045,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.9
+    }
+  }
+}

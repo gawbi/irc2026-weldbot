@@ -81,12 +81,17 @@ class Workpiece:
     seams: list
 
     def to_json(self):
-        return {
+        payload = {
             "name": self.name, "title": self.title,
             "boxes": [{**asdict(b), **({"yaw": b.yaw} if hasattr(b, "yaw") else {})} for b in self.boxes],   # 회전(UI 표시)
             "cyls": [asdict(c) for c in self.cyls],
             "seams": [asdict(s) for s in self.seams],
         }
+
+        if self.name in ("t_plate_pac", "corner3_pac"):
+            from .t_plate import enrich_json
+            enrich_json(payload, self)
+        return payload
 
 
 STEEL = [0.62, 0.64, 0.68, 1]
@@ -97,6 +102,12 @@ def make_workpiece(kind: str = "fillet", x0: float = 0.27, y0: float = 0.0,
                    yaw_deg: float = 0.0, block_mm=None) -> Workpiece:
     """시연용 공작물. x0,y0 = 용접선 중심(테이블 좌표). yaw = 용접선 방향 회전."""
     t = 0.004  # 판 두께 4mm
+    if kind == "corner3_pac":
+        from .corner3 import make_corner
+        return make_corner(x0, y0, yaw_deg)
+    if kind == "t_plate_pac":
+        from .t_plate import make_t_plate
+        return make_t_plate(x0, y0, yaw_deg)
     if kind == "butt":
         gap = 0.0015
         boxes = [Box("plate_a", [x0 - 0.025 - gap / 2, y0, t / 2], [0.025, 0.065, t / 2], STEEL),
@@ -357,12 +368,29 @@ def build_scene_xml(wp: Workpiece | None = None, servo: dict | None = None, mark
                           range="-7 7")
             ET.SubElement(wpb, "geom", name="turntable", type="cylinder", pos=f"{cx:.5f} {cy:.5f} -0.003",
                           size="0.075 0.0025", rgba="0.25 0.25 0.28 1", contype="0", conaffinity="0")
+        for i, mesh in enumerate(getattr(wp, "meshes", [])):
+            name = f"workpiece_mesh_{i}"
+            ET.SubElement(asset, "mesh", name=name, file=mesh["file"], scale=" ".join(map(str, mesh["scale"])))
+            ET.SubElement(wpb, "geom", name=name, type="mesh", mesh=name,
+                          pos=" ".join(map(str, mesh["pos"])), euler=f"0 0 {mesh['yaw']}",
+                          rgba=" ".join(map(str, mesh["rgba"])), contype="0", conaffinity="0", group="1")
+        if wp.name in ("t_plate_pac", "corner3_pac"):
+            from .t_plate import booth_boxes, light_boxes, booth
+            for light in booth().get("lights", []):
+                if not light.get("enabled", True):
+                    continue
+                ET.SubElement(world, "light", name=light["name"] + "_light", pos=" ".join(map(str, light["position_m"])),
+                              dir="0 0 -1", diffuse="0.6 0.57 0.52", specular="0.08 0.08 0.08")
+            for b in booth_boxes() + light_boxes():
+                ET.SubElement(world, "geom", name=b.name, type="box", pos=" ".join(map(str, b.center)),
+                              size=" ".join(map(str, b.half)), rgba=" ".join(map(str, b.rgba)),
+                              contype="1" if getattr(b,"collision",True) else "0", conaffinity="1" if getattr(b,"collision",True) else "0")
         for b in wp.boxes:
             yaw = getattr(b, "yaw", 0.0)
             ET.SubElement(wpb, "geom", name=b.name, type="box",
                           pos=" ".join(f"{v:.5f}" for v in b.center),
                           size=" ".join(f"{v:.5f}" for v in b.half),
-                          euler=f"0 0 {yaw:.6f}", rgba=" ".join(map(str, b.rgba)),
+                          euler=f"0 0 {yaw:.6f}", rgba=" ".join(map(str, b.rgba if not getattr(wp, "meshes", []) else [*b.rgba[:3], 0])),
                           contype="1", conaffinity="1")
         for c in wp.cyls:
             ET.SubElement(wpb, "geom", name=c.name, type="cylinder",

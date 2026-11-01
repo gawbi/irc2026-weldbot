@@ -1,0 +1,43 @@
+{
+  "time": 1793528225.524363,
+  "engine": "Isaac Sim 5.1.0 / PhysX",
+  "frames": 270,
+  "visualization": "browser_3d",
+  "workpiece_name": "corner3_pac",
+  "workpiece_meshes": [
+    "corner_3face_xyz"
+  ],
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_yaw",
+    "wrist_roll",
+    "gripper"
+  ],
+  "q": [
+    0.0,
+    0.0,
+    0.800000011920929,
+    -1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "target_q": [
+    -0.0,
+    -0.0,
+    0.8,
+    -1.0,
+    -0.0,
+    0.0,
+    0.0
+  ],
+  "source": "web_twin",
+  "input_connected": true,
+  "scene_version": 2,
+  "max_joint_error_deg": 6.830189144568313e-07,
+  "running": true,
+  "age_s": 0.04
+}

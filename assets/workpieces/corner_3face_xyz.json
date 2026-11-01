@@ -1,0 +1,36 @@
+{
+  "units": "mm",
+  "dimensions": {
+    "width_mm": 90.6,
+    "depth_mm": 74.8,
+    "height_mm": 45.0,
+    "base_mm": 5.0,
+    "wall_mm": 6.0
+  },
+  "bounds_mm": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      74.8,
+      90.6,
+      45.0
+    ]
+  ],
+  "volume_mm3": 72140.39999999998,
+  "watertight": true,
+  "connected_solids": 1,
+  "triangles": 48,
+  "removed_faces": [
+    "top",
+    "left"
+  ],
+  "remaining_faces": [
+    "bottom",
+    "back",
+    "right"
+  ],
+  "reference": "TalkFile_t_plate_black.stl footprint 90.6 x 74.8, plate top45; old 8mm locating pins omitted"
+}

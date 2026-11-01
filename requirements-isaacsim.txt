@@ -1,0 +1,5 @@
+# Install in a separate Python 3.11 environment (project .venv uses Python 3.12).
+# python -m pip install -r requirements-isaacsim.txt --extra-index-url https://pypi.nvidia.com
+isaacsim[all,extscache]==5.1.0
+# Isaac 5.1 pins packaging==23.0; newer wheel releases require packaging>=24.
+wheel==0.45.1

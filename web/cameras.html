@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeldBot · 실물 카메라</title>
+<link rel="stylesheet" href="/static/navigation.css"><script src="/static/navigation.js" defer></script>
+<style>body{margin:0;background:#12171e;color:#e5edf5;font:16px system-ui}main{max-width:1400px;margin:24px auto;padding:0 20px}h1{font-size:24px}.real-cameras{display:grid;grid-template-columns:1fr 1fr;gap:20px}.camera-card{padding:18px;background:#1c2633;border:1px solid #35404e;border-radius:10px}.camera-card h2{font-size:19px}.camera-card img{width:100%;aspect-ratio:4/3;object-fit:contain}.camera-card p{white-space:pre-line;line-height:1.6;font-size:14px;color:#c1cddb}.camera-placeholder{aspect-ratio:4/3;display:grid;place-items:center;background:#111820;color:#9aaabc}.state{color:#8edfc2}img[hidden]{display:none}a{color:#8edfc2}@media(max-width:700px){.real-cameras{grid-template-columns:1fr}}</style>
+<nav class="site-nav" aria-label="주 메뉴"><div class="site-nav__inner"><a class="site-nav__brand" href="/isaac">WeldBot</a><div class="site-nav__links"><a class="site-link" href="/isaac">Isaac Sim</a><a class="site-link" href="/cameras" aria-current="page">실물 카메라</a><a class="site-link" href="/setup">데이터 수집 · 학습</a></div></div></nav>
+<main><h1>실물 카메라</h1><p>실제 USB 카메라의 최신 원본 영상입니다. 장착·초점 확인과 시연 준비는 <a href="/setup">데이터 수집·학습</a>에서 진행하세요.</p>
+<div class="real-cameras"><section class="camera-card"><h2>상단 카메라 <span class="state" id="top-state">연결 중</span></h2><img id="top-image" hidden alt="실물 상단 USB 카메라 영상"><div class="camera-placeholder" id="top-placeholder">USB 영상 연결 중</div><p id="top-info"></p></section>
+<section class="camera-card"><h2>손목 카메라 <span class="state" id="wrist-state">연결 중</span></h2><img id="wrist-image" hidden alt="실물 손목 USB 카메라 영상"><div class="camera-placeholder" id="wrist-placeholder">USB 영상 연결 중</div><p id="wrist-info"></p></section></div>
+<section class="camera-card" style="margin-top:20px"><h2>영상·버퍼 상태</h2><p id="vision-state">촬영 시각과 최신 프레임 확인 중</p></section></main>
+<script src="/static/real_cameras.js?v=20261101-e108"></script></html>

@@ -1,0 +1,24 @@
+{
+  "duration_s": 60.20232075700005,
+  "roles": {
+    "top": {
+      "connected_all": true,
+      "errors": [],
+      "stream_count": 1,
+      "fps_mean": 29.993684862051495,
+      "age_ms_median": 50.711988,
+      "age_ms_max": 70.410389,
+      "frames_advance": 1797
+    },
+    "wrist": {
+      "connected_all": true,
+      "errors": [],
+      "stream_count": 1,
+      "fps_mean": 30.008272682377864,
+      "age_ms_median": 49.086452,
+      "age_ms_max": 66.756763,
+      "frames_advance": 1798
+    }
+  },
+  "passed": true
+}

@@ -21,7 +21,7 @@ import cv2
 import mujoco
 import numpy as np
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -98,8 +98,9 @@ class Core:
         self.render_q = deque()
         from .tools import get_tool
         self.tool = get_tool()                 # 활성 용접봉/토치 프로파일(config/tools.json, E60)
-        # 시연 기본 공작물: PAC 타공판 블록 맞대기(10-26 사용자 "시연 환경을 이 판으로"). 이전 기본 fillet 은 WELDBOT_DEFAULT_WP=fillet
-        k0 = os.environ.get("WELDBOT_DEFAULT_WP", "block_pac")      # 10-26: 타공판 위 블록 1개(어디에 놓아도, E81)
+        # 기본 시연 공작물은 config/demo.json; 환경변수로 개발 장면 선택 가능.
+        from .demo_env import load as load_demo
+        k0 = os.environ.get("WELDBOT_DEFAULT_WP", load_demo()["default"])
         self.set_workpiece(k0, x0=0.25 if k0.startswith("blocks") else 0.27)
         self.running = True
         self.thread = threading.Thread(target=self._loop, daemon=True)
@@ -382,14 +383,16 @@ class Core:
             # 실물 손목 카메라가 있으면 그것이 유일한 인식이므로 출처와 무관하게 실기 스캔(E67)
             allow_real = source != "sim" or bool(os.environ.get("WELDBOT_WRIST_CAMERA"))
             return self.wrist_scan(use_vlm, allow_real=allow_real)
+        if source == "auto" and self.wp.name in ("t_plate_pac", "corner3_pac"):
+            source = "camera"  # camera-required demo: never substitute a virtual image
         if source == "auto":
             # 대회장: 실제 카메라 + 외부 보정 파일이 있으면 실사 영상, 아니면 시뮬 카메라
             source = "camera" if self.camera_available() else "sim"     # 자율 감시와 같은 판단(단일 기준)
         if source == "camera":
+            K, R, t = load_camera_calib()  # fail before acquisition if projection is uncalibrated
             img = grab_usb_camera()
             if img is None:
                 raise HTTPException(503, "USB 카메라 없음 (/dev/video*)")
-            K, R, t = load_camera_calib()
         else:
             img, d = self.render("top_cam", q=SCAN_Q)
             K, R, t = camera_matrices(self.m, d, "top_cam", 640, 480)
@@ -468,7 +471,7 @@ class Core:
                           "note": s.note} for s in seams]}
         if seams and source == "sim":
             res["error_vs_truth_mm"] = seam_error_mm(seams[0], self.wp.seams[0])
-        if seams and source == "camera" and self.exec is None and os.environ.get("WELDBOT_TWIN_SYNC", "1") != "0":
+        if seams and self.wp.name not in ("t_plate_pac", "corner3_pac") and source == "camera" and self.exec is None and os.environ.get("WELDBOT_TWIN_SYNC", "1") != "0":
             # 인식 → 트윈 동기화(E55c): 실제 놓인 공작물로 트윈을 다시 세워 충돌 검사·검증·검사 기준을 맞춘다
             est = estimate_workpiece(seams[0].joint_type, seams[0].points, circular=circular)
             res["twin_sync"] = est
@@ -583,6 +586,11 @@ class Core:
             raise HTTPException(409, "손목 스캔으로 공작물을 확인하지 못함(빈 지그·가림·조명) — 사람 확인 후 다시 스캔하세요")
         with self.lock:
             real_on = self.real is not None and self.real.connected
+            from .vision_policy import planning_error
+            issue = planning_error(self.wp.name, source, self.detected,
+                                   getattr(self, "detected_source", "sim"), real_on)
+            if issue:
+                raise HTTPException(409, issue)
             virt = getattr(self, "detected_source", "sim") == "sim"
             if source == "vision" or (source == "auto" and self.detected and not (real_on and virt)):
                 seams = self.detected
@@ -744,6 +752,10 @@ class Core:
             if speed < 0.999:      # 거부될 요청이 저속 사본을 남기지 않게 검사 뒤에(리뷰)
                 plan = self.slowed(plan, float(speed))
                 plan_id = plan.id
+            from .vision_policy import execution_error
+            issue = execution_error(self.wp.name, target, plan.report.get("seam_source"))
+            if issue:
+                raise HTTPException(403, issue)
             if target == "real":
                 if self.real is None or not self.real.connected:
                     raise HTTPException(400, "실기 미연결")
@@ -1137,6 +1149,10 @@ def grab_usb_camera(dev=None):
     test_img = os.environ.get("WELDBOT_CAMERA_IMAGE")      # 시험용: 카메라 대신 이미지 파일(E51)
     if test_img and os.path.exists(test_img) and dev is None:
         return cv2.cvtColor(cv2.imread(test_img), cv2.COLOR_BGR2RGB)
+    from .live_cameras import shared_frame
+    handled, image = shared_frame(dev)
+    if handled:
+        return image
     dev = dev or os.environ.get("WELDBOT_CAMERA")          # 상단 카메라 장치 지정(경사 카메라와 구분)
     oblique = os.environ.get("WELDBOT_OBLIQUE_CAMERA")
     others = {os.path.realpath(x) for x in (oblique, os.environ.get("WELDBOT_WRIST_CAMERA")) if x}
@@ -1272,6 +1288,7 @@ def wps_table():
 @app.get("/api/model")
 def model_geometry():
     """three.js 용 기하: 로봇 바디별 visual geom(메시 정점/면) + 공작물·테이블."""
+    from .robot_appearance import render_rgba
     m = core.m
     bodies = []
     for bname in ROBOT_BODIES:
@@ -1304,6 +1321,7 @@ def model_geometry():
                 item.update(type="box", size=m.geom_size[g][:3].tolist())
             else:
                 continue
+            item['rgba']=render_rgba(item)
             geoms.append(item)
         bodies.append({"name": bname, "geoms": geoms})
     from .scene import ARUCO_LAYOUT, ARUCO_SIZE
@@ -1323,6 +1341,19 @@ def model_geometry():
                         "v": base64.b64encode(m.mesh_vert[va:va + vn].astype(np.float32).tobytes()).decode(),
                         "f": base64.b64encode(m.mesh_face[fa:fa + fn].astype(np.uint32).tobytes()).decode()})
         wpj["jig"] = jig
+    # Static collision decomposition shared with the observational PhysX scene.
+    ds = mujoco.MjData(m); mujoco.mj_forward(m, ds)
+    wpj["colliders"] = []
+    for g in range(m.ngeom):
+        if m.geom_type[g] != mujoco.mjtGeom.mjGEOM_BOX or not m.geom_contype[g]:
+            continue
+        if int(m.body_rootid[m.geom_bodyid[g]]) in {m.body("base_link").id}:
+            continue
+        if m.body(int(m.geom_bodyid[g])).name not in ("world", "workpiece", "pac_jig"):
+            continue
+        q = np.zeros(4); mujoco.mju_mat2Quat(q, ds.geom_xmat[g])
+        wpj["colliders"].append({"name": m.geom(g).name, "pos": ds.geom_xpos[g].tolist(),
+            "half": m.geom_size[g].tolist(), "quat": q.tolist()})
     dc = mujoco.MjData(m); mujoco.mj_forward(m, dc)               # 고정 카메라(상단) — UI 가 본체·시야를 그림
     wpj["cameras"] = [{"name": "top_cam", "pos": dc.cam_xpos[m.camera("top_cam").id].round(5).tolist(),
                        "xmat": dc.cam_xmat[m.camera("top_cam").id].round(6).tolist(),
@@ -1342,6 +1373,30 @@ def set_workpiece(req: WPReq):
             core.log("scene", "배치 경고: " + " / ".join(warn))
             return {"ok": True, "workpiece": wp.to_json(), "warnings": warn}
     return {"ok": True, "workpiece": wp.to_json()}
+
+
+class VirtualLightReq(BaseModel):
+    enabled: bool
+
+
+@app.post("/api/scene/lights")
+def virtual_lights(req: VirtualLightReq):
+    from .t_plate import booth
+    from .pac_board import is_pac
+    with core.lock:
+        if core.exec is not None:
+            raise HTTPException(409,"시뮬 실행을 정지한 뒤 조명을 변경하세요.")
+        if not is_pac(core.wp):
+            raise HTTPException(409,"포토부스 장면에서 가상 조명을 변경하세요.")
+        config=booth()
+        for light in config.get("lights",[]):
+            light["enabled"]=req.enabled
+        path=os.path.join(ROOT,"config","booth.json")
+        with open(path+".tmp","w",encoding="utf-8") as f:
+            json.dump(config,f,ensure_ascii=False,indent=2)
+        os.replace(path+".tmp",path)
+        core.set_workpiece(**core.wp_args,keep_pose=True)
+    return {"enabled":req.enabled,"scope":"simulation_only","wp_version":core.wp_version}
 
 
 @app.post("/api/scan")
@@ -1610,7 +1665,10 @@ def tool_set(req: ToolReq):
 
 @app.post("/api/stop")
 def stop():
-    return core.stop()
+    result = core.stop()
+    from .teleop_setup import request_stop
+    request_stop()
+    return result
 
 
 @app.post("/api/home")
@@ -1903,7 +1961,18 @@ async def ws(sock: WebSocket):
 WEB = os.path.join(ROOT, "web")
 app.mount("/static", StaticFiles(directory=WEB), name="static")
 
+# Isaac Sim runs in its own Python 3.11 process; these routes only serve its observations.
+from .isaac_view import router as isaac_router
+app.include_router(isaac_router)
+from .live_cameras import router as camera_router
+app.include_router(camera_router)
+
+@app.on_event("shutdown")
+def close_camera_streams():
+    from .live_cameras import close
+    close()
+
 
 @app.get("/")
 def index():
-    return FileResponse(os.path.join(WEB, "index.html"))
+    return RedirectResponse(url="/isaac", status_code=307)

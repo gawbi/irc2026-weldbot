@@ -1,4 +1,5 @@
 .venv/
+.venv-isaacsim/
 .docker_home/
 .docker_pylib/
 datasets/

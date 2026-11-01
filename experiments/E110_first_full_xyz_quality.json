@@ -1,0 +1,37 @@
+{
+  "episode": "episode_000",
+  "passed": true,
+  "frames": 1026,
+  "fps_simulation_time": 20,
+  "collisions": 0,
+  "max_tracking_deg": 0.14025946341379045,
+  "max_tcp_tracking_mm": 0.6539908531691697,
+  "max_mujoco_physx_fk_difference_mm": 0.0004125341455291696,
+  "max_usd_physx_pose_difference_mm": 0,
+  "image_mean_min": {
+    "top": 78.48754665798612,
+    "wrist": 54.02770399305555
+  },
+  "full_seam_completed": true,
+  "full_xyz_completed": true,
+  "weld_sequence": [
+    "X",
+    "Y",
+    "Z"
+  ],
+  "endpoint_coverage": {
+    "X": {
+      "start_error_mm": 0.3318422335322973,
+      "end_error_mm": 0.04077768068096208
+    },
+    "Y": {
+      "start_error_mm": 0.15329282113289727,
+      "end_error_mm": 0.02901514252961413
+    },
+    "Z": {
+      "start_error_mm": 0.05308441911709085,
+      "end_error_mm": 0.24139313027190032
+    }
+  },
+  "real_robot_success_validated": false
+}
