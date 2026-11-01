@@ -1253,3 +1253,9 @@
 ## E117: gawbi 브랜치 및 야간 ACT smoke 파이프라인 준비
 - 사용자 요청으로 Flask5000/백엔드8765 종료 및 포트 닫힘 확인, gawbi 신규 브랜치 생성. 영상/모델/데이터는 Git 제외 상태 유지. 추가 기능 단위 테스트63개 통과(3.52초). 전체 tests 실행은128통과/11라이브 서버 접속 거부, 종료 시 native SIGSEGV 관측; ROS2 별도 lint는 ament 모듈 미설치로 collection 실패. 이들 제한을 숨기고 전체 테스트 통과로 표기하지 않는다.
 - 임시 build/E107 모델 의존 제거: Isaac 트윈이 outputs/isaacsim/model.json 및 base world 위치를 내보냄. 이후 서버 없이 수집 가능. run_sim_act_smoke.py로 50회 수집→모두 검증→80/20 분리→ACT200업데이트(batch2)→held-out 전체 에피소드 추론→Downloads 모델/ZIP 저장을 자동 실행하도록 준비. 각 단계 실패 시 중단/오류 기록. 실행 결과는 outputs/act_sim_xyz_smoke_20261101/status.json 및 단계별 로그로 확인. 아직50회/학습 완료를 주장하지 않음.
+
+
+## E117 완료: 50회 시뮬 데이터와 ACT 스모크 테스트 (2026-11-02)
+- gawbi ca880fa 커밋·원격 푸시 후 서버 없이 야간 파이프라인 실행. 50전체XYZ/56,500프레임 모두검증통과·충돌0. 40회학습/10회검증,중복0. 실제수집73.6분,검증3.5분,변환9.9분,학습약1분,추론약20초;총88.6분.
+- ACT200업데이트·batch2·seed42,loss95.364→5.104. 미학습1130프레임전부7개유한값. 추론중앙7.07ms/P99 8.26ms/최초205.81ms. Downloads복사본도5프레임동일예측재검증. 모델폴더/ZIP: Downloads/ACT_sim_xyz_smoke_model_20261101(.zip). 전체모델·전후처리통계·컬렉션설정참고본·품질/추론보고서포함.
+- 실물/폐루프작업성공검증아님. 자세고정·조명변화시연만사용. 결과experiments/E117_act_sim_smoke.json. 원본datasets/sim_laser_xyz_50_20261101_gawbi,변환datasets/sim_laser_xyz_50_lerobot_20261101. 웹종료유지,작업종료후절전억제자동해제.

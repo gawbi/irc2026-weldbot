@@ -94,9 +94,16 @@ def main():
             'physical_robot_success_evaluated':False,'closed_loop_policy_success_evaluated':False,
             'smoke_test_only':True,'fixed_fixture_lighting_variation_only':True,'git_commit':state['git_commit']}
         (a.model_output/'smoke_provenance.json').write_text(json.dumps(provenance,indent=2))
-        (a.model_output/'README.txt').write_text('ACT simulation smoke checkpoint\n\n50 full XYZ simulation episodes, episode-wise 80/20 split.\n'
+        reference=a.model_output/'collection_config';reference.mkdir()
+        for name in ('arm_calibration.json','booth.json','robot_appearance.json','sim_cameras.json','laser_pointer.json'):
+            shutil.copy2(ROOT/'config'/name,reference/name)
+        summary={k:v for k,v in result.items() if k not in ('predictions','dataset')}
+        (a.model_output/'inference_summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
+        (a.model_output/'README.txt').write_text(f'ACT simulation smoke checkpoint\n\n{a.episodes} full XYZ simulation episodes, episode-wise 80/20 split.\n'
             'RGB top/wrist 320x240, measured state/action: six joint degrees + gripper percent.\n'
             'Load saved normalization and pre/postprocessors with the model.\n'
+            f'Training: {a.steps} updates, batch {a.batch}. Inference: {frames} held-out frames.\n'
+            'Inference timing includes a cold start; it does not include camera capture or motor control.\n'
             'This is a short training/reload/offline-inference check; real-robot and closed-loop task success were not evaluated.\n')
         archive=shutil.make_archive(str(a.model_output),'zip',root_dir=a.model_output.parent,base_dir=a.model_output.name)
         publish(phase='complete',completed_episodes=a.episodes,model_archive=archive,inference_frames=frames,

@@ -1,0 +1,83 @@
+{
+  "status": "complete",
+  "date": "2026-11-02",
+  "training_code_commit": "ca880fa24a06d11c32bb221536e06a353f02fff4",
+  "simulation": {
+    "renderer": "Isaac Sim 5.1 RTX",
+    "episodes": 50,
+    "frames": 56500,
+    "failed": [],
+    "sequence": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "max_tracking_deg": 0.13444019699416537,
+    "collisions": 0
+  },
+  "split": {
+    "validation": {
+      "episodes": 10,
+      "frames": 11300
+    },
+    "train": {
+      "episodes": 40,
+      "frames": 45200
+    }
+  },
+  "train_validation_episode_overlap": [],
+  "training": {
+    "policy": "act",
+    "steps": 200,
+    "batch_size": 2,
+    "seed": 42,
+    "loss_first": 95.364,
+    "loss_last": 5.104
+  },
+  "inference": {
+    "mode": "offline_no_motor_commands",
+    "frames": 1130,
+    "joint_names": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_yaw",
+      "wrist_roll",
+      "gripper"
+    ],
+    "units": [
+      "deg",
+      "deg",
+      "deg",
+      "deg",
+      "deg",
+      "deg",
+      "percent"
+    ],
+    "mae_per_joint": [
+      1.9985884450730431,
+      3.4267394184011275,
+      2.188463595905135,
+      5.391214838030591,
+      2.2428187555971397,
+      0.0003140027016665028,
+      5.289810729448774
+    ],
+    "latency_ms_median": 7.066146000397566,
+    "latency_ms_max": 205.80582300135575,
+    "robot_success_evaluated": false
+  },
+  "latency_ms_p99": 8.255777610065707,
+  "latency_ms_max_after_first_ten": 9.19860000067274,
+  "downloads_checkpoint_reload_frames": 5,
+  "downloads_reload_max_prediction_difference": 0.0,
+  "model_folder": "/home/hsgawbi/Downloads/ACT_sim_xyz_smoke_model_20261101",
+  "model_archive": "/home/hsgawbi/Downloads/ACT_sim_xyz_smoke_model_20261101.zip",
+  "archive_bytes": 191089914,
+  "archive_sha256": "e63ea8ac75b1ff678c809b677527c61f43f250e86b073cf99ec8d67d2c458c9d",
+  "model_weights_sha256": "00b9823a9700f1585f8ddc6aa0cea98dd8b0da96febc56dd2a171842b3d50a08",
+  "total_minutes": 88.59228527943293,
+  "success_scope": "Short training, saving/reloading and held-out offline inference only; closed-loop/physical task success was not evaluated",
+  "web_server_left_closed": true
+}

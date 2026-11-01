@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "draft_waiting_for_matching_workpiece_and_sim_cameras",
+  "status": "simulation_smoke_completed_physical_data_pending",
   "policy": "act",
   "common": {
     "camera_roles": [
@@ -86,7 +86,7 @@
     "require_causal_state_action_alignment": true,
     "require_success_review_before_training": true,
     "target_successful_episodes": 50,
-    "note": "Protocol configuration only. Actual collection/training completion is recorded in the pipeline status and quality reports.",
+    "note": "50 complete simulation XYZ episodes passed automated quality checks; ACT 200-step offline smoke test completed. See experiments/E117_act_sim_smoke.json. Physical data collection remains pending.",
     "require_full_xyz_in_each_episode": true
   }
 }
