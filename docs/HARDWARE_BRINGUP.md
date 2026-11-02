@@ -67,7 +67,7 @@ python scripts/kincal_real.py --bus feetech
 - 마운트: **공식 SO-101 "Hex-Nut Recess" 32×32 UVC 카메라 마운트**(TheRobotStudio, Apache-2.0) — 이 구멍 쌍에 맞게 만든 부품(구멍 위치를 메시로 대조: 두 구멍 모두 동축). 파일·부품표·조립 순서는 `hardware/wrist_cam_mount/README.md`.
   - 그리퍼 쪽: 그리퍼 모터(6번)를 잠시 떼고 M3 육각 너트 2개를 홈에 넣은 뒤 모터를 다시 달고, 마운트를 **M3×8 나사 2개**로 고정.
   - 카메라: 공식 문서 권장 **Innomaker U20CAM-1080P(-S1)**(32×32 mm UVC, 1/3" 센서, MJPG 1080p/720p 30 fps, M12 f2.8 렌즈, 대각 130°·가로 103°). Seeed SO-ARM101 Pro 키트의 '32×32 USB 카메라'도 같은 계열로 보임(모델명 미표기).
-  - **카메라 나사 주의**: 이 기판의 M2 구멍(Ø2.1~2.2)은 **28 × 28 mm** 간격(같은 계열 U20CAM-9281M 공식 도면 28.00 mm, 사진 실측 27.8~27.9 mm)인데, 공식 마운트 STL 의 카메라 판 구멍은 **27 × 27 mm**(직접 측정) — 구멍마다 0.5 mm 어긋나 그대로는 4개가 다 안 들어간다. → **`hardware/wrist_cam_mount/wrist_cam_mount_p28.stl`(판 구멍만 28 mm 로 옮긴 변형)을 출력**. 다른 기판이면 구멍 간격을 재서 `python scripts/make_wrist_cam_mount.py --pitch <mm>`(또는 `--pitch-x/--pitch-y`). 나사: M2 자가 태핑 4개(서보 동봉, 판 약 4 mm + 기판 1.6 mm → M2×6).
+  - **카메라 나사 주의**: 이 기판의 M2 구멍(Ø2.1~2.2)은 **28 × 28 mm** 간격(같은 계열 U20CAM-9281M 공식 도면 28.00 mm, 사진 실측 27.8~27.9 mm)인데, 공식 마운트 STL 의 카메라 판 구멍은 **27 × 27 mm**(직접 측정) — 구멍마다 0.5 mm 어긋나 그대로는 4개가 다 안 들어간다. → **`hardware/wrist_cam_mount/wrist_cam_mount_p28(main).stl`(판 구멍만 28 mm 로 옮긴 변형)을 출력**. 다른 기판이면 구멍 간격을 재서 `python scripts/make_wrist_cam_mount.py --pitch <mm>`(또는 `--pitch-x/--pitch-y`). 나사: M2 자가 태핑 4개(서보 동봉, 판 약 4 mm + 기판 1.6 mm → M2×6).
   - 시뮬 배치는 공식 시뮬(`so101_new_calib_camera.xml`)의 값을 같은 그리퍼 메시 기준으로 옮긴 것: 렌즈가 롤 축 위 약 62 mm, 토치 쪽으로 25° 내려다봄, 토치 끝이 광축에서 1~6°(봉 135~200 mm). 작업 영역 30 계획(E62d): 충돌 0, 용접점 가시 100 %, 앞쪽 99 %.
   - 이 링크는 **손목 롤과 함께 돈다** — 카메라도 토치 축을 중심으로 돈다(토치 끝은 롤 축 위라 항상 화면 중앙 근처).
 - 장치 지정: `export WELDBOT_WRIST_CAMERA=/dev/videoN`(상단 카메라와 다른 번호).

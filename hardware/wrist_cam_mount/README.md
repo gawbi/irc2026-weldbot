@@ -3,7 +3,7 @@
 | 파일 | 내용 |
 |---|---|
 | `SO-ARM101_camera_wrist_mount.stl` (= `wrist_camera_mount_so101_v1.stl`) | 공식 SO-101 Hex-Nut Recess 32×32 UVC 마운트 원본 — 카메라 구멍 27 × 27 mm |
-| `wrist_cam_mount_p28.stl` | 위 파일에서 카메라 판 구멍만 28 × 28 mm 로 옮긴 변형(`scripts/make_wrist_cam_mount.py --pitch 28`) |
+| `wrist_cam_mount_p28(main).stl` | 위 파일에서 카메라 판 구멍만 28 × 28 mm 로 옮긴 변형(`scripts/make_wrist_cam_mount.py --pitch 28`) |
 | `wrist_camera_so101_v1.stl` | 32×32 카메라 모듈 형상(시뮬 충돌 검사용) |
 | `wrist_roll_follower_so101_v1.stl`, `so101_new_calib*.xml`, `README_official.md` | 배치 대조용 공식 파일 |
 | `official_mount_in_gripper_link.json` | 우리 모델 gripper_link 좌표의 마운트·카메라 변환(공식 시뮬 배치를 같은 그리퍼 메시 기준으로 옮김) |
@@ -15,7 +15,7 @@
 - 3D 프린트 마운트 1개(원본 권장: STL 방향 그대로, 트리 서포트, 채움 40 %)
 - M3×8 나사 2개 + M3 육각 너트 2개(그리퍼 쪽)
 - M2 자가 태핑 나사 4개(카메라 기판, 서보 동봉 나사; 판 약 4 mm + 기판 1.6 mm → M2×6)
-- 32×32 mm USB(UVC) 카메라 모듈 — 공식 권장 **Innomaker U20CAM-1080P(-S1)**(M12 f2.8, 대각 130°). 이 기판의 M2 구멍(Ø2.1~2.2)은 **28 × 28 mm** 간격이라 **`wrist_cam_mount_p28.stl` 을 출력**(원본 STL 은 27 mm 라 구멍마다 0.5 mm 어긋남). 다른 기판이면 구멍 간격을 재서 `make_wrist_cam_mount.py --pitch-x X --pitch-y Y`.
+- 32×32 mm USB(UVC) 카메라 모듈 — 공식 권장 **Innomaker U20CAM-1080P(-S1)**(M12 f2.8, 대각 130°). 이 기판의 M2 구멍(Ø2.1~2.2)은 **28 × 28 mm** 간격이라 **`wrist_cam_mount_p28(main).stl` 을 출력**(원본 STL 은 27 mm 라 구멍마다 0.5 mm 어긋남). 다른 기판이면 구멍 간격을 재서 `make_wrist_cam_mount.py --pitch-x X --pitch-y Y`.
   판 폭 35 mm 라 구멍 간격은 최대 약 30 mm(38×38 기판은 커뮤니티 마운트 ANHOYA/SO-ARM101_CAM_holder_38X38mm 참고).
 
 ## 조립
