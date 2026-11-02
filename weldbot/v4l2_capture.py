@@ -24,6 +24,10 @@ def buffer(index=0):
     return b
 
 
+class CorruptFrame(RuntimeError):
+    """One unusable frame on a stream that is otherwise still running."""
+
+
 class MjpegCapture:
     def __init__(self, device, width, height, fps):
         if struct.calcsize('P') != 8:
@@ -82,7 +86,7 @@ class MjpegCapture:
                 ready.append(b)
             valid = [b for b in ready if not struct.unpack_from('=I', b, 12)[0] & 0x40]
             if not valid:
-                raise RuntimeError('No valid V4L2 frame')
+                raise CorruptFrame('No valid V4L2 frame')
             b = valid[-1]
             index, _, used, flags = struct.unpack_from('=IIII', b)
             sec, usec = struct.unpack_from('=qq', b, 24)

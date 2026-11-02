@@ -1,0 +1,122 @@
+{
+  "date": "2026-11-02",
+  "wiring": {
+    "top": "USB3 4-2 (5000M)",
+    "wrist": "USB2 7-1 (480M)"
+  },
+  "capture_30s": {
+    "before": {
+      "top": {
+        "fps": 24.0,
+        "gaps_over_200ms_s": [
+          1.22,
+          1.22,
+          1.23,
+          1.23,
+          1.22
+        ],
+        "stale_pct": 11.8
+      },
+      "wrist": {
+        "fps": 30.0,
+        "gaps_over_200ms_s": [],
+        "stale_pct": 0.0
+      }
+    },
+    "after": {
+      "top": {
+        "fps": 29.7,
+        "gaps_over_200ms_s": [],
+        "stale_pct": 0.0,
+        "corrupt_frames": 8
+      },
+      "wrist": {
+        "fps": 30.0,
+        "gaps_over_200ms_s": [],
+        "stale_pct": 0.0,
+        "corrupt_frames": 0
+      }
+    }
+  },
+  "browser_30s_via_zmq": {
+    "browser": "headless Chromium, same host",
+    "top": {
+      "drawn": 893,
+      "gaps_over_200ms_ms": [],
+      "corrupt_frames": 9,
+      "age_ms_sample": 35.1
+    },
+    "wrist": {
+      "drawn": 901,
+      "gaps_over_200ms_ms": [],
+      "corrupt_frames": 0,
+      "age_ms_sample": 33.5
+    },
+    "page_errors": 0
+  },
+  "publisher_stopped": {
+    "state_after_1_5s": "끊김, 영상 숨김 (상단·손목)",
+    "recovered_after_restart_s": 0.6
+  },
+  "not_measured": [
+    "장시간 안정성",
+    "추론 부하",
+    "다른 기기·LAN 접속",
+    "화면 표시까지의 실제 센서 지연"
+  ],
+  "fanout_30s_with_main_server": {
+    "readers": [
+      "weldbot.server /api/cameras/*",
+      "/cameras page",
+      "ZMQ page",
+      "model/sample",
+      "observation/sample"
+    ],
+    "video_device_holders": {
+      "camera_zmq.py pub": [
+        "/dev/video4",
+        "/dev/video6"
+      ]
+    },
+    "model_input": {
+      "ok": 280,
+      "rejected": 0,
+      "age_ms": {
+        "top": {
+          "median": 55.6,
+          "max": 93.7
+        },
+        "wrist": {
+          "median": 53.1,
+          "max": 72.0
+        }
+      },
+      "pair_skew_ms": {
+        "median": 12.4,
+        "max": 48.4
+      }
+    },
+    "jpeg": {
+      "ok": 560,
+      "failed": 0
+    },
+    "observation": {
+      "ok": 280,
+      "failed": 0
+    },
+    "zmq_page": {
+      "top_drawn": 895,
+      "wrist_drawn": 901,
+      "gaps": 0
+    },
+    "main_cameras_page_drawn": {
+      "top": 129,
+      "wrist": 129
+    },
+    "publisher_stopped": {
+      "model_status": 409,
+      "top_jpeg_status": 503,
+      "model_recovered_after_restart_s": 0.6
+    }
+  }
+}

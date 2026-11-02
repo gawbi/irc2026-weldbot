@@ -14,10 +14,11 @@ import numpy as np
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
-from .v4l2_capture import MjpegCapture
+from .v4l2_capture import CorruptFrame, MjpegCapture
 
 ROOT = Path(__file__).resolve().parents[1]
 router = APIRouter()
+MAX_CORRUPT_STREAK = 30  # About 1 s at 30 fps; beyond this the stream itself is treated as broken.
 
 
 def configuration():
@@ -52,6 +53,8 @@ class FramePacket:
 
 
 class Capture:
+    corrupt_frames = 0
+
     def __init__(self, role, config):
         self.role, self.config = role, config
         self.device = config[role]['device']
@@ -71,12 +74,23 @@ class Capture:
             session = uuid.uuid4().hex
             try:
                 source = MjpegCapture(self.device, self.config['width'], self.config['height'], self.config['fps'])
+                streak = 0
                 while not self.stopped.is_set():
                     # No FPS sleep here: always drain the camera, regardless of consumer speed.
-                    jpeg, timing = source.read_latest()
-                    bgr = cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_COLOR)
-                    if bgr is None:
-                        raise RuntimeError('MJPEG 디코드 실패')
+                    try:
+                        jpeg, timing = source.read_latest()
+                        bgr = cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_COLOR)
+                        if bgr is None:
+                            raise CorruptFrame('MJPEG 디코드 실패')
+                    except CorruptFrame:
+                        # Drop only this frame: the next one is ~33 ms away, a reopen costs over 1 s.
+                        streak += 1
+                        with self.lock:
+                            self.corrupt_frames += 1
+                        if streak >= MAX_CORRUPT_STREAK:
+                            raise
+                        continue
+                    streak = 0
                     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
                     rgb.flags.writeable = False
                     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
@@ -118,6 +132,7 @@ class Capture:
                   'age_s': meta.get('age_ms', 0)/1000 if p else None, **meta,
                   'capture_fps': (len(times)-1)*1e9/(times[-1]-times[0]) if len(times)>1 else 0,
                   'application_buffer_capacity': 1, 'queue_policy': 'overwrite_latest',
+                  'corrupt_frames': self.corrupt_frames,
                   'size': [p.rgb.shape[1],p.rgb.shape[0]] if p else None,
                   'mean_brightness': round(p.brightness,1) if p else None,
                   'sharpness': round(p.sharpness,1) if p else None,
@@ -150,7 +165,11 @@ def capture(role):
         raise HTTPException(404, 'top 또는 wrist 카메라만 사용 가능')
     with _manager_lock:
         if role not in _captures:
-            _captures[role] = Capture(role, configuration())
+            if os.environ.get('WELDBOT_CAMERA_TRANSPORT', 'zmq') == 'usb':
+                _captures[role] = Capture(role, configuration())
+            else:
+                from .camera_zmq import ZmqCapture
+                _captures[role] = ZmqCapture(role, configuration())
         return _captures[role]
 
 

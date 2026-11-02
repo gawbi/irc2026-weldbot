@@ -1259,3 +1259,11 @@
 - gawbi ca880fa 커밋·원격 푸시 후 서버 없이 야간 파이프라인 실행. 50전체XYZ/56,500프레임 모두검증통과·충돌0. 40회학습/10회검증,중복0. 실제수집73.6분,검증3.5분,변환9.9분,학습약1분,추론약20초;총88.6분.
 - ACT200업데이트·batch2·seed42,loss95.364→5.104. 미학습1130프레임전부7개유한값. 추론중앙7.07ms/P99 8.26ms/최초205.81ms. Downloads복사본도5프레임동일예측재검증. 모델폴더/ZIP: Downloads/ACT_sim_xyz_smoke_model_20261101(.zip). 전체모델·전후처리통계·컬렉션설정참고본·품질/추론보고서포함.
 - 실물/폐루프작업성공검증아님. 자세고정·조명변화시연만사용. 결과experiments/E117_act_sim_smoke.json. 원본datasets/sim_laser_xyz_50_20261101_gawbi,변환datasets/sim_laser_xyz_50_lerobot_20261101. 웹종료유지,작업종료후절전억제자동해제.
+
+
+## E118: 상단 카메라 1.2초 끊김 수정과 ZMQ 카메라 화면 (2026-11-02)
+- 원인: 상단이 약 6초마다 V4L2 오류 프레임을 내면 Capture가 스트림을 닫고 1초 뒤 다시 열어 1.22초씩 끊겼다(30초 5회, 24.0fps). 손상 프레임만 버리고 30프레임 연속 손상일 때만 다시 열도록 수정. 수정 후 상단 29.7fps·끊김0·손상8개 건너뜀. 오류 프레임 자체의 원인(현재 USB3 포트 4-2)은 미해결.
+- `scripts/camera_zmq.py pub|web` 추가: USB → ZMQ PUB(:5558) → 웹 SUB → WebSocket → 브라우저(:8770). 카메라당 최신 슬롯만 유지. 헤드리스 Chromium 30초 두 화면 표시 끊김0, 퍼블리셔 중지 시 영상 숨김, 재시작 0.6초 복구.
+- 이후 소비자 구조 변경: USB는 pub만 열고 `live_cameras.capture()`는 기본으로 ZMQ를 구독(`ZmqCapture`, `WELDBOT_CAMERA_TRANSPORT=usb`면 기존 직접 열기). 메인 서버 실시간 API·모델/관측 입력·웹이 수정 없이 같은 스트림을 읽음. `run_server.sh`가 pub을 함께 띄움(서버 종료 후에도 pub은 계속 실행). `camera_sources.json`은 학습 설정 해시 대상이라 변경 안 함.
+- 동시 실측 30초(메인 서버 + /cameras + ZMQ 페이지 + 모델 입력 약 9회/초): `/dev/video*` 보유 pub 1개, 모델 입력 280/280·거부0, 프레임 나이 중앙 상단55.6/손목53.1ms·최대93.7ms, 두 카메라 시간차 최대48.4ms, JPEG 560/560, 관측 280/280, ZMQ 페이지 끊김0. pub 중지 시 모델 409·JPEG 503·상태에 원인 표시, 재시작 0.6초 복구.
+- 한계: `--device`로 카메라를 직접 여는 보정 스크립트(calibrate_camera, wrist_intrinsics, kincal_real, handeye_real, preflight)는 pub을 끄고 실행. 프레임 나이가 CLOCK_MONOTONIC 기준이라 구독자는 같은 PC에서만 사용. 장시간/실제 추론 부하/LAN 미측정. 결과 experiments/E118_camera_zmq.json.

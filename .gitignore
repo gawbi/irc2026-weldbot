@@ -14,3 +14,4 @@ ros2_ws/log/
 openclaw/.gateway_token
 experiments/E75_openclaw_config_before.json
 experiments/openclaw.json.before_lean
+logs/camera_zmq_pub.log
