@@ -3,7 +3,7 @@
 gawbi 브랜치의 corner_3face_xyz(핀 없음, weldbot/corner3.py)와 같은 형상·좌표에 T판(hardware/t_plate)과 같은 핀을 붙인다.
 치수(mm): 바깥 W(y) 90.6 × D(x) 74.8 × H 45, 바닥판 5, 벽 6. 원점 = 바깥 최소 모서리 바닥면, +X 깊이(뒷면 x = D),
 +Y 폭(오른쪽 면 y = W), 앞(x = 0)·왼쪽(y = 0)·위 개방. 바닥은 타공판 구멍 칸 단위 3칸(x 25.0) × 4칸(y 22.7), 틈 0.2.
-핀 Ø3.0(구멍 Ø3.5) × 8 mm(끝 모따기 0.4): 바닥 가운데 x = D/2, y 간격 22.7 의 이웃 구멍 2개(T판과 같은 위치 규칙).
+핀 Ø3.0(구멍 Ø3.5) × 3 mm(끝 모따기 0.4): 바닥 가운데 x = D/2, y 간격 22.7 의 이웃 구멍 2개(T판과 같은 위치 규칙).
 메시는 불리언 없이 격자 칸의 바깥면 + 핀 둘레 사각 링으로 직접 짠 한 덩어리 닫힌 다양체.
 
     python hardware/corner3/make_corner3.py      → corner3_xyz.stl, corner3_xyz.3mf (같은 폴더)
@@ -20,7 +20,7 @@ import trimesh
 PX, PY, GAP = 22.7, 25.0, 0.2           # 타공판 구멍 간격(IRC y·x 방향), 블록 틈 (pac_board.py)
 W, D = 4 * PX - GAP, 3 * PY - GAP       # 90.6 × 74.8
 H, B, T = 45.0, 5.0, 6.0
-PIN_D, PIN_LEN, PIN_CHAMFER = 3.0, 8.0, 0.4
+PIN_D, PIN_LEN, PIN_CHAMFER = 3.0, 3.0, 0.4
 PINS = [(D / 2, W / 2 - PX / 2), (D / 2, W / 2 + PX / 2)]
 SQ = 4.0                                # 핀 둘레 사각 반폭(바닥면 삼각화용)
 N = 64                                  # 원 분할(8의 배수 → 45°·90° 점이 있음)
