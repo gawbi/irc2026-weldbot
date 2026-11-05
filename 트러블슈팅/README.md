@@ -2,7 +2,9 @@
 
 실물 엔드이펙터, 레이저 가상용접, 학습 구조를 만들면서 겪은 문제와 해결을 모아 둔다.
 
-사이트로 보기와 새 문제 제보: https://gawbi.github.io/irc2026-troubleshooting/ (제보는 [이슈 양식](https://github.com/gawbi/irc2026-troubleshooting/issues/new?template=troubleshooting.yml)으로 받는다) 시뮬레이션, 에이전트, 비전 쪽 기록은 `docs/WORKLOG.md`에 시간순으로 있고, 여기서는 위치만 연결한다.
+사이트로 보기와 새 문제 제보: https://gawbi.github.io/irc2026-troubleshooting/ (제보는 [이슈 양식](https://github.com/gawbi/irc2026-troubleshooting/issues/new?template=troubleshooting.yml)으로 받는다)
+
+시뮬레이션, 에이전트, 비전 쪽 기록은 `docs/WORKLOG.md`에 시간순으로 있고, 여기서는 위치만 연결한다.
 
 ## 문서
 
