@@ -1,0 +1,8 @@
+# Isolated Python 3.12 environment; retain the existing Isaac Sim 5.1 environment.
+# First: .venv-isaacsim62/bin/python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
+# Then: .venv-isaacsim62/bin/python -m pip install --no-cache-dir -r requirements-isaacsim62.txt --extra-index-url https://pypi.nvidia.com
+isaacsim[all]==6.2.0.0
+# Required by the compatibility-check extension but absent from its pip metadata.
+packaging
+
+# Kit extensions are fetched on demand at first launch to limit disk use.

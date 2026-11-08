@@ -29,3 +29,22 @@ def test_unhealthy_camera_cannot_be_confirmed(monkeypatch,tmp_path):
     status['cameras'][0]['error']='USB failure'
     with pytest.raises(ValueError):setup.confirm_cameras(status,{},True,True)
     assert json.loads(path.read_text())['physical_mount_and_focus_confirmed'] is False
+
+
+def test_explicit_lower_capture_rate_still_requires_fresh_verified_frames(monkeypatch,tmp_path):
+    path,status=fixture(monkeypatch,tmp_path)
+    data=json.loads(path.read_text());data['minimum_capture_fps']=15
+    data['cameras']['wrist']['resolution']=[1280,720]
+    path.write_text(json.dumps(data))
+    status['cameras'][0]['capture_fps']=15.8
+    status['cameras'][1]['size']=[1280,720]
+    status['cameras'][0]['age_ms']=201
+    with pytest.raises(ValueError,match='수신 상태'):
+        setup.confirm_cameras(status,{},True,True)
+    status['cameras'][0]['age_ms']=60
+    status['cameras'][0]['capture_fps']=14
+    with pytest.raises(ValueError,match='최소 15 fps'):
+        setup.confirm_cameras(status,{},True,True)
+    status['cameras'][0]['capture_fps']=15.8
+    result=setup.confirm_cameras(status,dict.fromkeys(('top','wrist'),b'\xff\xd8reference'),True,True)
+    assert result['physical_mount_and_focus_confirmed']

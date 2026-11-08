@@ -12,6 +12,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import cv2
 import numpy as np
 from weldbot.observation_sync import JOINTS
+from weldbot.image_preprocessing import camera_training_size, policy_image
 
 
 def resample(rows,fps=20,max_gap_ms=80):
@@ -32,6 +33,8 @@ def main():
     ap.add_argument('--output',type=Path,required=True)
     ap.add_argument('--repo',required=True)
     ap.add_argument('--fps',type=int,default=20)
+    ap.add_argument('--no-videos',dest='videos',action='store_false',
+                    help='카메라를 PNG 프레임으로 저장(기본: 동영상). 원본 해상도 PNG는 50회에 수십 GB')
     ap.add_argument('--validation-fraction',type=float,default=.2)
     args=ap.parse_args()
     if not 1<=args.fps<=30 or not 0<args.validation_fraction<.5:ap.error('fps 1..30 and validation-fraction 0..0.5 required')
@@ -52,15 +55,16 @@ def main():
     n_val=max(1,int(round(len(episodes)*args.validation_fraction)))
     splits={'validation':episodes[:n_val],'train':episodes[n_val:]}
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
-    width,height=episodes[0][1]['camera_profile']['training_resize']
+    camera_profile=episodes[0][1]['camera_profile']
     features={'observation.state':{'dtype':'float32','shape':(7,),'names':JOINTS},
               'action':{'dtype':'float32','shape':(7,),'names':JOINTS}}
     for role in ('top','wrist'):
-        features['observation.images.'+role]={'dtype':'image','shape':(height,width,3),'names':['height','width','channels']}
+        width,height=camera_training_size(camera_profile,role)
+        features['observation.images.'+role]={'dtype':'video' if args.videos else 'image','shape':(height,width,3),'names':['height','width','channels']}
     report={'source':'reviewed_physical_demonstrations','fps':args.fps,'split_by':'episode','seed':42,'splits':{}}
     for split,items in splits.items():
         ds=LeRobotDataset.create(repo_id=args.repo+'_'+split,fps=args.fps,features=features,
-                                root=args.output/split,robot_type='so102',use_videos=False,image_writer_threads=2)
+                                root=args.output/split,robot_type='so102',use_videos=args.videos,image_writer_threads=2)
         offsets=[]
         try:
             for path,manifest,rows,indices,lag in items:
@@ -71,7 +75,7 @@ def main():
                     for role in ('top','wrist'):
                         bgr=cv2.imread(str(path/row['images'][role]))
                         if bgr is None:raise ValueError('Missing recorded camera image')
-                        frame['observation.images.'+role]=cv2.cvtColor(cv2.resize(bgr,(width,height),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2RGB)
+                        frame['observation.images.'+role]=policy_image(bgr,manifest['camera_profile'],role)
                     ds.add_frame(frame)
                 ds.save_episode();offsets.extend(lag.tolist())
         finally:ds.finalize()

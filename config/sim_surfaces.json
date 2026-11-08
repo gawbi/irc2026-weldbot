@@ -1,0 +1,40 @@
+{
+  "table": {
+    "rgba": [
+      0.012,
+      0.012,
+      0.014,
+      1
+    ],
+    "pbr": {
+      "roughness": 0.45,
+      "metallic": 0.0,
+      "ior": 1.48,
+      "clearcoat": 0.03,
+      "clearcoatRoughness": 0.4
+    },
+    "cloth": {
+      "enabled": true,
+      "columns": 141,
+      "rows": 221,
+      "wrinkle_scale": 1.0,
+      "measured": false,
+      "note": "Static irregular approximately10mm folds below pegboard height; appearance approximation, no cloth dynamics.",
+      "seed": 702,
+      "fold_count": 110,
+      "height_m": 0.01
+    }
+  },
+  "pegboard": {
+    "rgba": [
+      0.001,
+      0.001,
+      0.0012,
+      1
+    ],
+    "pbr": {
+      "roughness": 1,
+      "metallic": 0
+    }
+  }
+}

@@ -51,3 +51,11 @@ def test_synchronized_capture_rejects_old_or_empty_sensor_images():
         validate_capture([0]*7,[0]*7,pair,.05,dict.fromkeys(pair,.05),previous_time=.05)
     with pytest.raises(ValueError,match='nearly uniform'):
         validate_capture([0]*7,[0]*7,{r:np.zeros_like(image) for r in pair},.05,dict.fromkeys(pair,.05))
+
+
+def test_lower_preview_resolution_requires_explicit_opt_in():
+    image=np.zeros((360,480,3),np.uint8);image[:180]=180
+    pair={'top':image,'wrist':image}
+    with pytest.raises(ValueError,match='invalid RGB'):
+        validate_capture([0]*7,[0]*7,pair,0,dict.fromkeys(pair,0))
+    validate_capture([0]*7,[0]*7,pair,0,dict.fromkeys(pair,0),resolution=(480,360))

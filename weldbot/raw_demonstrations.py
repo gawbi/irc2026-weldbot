@@ -43,7 +43,8 @@ class RawEpisode:
             for role in ('top','wrist'):
                 data=base64.b64decode(frames[role]['jpeg_b64'],validate=True)
                 decoded=cv2.imdecode(np.frombuffer(data,np.uint8),cv2.IMREAD_COLOR)
-                if decoded is None or [decoded.shape[1],decoded.shape[0]]!=self.profile['raw_resolution']:
+                expected=self.profile.get('cameras',{}).get(role,{}).get('resolution',self.profile['raw_resolution'])
+                if decoded is None or [decoded.shape[1],decoded.shape[0]]!=expected:
                     raise ValueError('image_resolution_or_decode')
                 tag=hashlib.sha256(str(frames[role]['stream_id']).encode()).hexdigest()[:12]
                 name=f"{role}_{tag}_{int(frames[role]['frame_id']):09d}.jpg"

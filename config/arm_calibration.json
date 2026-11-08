@@ -1,82 +1,82 @@
 {
- "note": "zero_tick = URDF q=0 자세에서 읽은 Present_Position. sign 은 관절별 jog 로 확인. zero_verified=false 면 영점 미확인(실기 이동 거부) — scripts/setup_arm.py zero 로 확정.",
- "joints": [
-  {
-   "name": "shoulder_pan",
-   "id": 1,
-   "sign": -1,
-   "zero_tick": 2051,
-   "min_tick": 720,
-   "max_tick": 3455,
-   "homing_offset": 145,
-   "zero_verified": true,
-   "scale": 1.0
-  },
-  {
-   "name": "shoulder_lift",
-   "id": 2,
-   "sign": -1,
-   "zero_tick": 1023,
-   "min_tick": 859,
-   "max_tick": 3245,
-   "homing_offset": -26,
-   "zero_verified": true,
-   "scale": 1.0
-  },
-  {
-   "name": "elbow_flex",
-   "id": 3,
-   "sign": -1,
-   "zero_tick": 3089,
-   "min_tick": 778,
-   "max_tick": 3101,
-   "homing_offset": -979,
-   "zero_verified": true,
-   "scale": 1.0
-  },
-  {
-   "name": "wrist_flex",
-   "id": 4,
-   "sign": -1,
-   "zero_tick": 2013,
-   "min_tick": 1019,
-   "max_tick": 2993,
-   "homing_offset": -218,
-   "zero_verified": true,
-   "scale": 1.0
-  },
-  {
-   "name": "wrist_yaw",
-   "id": 5,
-   "sign": -1,
-   "zero_tick": 2048,
-   "min_tick": 1179,
-   "max_tick": 3063,
-   "homing_offset": -1719,
-   "zero_verified": true,
-   "scale": 1.0
-  },
-  {
-   "name": "wrist_roll",
-   "id": 6,
-   "sign": -1,
-   "zero_tick": 2038,
-   "min_tick": 0,
-   "max_tick": 4095,
-   "homing_offset": 220,
-   "zero_verified": true,
-   "scale": 1.0
-  },
-  {
-   "name": "gripper",
-   "id": 7,
-   "sign": 1,
-   "zero_tick": 2018,
-   "min_tick": 2006,
-   "max_tick": 3479,
-   "homing_offset": -1925,
-   "zero_verified": true,
-   "scale": 0.2804
-  }
- ]
+  "note": "zero_tick = URDF q=0 자세에서 읽은 Present_Position. sign 은 관절별 jog 로 확인. zero_verified=false 면 영점 미확인(실기 이동 거부) — scripts/setup_arm.py zero 로 확정.",
+  "joints": [
+    {
+      "name": "shoulder_pan",
+      "id": 1,
+      "sign": -1,
+      "zero_tick": 2051,
+      "min_tick": 720,
+      "max_tick": 3455,
+      "homing_offset": 145,
+      "zero_verified": true,
+      "scale": 1.0
+    },
+    {
+      "name": "shoulder_lift",
+      "id": 2,
+      "sign": -1,
+      "zero_tick": 1023,
+      "min_tick": 859,
+      "max_tick": 3245,
+      "homing_offset": -26,
+      "zero_verified": true,
+      "scale": 1.0
+    },
+    {
+      "name": "elbow_flex",
+      "id": 3,
+      "sign": -1,
+      "zero_tick": 3089,
+      "min_tick": 778,
+      "max_tick": 3101,
+      "homing_offset": -979,
+      "zero_verified": true,
+      "scale": 1.0
+    },
+    {
+      "name": "wrist_flex",
+      "id": 4,
+      "sign": -1,
+      "zero_tick": 2013,
+      "min_tick": 1019,
+      "max_tick": 2993,
+      "homing_offset": -218,
+      "zero_verified": true,
+      "scale": 1.0
+    },
+    {
+      "name": "wrist_yaw",
+      "id": 5,
+      "sign": -1,
+      "zero_tick": 2048,
+      "min_tick": 1179,
+      "max_tick": 3063,
+      "homing_offset": -1719,
+      "zero_verified": true,
+      "scale": 1.0
+    },
+    {
+      "name": "wrist_roll",
+      "id": 6,
+      "sign": -1,
+      "zero_tick": 2038,
+      "min_tick": 0,
+      "max_tick": 4095,
+      "homing_offset": 220,
+      "zero_verified": true,
+      "scale": 1.0
+    },
+    {
+      "name": "gripper",
+      "id": 7,
+      "sign": 1,
+      "zero_tick": 1555,
+      "min_tick": 1555,
+      "max_tick": 2000,
+      "homing_offset": 688,
+      "zero_verified": true,
+      "scale": 0.2804
+    }
+  ]
 }

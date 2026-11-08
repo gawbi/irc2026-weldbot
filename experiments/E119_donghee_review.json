@@ -1,0 +1,117 @@
+{
+  "review_date": "2026-11-02",
+  "worktree": "/home/hsgawbi/irc2026-donghee",
+  "branch": "dev-zmq",
+  "head": "999dca1bda98f04286687a325fe12b3588b3859b",
+  "baseline_worktree": "/home/hsgawbi/irc2026",
+  "baseline_branch": "gawbi",
+  "baseline_commit": "d7e9617",
+  "commits_since_baseline": [
+    {
+      "commit": "8eb831b",
+      "change": "V4L2 corrupt-frame recovery and ZMQ camera fanout"
+    },
+    {
+      "commit": "b8a54c6",
+      "change": "Rename p28 wrist mount STL as primary part; geometry unchanged"
+    },
+    {
+      "commit": "999dca1",
+      "change": "Add corner-joint XY seam synthetic data generator and YOLO pose/seg training"
+    }
+  ],
+  "review_tests": {
+    "passed": 23,
+    "duration_s": 4.19,
+    "modules": [
+      "test_camera_latency",
+      "test_camera_zmq",
+      "test_camera_vision_policy",
+      "test_observation_sync"
+    ]
+  },
+  "dataset_renderer": "MuJoCo, not Isaac RTX ACT demonstrations",
+  "datasets": {
+    "top": {
+      "train": 6000,
+      "val": 600,
+      "test": 600
+    },
+    "wrist": {
+      "train": 6000,
+      "val": 600,
+      "test": 600
+    }
+  },
+  "detector_training": {
+    "top": {
+      "task": "pose_3_keypoints",
+      "configured_epochs": 40,
+      "recorded_epochs": 40,
+      "last_validation_map50": 0.99478,
+      "last_validation_map50_95": 0.99372,
+      "best_recorded_validation_epoch": 40,
+      "best_recorded_validation_map50_95": 0.99372,
+      "checkpoint": "/home/hsgawbi/irc2026-donghee/outputs/seamdet/corner3_top/weights/best.pt"
+    },
+    "wrist": {
+      "task": "segmentation_line1_line2",
+      "configured_epochs": 40,
+      "recorded_epochs": 9,
+      "last_validation_map50": 0.90473,
+      "last_validation_map50_95": 0.5058,
+      "best_recorded_validation_epoch": 8,
+      "best_recorded_validation_map50_95": 0.54616,
+      "checkpoint": "/home/hsgawbi/irc2026-donghee/outputs/seamdet/corner3_wrist/weights/best.pt"
+    }
+  },
+  "limitations": [
+    "Only bottom X/Y L-shaped seams are annotated; vertical Z seam is not a target.",
+    "Wrist training configuration requests 40 epochs but results.csv records only 9; no trainer currently running.",
+    "Server still defaults to outputs/seamdet/v12_s/weights/best.pt; the new corner3 models are not integrated into this endpoint.",
+    "Synthetic validation scores are not measured physical-camera performance; separate test split evaluation output was not found.",
+    "hardware/corner3/corner3_xyz.stl has a 3mm below-base extension; current make_corner() still loads assets/workpieces/corner_3face_xyz.stl.",
+    "Shared project .venv cannot import ultralytics in this review; model inference was not rerun and no dependencies were changed.",
+    "ZMQ capture timestamps assume same-host CLOCK_MONOTONIC; LAN and long-duration/inference-load behavior remain unmeasured."
+  ],
+  "teleop_logs": [
+    {
+      "path": "/home/hsgawbi/irc2026-donghee/outputs/teleop_20261102_151043.jsonl",
+      "rows": 3537,
+      "duration_s": 118.3368763923645,
+      "image_pairs_in_trace": false
+    },
+    {
+      "path": "/home/hsgawbi/irc2026-donghee/outputs/teleop_20261102_151313.jsonl",
+      "rows": 3928,
+      "duration_s": 131.40494441986084,
+      "image_pairs_in_trace": false
+    },
+    {
+      "path": "/home/hsgawbi/irc2026-donghee/outputs/teleop_20261102_151542.jsonl",
+      "rows": 63035,
+      "duration_s": 2109.335122823715,
+      "image_pairs_in_trace": false
+    }
+  ],
+  "existing_act_smoke": "Prior 50-episode/200-step ACT smoke artifacts remain in /home/hsgawbi/irc2026 and Downloads; no new ACT training artifact exists under this worktree outputs.",
+  "actions": "Preserved the reviewed source changes in a separate icr2026-wang worktree on new local branch wang. Reverted the unwanted commit and remote gawbi push. Original worktrees/branches restored. Review changes remain uncommitted; no wang push.",
+  "integration": {
+    "target_worktree": "/home/hsgawbi/icr2026-wang",
+    "target_branch": "wang",
+    "base_commit": "999dca1bda98f04286687a325fe12b3588b3859b",
+    "new_changes_committed": false,
+    "target_branch_pushed": false,
+    "gawbi_local_and_remote_restored_to": "d7e9617e7dfbc982a301afe360eafc30041cdd68",
+    "donghee_dev_zmq_restored_to": "999dca1bda98f04286687a325fe12b3588b3859b",
+    "runtime_artifacts_moved": false,
+    "servers_or_robot_started": false,
+    "tests": {
+      "passed": 72,
+      "duration_s": 8.2,
+      "original_log": "/home/hsgawbi/irc2026/build/E119_sync_tests.log"
+    }
+  },
+  "active_worktree": "/home/hsgawbi/icr2026-wang",
+  "active_branch": "wang"
+}

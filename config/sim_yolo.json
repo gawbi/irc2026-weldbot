@@ -1,0 +1,13 @@
+{
+  "models": {
+    "top": "outputs/seamdet/corner3_top/weights/best.pt",
+    "wrist": "outputs/seamdet/corner3_wrist/weights/best.pt"
+  },
+  "device": "cpu",
+  "threads": 2,
+  "imgsz": 384,
+  "confidence": 0.35,
+  "max_fps": 1,
+  "max_age_s": 2,
+  "label_scope": "Top: XY floor seam keypoints. Wrist: line1/line2 floor seam masks. Vertical Z seam is not trained."
+}

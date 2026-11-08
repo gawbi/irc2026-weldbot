@@ -15,3 +15,7 @@ openclaw/.gateway_token
 experiments/E75_openclaw_config_before.json
 experiments/openclaw.json.before_lean
 logs/camera_zmq_pub.log
+
+# Hugging Face 토큰 등 로컬 비밀값 (커밋 금지)
+.env
+.env.*

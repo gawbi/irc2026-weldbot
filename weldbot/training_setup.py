@@ -49,10 +49,12 @@ def confirm_cameras(camera_status, images, mount_fixed, focus_checked):
         c=live[role]
         if not c['connected'] or c['error'] or c.get('age_ms',1e9)>200:
             raise ValueError(f'{role}: 영상 수신 상태를 먼저 확인하세요.')
-        if c['size']!=p['raw_resolution'] or c['device']!=p['cameras'][role]['device']:
+        expected = p['cameras'][role].get('resolution', p['raw_resolution'])
+        if c['size']!=expected or c['device']!=p['cameras'][role]['device']:
             raise ValueError(f'{role}: 카메라 장치/해상도가 준비 프로필과 다릅니다.')
-        if not c.get('timestamp_verified') or c.get('capture_fps',0)<25:
-            raise ValueError(f'{role}: 촬영 주기/타임스탬프 확인 필요')
+        minimum_fps=p.get('minimum_capture_fps',25)
+        if not c.get('timestamp_verified') or c.get('capture_fps',0)<minimum_fps:
+            raise ValueError(f"{role}: 촬영 타임스탬프와 최소 {minimum_fps} fps가 필요합니다. 현재 {c.get('capture_fps',0):.1f} fps")
     out=ROOT/'outputs/camera_setup'/time.strftime('%Y%m%d_%H%M%S')
     out.mkdir(parents=True,exist_ok=False)
     for role in ('top','wrist'):

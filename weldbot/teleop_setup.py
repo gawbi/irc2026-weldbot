@@ -56,6 +56,20 @@ class CommandSlew:
         self.previous = dict(sent)
 
 
+def relative_teleop_action(action, leader_start, follower_start, calibration, gripper_only=False):
+    """Follow operator motion from the current poses without a startup jump."""
+    if (set(action)!=set(leader_start) or set(action)!=set(follower_start) or
+        not all(math.isfinite(v) for data in (action,leader_start,follower_start) for v in data.values())):
+        raise ValueError('Invalid relative teleop input')
+    result={}
+    for key,start in follower_start.items():
+        name=key.removesuffix('.pos');cal=calibration[name]
+        value=start+action[key]-leader_start[key] if not gripper_only or name=='gripper' else start
+        low,high=(0,100) if name=='gripper' else (-(cal.range_max-cal.range_min)*180/4095,(cal.range_max-cal.range_min)*180/4095)
+        result[key]=max(low,min(high,value))
+    return result
+
+
 def relative_target_limits(default, overrides, joints):
     """Build the full motor-keyed cap map required by LeRobot, before connecting."""
     if not math.isfinite(default) or default <= 0:
@@ -76,6 +90,24 @@ def relative_target_limits(default, overrides, joints):
     return limits
 
 
+# A gripper resting a little past its calibrated end (e.g. 2004 vs 2000 against the
+# laser lever) is moved inside at startup; farther than this means an assembly or
+# calibration problem, so startup still refuses.
+GRIPPER_RECOVER_TICKS = 200
+GRIPPER_INSET_TICKS = 10
+
+
+def _wait_gripper_inside(bus, low, high, timeout_s=2.0):
+    deadline = time.monotonic() + timeout_s
+    while True:
+        position = bus.read("Present_Position", "gripper", normalize=False)
+        if low <= position <= high:
+            return
+        if time.monotonic() > deadline:
+            raise RuntimeError(f"팔로워 gripper가 {timeout_s:.0f} s 안에 보정 범위 {low}~{high}로 들어오지 않음 (현재 {position})")
+        time.sleep(0.02)
+
+
 def connect_teleop(leader, follower):
     opened = []
     try:
@@ -89,9 +121,30 @@ def connect_teleop(leader, follower):
         current = follower.bus.sync_read("Present_Position", normalize=False)
         if set(current) != set(follower.bus.motors):
             raise RuntimeError("팔로워 7개 관절의 현재 위치를 모두 읽지 못함")
-        follower.bus.sync_write("Goal_Position", current, normalize=False)
+        # Gripper normalization clips an out-of-range encoder value to 0/100%.
+        # A small normalized step could then command a large raw-position jump,
+        # so a gripper resting just outside its range is first moved inside it.
+        goal = dict(current)
+        gripper_range = None
+        if "gripper" in current:
+            gripper_cal = follower.calibration.get("gripper")
+            position = current["gripper"]
+            if gripper_cal is None or not math.isfinite(position):
+                raise RuntimeError(f"팔로워 gripper 현재 위치 {position}를 읽지 못했거나 보정이 없음 — 재보정 필요")
+            low, high = gripper_cal.range_min, gripper_cal.range_max
+            if not low - GRIPPER_RECOVER_TICKS <= position <= high + GRIPPER_RECOVER_TICKS:
+                raise RuntimeError(
+                    f"팔로워 gripper 현재 위치 {position}가 보정 범위 {low}~{high}에서 "
+                    f"{GRIPPER_RECOVER_TICKS} tick 넘게 벗어남 — 집게 조립 상태와 가동 범위를 확인하고 재보정 필요")
+            if not low <= position <= high:
+                goal["gripper"] = low + GRIPPER_INSET_TICKS if position < low else high - GRIPPER_INSET_TICKS
+                gripper_range = (low, high)
+                print(f"팔로워 gripper {position} → {goal['gripper']} (보정 범위 {low}~{high} 안으로 이동)", flush=True)
+        follower.bus.sync_write("Goal_Position", goal, normalize=False)
         leader.configure()
         follower.configure()
+        if gripper_range is not None:
+            _wait_gripper_inside(follower.bus, *gripper_range)
     except BaseException:
         for device in reversed(opened):
             # Closing a port must not drop an arm by disabling torque.

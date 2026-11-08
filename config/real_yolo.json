@@ -1,0 +1,8 @@
+{
+  "imgsz": 320,
+  "confidence": 0.35,
+  "max_fps": 4,
+  "max_input_age_ms": 200,
+  "max_result_age_ms": 500,
+  "purpose": "Real USB camera visualization only. Reuses current simulation-trained XY checkpoints; no robot control."
+}

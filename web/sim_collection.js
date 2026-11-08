@@ -1,52 +1,93 @@
-// This panel reads only Isaac-generated preview files, never the real USB feeds.
-const simPhaseNames={planning:'경로 검증 중',starting:'RTX 카메라 준비 중',capturing:'수집 중',complete:'저장 완료',validating:'품질 검증 중',exporting:'학습 데이터 변환 중',ready:'학습 데이터 준비 완료',failed:'수집 중단',paused:'대기',not_started:'시작 전'};
-const simPreviewUrls={};let simPreviewId=null,simDataset=null;
+// Read only the current Isaac preview; consumers never queue old frames.
+const simPreviewUrls={};let simPreviewId=null,simDataset=null,simPreviewMode=null;
+const roles=['front','top','wrist'];let lastYoloId=null;
 for(const button of document.querySelectorAll('[data-sim-fullscreen]'))button.onclick=async()=>{
  try{if(document.fullscreenElement)await document.exitFullscreen();else await button.closest('.camera-card').requestFullscreen();}
- catch(e){button.textContent='전체 화면 사용 불가';}
+ catch(e){button.textContent='확대 불가';}
 };
+function waiting(role,label='연결 중'){
+ document.querySelector('#sim-'+role).hidden=true;
+ const placeholder=document.querySelector('#sim-'+role+'-wait');placeholder.hidden=false;placeholder.textContent=label;
+ document.querySelector('#sim-'+role+'-state').textContent='';
+}
+for(const action of ['start','stop']){
+ const button=document.querySelector('#sim-demo-'+action);
+ if(button)button.onclick=async()=>{
+  button.disabled=true;
+  try{
+   const response=await fetch('/api/sim-demo/'+action,{method:'POST'});
+   if(!response.ok){const error=await response.json();throw Error(error.detail||'시연 요청 실패');}
+  }catch(error){document.querySelector('#sim-demo-state').textContent=error.message;}
+  finally{button.disabled=false;}
+ };
+}
+function updateDemoStatus(s){
+ const label=document.querySelector('#sim-demo-state');if(!label)return;
+ if(s.policy_active){
+  for(const action of ['start','stop'])document.querySelector('#sim-demo-'+action).disabled=true;
+  label.textContent='';return;
+ }
+ if(s.teleop_active){
+  for(const action of ['start','stop'])document.querySelector('#sim-demo-'+action).disabled=true;
+  label.textContent='실물 텔레옵 연동';return;
+ }
+ const unavailable=!s.demo_available||s.preview_age_s>=5;
+ document.querySelector('#sim-demo-start').disabled=unavailable||s.demo_state==='running';
+ document.querySelector('#sim-demo-stop').disabled=unavailable||s.demo_state!=='running';
+ if(!s.demo_available){label.textContent='시연 경로 준비 필요';return;}
+ if(s.demo_state==='complete'){label.textContent='X→Y→Z 완료';return;}
+ if(s.demo_state!=='running'){label.textContent=s.demo_state==='stopped'?'시연 정지':'시연 대기';return;}
+ const seam=['X','Y','Z'][s.demo_seam_index]||'';
+ const phase=s.laser?.welding_requested?seam+' 용접':s.demo_phase==='laser_close'?'집게 닫는 중':s.demo_phase==='laser_open'?'집게 여는 중':'이동';
+ label.textContent=phase+' · 레이저 '+(s.laser?.on?'켬':'꺼짐');
+}
 async function updateSimCollection(){
  try{
-  const response=await fetch('/api/sim-collection/status',{cache:'no-store'});
-  if(!response.ok)throw Error('수집 상태 연결 오류');
-  const s=await response.json();
-  if(s.dataset!==simDataset){simDataset=s.dataset;simPreviewId=null;for(const role of ['top','wrist','side']){document.querySelector('#sim-'+role).hidden=true;document.querySelector('#sim-'+role+'-wait').hidden=false;}}
-  document.querySelector('#collection-phase').textContent=(simPhaseNames[s.phase]||s.phase)+(s.responding||['complete','ready','failed','not_started','paused'].includes(s.phase)?'':' · 작업 응답 대기');
-  document.querySelector('#collection-progress').textContent=`저장 완료 ${s.completed_episodes||0} / ${s.requested_episodes||0} 에피소드 · 영상/상태/명령 ${s.saved_frames||0} 프레임 · 검증된 경로 ${s.prepared_plans||0}개`;
-  const bar=document.querySelector('#collection-bar');bar.max=s.requested_episodes||50;bar.value=s.completed_episodes||0;
-  const seam=({0:'X',1:'Y',2:'Z'})[s.current_seam_index];
-  const motion=s.current_motion_phase==='weld'?`${seam||''} 전체 구간 추종`:({move:'연결 이동',approach:'접근',retract:'후퇴',home:'종료 자세로 이동',preflow:'정착',arc_start:'시작 자세',crater:'끝점 정착'})[s.current_motion_phase];
-  document.querySelector('#collection-note').textContent=(s.detail||'영상·관절값·동작 명령을 함께 저장한 시연만 완료로 집계합니다.')+
-   (motion?`\n현재 ${motion} · 시뮬 ${Number(s.episode_sim_time_s||0).toFixed(1)}초`:'')+
-   (s.render_and_save_fps?`\n시뮬 데이터 20Hz / 실제 렌더·저장 ${s.render_and_save_fps.toFixed(1)} 프레임쌍/초 · 실시간 대비 ${s.simulation_realtime_factor.toFixed(2)}배`:'')+
-   (s.preview_age_s!==undefined?`\n마지막 수집 프레임: ${s.preview_age_s.toFixed(1)}초 전 · 웹 미리보기 최대 4회/초`:'');
+  if(document.hidden)return;
+  const response=await fetch('/api/sim-collection/status',{cache:'no-store',signal:AbortSignal.timeout(3000)});
+  if(!response.ok)throw Error('Preview unavailable');const s=await response.json();updateDemoStatus(s);
+  const useYolo=document.querySelector('#sim-yolo')?.checked;
+  if(useYolo!==simPreviewMode){simPreviewMode=useYolo;simPreviewId=null;lastYoloId=null;}
+  if(s.dataset!==simDataset){simDataset=s.dataset;simPreviewId=null;lastYoloId=null;roles.forEach(role=>waiting(role));}
+  const stopped=s.policy_state==='stopped';
+  const live=!stopped&&['preview','capturing'].includes(s.phase),fresh=s.preview_age_s<5;
+  if(stopped)roles.forEach(role=>document.querySelector('#sim-'+role+'-state').textContent='정지 화면');
+  if(live&&!fresh){roles.forEach(role=>waiting(role,'연결 대기'));return;}
+  let yoloRoles=new Set();
+  if(useYolo){
+   const yResponse=await fetch('/api/sim-yolo/latest',{cache:'no-store',signal:AbortSignal.timeout(3000)});
+   if(!yResponse.ok)throw Error('YOLO unavailable');const y=await yResponse.json();
+   if(!document.querySelector('#sim-yolo')?.checked)return;
+   if(y.ready){
+    yoloRoles=new Set(roles.filter(role=>y.images[role]));
+    const pair=lastYoloId===y.frame_id?[]:await Promise.all([...yoloRoles].map(async role=>{
+     const decoded=new Image();decoded.src='data:image/jpeg;base64,'+y.images[role];await decoded.decode();return [role,decoded.src];
+    }));
+    if(!document.querySelector('#sim-yolo')?.checked)return;
+    for(const [role,src] of pair){
+     const img=document.querySelector('#sim-'+role);img.src=src;img.hidden=false;
+     document.querySelector('#sim-'+role+'-wait').hidden=true;
+     const count=y.detections[role]?.drawn_segments||0;
+     const label=document.querySelector('#sim-'+role+'-state');
+     label.textContent=count?'검출':'미검출';
+     label.style.color=count?'#8edfc2':'#9aaabc';
+    }
+    lastYoloId=y.frame_id;
+   }
+  }
   if(s.last_capture_time&&s.preview_frame!==simPreviewId){
-   for(const role of ['top','wrist','side']){
-    if(!(s.preview_roles||['top','wrist']).includes(role))continue;
-    const r=await fetch(`/api/sim-collection/frame/${role}.jpg?t=${s.preview_frame}`,{cache:'no-store'});
-    if(!r.ok)continue;
-    const url=URL.createObjectURL(await r.blob()),decoded=new Image();decoded.src=url;await decoded.decode();
-    const img=document.querySelector('#sim-'+role);img.src=url;img.hidden=false;
-    document.querySelector('#sim-'+role+'-wait').hidden=true;
+   for(const role of roles){
+    if(!(s.preview_roles||roles).includes(role)||yoloRoles.has(role))continue;
+    const r=await fetch(`/api/sim-collection/frame/${role}.jpg?t=${s.preview_frame}`,{cache:'no-store',signal:AbortSignal.timeout(3000)});
+    if(!r.ok)continue;const url=URL.createObjectURL(await r.blob()),decoded=new Image();decoded.src=url;
+    try{await decoded.decode();}catch(e){URL.revokeObjectURL(url);continue;}
+    const img=document.querySelector('#sim-'+role);img.src=url;img.hidden=false;document.querySelector('#sim-'+role+'-wait').hidden=true;
+    document.querySelector('#sim-'+role+'-state').textContent=stopped?'정지 화면':role==='front'&&useYolo?'YOLO 미설정':live&&useYolo?'—':'';
     if(simPreviewUrls[role])URL.revokeObjectURL(simPreviewUrls[role]);simPreviewUrls[role]=url;
    }
    simPreviewId=s.preview_frame;
   }
- }catch(e){document.querySelector('#collection-phase').textContent=e.message;}
- setTimeout(updateSimCollection,250);
+ }catch(e){roles.forEach(role=>waiting(role,'연결 대기'));}
+ finally{setTimeout(updateSimCollection,250);}
 }
 updateSimCollection();
-
-async function updateSimRecording(){
- try{
-  const r=await fetch('/api/sim-recording/latest',{cache:'no-store'});
-  if(r.ok){const s=await r.json();if(s.available){
-   document.querySelector('#sim-recording').hidden=false;
-   const video=document.querySelector('#sim-recording-video');
-   if(video.dataset.file!==s.filename){video.src=s.url;video.dataset.file=s.filename;}
-   document.querySelector('#sim-recording-note').textContent=`상단·손목·고정 대각 동시 녹화 · ${s.duration_s.toFixed(1)}초 · X→Y→Z 전체 경로 · 시뮬 시간 기준 재생`;
-  }}
- }catch(e){/* Recording availability is independent of the live simulation. */}
- setTimeout(updateSimRecording,3000);
-}
-updateSimRecording();

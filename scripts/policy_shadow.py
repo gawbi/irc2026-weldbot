@@ -16,6 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from weldbot.observation_sync import alignment,vector
 from weldbot.training_setup import require_collection_profile
+from weldbot.image_preprocessing import policy_image
 from scripts.predict_policy import load_policy
 
 
@@ -58,9 +59,10 @@ def main():
                     obs={'observation.state':torch.tensor(state,dtype=torch.float32),'task':a.task}
                     for role,f in frames.items():
                         image=cv2.imdecode(np.frombuffer(base64.b64decode(f['jpeg_b64']),np.uint8),cv2.IMREAD_COLOR)
-                        if image is None or [image.shape[1],image.shape[0]]!=profile['raw_resolution']:
+                        expected=profile['cameras'][role].get('resolution',profile['raw_resolution'])
+                        if image is None or [image.shape[1],image.shape[0]]!=expected:
                             raise ValueError('Camera image decode/resolution mismatch')
-                        rgb=cv2.cvtColor(cv2.resize(image,(320,240),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2RGB)
+                        rgb=policy_image(image,profile,role)
                         obs['observation.images.'+role]=torch.from_numpy(rgb.copy()).permute(2,0,1).float()/255
                         after[role]=f"{f['stream_id']}:{f['frame_id']}"
                     torch.cuda.synchronize();t=time.perf_counter()

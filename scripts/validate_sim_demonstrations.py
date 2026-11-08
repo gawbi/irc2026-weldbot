@@ -107,7 +107,7 @@ def main():
     a=ap.parse_args();cal=json.loads((ROOT/'config/arm_calibration.json').read_text())
     from check_sim_gripper_view import check
     camera_check=check()
-    if not camera_check['passed']:raise SystemExit('Gripper/jaw may enter the wrist camera frustum')
+    if not camera_check['passed']:raise SystemExit('Wrist camera does not match the configured gripper visibility')
     results=[];failed=[];paths=sorted(a.raw.glob('episode_*'))
     if (a.raw/'superseded.json').exists():raise SystemExit('Superseded test batch must not be used for training')
     for path in paths:

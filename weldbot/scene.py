@@ -192,7 +192,8 @@ def _rotate_workpiece(wp: Workpiece, cx: float, cy: float, yaw: float) -> Workpi
 
 
 def _urdf_for_mujoco() -> str:
-    u = open(URDF_PATH, encoding="utf-8").read()
+    from .laser_tool import urdf_text
+    u = urdf_text(URDF_PATH)
     u = u.replace("package://soarm101_7dof_description/meshes/", "")
     tag = ('<robot name="soarm101_7dof"><mujoco><compiler meshdir="%s" discardvisual="false" '
            'balanceinertia="true" fusestatic="false" strippath="false"/></mujoco>' % MESH_DIR)
@@ -252,6 +253,11 @@ def tool_mount(path: str | None = None, name: str | None = None) -> dict:
     except Exception:
         prof = {"name": name or "mock_torch", "length": TOOL_LEN, "radius": TOOL_RADIUS}
     base = {"pos": [0.0, 0.0, 0.0], "quat": [1.0, 0.0, 0.0, 0.0], **prof}
+    from .laser_tool import assembly
+    rig = assembly()
+    if rig and prof["name"] == "laser_aprime":
+        base.update(pos=rig["tool_pos"], quat=rig["tool_quat"], length=rig["laser_length_m"])
+        return base
     files = [path] if path else [os.path.join(ROOT, "config", f"tool_calibration_{prof['name']}.json"),
                                  os.path.join(ROOT, "config", "tool_calibration.json")]
     for i, f in enumerate(files):
@@ -298,9 +304,10 @@ def build_scene_xml(wp: Workpiece | None = None, servo: dict | None = None, mark
     ET.SubElement(vis, "headlight", ambient="0.25 0.25 0.25", diffuse="0.35 0.35 0.35", specular="0.1 0.1 0.1")
 
     asset = root.find("asset")
-    ET.SubElement(asset, "texture", name="grid", type="2d", builtin="checker", width="512",
-                  height="512", rgb1="0.55 0.50 0.44", rgb2="0.50 0.46 0.40")
-    ET.SubElement(asset, "material", name="table_mat", texture="grid", texrepeat="12 5")
+    from weldbot.sim_surfaces import surfaces
+    table_finish=surfaces()['table']
+    ET.SubElement(asset, "material", name="table_mat", rgba=" ".join(map(str,table_finish['rgba'])),
+                  specular="0.05", shininess="0.1")
     ET.SubElement(asset, "material", name="printed", rgba="0.93 0.93 0.95 1")
     ET.SubElement(asset, "material", name="motor", rgba="0.12 0.12 0.14 1")
 
@@ -423,6 +430,11 @@ def build_scene_xml(wp: Workpiece | None = None, servo: dict | None = None, mark
     ET.SubElement(tb, "geom", name="torch_nozzle", type="cylinder",
                   fromto=f"{L-0.022:.4f} 0 0 {L-0.002:.4f} 0 0", size=f"{min(0.0045, rad):.4f}",
                   rgba="0.8 0.55 0.2 1", contype="1", conaffinity="1", group="2")   # 10-26: 충돌 검사 포함(빠져 있어 면 사이 이동에서 노즐이 블록을 9.4 mm 관통한 계획이 검증 통과)
+    if tool.get("name") == "laser_aprime":
+        for geom in list(tb.findall("geom")):tb.remove(geom)
+        ET.SubElement(tb, "geom", name="laser_pointer_body", type="cylinder",
+                      fromto=f"0 0 0 {L} 0 0", size=str(rad), rgba="0.025 0.025 0.03 1",
+                      contype="1", conaffinity="1", group="2")
     ET.SubElement(tb, "site", name="torch_tip", pos=f"{L} 0 0", size="0.003", rgba="1 0.3 0 1")
     if tool_marker:
         # 기구학 캘리브레이션용 ArUco(ID 10) — 토치 몸체 윗면(토치 좌표 +z)에 부착, 위치는 TOOL_MARKER

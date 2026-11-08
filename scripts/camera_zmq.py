@@ -15,7 +15,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import uvicorn
 import zmq
 from weldbot import camera_zmq
-from weldbot.live_cameras import Capture,configuration
+from weldbot.live_cameras import Capture,configuration,camera_roles
 
 
 def publish(args):
@@ -26,7 +26,7 @@ def publish(args):
     socket=camera_zmq.publisher(context,args.endpoint)
     print(f'PUB {args.endpoint}',flush=True)
     config=configuration()
-    streams={role:Capture(role,config) for role in ('top','wrist')}
+    streams={role:Capture(role,config) for role in camera_roles(config)}
     camera_zmq.publish_frames(stop,socket,streams)
     for stream in streams.values():
         stream.stopped.set();stream.thread.join(2)

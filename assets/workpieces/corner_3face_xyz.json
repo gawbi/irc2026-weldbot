@@ -1,11 +1,11 @@
 {
   "units": "mm",
   "dimensions": {
-    "width_mm": 90.6,
-    "depth_mm": 74.8,
-    "height_mm": 45.0,
-    "base_mm": 5.0,
-    "wall_mm": 6.0
+    "width_mm": 160.0,
+    "depth_mm": 140.0,
+    "height_mm": 140.0,
+    "base_mm": 1.0,
+    "wall_mm": 1.0
   },
   "bounds_mm": [
     [
@@ -14,12 +14,12 @@
       0.0
     ],
     [
-      74.8,
-      90.6,
-      45.0
+      140.0,
+      160.0,
+      140.0
     ]
   ],
-  "volume_mm3": 72140.39999999998,
+  "volume_mm3": 63961.0,
   "watertight": true,
   "connected_solids": 1,
   "triangles": 48,
@@ -32,5 +32,5 @@
     "back",
     "right"
   ],
-  "reference": "TalkFile_t_plate_black.stl footprint 90.6 x 74.8, plate top45; old 8mm locating pins omitted"
+  "reference": "User dimensions: X14cm Y16cm Z14cm, all plates1T. Active fixture retains existing3mm pins at unchanged world positions."
 }

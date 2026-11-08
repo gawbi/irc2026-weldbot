@@ -1,19 +1,20 @@
 """Three orthogonal plates: photo's bottom, back, and right faces.
 
 STL units are mm. Outer minimum is (0,0,0); +X depth, +Y width, +Z height.
-The front (X=0), left (Y=0), and top are open. No old T-plate locating pins.
+The front (X=0), left (Y=0), and top are open. The active print includes
+two 3 mm locating pins below the base; the original generator remains available.
 """
 from pathlib import Path
 import math
 import json
-import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
 ASSET=ROOT/'assets/workpieces/corner_3face_xyz.stl'
-DIMS={'width_mm':90.6,'depth_mm':74.8,'height_mm':45.0,'base_mm':5.0,'wall_mm':6.0}
+ACTIVE_ASSET=ROOT/'hardware/corner3/corner3_xyz.stl'
+DIMS={'width_mm':160.0,'depth_mm':140.0,'height_mm':140.0,'base_mm':1.0,'wall_mm':1.0}
 
 
-def corner_mesh(width_mm=90.6,depth_mm=74.8,height_mm=45,base_mm=5,wall_mm=6):
+def corner_mesh(width_mm=160,depth_mm=140,height_mm=140,base_mm=1,wall_mm=1):
     """Exact union boundary on an aligned grid; no overlapping internal faces."""
     import trimesh
     w,d,h,b,t=map(float,(width_mm,depth_mm,height_mm,base_mm,wall_mm))
@@ -45,6 +46,17 @@ def corner_mesh(width_mm=90.6,depth_mm=74.8,height_mm=45,base_mm=5,wall_mm=6):
     return mesh
 
 
+def workpiece_id():
+    import hashlib
+    spec=json.loads(ASSET.with_suffix('.json').read_text())['dimensions']
+    return hashlib.sha256(json.dumps(spec,sort_keys=True).encode()+ACTIVE_ASSET.read_bytes()).hexdigest()
+
+
+def validate_plan_workpiece(spec):
+    if spec.get('workpiece_id') != workpiece_id():
+        raise ValueError('Workpiece dimensions changed; replan and validate the demonstration first')
+
+
 def make_corner(x0=.27,y0=0,yaw_deg=0):
     from .scene import Box,Workpiece,Seam,_rotate_workpiece
     from .pac_board import BOARD_T
@@ -62,5 +74,5 @@ def make_corner(x0=.27,y0=0,yaw_deg=0):
     a=math.radians(yaw_deg)
     if a:wp=_rotate_workpiece(wp,x0,y0,a)
     pos=[x0+math.cos(a)*(ox-x0)-math.sin(a)*(oy-y0),y0+math.sin(a)*(ox-x0)+math.cos(a)*(oy-y0),z]
-    wp.meshes=[{'name':'corner_3face_xyz','file':str(ASSET),'pos':pos,'yaw':a,'scale':[.001]*3,'rgba':color,'pbr':{'name':'satin_steel','metallic':1.0,'roughness':.40}}]
+    wp.meshes=[{'name':'corner_3face_xyz','file':str(ACTIVE_ASSET),'pos':pos,'yaw':a,'scale':[.001]*3,'rgba':color,'pbr':{'name':'satin_steel','metallic':1.0,'roughness':.40}}]
     return wp

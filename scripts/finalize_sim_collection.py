@@ -35,13 +35,13 @@ def main():
             time.sleep(5)
         if child.returncode:raise subprocess.CalledProcessError(child.returncode,command)
     try:
-        publish(phase='validating',detail='50회 전체 XYZ 저장 완료. 모든 프레임의 충돌·추종·끝점 도달·영상/명령 정렬을 검증 중입니다.')
+        publish(phase='validating',detail=f'{a.episodes}회 전체 XYZ 저장 완료. 모든 프레임의 충돌·추종·끝점 도달·영상/명령 정렬을 검증 중입니다.')
         run_stage([sys.executable,'scripts/validate_sim_demonstrations.py','--raw',str(a.raw),
             '--expected-episodes',str(a.episodes),'--approve-for-sim-training'])
         publish(phase='exporting',detail='전체 XYZ 품질 검사 통과. ACT/SmolVLA 공통 학습·검증 데이터로 변환 중입니다.')
         run_stage([sys.executable,'scripts/export_sim_lerobot.py','--raw',str(a.raw),
             '--output',str(a.output),'--repo',a.repo])
-        publish(phase='ready',training_dataset=str(a.output),detail='50회 전체 XYZ 시뮬 시연 검증·학습 데이터 변환 완료. 실물 작업 성공 및 실제 용접 품질 검증은 포함하지 않습니다.')
+        publish(phase='ready',training_dataset=str(a.output),detail=f'{a.episodes}회 전체 XYZ 시뮬 시연 검증·학습 데이터 변환 완료. 실물 작업 성공 및 실제 용접 품질 검증은 포함하지 않습니다.')
     except BaseException as exc:
         publish(phase='failed',detail='수집 후 검증/변환 오류: '+str(exc));raise
 

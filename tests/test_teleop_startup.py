@@ -18,7 +18,7 @@ def device(name, events, calibrated=True, complete=True):
         sync_write=lambda reg, value, **kw: events.append((name, "goal", dict(value), kw)),
         port_handler=SimpleNamespace(closePort=lambda: events.append((name, "close"))),
     )
-    return SimpleNamespace(bus=bus, is_calibrated=calibrated,
+    return SimpleNamespace(bus=bus, is_calibrated=calibrated, calibration={},
                            configure=lambda: events.append((name, "configure")))
 
 
@@ -44,6 +44,60 @@ def test_incomplete_position_read_never_enables_torque():
     with pytest.raises(RuntimeError, match="현재 위치"):
         connect_teleop(device("leader", events), device("follower", events, complete=False))
     assert not any(e[1] in ("goal", "configure") for e in events)
+
+
+@pytest.mark.parametrize("position", [997, 1805, 3680, float("nan")])
+def test_gripper_far_outside_calibrated_range_never_writes_or_enables_torque(position):
+    events = []
+    leader, follower = device("leader", events), device("follower", events)
+    follower.bus.motors = {"gripper": 7}
+    follower.bus.sync_read = lambda *a, **kw: {"gripper": position}
+    follower.calibration = {"gripper": SimpleNamespace(range_min=2006, range_max=3479)}
+    with pytest.raises(RuntimeError, match="gripper.*보정"):
+        connect_teleop(leader, follower)
+    assert not any(e[1] in ("goal", "configure") for e in events)
+    assert events[-2:] == [("follower", "close"), ("leader", "close")]
+
+
+@pytest.mark.parametrize("position", [2006, 2539, 3479])
+def test_gripper_inside_calibrated_range_allows_startup(position):
+    events = []
+    leader, follower = device("leader", events), device("follower", events)
+    follower.bus.motors = {"gripper": 7}
+    follower.bus.sync_read = lambda *a, **kw: {"gripper": position}
+    follower.calibration = {"gripper": SimpleNamespace(range_min=2006, range_max=3479)}
+    connect_teleop(leader, follower)
+    goal = next(e for e in events if e[1] == "goal")
+    assert goal[2] == {"gripper": position}
+
+
+@pytest.mark.parametrize("position,target", [(1999, 2016), (1806, 2016), (3480, 3469), (3679, 3469)])
+def test_gripper_just_outside_range_is_moved_inside_at_startup(position, target):
+    events = []
+    leader, follower = device("leader", events), device("follower", events)
+    follower.bus.motors = {"gripper": 7}
+    follower.bus.sync_read = lambda *a, **kw: {"gripper": position}
+    follower.bus.read = lambda *a, **kw: target  # servo has reached the inset goal
+    follower.calibration = {"gripper": SimpleNamespace(range_min=2006, range_max=3479)}
+    connect_teleop(leader, follower)
+    goal = next(e for e in events if e[1] == "goal")
+    assert goal[2] == {"gripper": target}
+    assert [e[:2] for e in events][-2:] == [("leader", "configure"), ("follower", "configure")]
+
+
+def test_gripper_that_never_reaches_range_aborts(monkeypatch):
+    events = []
+    leader, follower = device("leader", events), device("follower", events)
+    follower.bus.motors = {"gripper": 7}
+    follower.bus.sync_read = lambda *a, **kw: {"gripper": 1999}
+    follower.bus.read = lambda *a, **kw: 1999  # stuck against something
+    follower.calibration = {"gripper": SimpleNamespace(range_min=2006, range_max=3479)}
+    clock = iter(range(0, 100))
+    monkeypatch.setattr(teleop_setup.time, "monotonic", lambda: next(clock))
+    monkeypatch.setattr(teleop_setup.time, "sleep", lambda s: None)
+    with pytest.raises(RuntimeError, match="들어오지 않음"):
+        connect_teleop(leader, follower)
+    assert events[-2:] == [("follower", "close"), ("leader", "close")]
 
 
 def test_stale_stop_does_not_cancel_a_new_teleop_session(tmp_path, monkeypatch):
@@ -93,3 +147,17 @@ def test_per_joint_cap_only_changes_the_requested_motor():
 def test_invalid_joint_caps_are_rejected_before_motor_connection(overrides):
     with pytest.raises(ValueError):
         teleop_setup.relative_target_limits(2., overrides, ["shoulder_lift", "gripper"])
+
+
+def test_relative_teleop_has_no_startup_jump_and_follows_all_joint_deltas():
+    from types import SimpleNamespace
+    from weldbot.teleop_setup import relative_teleop_action
+    initial_l={'shoulder_pan.pos':40.,'wrist_roll.pos':90.,'gripper.pos':0.}
+    initial_f={'shoulder_pan.pos':-10.,'wrist_roll.pos':-6.,'gripper.pos':1.}
+    cal={name:SimpleNamespace(range_min=0,range_max=4095) for name in ('shoulder_pan','wrist_roll','gripper')}
+    assert relative_teleop_action(initial_l,initial_l,initial_f,cal)==initial_f
+    changed={'shoulder_pan.pos':42.,'wrist_roll.pos':93.,'gripper.pos':10.}
+    assert relative_teleop_action(changed,initial_l,initial_f,cal)=={'shoulder_pan.pos':-8.,'wrist_roll.pos':-3.,'gripper.pos':11.}
+    assert relative_teleop_action(changed,initial_l,initial_f,cal,True)=={'shoulder_pan.pos':-10.,'wrist_roll.pos':-6.,'gripper.pos':11.}
+    assert relative_teleop_action({**changed,'wrist_roll.pos':1000},initial_l,initial_f,cal)['wrist_roll.pos']==180
+    with pytest.raises(ValueError):relative_teleop_action({**changed,'gripper.pos':float('nan')},initial_l,initial_f,cal)

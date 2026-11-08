@@ -39,8 +39,10 @@ def preflight(server):
                 v=cameras[role]
                 if not v['connected'] or v['error'] or v.get('age_ms',1e9)>200 or not v.get('timestamp_verified'):
                     problems.append(f'{role}: camera is not fresh and verified')
-                if v['size']!=[640,480] or v.get('capture_fps',0)<25:
-                    problems.append(f'{role}: expected 640x480 at approximately 30 fps')
+                profile=require_collection_profile()
+                expected=profile['cameras'][role].get('resolution',profile['raw_resolution'])
+                if v['size']!=expected or v.get('capture_fps',0)<profile.get('minimum_capture_fps',25):
+                    problems.append(f'{role}: expected {expected}, minimum capture fps {profile.get("minimum_capture_fps",25)}')
     except (httpx.HTTPError,KeyError,ValueError) as exc:problems.append(str(exc))
     with socket.socket() as s:
         s.settimeout(.2)

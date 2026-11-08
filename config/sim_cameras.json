@@ -21,21 +21,44 @@
   },
   "wrist": {
     "position_in_gripper_m": [
-      0.01,
-      0,
-      0.1
+      0.017865387592843285,
+      -0.0025000916239358694,
+      0.06199862264029289
     ],
     "direction_in_gripper": [
-      0.19,
-      0,
-      -0.1
+      0.905769753298686,
+      8.555219041035739e-06,
+      -0.4237701664063272
     ],
     "up_in_gripper": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "horizontal_fov_deg": 86.06707652310801,
+    "source": "config/wrist_camera.json SO101 mount optical center. Restored lower physical mount and 70-degree vertical FOV so the gripper is visible; hand-eye calibration remains unmeasured.",
+    "gripper_visible": true
+  },
+  "front": {
+    "enabled": true,
+    "position_m": [
+      0.055,
+      0,
+      0.052
+    ],
+    "target_m": [
+      0.27,
+      0,
+      0.075
+    ],
+    "up": [
       0,
       0,
       1
     ],
-    "horizontal_fov_deg": 30,
-    "source": "Provisional distant lens clear of gripper and fixture; fit from real USB image, extrinsics unmeasured, no robot masking."
+    "horizontal_fov_deg": 64,
+    "measured": false,
+    "policy_input": false,
+    "source": "User planned C270 position in front of purple robot base box; nominal pose toward inside coupon. Actual image currently looks upward; mounting/optical calibration not measured."
   }
 }

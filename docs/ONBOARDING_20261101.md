@@ -1,3 +1,23 @@
+> wang 로컬 최신: 고정 대각 카메라 비활성화, 상단·손목 RTX 라이브 실행. 손목은 실물 마운트 기준 약62mm 높이로 복원해 집게 표시. 현재 STL 로더/다운로드 API는 hardware/corner3/corner3_xyz.stl(핀3mm)을 사용한다. 아래 E119 검토 당시의 기존 STL 사용·카메라 가시성 설명은 이후 수정된 기록이다. 커밋/푸시 없이 로컬 변경 유지.
+
+## 후속 작업 기준: icr2026-wang / wang (2026-11-02)
+
+앞으로 작업할 폴더는 `/home/hsgawbi/icr2026-wang`, 브랜치는 `wang`이다. `/home/hsgawbi/irc2026-donghee`의 `dev-zmq` 기준 커밋999dca1에서 별도 worktree를 만들었다. 후속 카메라·검출 학습 코드3커밋은 포함하고, 이번 인수인계 반영은 **미커밋 로컬 변경**으로 남겼다. 사용자 요청으로 방금 만든 ef5929f 커밋을 활성 브랜치에서 되돌렸고, 기존 로컬·원격 `gawbi`는 d7e9617, 기존 `dev-zmq`는999dca1로 복원했다. `wang`에는 새 커밋을 만들거나 원격 푸시하지 않았다.
+
+`.venv`와 `.venv-isaacsim`은 원래 `/home/hsgawbi/irc2026` 환경을 공유한다. 대용량 데이터·모델·텔레옵 로그는 복사/이동/덮어쓰기하지 않았다. 기존 ACT50회와 Downloads 모델은 원래 경로에, 새 인식 데이터/모델/로그는 `/home/hsgawbi/irc2026-donghee/datasets` 및 `outputs`에 남아 있다. 아래 검토 수치와 학습 결과 경로도 해당 원본 폴더 기준이다. 새 작업에서 사용할 때는 그 절대 경로를 지정한다.
+
+- **실물 카메라**: 일시적 V4L2 손상 프레임을 버리고 스트림은 유지하도록 수정. USB는 `scripts/camera_zmq.py pub` 한 프로세스만 열고, 모델/서버/웹이 ZMQ로 구독한다(5558). 별도 웹은 `camera_zmq.py web`(기본 localhost:8770). `run_server.sh`는 pub도 시작하며, 서버가 끝나도 pub은 남을 수 있다. 직접 USB를 여는 보정 도구 전에는 pub을 중지해야 한다.
+- **검증 기록**: E118 로컬30초에서 상단24→29.7fps, 기존1.2초 공백 제거. 다중 소비자 모델입력280/280, 프레임나이 최대93.7ms, 두 영상 시간차 최대48.4ms. 장시간·추론부하·LAN 검증은 남아 있다. 이번 검토의 카메라 관련 테스트23개 통과.
+- **부품**: 손목 p28 STL은 `hardware/wrist_cam_mount/wrist_cam_mount_p28(main).stl`로 이름만 변경. `hardware/corner3/corner3_xyz.stl`도 추가됐으나, 현재 시뮬 생성기는 여전히 `assets/workpieces/corner_3face_xyz.stl`을 읽는다. 새 STL은 바닥 아래3mm 형상이 추가돼 기존 것과 동일하지 않다.
+- **새 데이터는 ACT 시연이 아닌 인식용 이미지**: `seamdet/corner3_data.py`가 MuJoCo로 생성. 상단/손목 각각 학습6000·검증600·테스트600장, 총14,400장. 바닥 X/Y 이음을 잇는 ㄱ자만 대상으로 하며 수직 Z 이음은 라벨링하지 않는다. 판 배치·팔 가림·광도·블러 등을 무작위화한다.
+- **인식 모델**: 상단 `yolo11s-pose`는 꼭짓점3개, 손목 `yolo11s-seg`는 선1/선2 마스크. 상단은40에폭 기록, 손목은40에폭 설정이나9에폭까지만 기록됐으며 현재 실행 중인 학습은 없다. 가중치는 `outputs/seamdet/corner3_top/weights/best.pt`, `corner3_wrist/weights/best.pt`. 현재 프로젝트 `.venv`에는 ultralytics가 없어 이번 검토에서 모델 추론을 재실행하지 않았다. 설치 환경 확인 필요.
+- **아직 연결되지 않은 부분**: 서버 `/api/seam/*`는 기존 `v12_s`를 기본 사용한다. 새 인식 모델을 실물 영상/제어/ACT에 연결한 변경은 없다. 합성 검증 점수를 실물 정확도로 보지 않는다. 별도 테스트셋 평가 결과도 확인되지 않았다.
+- **실물 기록**: 텔레옵 원시 로그3개, 총70,500행(약39분). 영상쌍이 들어 있는 ACT 시연 에피소드로 전환된 데이터는 확인되지 않았다.
+
+상세 근거: `experiments/E119_donghee_review.json`, 기존 실측 결과: `experiments/E118_camera_zmq.json`. 현재 반영은 `icr2026-wang`의 로컬 파일 기준이다. 새 커밋·푸시 없이 유지하며 서버·모터·학습을 시작하지 않았다.
+
+---
+
 > 2026-11-01 최신 실행 상태·녹화 파일·미완료 작업은 [ISAACSIM.md](ISAACSIM.md)의 맨 위를 먼저 확인하세요. 아래는 초기 온보딩 기록입니다.
 
 # WeldBot 개발 환경 인수 결과 — 2026-11-01 (KST)

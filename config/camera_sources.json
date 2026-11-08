@@ -6,12 +6,19 @@
   },
   "wrist": {
     "label": "손목 카메라",
-    "device": "/dev/v4l/by-id/usb-Generic_USB_Camera_200901010001-video-index0"
+    "device": "/dev/v4l/by-id/usb-Generic_USB_Camera_200901010001-video-index0",
+    "width": 1280,
+    "height": 720
   },
   "width": 640,
   "height": 480,
-  "fps": 10,
+  "fps": 30,
   "preview_max_age_ms": 500,
   "model_max_age_ms": 200,
-  "model_max_skew_ms": 80
+  "model_max_skew_ms": 80,
+  "front": {
+    "label": "전면 카메라 (C270)",
+    "device": "/dev/v4l/by-id/usb-046d_C270_HD_WEBCAM_200901010001-video-index0",
+    "placement": "로봇 아래 보라색 박스 앞, 사용자 지정 고정 카메라"
+  }
 }

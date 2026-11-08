@@ -102,7 +102,9 @@ def add_to_xml(root, ET):
     asset, world = root.find("asset"), root.find("worldbody")
     t = jig_t()
     jig = ET.SubElement(world, "body", name="pac_jig", pos=" ".join(f"{v:.5f}" for v in t), quat="0.7071068 0 0 -0.7071068")
-    for name, rgba in (("pegboard", "0.1 0.1 0.11 1"), ("stand", "0.62 0.45 0.85 1"), ("stand_conn", "0.1 0.1 0.11 1")):
+    from weldbot.sim_surfaces import surfaces
+    black=" ".join(map(str,surfaces()['pegboard']['rgba']))
+    for name, rgba in (("pegboard", black), ("stand", "0.62 0.45 0.85 1"), ("stand_conn", "0.1 0.1 0.11 1")):
         ET.SubElement(asset, "mesh", name=f"pac_{name}", file=os.path.join(ASSET, f"{name}.stl"), scale="0.001 0.001 0.001")
         ET.SubElement(jig, "geom", name=f"pac_{name}", type="mesh", mesh=f"pac_{name}", rgba=rgba,
                       contype="0", conaffinity="0", group="1")

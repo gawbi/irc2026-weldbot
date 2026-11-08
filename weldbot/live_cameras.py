@@ -23,9 +23,14 @@ MAX_CORRUPT_STREAK = 30  # About 1 s at 30 fps; beyond this the stream itself is
 
 def configuration():
     config = json.loads((ROOT / 'config/camera_sources.json').read_text())
-    for role, env in [('top', 'WELDBOT_CAMERA'), ('wrist', 'WELDBOT_WRIST_CAMERA')]:
-        config[role]['device'] = os.environ.get(env, config[role]['device'])
+    for role, env in [('top', 'WELDBOT_CAMERA'), ('wrist', 'WELDBOT_WRIST_CAMERA'),('front','WELDBOT_FRONT_CAMERA')]:
+        if role in config:config[role]['device'] = os.environ.get(env, config[role]['device'])
     return config
+
+
+def camera_roles(config=None):
+    config=configuration() if config is None else config
+    return tuple(role for role in ('top','wrist','front') if role in config)
 
 
 @dataclass(frozen=True)
@@ -73,7 +78,9 @@ class Capture:
             source = None
             session = uuid.uuid4().hex
             try:
-                source = MjpegCapture(self.device, self.config['width'], self.config['height'], self.config['fps'])
+                settings = self.config[self.role]
+                source = MjpegCapture(self.device, settings.get('width', self.config['width']),
+                                      settings.get('height', self.config['height']), self.config['fps'])
                 streak = 0
                 while not self.stopped.is_set():
                     # No FPS sleep here: always drain the camera, regardless of consumer speed.
@@ -137,8 +144,8 @@ class Capture:
                   'mean_brightness': round(p.brightness,1) if p else None,
                   'sharpness': round(p.sharpness,1) if p else None,
                   'error': error if live or error else '새 프레임 대기 시간 초과', 'consumers': consumers,
-                  'intrinsics_calibrated': (ROOT/'config'/('camera_calibration.json' if self.role=='top' else 'wrist_camera_intrinsics.json')).exists(),
-                  'extrinsics_calibrated': (ROOT/'config'/('camera_calibration.json' if self.role=='top' else 'wrist_camera_calibration.json')).exists()}
+                  'intrinsics_calibrated': (ROOT/'config'/({'top':'camera_calibration.json','wrist':'wrist_camera_intrinsics.json','front':'front_camera_intrinsics.json'}[self.role])).exists(),
+                  'extrinsics_calibrated': (ROOT/'config'/({'top':'camera_calibration.json','wrist':'wrist_camera_calibration.json','front':'front_camera_calibration.json'}[self.role])).exists()}
         return detail, p.jpeg if live else None, p.rgb.copy() if live else None
 
     def record(self, consumer, packet, age_ms):
@@ -161,8 +168,8 @@ _manager_lock = threading.Lock()
 
 
 def capture(role):
-    if role not in ('top', 'wrist'):
-        raise HTTPException(404, 'top 또는 wrist 카메라만 사용 가능')
+    if role not in camera_roles():
+        raise HTTPException(404, '설정되지 않은 카메라입니다')
     with _manager_lock:
         if role not in _captures:
             if os.environ.get('WELDBOT_CAMERA_TRANSPORT', 'zmq') == 'usb':
@@ -221,7 +228,7 @@ def model_input(roles=('top','wrist'), after=None, consumer='policy'):
 
 def shared_frame(device=None):
     config = configuration()
-    for role in ('top', 'wrist'):
+    for role in camera_roles(config):
         if device is None and role != 'top':
             continue
         if device is None or os.path.realpath(device)==os.path.realpath(config[role]['device']):
@@ -235,7 +242,7 @@ def shared_frame(device=None):
 
 @router.get('/api/cameras/live/status')
 def status():
-    return {'cameras':[capture(r).snapshot()[0] for r in ('top','wrist')], 'server_mono_ns':time.monotonic_ns(),
+    return {'cameras':[capture(r).snapshot()[0] for r in camera_roles()], 'server_mono_ns':time.monotonic_ns(),
             'model_status':'not_connected', 'model_budget_ms':configuration().get('model_max_age_ms',200)}
 
 

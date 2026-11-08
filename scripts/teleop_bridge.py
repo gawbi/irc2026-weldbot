@@ -26,7 +26,8 @@ import zmq
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lerobot_robot_so102 import SO102Follower, SO102FollowerConfig, SO102Leader, SO102LeaderConfig  # noqa: E402
 from weldbot.hardware import ALL_JOINTS, _ports_by_usb_serial  # noqa: E402
-from weldbot.teleop_setup import CommandSlew, connect_teleop, relative_target_limits, stop_requested  # noqa: E402
+from weldbot.teleop_setup import CommandSlew, connect_teleop, relative_target_limits, stop_requested, relative_teleop_action  # noqa: E402
+from weldbot.policy_runtime import policy_stop_requested
 
 TELEOP_ZMQ = os.environ.get("WELDBOT_TELEOP_ZMQ", "tcp://127.0.0.1:5557")
 
@@ -49,9 +50,19 @@ ap.add_argument("--gripper-percent-s", type=float, default=40.0, help="속도 �
 ap.add_argument("--record", type=Path, help="요청·전송 목표·실측 관절값을 JSONL로 기록(append)")
 ap.add_argument("--seconds", type=float, default=0, help="0이면 계속, 양수면 지정 시간 후 자세 유지 종료")
 ap.add_argument("--release-on-exit", action="store_true", help="종료 시 팔로워 토크 해제(기본: 마지막 자세 유지 → 낙하 없음)")
+ap.add_argument("--gripper-p", type=int, metavar="P",
+                help="팔로워 그리퍼(ID 7)만 P_Coefficient 를 이 값으로(SO-102 플러그인 기본 16, 서보 공장값 32). "
+                     "토크 ON(Lock=1) 상태에서 써서 RAM 에만 적용 — 서보 재부팅·다음 연결 시 16 으로 돌아감")
+ap.add_argument("--gripper-torque", type=int, metavar="PCT",
+                help="팔로워 그리퍼(ID 7)만 토크 제한 %%(SO-102 플러그인 기본 50). Max_Torque_Limit·Torque_Limit 를 "
+                     "토크 ON(Lock=1) 상태에서 써서 RAM 에만 적용 — 서보 재부팅·다음 연결 시 50 으로 돌아감")
 ap.add_argument("--read-only", action="store_true",
                 help="팔로워 관절값만 읽어 방송(리더 없음, 명령·토크 변경 없음) — 손으로 움직이며 트윈 방향·영점 확인")
+ap.add_argument("--gripper-only",action="store_true",help="진단: 현재 리더 집게의 변화량만 반영하고 팔 관절은 시작 자세 유지")
+ap.add_argument("--relative-input",action="store_true",help="두 팔의 현재 자세를 시작점으로 삼아 리더의 관절 변화량을 추종")
 a = ap.parse_args()
+if (a.gripper_only or a.relative_input) and (a.read_only or a.speed_deg_s is None):
+    ap.error('Relative teleop requires velocity limits and cannot be read-only')
 for key in ("fps", "max_step", "run_step", "ramp_s", "gripper_percent_s", "speed_deg_s"):
     value = getattr(a, key)
     if value is not None and (not math.isfinite(value) or value <= 0):
@@ -62,6 +73,12 @@ except ValueError as e:
     ap.error(str(e))
 if not math.isfinite(a.seconds) or a.seconds < 0:
     ap.error("--seconds must be finite and non-negative")
+if a.gripper_p is not None and not 1 <= a.gripper_p <= 64:
+    ap.error("--gripper-p must be in 1..64")
+if a.gripper_torque is not None and not 10 <= a.gripper_torque <= 100:
+    ap.error("--gripper-torque must be in 10..100")
+if a.read_only and (a.gripper_p is not None or a.gripper_torque is not None):
+    ap.error("--gripper-p/--gripper-torque cannot be used with --read-only (no servo writes)")
 session_id = uuid.uuid4().hex
 record = None
 if a.record:
@@ -132,6 +149,59 @@ follower = SO102Follower(SO102FollowerConfig(port=fport, id="so102_follower", ma
 leader = SO102Leader(SO102LeaderConfig(port=lport, id="so102_leader"))
 # calibrate=False: 보정이 서보와 다르면 대화형 재보정으로 빠지지 않고 멈춘다(lerobot-calibrate 로 다시 할 것)
 connect_teleop(leader, follower)
+diagnostic_follower=None
+diagnostic_leader=None
+if a.gripper_only or a.relative_input:
+    diagnostic_follower={k+'.pos':float(v) for k,v in follower.bus.sync_read('Present_Position').items()}
+    diagnostic_leader=leader.get_action()
+
+
+# 그리퍼 서보 RAM 설정: configure() 뒤라 토크 ON·Lock=1 → EEPROM 에 저장되지 않는다(재부팅·다음 연결 시 원래대로).
+gripper_regs = {}
+if a.gripper_p is not None:
+    gripper_regs["P_Coefficient"] = a.gripper_p
+if a.gripper_torque is not None:
+    gripper_regs["Max_Torque_Limit"] = a.gripper_torque * 10   # 0.1 % 단위
+    gripper_regs["Torque_Limit"] = a.gripper_torque * 10
+
+
+def apply_gripper_regs():
+    """gripper_regs 를 팔로워 그리퍼에 쓰고 다시 읽어 확인."""
+    for reg, value in gripper_regs.items():
+        follower.bus.write(reg, "gripper", value, normalize=False)
+    for reg, value in gripper_regs.items():
+        got = int(follower.bus.read(reg, "gripper", normalize=False))
+        if got != value:
+            raise RuntimeError(f"그리퍼 {reg} 확인 실패: 쓴 값 {value}, 읽은 값 {got}")
+
+
+def gripper_status():
+    """10 s 보고용: 서보 재부팅으로 설정이 돌아갔으면 다시 쓰고, 온도·부하·전류를 함께 돌려준다."""
+    bus = follower.bus
+    now = {reg: int(bus.read(reg, "gripper", normalize=False)) for reg in gripper_regs}
+    note = ""
+    if now != gripper_regs:
+        apply_gripper_regs()
+        note = f" (설정이 {now} 로 돌아가 있어 다시 씀 — 서보 재부팅 의심)"
+    temp = int(bus.read("Present_Temperature", "gripper", normalize=False))
+    load = int(bus.read("Present_Load", "gripper", normalize=False))
+    current = int(bus.read("Present_Current", "gripper", normalize=False))
+    return f"그리퍼 {gripper_regs}{note} | 온도 {temp}°C | 부하 {load} | 전류 {current}"
+
+
+if gripper_regs:
+    try:
+        before = {reg: int(follower.bus.read(reg, "gripper", normalize=False))
+                  for reg in (*gripper_regs, "Protection_Current", "Overload_Torque")}
+        apply_gripper_regs()
+    except BaseException:
+        for dev in (follower, leader):
+            try:
+                dev.disconnect()
+            except Exception:
+                pass
+        raise
+    print(f"팔로워 그리퍼 RAM 설정 {before} → {gripper_regs} (팔 6관절은 그대로)", flush=True)
 
 
 
@@ -191,7 +261,7 @@ def _terminate(*_):
 signal.signal(signal.SIGTERM, _terminate)
 try:
     while not a.seconds or time.monotonic()-session_started_mono < a.seconds:
-        if stop_requested(started_ns):
+        if stop_requested(started_ns) or (a.relative_input and policy_stop_requested(started_ns)):
             print("웹 ■ 정지 수신 — 팔로워 현재 자세 유지 후 텔레옵 종료", flush=True)
             break
         t0 = time.perf_counter()
@@ -201,6 +271,8 @@ try:
         try:
             leader_read_start = time.monotonic_ns()
             action = leader.get_action()
+            if a.gripper_only or a.relative_input:
+                action=relative_teleop_action(action,diagnostic_leader,diagnostic_follower,follower.bus.calibration,a.gripper_only)
             leader_read_end = time.monotonic_ns()
             state_before_start = time.monotonic_ns()
             state_before = follower.get_observation()
@@ -230,6 +302,8 @@ try:
                 if not (reopen(follower) and reopen(leader)):
                     raise ConnectionError("USB 재연결 실패 — 케이블·허브·전원 확인 후 다시 실행") from e
                 follower.config.max_relative_target = a.max_step
+                if gripper_regs:
+                    apply_gripper_regs()
                 t_start = time.time()
                 if slew is not None:
                     initial = {f"{k}.pos": float(v) for k, v in follower.bus.sync_read("Present_Position").items()}
@@ -251,15 +325,25 @@ try:
                  "state_after_read_ns": [state_after_start,state_after_end],
                  "leader_read_ns": [leader_read_start,leader_read_end], "sent": sent}
         pub.send_string(json.dumps(trace))
+        if a.relative_input:
+            state={'phase':'running','mode':'real_jog','detail':'전체 팔 상대 텔레옵','time':time.time(),'motor_commands':True}
+            path=Path(__file__).resolve().parents[1]/'outputs/policy_runtime_status.json'
+            tmp=path.with_suffix('.teleop.tmp');tmp.write_text(json.dumps(state));tmp.replace(path)
         if record is not None:
             record.write(json.dumps({**trace, "requested": requested, "velocity_limited": action,
                                      "sent": sent, "observed": pos,
-                                     "max_relative_target": follower.config.max_relative_target}) + "\n")
+                                     "max_relative_target": follower.config.max_relative_target,
+                                     "gripper_regs": gripper_regs}) + "\n")
         n += 1
         if time.time() - t_report >= 10:
             cl = ", ".join(f"{k} {v}" for k, v in clamps.most_common()) or "없음"
             print(f"{n / (time.time() - t_report):.1f} Hz | 실측 대비 목표 오차 한도 {follower.config.max_relative_target} | 제한 횟수: {cl}",
                   flush=True)
+            if gripper_regs:
+                try:
+                    print(gripper_status(), flush=True)
+                except OSError as e:
+                    print(f"그리퍼 상태 읽기 실패: {e!r}", flush=True)
             n, t_report = 0, time.time()
             clamps.clear()
         time.sleep(max(0.0, 1 / a.fps - (time.perf_counter() - t0)))
@@ -279,4 +363,7 @@ finally:
             print(f"{dev} 해제 실패: {e!r}", flush=True)
     if record is not None:
         record.close()
+    if a.relative_input:
+        path=Path(__file__).resolve().parents[1]/'outputs/policy_runtime_status.json'
+        tmp=path.with_suffix('.teleop.tmp');tmp.write_text(json.dumps({'phase':'complete','mode':'real_jog','stop_reason':'텔레옵 정지','time':time.time()}));tmp.replace(path)
     print("텔레옵 종료" + ("(팔로워 토크 해제)" if a.release_on_exit else "(팔로워 마지막 자세 유지)"), flush=True)
