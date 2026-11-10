@@ -17,7 +17,7 @@
     160.0,
     143.0
   ],
-  "volume_cm3": 64.05,
+  "volume_cm3": 311.21,
   "watertight": true,
   "solids": 1,
   "triangles": 1592,
@@ -39,6 +39,12 @@
       121.407,
       99.304
     ]
+  ],
+  "thickness_mm": 5.0,
+  "outer_mm": [
+    140.0,
+    160.0,
+    140.0
   ],
   "pins_board_col_row": [
     [

@@ -4,7 +4,8 @@
                세로판은 가운데 구멍 줄(y = 0) 위로 가로 전체 길이, 높이 T9_H(처음 L/2 = 102 → 11-10 95로 낮춤).
                핀 4개 = 바닥판 네 모서리 구멍(x = ±4·22.7, y = ±25.0). Ø3.0 × 4 mm, 끝 모따기 0.4
                (처음 hardware/t_plate 와 같은 8 mm → 11-10 절반, 구멍 Ø3.5).
-  2. corner3_45 기존 3면 코너판(weldbot/corner3.py DIMS: 140 × 160 × 140, 판 1 mm)을 타공판 위에 45° 돌려 꽂는
+  2. corner3_45 기존 3면 코너판(weldbot/corner3.py DIMS 바깥 140 × 160 × 140)을 판 두께만 5 mm로(11-10, T판과 통일;
+               원래 1 mm) 바꿔 타공판 위에 45° 돌려 꽂는
                판. 원래 놓임(벽: 뒤·오른쪽)에서 45° 돌려 두 벽이 만나는 모서리가 로봇 반대쪽(타공판 +y)을 향하고 열린
                쪽이 로봇을 본다. 핀 4개는 판 위쪽(벽 쪽) 삼각형 안, 판 가운데 아래 구멍 기준 (0,+3), (−1,+2), (0,+2),
                (+1,+2) — 긴 대각선과 판 가운데·앞쪽은 비운다(11-10 사용자 스케치). 핀 = hardware/corner3 와 같은
@@ -69,7 +70,7 @@ def union(parts):
 # ── 1. 두꺼운 역 T (9 × 3 칸) ────────────────────────────────────────────────────────────────
 T9_N, T9_M = 9, 3
 T9_L, T9_W = T9_N * PX - GAP, T9_M * PY - GAP       # 204.1 × 74.8
-T9_T, T9_TW = 8.0, 8.0                              # 바닥판 두께, 세로판 두께 ("두꺼운")
+T9_T, T9_TW = 5.0, 5.0                              # 바닥판 두께, 세로판 두께 (11-10: 8 → 5)
 T9_H = 95.0                                         # 밑면 → 세로판 윗면 (처음 L/2 = 102.05)
 T9_PIN = dict(d=3.0, length=4.0, chamfer=0.4)
 T9_PINS = [(sx * (T9_N - 1) / 2 * PX, sy * (T9_M - 1) / 2 * PY) for sx in (-1, 1) for sy in (-1, 1)]   # 네 모서리 구멍
@@ -84,6 +85,12 @@ def build_t9x3():
 
 # ── 2. 3면 코너판 45° ────────────────────────────────────────────────────────────────────────
 C_PIN = dict(d=3.0, length=3.0)
+C_THICK = 5.0                                      # 바닥판·벽 두께 (T판 T9_T·T9_TW 와 같게)
+
+
+def c_dims():
+    from weldbot.corner3 import DIMS
+    return {**DIMS, "base_mm": C_THICK, "wall_mm": C_THICK}
 C_ANGLE = 135.0                                    # 판 +y(폭) 방향, 타공판 +x 에서 반시계(위에서 봄). 원래 놓임 = 180°
 C_GRID = [(0, 3), (-1, 2), (0, 2), (1, 2)]         # 판 가운데 아래 구멍 기준 (칸, 줄): 벽 쪽 삼각형 안
 C_CENTER = (5, 5)                                  # 기준 놓임에서 판 가운데 아래 구멍 (열 0…11, 행 0…10), 핀 없음
@@ -94,7 +101,7 @@ BOARD = dict(x=(-150.0, 150.0), y=(-156.7, 143.3), wall_y=(143.3, 156.6))   # �
 def corner_layout():
     """판 좌표(x 깊이 0…140, y 폭 0…160)의 핀 위치. 판 밑면 가운데가 타공판 구멍 하나 위에 오고,
     판 y 축(폭)이 타공판 +x 에서 반시계 C_ANGLE 방향으로 놓인다(위에서 볼 때)."""
-    from weldbot.corner3 import DIMS
+    DIMS = c_dims()
     d, w = DIMS["depth_mm"], DIMS["width_mm"]
     a = math.radians(C_ANGLE)
     ey = np.array([math.cos(a), math.sin(a)])                 # 판 +y 의 타공판 방향
@@ -107,14 +114,15 @@ def corner_layout():
 
 
 def build_corner3_45():
-    from weldbot.corner3 import DIMS, corner_mesh
+    from weldbot.corner3 import corner_mesh
+    DIMS = c_dims()
     body = corner_mesh(**DIMS)
     pins, *_ = corner_layout()
     d, w = DIMS["depth_mm"], DIMS["width_mm"]
     for x, y in pins:
         r = C_PIN["d"] / 2
         assert r + 2 <= x <= d - r - 2 and r + 2 <= y <= w - r - 2, f"핀 ({x:.1f}, {y:.1f})이 바닥판 가장자리에 너무 가깝다"
-        assert x <= d - DIMS["wall_mm"] - 10 and y <= w - DIMS["wall_mm"] - 10, f"핀 ({x:.1f}, {y:.1f})이 벽 밑에 너무 가깝다"
+        assert x <= d - DIMS["wall_mm"] - 5 and y <= w - DIMS["wall_mm"] - 5, f"핀 ({x:.1f}, {y:.1f})이 벽 밑에 너무 가깝다"
     return union([body] + [pin(x, y, into=min(0.5, DIMS["base_mm"] / 2), **C_PIN) for x, y in pins])
 
 
@@ -178,7 +186,7 @@ def preview_t9x3(m):
 
 def corner_placements():
     """C_SHIFTS 줄만큼 옮긴 놓임마다 (이동, 판 가운데, 꼭짓점, 핀 구멍, 꽂힘 여부, 이유)."""
-    from weldbot.corner3 import DIMS
+    DIMS = c_dims()
     from weldbot.pac_board import NCOL, NROW, MISSING_ROWS, X0, Y0
     d, w = DIMS["depth_mm"], DIMS["width_mm"]
     _, ex, ey = corner_layout()
@@ -205,7 +213,7 @@ def preview_corner3_45(m):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-    from weldbot.corner3 import DIMS
+    DIMS = c_dims()
     from weldbot.pac_board import NCOL, NROW, MISSING_ROWS, X0, Y0
     d, w, t = DIMS["depth_mm"], DIMS["width_mm"], DIMS["wall_mm"]
     pins, ex, ey = corner_layout()
@@ -257,6 +265,7 @@ if __name__ == "__main__":
     pins, *_ = corner_layout()
     write_stl(c3, os.path.join(OUT, "corner3_45.stl")); write_3mf(c3, os.path.join(OUT, "corner3_45.3mf"), "corner3_45", (0, 0, 0))
     report(c3, "corner3_45", {"angle_deg": C_ANGLE, "pins_part_xy_mm": [[round(x, 3), round(y, 3)] for x, y in pins],
+                              "thickness_mm": C_THICK, "outer_mm": [c_dims()[k] for k in ("depth_mm", "width_mm", "height_mm")],
                               "pins_board_col_row": C_GRID, "center_hole_col_row": C_CENTER, "pin": C_PIN,
                               "placements": [{"shift_rows": p["shift"], "ok": p["ok"], "why": p["why"],
                                               "pin_holes_col_row": p["holes"], "back_wall_gap_mm": round(p["wall_gap"], 1)}

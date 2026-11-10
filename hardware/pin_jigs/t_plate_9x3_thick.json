@@ -17,16 +17,16 @@
     74.8,
     99.0
   ],
-  "volume_cm3": 264.3,
+  "volume_cm3": 168.29,
   "watertight": true,
   "solids": 1,
-  "triangles": 2344,
+  "triangles": 2340,
   "base_mm": [
     204.1,
     74.8,
-    8.0
+    5.0
   ],
-  "web_thickness_mm": 8.0,
+  "web_thickness_mm": 5.0,
   "height_mm": 95.0,
   "pins_xy_mm": [
     [
