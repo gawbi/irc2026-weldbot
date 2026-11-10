@@ -1,0 +1,146 @@
+{
+  "units": "mm",
+  "bounds_mm": [
+    [
+      0.0,
+      0.0,
+      -3.0
+    ],
+    [
+      140.0,
+      160.0,
+      140.0
+    ]
+  ],
+  "size_mm": [
+    140.0,
+    160.0,
+    143.0
+  ],
+  "volume_cm3": 64.05,
+  "watertight": true,
+  "solids": 1,
+  "triangles": 1592,
+  "angle_deg": 135.0,
+  "pins_part_xy_mm": [
+    [
+      123.033,
+      133.033
+    ],
+    [
+      89.304,
+      131.407
+    ],
+    [
+      105.355,
+      115.355
+    ],
+    [
+      121.407,
+      99.304
+    ]
+  ],
+  "pins_board_col_row": [
+    [
+      0,
+      3
+    ],
+    [
+      -1,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "center_hole_col_row": [
+    5,
+    5
+  ],
+  "pin": {
+    "d": 3.0,
+    "length": 3.0
+  },
+  "placements": [
+    {
+      "shift_rows": -1,
+      "ok": false,
+      "why": [
+        "핀 구멍 없음 [(4, 6), (5, 6), (6, 6)]"
+      ],
+      "pin_holes_col_row": [
+        [
+          5,
+          7
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "back_wall_gap_mm": 63.9
+    },
+    {
+      "shift_rows": 0,
+      "ok": true,
+      "why": [],
+      "pin_holes_col_row": [
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "back_wall_gap_mm": 38.9
+    },
+    {
+      "shift_rows": 1,
+      "ok": true,
+      "why": [],
+      "pin_holes_col_row": [
+        [
+          5,
+          9
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "back_wall_gap_mm": 13.9
+    }
+  ],
+  "origin": "weldbot/corner3.py 와 같음(바깥 최소 꼭짓점, x 깊이·y 폭·z 높이)"
+}

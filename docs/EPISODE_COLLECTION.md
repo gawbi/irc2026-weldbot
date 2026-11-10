@@ -75,3 +75,16 @@ LeRobot 데이터셋(동영상)으로 바로 저장한다. 카메라는 ZMQ 퍼�
 - 팔로워 스텝당 이동 한도 30°(`max_relative_target`, 텔레옵 브리지 run-step과 같음), 종료 시 토크 유지. 5로 두면 그리퍼가 안 움직이고 팔이 최대 90° 늦게 따라온다(11-08 실측).
 - 키: → 에피소드 조기 종료, ← 다시 찍기, Esc 종료. 이 노트북 화면 앞에서만 동작(SSH 불가).
 - 같은 `--dataset`으로 다시 실행하면 이어서 녹화한다.
+
+### 에피소드 삭제 (11-09 확인)
+
+- `--new_root`를 `--root`와 같게 주는 제자리 삭제는 쓰지 않는다. 원본을 `<이름>_old`로 옮긴 뒤 옛 경로에서 영상을 찾다 실패해 빈 데이터셋만 남긴다(11-09 13:08, v2 14개 → 0개; `_old`에서 되살림). `--new_root`를 빼면 결과가 `~/.cache/huggingface/lerobot/<repo_id>`에 생긴다.
+- 새 폴더(절대 경로)에 만든 뒤 개수·마지막 프레임을 확인하고 이름을 바꾼다. `modify_tasks`는 항상 제자리 변경.
+
+```bash
+R=$PWD/datasets
+.venv/bin/lerobot-edit-dataset --repo_id weldbot/real_corner3_v2 --root $R/real_corner3_v2 \
+  --new_root $R/real_corner3_v2_new --operation.type delete_episodes --operation.episode_indices "[13]"
+# 에피소드·프레임 수 확인 후
+mv datasets/real_corner3_v2 datasets/.real_corner3_v2_before_delete && mv datasets/real_corner3_v2_new datasets/real_corner3_v2
+```
