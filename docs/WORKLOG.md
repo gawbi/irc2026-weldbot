@@ -1553,3 +1553,12 @@ Recorded the actual web browser with the 3D overview at left and native raw top/
 - **녹화와의 관계**: YOLO 선은 화면 표시 전용, 녹화는 원본. 나중에 원본에 덧그려(또는 숫자로) 정책 비교 예정(기준 / ① 덧그림 / ② 숫자 22개). 실행 때는 같은 가중치·그리기로 정책 루프 안에서 YOLO 를 돌림.
 - **3090 Ti 원격 학습** `seamdet/remote/README.md`. 데이터셋 `real_corner3_v3`(원본, 6개 녹화 중). 손 감시 테스트 3개(test_hand_interlock)는 이번 변경과 무관하게 실패 중(파일은 282fa26 이후 그대로) — 확인 필요.
 - 손 감시는 소프트웨어 인터록(카메라 → PC → 서보 명령)이라 PC 다운·화각 밖 손은 못 막음. 레이저 전원 분리 → 비상정지 버튼 → 워치독 릴레이 순으로 하드웨어 보강 권장(대회 규정엔 비상정지 조항 없음).
+
+## 2026-11-11 밤 — 디스크 정리(1.9 GB → 46 GB 여유), main 으로 작업 이동
+
+- **브랜치**: `irc2026-donghee` 워크트리를 main(origin/main 추적)으로 옮김. dev-zmq 는 1f313f2 에 그대로. 앞으로 main 에 바로 커밋.
+- **wang 워크트리 삭제**(`icr2026-wang`, 25 GB): 어느 커밋에도 없던 변경 110개(설정·텔레옵·카메라·웹·레이저 공구 설정 17개는 main 과 다른 별도 수정, `hardware/laser_tool`·`raser_stl` A′ 토치 홀더 STL·사진 16개는 main 에 없음)를 브랜치 `wang-backup-20261111`(9f58b3b)로 GitHub 에 백업한 뒤 `git worktree remove`. 가상환경 `.venv-isaacsim62` 는 백업 안 함.
+- **ACT 체크포인트**: `scripts/hf_upload_checkpoints.py` 로 학습 5개 체크포인트를 HF 비공개 `danny1002/<학습>_ckpts` 에 올리고(파일 목록·크기 일치 확인 후) 로컬 중간 step 삭제. mark 는 HF 비공개 용량 한도("Private storage limit reached")에 걸림 — 비공개 용량 대부분은 다른 프로젝트 `physical-ai-umi-outputs`(62.7 GB).
+  사용자 결정으로 HF `_ckpts` 5개도 중간 step 을 지우고 마지막 step 만(각 0.62 GB) 남긴 뒤 기록을 합침(super_squash_history, 용량 반환). → **중간 ACT 체크포인트는 로컬·HF 어디에도 없음.** 마지막 step(seam 002000, trim 008000, corner3·cut·mark 020000)은 로컬과 HF 둘 다 있음.
+- 남은 큰 것: `irc2026`(gawbi) 41 GB(Isaac Sim 가상환경 17 GB 포함), `~/.cache/huggingface/datasets`(LeRobot 변환 캐시 8.5 GB, 자동 재생성), pip 캐시 5.5 GB, Omniverse 캐시 5.4 GB.
+- `.env.hf`(HF 토큰)가 공용 컴퓨터에 남아 있음 — 업로드 끝났으니 지우거나 토큰 폐기 필요.
