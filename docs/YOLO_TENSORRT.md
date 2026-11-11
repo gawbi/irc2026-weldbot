@@ -3,7 +3,7 @@
 상단 카메라 용접선 모델 `outputs/seamdet/seam2b_top/weights/last.pt`를 TensorRT FP16 엔진으로 바꾸고, 같은 검증 이미지로 PyTorch와 비교했다.
 결론: **정확도는 같고 추론은 약 2.1배 빠르다**(predict 중앙값 8.1 → 3.8 ms).
 
-**결정(11/11):** 앞으로 학습에도 이 모델(`seam2b_top`, TensorRT FP16 엔진)을 쓴다.
+**결정(11/11):** 앞으로 새로 쌓는 ACT 데이터는 이 모델(`seam2b_top`, TensorRT FP16 엔진)로 용접선 끝점을 뽑는다(아래 "적용").
 
 ## 대상 모델
 
@@ -90,4 +90,42 @@ TensorRT와 ONNX 패키지는 `outputs/trt_runtime`에 따로 설치했다(`pip 
 - 엔진은 **만든 GPU와 TensorRT 버전에서만** 돈다. 3090 Ti나 Thor에서는 그 장비에서 다시 만들어야 한다.
 - 모델을 다시 학습하면 엔진도 다시 만들고, 위 비교를 다시 돌린다.
 - INT8은 시도하지 않았다. 끝점 위치가 몇 px 흔들릴 수 있고, 지금 모델이 이미 3.8 ms라 얻을 것이 적다.
-- 2026-11-11 기준으로 `weldbot-seam-yolo` 서비스는 아직 `.pt`를 쓴다. 엔진으로 바꾸려면 서비스 `PYTHONPATH`에 `outputs/trt_runtime`을 추가하고, `--weights-top`을 `last.engine`으로 지정한 뒤 재시작한다.
+- `weldbot/seam_yolo.py`의 `prefer_engine()`은 `.pt` 옆의 `.engine`이 `.pt`보다 새것일 때만 엔진을 고른다. `.pt`를 다시 학습하고 엔진을 안 만들었으면 `.pt`로 돌아간다. `WELDBOT_SEAM_ENGINE=0`이면 항상 `.pt`다.
+  엔진을 읽을 때만 `outputs/trt_runtime`을 `sys.path` 맨 뒤에 붙이므로, 실행 명령의 `PYTHONPATH`는 바꿀 필요가 없다.
+
+## 적용
+
+### 용접선 보기 서비스(`weldbot-seam-yolo`, :8792)
+
+2026-11-11 22:25부터 상단 카메라는 엔진으로 돈다(`bash scripts/run_seam_yolo.sh`가 시작할 때 쓰는 가중치를 출력한다).
+실시간 추론은 프레임당 5.4~6.7 ms다. 손목 카메라는 엔진이 없어서 `.pt`를 쓴다.
+
+### ACT 데이터 수집: 용접선 끝점(A 표시 / B 좌표) 검출기
+
+새 ACT 데이터셋부터는 끝점을 템플릿 매칭 대신 이 YOLO 엔진으로 뽑는다(`weldbot/seam_endpoint.py`의 `YoloSeamDetector`).
+
+- 시작(오른쪽) = 맞춘 선의 키포인트 k0, 끝(왼쪽) = k N-1이다. corner3는 V의 바깥 두 끝이다. 두 클래스 중 신뢰도가 높은 쪽을 쓰고(`conf` 0.5 이상), 좌표는 템플릿과 같은 640×480 기준으로 바꾼다.
+- 팔이 판을 가릴 때는 기존 `SeamTracker` 그대로, 마지막 검출을 유지하고 3번 연속 같은 위치가 보일 때만 옮긴다.
+- `meta/seam_features.json`에 `{"marker", "state", "detector": "yolo", "weights": "outputs/seamdet/seam2b_top/weights/last.pt"}`를 적는다. `detector` 키가 없는 이전 데이터셋은 template으로 읽는다.
+
+| 스크립트 | 옵션 | 기본 |
+|---|---|---|
+| `record_lerobot.py` | `--seam-detector auto\|yolo\|template` | auto: 새 데이터셋은 yolo, 이어 녹화는 그 데이터셋의 검출기. 다른 검출기로 이어 찍으려 하면 멈춤 |
+| `rollout_lerobot.py` | `--seam-detector auto\|yolo\|template` | auto: 정책 학습 데이터셋의 `seam_features.json` 검출기와 가중치(없으면 template) |
+| `trim_episodes.py` | `--seam-detector yolo\|template` | yolo. 처음 2 s 동안 YOLO가 못 찾은 에피소드는 뺀다(`trim_report.json`의 `dropped`에 `no_seam`) |
+
+`real_tplate_v1` 29개 에피소드 첫 프레임에서 템플릿과 YOLO를 비교했다(640×480 기준).
+
+| 항목 | 값 |
+|---|---|
+| YOLO 검출 | 29/29 (신뢰도 0.981~0.984, 모두 `tplate_seam`) |
+| 시작(오른쪽) 끝점 차 | 중앙값 19.2 px (최대 20.2), YOLO가 안쪽 |
+| 끝(왼쪽) 끝점 차 | 중앙값 9.7 px (최대 10.5), YOLO가 안쪽 |
+| `detect()` 시간 | 중앙값 6.4 ms (트래커는 0.5 s마다 한 번) |
+
+차이는 판 위치와 상관없이 거의 일정하다. 템플릿의 끝점은 세로판 윗변의 끝이고, YOLO(`tplate_yolo_clip` 계열 라벨)의 끝점은 선이 바닥판 옆변과 만나는 점이기 때문이다.
+템플릿 끝점은 판 밖으로 9~19 px 나가 있었고, 레이저를 켠 지점도 템플릿 오른쪽 끝보다 15~35 px 안쪽이었다(`docs/EPISODE_COLLECTION.md`).
+그래서 **템플릿 데이터와 YOLO 데이터를 한 데이터셋에 섞으면 안 된다.** 이전 정책(템플릿으로 학습)은 실행 때 자동으로 template을 쓴다.
+
+C 접근(`weldbot/seam_approach.py`)과 GUI 참고 에피소드 순위는 템플릿 좌표에 맞춘 모델(`config/seam_approach_tplate.json`)을 쓰므로 그대로 템플릿이다.
+YOLO로 바꾸려면 `scripts/fit_seam_approach.py`로 다시 맞춰야 한다.

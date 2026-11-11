@@ -259,6 +259,8 @@ def main():
     ap.add_argument("--control-dir", type=Path, help="웹 GUI 제어 폴더(command/status.json)")
     ap.add_argument("--seam-marker", action="store_true", help="A: 상단 영상에 용접선 양 끝 표시를 그려서 녹화")
     ap.add_argument("--seam-state", action="store_true", help="B: 용접선 끝점 좌표 4개를 observation.state에 추가")
+    ap.add_argument("--seam-detector", choices=["auto", "yolo", "template"], default="auto",
+                    help="A/B 끝점 검출기. auto: 새 데이터셋은 yolo, 이어 녹화는 그 데이터셋이 쓴 것")
     a, extra = ap.parse_known_args()
     gui = GuiControl(a.control_dir) if a.control_dir else None
 
@@ -326,21 +328,33 @@ def main():
         *extra,
     ]
     print("datasets:", root, flush=True)
-    if have > 0:  # a resumed dataset keeps the inputs it was started with
+    from weldbot.seam_endpoint import read_sidecar, sidecar as seam_sidecar
+    seam_on = a.seam_marker or a.seam_state
+    detector, weights = a.seam_detector, None
+    if have > 0:  # a resumed dataset keeps the inputs (and the seam detector) it was started with
         sidecar = root / "meta/seam_features.json"
-        old = json.loads(sidecar.read_text()) if sidecar.exists() else {"marker": False, "state": False}
-        if old != {"marker": a.seam_marker, "state": a.seam_state}:
+        old = read_sidecar(sidecar) if sidecar.exists() else {"marker": False, "state": False, "detector": "template"}
+        if (old["marker"], old["state"]) != (a.seam_marker, a.seam_state):
             sys.exit(f"{a.dataset}는 끝점 입력 {old}로 녹화됨 — 같은 설정으로 이어서 녹화하거나 새 데이터셋을 쓰세요")
-    if a.seam_marker or a.seam_state:
+        if seam_on:
+            if detector not in ("auto", old["detector"]):
+                sys.exit(f"{a.dataset}는 끝점 검출기 {old['detector']}로 녹화됨 — 섞지 말고 새 데이터셋을 쓰세요")
+            detector, weights = old["detector"], old.get("weights")
+    if detector == "auto":
+        detector = "yolo"  # new datasets from 2026-11-11: YOLO (TensorRT engine), docs/YOLO_TENSORRT.md
+    seam_info = {"marker": a.seam_marker, "state": a.seam_state}
+    if seam_on:
         from weldbot.seam_endpoint import install as install_seam
-        install_seam(marker=a.seam_marker, state=a.seam_state)
-        print(f"용접선 끝점 입력: 표시(A) {'켬' if a.seam_marker else '끔'}, 좌표(B) {'켬' if a.seam_state else '끔'}", flush=True)
+        tracker = install_seam(marker=a.seam_marker, state=a.seam_state, detector=detector, weights=weights)
+        seam_info = seam_sidecar(a.seam_marker, a.seam_state, tracker.detector)
+        print(f"용접선 끝점 입력: 표시(A) {'켬' if a.seam_marker else '끔'}, 좌표(B) {'켬' if a.seam_state else '끔'}, "
+              f"검출기 {detector}" + (f" ({tracker.detector.weights})" if detector == "yolo" else ""), flush=True)
     add_countdowns(a.countdown, status=gui.status if gui else None)
     try:
         record_main()
     finally:
         if (root / "meta/info.json").exists():
-            (root / "meta/seam_features.json").write_text(json.dumps({"marker": a.seam_marker, "state": a.seam_state}))
+            (root / "meta/seam_features.json").write_text(json.dumps(seam_info))
         if gui:
             info = root / "meta/info.json"
             gui.write(phase="finished", saved=json.loads(info.read_text())["total_episodes"] if info.exists() else have)

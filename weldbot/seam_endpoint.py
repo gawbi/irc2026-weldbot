@@ -26,6 +26,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/seam_tplate.json"
+# T-plate + corner3 YOLO-pose (2 classes, k0 = right end on both). New ACT datasets use it from 2026-11-11.
+YOLO_WEIGHTS = ROOT / "outputs/seamdet/seam2b_top/weights/last.pt"
 STATE_KEYS = ("seam_right_u", "seam_right_v", "seam_left_u", "seam_left_v")
 START_COLOR = (255, 0, 255)  # RGB magenta
 END_COLOR = (0, 255, 255)    # RGB cyan
@@ -54,6 +56,63 @@ class SeamDetector:
     def features(self, det):
         w, h = self.size
         return [det["right"][0] / w, det["right"][1] / h, det["left"][0] / w, det["left"][1] / h]
+
+
+class YoloSeamDetector(SeamDetector):
+    """Same interface as SeamDetector, from the T-plate + corner3 YOLO-pose model (TensorRT engine when one is
+    newer than the .pt, docs/YOLO_TENSORRT.md). Start (right) = keypoint k0, end (left) = k N-1 of the fitted line
+    (corner3: the two outer ends of the V). The class with the highest confidence wins. Coordinates are mapped to
+    the 640x480 frame like the template detector, so draw_marker / features are unchanged."""
+
+    def __init__(self, weights=None, conf=0.5, size=(640, 480)):
+        from weldbot.seam_yolo import prefer_engine, trackers
+        self.weights_pt = Path(weights or YOLO_WEIGHTS)
+        if not self.weights_pt.is_absolute():  # sidecars store it relative to the repo
+            self.weights_pt = ROOT / self.weights_pt
+        self.weights = prefer_engine(self.weights_pt)
+        self.trackers = trackers(self.weights, conf=conf)
+        self.size = tuple(size)
+        self.cfg = {"min_score": conf}
+
+    def detect(self, rgb):
+        res = self.trackers[0].infer(rgb)
+        best, name = None, None
+        for t in self.trackers:
+            d = t.predict(rgb, res)
+            if d["ok"] and (best is None or d["conf"] > best["conf"]):
+                best, name = d, t.name
+        if best is None:
+            return {"right": (0.0, 0.0), "left": (0.0, 0.0), "score": 0.0, "ok": False, "plate": None}
+        sx, sy = self.size[0] / rgb.shape[1], self.size[1] / rgb.shape[0]
+        p0, p1 = best["pts"][0], best["pts"][-1]
+        return {"right": (float(p0[0] * sx), float(p0[1] * sy)), "left": (float(p1[0] * sx), float(p1[1] * sy)),
+                "score": best["conf"], "ok": True, "plate": name}
+
+
+def make_detector(kind="yolo", weights=None):
+    """'yolo' (default for new datasets from 2026-11-11) or 'template' (datasets recorded before: no 'detector' key)."""
+    if kind == "template":
+        return SeamDetector()
+    if kind == "yolo":
+        return YoloSeamDetector(weights)
+    raise ValueError(f"unknown seam detector: {kind}")
+
+
+def sidecar(marker, state, detector):
+    """meta/seam_features.json contents: rollout rebuilds the same inputs from it."""
+    yolo = isinstance(detector, YoloSeamDetector)
+    d = {"marker": bool(marker), "state": bool(state), "detector": "yolo" if yolo else "template"}
+    if yolo:
+        d["weights"] = str(detector.weights_pt.relative_to(ROOT) if detector.weights_pt.is_relative_to(ROOT)
+                           else detector.weights_pt)
+    return d
+
+
+def read_sidecar(path):
+    """Old sidecars have no 'detector' key: those datasets were made with template matching."""
+    d = json.loads(Path(path).read_text())
+    d.setdefault("detector", "template")
+    return d
 
 
 def draw_marker(rgb, det, size=(640, 480)):
@@ -102,13 +161,14 @@ class SeamTracker:
             return self.current
 
 
-def install(marker=True, state=True, role="top"):
+def install(marker=True, state=True, role="top", detector="yolo", weights=None):
     """Patch SO102Follower so its observation carries the seam inputs (A marker / B state).
-    Must be installed identically for recording and for rollout of a policy trained on that data."""
+    Must be installed identically (same detector and weights) for recording and for rollout of a policy trained
+    on that data. detector: 'yolo' or 'template' (see make_detector)."""
     from lerobot_robot_so102 import SO102Follower
     if not (marker or state):
         return None
-    tracker = SeamTracker()
+    tracker = SeamTracker(make_detector(detector, weights))
     import functools
     descriptor = next(c.__dict__["observation_features"] for c in SO102Follower.__mro__
                       if "observation_features" in c.__dict__)
@@ -126,7 +186,7 @@ def install(marker=True, state=True, role="top"):
         image = obs.get(role)
         det = tracker.update(image) if image is not None else tracker.current
         if det is None:
-            raise RuntimeError("상단 카메라에서 T판 용접선을 찾지 못함 — 판 위치·조명·카메라 확인")
+            raise RuntimeError("상단 카메라에서 용접선을 찾지 못함 — 판 위치·조명·카메라 확인")
         if marker and image is not None:
             obs[role] = draw_marker(image, det)
         if state:
