@@ -24,6 +24,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "outputs/yolo_runtime"   # Ultralytics 는 여기에 --target 설치(ACT 환경은 건드리지 않음)
+TRT_RUNTIME = ROOT / "outputs/trt_runtime"   # TensorRT 11 + onnx, --target 설치(docs/YOLO_TENSORRT.md)
 # 상단: 선의 양 끝 = 바닥판 옆변과 만나는 점(seamdet.tplate_data.clip_to_plate, 데이터 datasets/tplate_yolo_clip).
 # best.pt 가 아니라 last.pt: 검증 mAP 가 0.995 로 붙어 있어 best 는 초반 에포크가 잡힌다(검증은 last 가 더 좋음).
 # 이전 모델(선 끝 = 세로판 윗변 끝, 판 밖으로 9~19 px): outputs/seamdet/tplate_top_kobj4/weights/best.pt
@@ -33,9 +34,22 @@ BLUE = np.array([40, 110, 255], np.float32)   # RGB: 보임
 RED = np.array([255, 40, 40], np.float32)     # RGB: 가림
 
 
+def prefer_engine(weights):
+    """.pt 옆에 TensorRT 엔진(같은 이름 .engine, scripts/export_seam_trt.py)이 있고 .pt 보다 새것이면 엔진 경로, 아니면 그대로.
+    .pt 를 다시 학습했는데 엔진을 안 만들었으면(엔진이 더 오래됨) .pt 를 쓴다. WELDBOT_SEAM_ENGINE=0 이면 항상 .pt."""
+    p = Path(weights)
+    e = p.with_suffix(".engine")
+    if (p.suffix == ".pt" and os.environ.get("WELDBOT_SEAM_ENGINE", "1") != "0" and e.exists()
+            and (TRT_RUNTIME / "tensorrt").exists() and (not p.exists() or e.stat().st_mtime >= p.stat().st_mtime)):
+        return e
+    return p
+
+
 def load_yolo(weights):
     if str(RUNTIME) not in sys.path and RUNTIME.exists():
         sys.path.insert(0, str(RUNTIME))
+    if Path(weights).suffix == ".engine" and str(TRT_RUNTIME) not in sys.path:
+        sys.path.append(str(TRT_RUNTIME))  # 맨 뒤: 여기 있는 onnx·protobuf 등이 .venv 패키지를 가리지 않게
     os.environ.setdefault("YOLO_OFFLINE", "1")
     from ultralytics import YOLO
     return YOLO(str(weights), task="pose")

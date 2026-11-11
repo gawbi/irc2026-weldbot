@@ -25,7 +25,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from weldbot.seam_yolo import DEFAULT_WEIGHTS, LaserProgress, LineState, SeamLineYolo, draw, trackers  # noqa: E402
+from weldbot.seam_yolo import DEFAULT_WEIGHTS, LaserProgress, LineState, SeamLineYolo, draw, prefer_engine, trackers  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
 
@@ -93,6 +93,9 @@ class Worker(threading.Thread):
         self.role, self.max_fps = role, max_fps
         self.cap = ZmqCapture(role, config)
         paths = [weights] if isinstance(weights, (str, Path)) else list(weights or [])
+        # .pt 옆에 더 새 TensorRT 엔진이 있으면 엔진(predict 8.1 → 3.8 ms, docs/YOLO_TENSORRT.md). WELDBOT_SEAM_ENGINE=0 이면 .pt
+        paths = [prefer_engine(wp) if wp else wp for wp in paths]
+        print(f"[{role}] 용접선 YOLO: {', '.join(str(wp) for wp in paths if wp)}", flush=True)
         # groups: 가중치마다 [따라갈 객체…]. 통합 모델(클래스 2개)은 한 번 추론해 클래스별 객체가 나눠 씀
         # conf 0.5: 진짜 판은 0.9 이상. 판을 바꾸거나 손이 지나갈 때 잠깐 생기는 약한 오검출(~0.3)은 그리지 않음
         self.groups = [trackers(wp, imgsz=imgsz, latch=latch, conf=0.5) for wp in paths if wp and Path(wp).exists()]
