@@ -41,6 +41,17 @@ def load_yolo(weights):
     return YOLO(str(weights), task="pose")
 
 
+def kpt_count(model, device=None):
+    """선 하나의 키포인트 수 N(모델 kpt_shape[0] = 위치 N + 보임 N). .pt 는 모델 yaml, .engine/.onnx 는 내보낼 때 넣은 메타데이터.
+    내보낸 모델은 predict 전까지 predictor 가 없어(names 는 임시 predictor 를 만들고 버림) 빈 영상으로 한 번 돌려 만든다(워밍업 겸)."""
+    y = getattr(getattr(model, "model", None), "yaml", None)
+    if isinstance(y, dict) and "kpt_shape" in y:
+        return y["kpt_shape"][0] // 2
+    if model.predictor is None:
+        model.predict(np.zeros((64, 64, 3), np.uint8), device=device, verbose=False)
+    return model.predictor.model.kpt_shape[0] // 2
+
+
 def fit_line(xy, w):
     """xy: (N,2) 키포인트, w: (N,) 가중치 → 같은 k 위치의 직선 위 점 (N,2)."""
     n = len(xy)
@@ -99,7 +110,7 @@ class SeamLineYolo:
         # 보임 신뢰도 → 가림 정도 0..1(vis_hi → 0, vis_lo → 1, 가운데 0.6 = 가림 판정). kobj 4 모델 검증: 보이는 점 중앙값 1.0,
         # 가린 점 0.08~0.23. kobj 1 모델은 둘이 0.5~0.99 에 몰려 있었음(가림 경계 1~3점 번짐).
         self.vis_hi, self.vis_lo = vis_hi, vis_lo
-        self.n = self.model.model.yaml["kpt_shape"][0] // 2
+        self.n = kpt_count(self.model, self.device)
         # 모양: 클래스 이름이 corner3_seam 이면 V(두 직선 + 교점), 아니면 한 직선(T판)
         self.name = str(self.model.names.get(0 if cls is None else cls, ""))
         self.shape = "v" if "corner3" in self.name else "line"
