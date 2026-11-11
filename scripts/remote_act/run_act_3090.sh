@@ -4,12 +4,16 @@
 #     nohup setsid bash run_act_3090.sh > /dev/null 2>&1 &
 # 설정은 3090 act_real_tplate_v1_100k(11-11)와 같다: batch 8, chunk 100, n_action_steps 100, lr 1e-5, resnet18, seed 1000.
 # 이어 학습(꺼졌을 때): RESUME=1 로 같은 명령 — checkpoints/last 에서 이어 가고, 업로더는 올린 step 을 건너뛴다.
+# 다른 컴퓨터: ENV(lerobot 환경), OUTS(결과), DATA(데이터셋 상위 폴더), BATCH, WORKERS 를 바꿔서 같은 스크립트를 쓴다(README).
 set -euo pipefail
 NAME=${NAME:?}; DATASET=${DATASET:?}; REPO=${REPO:?}
 STEPS=${STEPS:-100000}; SAVE=${SAVE:-10000}; RESUME=${RESUME:-0}
 HERE=$(cd "$(dirname "$0")" && pwd)
-ENV=/data/danny/envs/lerobot060
-OUTS=/data/danny/outputs/irc2026
+ENV=${ENV:-/data/danny/envs/lerobot060}
+OUTS=${OUTS:-/data/danny/outputs/irc2026}
+DATA=${DATA:-/data/danny/datasets/irc2026}
+BATCH=${BATCH:-8}; WORKERS=${WORKERS:-8}
+mkdir -p "$OUTS"
 OUT=$OUTS/$NAME
 # W&B 끔: 3090 에 wandb 키가 없고, lerobot 은 offline 모드에서도 wandb.login() 을 불러 키가 없으면 바로 멈춘다(11-12).
 # 손실 등은 $OUTS/$NAME.log 에 남는다.
@@ -17,11 +21,11 @@ if [[ $RESUME == 1 ]]; then
   args=(--config_path="$OUT/checkpoints/last/pretrained_model/train_config.json" --resume=true)
 else
   [[ -e $OUT ]] && { echo "$OUT 이 이미 있음 — 이어 학습은 RESUME=1" >&2; exit 1; }
-  args=(--dataset.repo_id="danny1002/$DATASET" --dataset.root="/data/danny/datasets/irc2026/$DATASET"
+  args=(--dataset.repo_id="danny1002/$DATASET" --dataset.root="$DATA/$DATASET"
         --dataset.video_backend=pyav
         --policy.type=act --policy.device=cuda --policy.push_to_hub=false
         --policy.chunk_size=100 --policy.n_action_steps=100
-        --batch_size=8 --steps="$STEPS" --save_freq="$SAVE" --num_workers=8 --seed=1000 --log_freq=100
+        --batch_size="$BATCH" --steps="$STEPS" --save_freq="$SAVE" --num_workers="$WORKERS" --seed=1000 --log_freq=100
         --output_dir="$OUT" --job_name="$NAME" --wandb.enable=false)
 fi
 "$ENV/bin/lerobot-train" "${args[@]}" >> "$OUTS/$NAME.log" 2>&1 &
