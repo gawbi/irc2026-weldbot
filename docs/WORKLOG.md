@@ -1517,4 +1517,16 @@ Recorded the actual web browser with the 3D overview at left and native raw top/
 - **템플릿 끝점 밀림**: 막대가 길고 밋밋해서 `weldbot/seam_endpoint.py` 템플릿이 막대 방향으로 밀려 맞음 — ep4~7·21~24 2~4 px, ep8~11·25~26 6~7 px, ep12~15·27~28 10~11 px(약 4 mm, 선 전체가 오른쪽으로). 법선 방향은 0~3 px. YOLO 라벨은 `refine_ends`(선 따라 밝기 → 실제 막대 끝)로 보정, 31개 모두 끝점 바깥 어둡고 안쪽 밝음 확인(`top_ends_template_only.jpg` → `top_ends_refined.jpg`). ACT 입력(`real_tplate_v1_seam/_mark` 끝점 특징·표시)은 같은 밀림이 있으나 학습·실행이 같은 검출기를 써서 서로 일관 — 다음 데이터 재생성 때 보정 적용 여부 결정 필요.
 - **손목**: 카메라가 계속 움직이고 공구·판 면이 화면을 채워 자동 정답이 없음(실물 손목 보정도 없음). 보기 화면의 '손목 라벨' 탭에서 녹화 프레임 751장(`wrist_pool`)에 두 점 클릭 → `seamdet/tplate_wrist_data.py`. 공구는 손목 화면에서 늘 같은 자리라 전체 프레임 빨간색 평균으로 고정 공구 마스크를 만들어 그 안의 점을 가림으로 라벨.
 - **보기** `bash scripts/run_seam_yolo.sh` → http://127.0.0.1:8792 (ZMQ 카메라 구독만, 서보 명령 없음), 검증 영상 `scripts/seam_yolo_view.py render`. 학습 `seamdet/train_tplate.py`(Ultralytics 8.4.190은 `outputs/yolo_runtime`에 --target 설치 + polars).
-- 상단 카메라(YHTek)가 15:31 무렵 다시 USB에서 빠짐.
+- 상단 카메라(YHTek)가 15:31 무렵 다시 USB에서 빠졌다가 17시 무렵 다시 연결됨.
+- **상단 학습 결과**: YOLO11n-pose 40 에포크(16:27~16:52) 후 kobj 4.0·lr0 0.003 으로 30 에포크 이어 학습(`outputs/seamdet/tplate_top_kobj4`, 기본값). kobj 1.0 은 보임 신뢰도가 0.5~0.99 에 몰려 가림이 1~3점 번짐(실물 가림 재현율 56%).
+  검증(ep26~28 + v3, 938장, `seamdet/eval_tplate.py`, 가림 판정 = 보임 신뢰도 0.85→0.35 를 0→1 로 펴서 0.5 이상):
+
+  | | 실물 680장 | 합성 가림 258장 |
+  |---|---|---|
+  | 끝점 오차 중앙값 / 최대 | 1.09 / 2.34 px | 1.46 / 4.13 px |
+  | 선 수직 오차 p95 | 1.79 px | 1.95 px |
+  | 가린 점 잡음 | 95.3% (406점, 대부분 레이저 끝) | 95.3% (760점) |
+  | 보이는 점 맞음 | 98.5% | 93.4% |
+
+  ep27 전 프레임 1,311장 검출, 추론 6 ms(RTX 5070 Laptop). 손이 막대를 지나가는 합성 영상에서 가린 구간만 파랑→보라→빨강, 선은 끊기지 않음(`top_occlusion_demo_hand.jpg`). 17:15 실시간 상단 화면은 45° 돌린 ㄱ자 공작물이라 검출 없음(오검출 없음). 학습한 것은 가로로 놓인 T판뿐.
+- 학습 모델·검증 영상은 GitHub 릴리스 `models-20261111`.

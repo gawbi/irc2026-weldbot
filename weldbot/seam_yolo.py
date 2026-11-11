@@ -21,7 +21,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "outputs/yolo_runtime"   # Ultralytics 는 여기에 --target 설치(ACT 환경은 건드리지 않음)
-DEFAULT_WEIGHTS = {"top": ROOT / "outputs/seamdet/tplate_top/weights/best.pt",
+DEFAULT_WEIGHTS = {"top": ROOT / "outputs/seamdet/tplate_top_kobj4/weights/best.pt",
                    "wrist": ROOT / "outputs/seamdet/tplate_wrist/weights/best.pt"}
 BLUE = np.array([40, 110, 255], np.float32)   # RGB: 보임
 RED = np.array([255, 40, 40], np.float32)     # RGB: 가림
@@ -58,7 +58,7 @@ class LineState:
 
 class SeamLineYolo:
     def __init__(self, weights, imgsz=640, conf=0.25, device=None, alpha=0.25, pos_alpha=0.35,
-                 hold_s=1.5, jump_px=30.0):
+                 hold_s=1.5, jump_px=30.0, vis_hi=0.85, vis_lo=0.35):
         self.model = load_yolo(weights)
         self.imgsz, self.conf = imgsz, conf
         if device is None:
@@ -66,6 +66,9 @@ class SeamLineYolo:
             device = 0 if torch.cuda.is_available() else "cpu"
         self.device = device
         self.alpha, self.pos_alpha, self.hold_s, self.jump_px = alpha, pos_alpha, hold_s, jump_px
+        # 보임 신뢰도 → 가림 정도 0..1(vis_hi → 0, vis_lo → 1, 가운데 0.6 = 가림 판정). kobj 4 모델 검증: 보이는 점 중앙값 1.0,
+        # 가린 점 0.08~0.23. kobj 1 모델은 둘이 0.5~0.99 에 몰려 있었음(가림 경계 1~3점 번짐).
+        self.vis_hi, self.vis_lo = vis_hi, vis_lo
         self.n = self.model.model.yaml["kpt_shape"][0] // 2
         self.state = LineState()
 
@@ -84,13 +87,16 @@ class SeamLineYolo:
         return {"ok": True, "conf": float(r.boxes.conf[i]), "pts": pts, "vis": vis[:, 2].astype(np.float64),
                 "box": r.boxes.xyxy[i].cpu().numpy(), "ms": ms}
 
+    def occlusion(self, vis):
+        return np.clip((self.vis_hi - np.asarray(vis)) / (self.vis_hi - self.vis_lo), 0.0, 1.0)
+
     def update(self, rgb, now=None):
         now = time.monotonic() if now is None else now
         d = self.predict(rgb)
         s = self.state
         s.infer_ms = d["ms"]
         if d["ok"]:
-            occ_now = 1.0 - d["vis"]
+            occ_now = self.occlusion(d["vis"])
             if s.pts is None or np.abs(d["pts"] - s.pts).max() > self.jump_px:
                 s.pts, s.occ = d["pts"], occ_now        # 처음이거나 판이 옮겨짐 → 바로 맞춤
             else:

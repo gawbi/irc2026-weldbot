@@ -22,3 +22,6 @@ logs/camera_zmq_pub.log
 
 # 손 감시 전용 가상환경(MediaPipe)
 .venv-guard/
+
+# Ultralytics 가 학습 중 AMP 검사용으로 내려받는 파일
+weights/
