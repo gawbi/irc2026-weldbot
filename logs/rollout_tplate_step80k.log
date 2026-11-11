@@ -1,0 +1,51 @@
+Running as unit: wang-cameras.service; invocation ID: 42e0f2bcf12c496ca0132628ad18838f
+Running as unit: wang-hand-guard.service; invocation ID: be88fe687df94d7c89b87f4686667b24
+손 감시 준비됨: 상단 카메라에 손이 보이면 즉시 정지 후 복귀
+데이터셋 29개 에피소드의 시작 자세 중앙값: shoulder_pan -3.9, shoulder_lift -100.8, elbow_flex 97.6, wrist_flex 67.8, wrist_yaw -6.2, wrist_roll 83.9, gripper 27.9
+시작 자세까지 최대 9.5° — 20°/s로 이동
+시작 자세 도착 (남은 차이 shoulder_pan 0.4, shoulder_lift 0.3, elbow_flex 0.8, wrist_flex 0.2, wrist_yaw 0.4, wrist_roll 0.6, gripper 0.9)
+정책 실행 40초 — Ctrl+C로 정지
+INFO 2026-11-11 11:32:32 _rollout.py:218 Building rollout context...
+INFO 2026-11-11 11:32:32 /context.py:177 Loading policy from 'outputs/hf_act_real_tplate_v1_step-080000'...
+INFO 2026-11-11 11:32:32 /context.py:209 Policy loaded: type=act, device=cuda
+INFO 2026-11-11 11:32:32 /context.py:236 Connecting robot (so102_follower)...
+INFO 2026-11-11 11:32:32 follower.py:109 so102_follower SO102Follower connected.
+INFO 2026-11-11 11:32:32 /context.py:239 Robot connected: so102_follower
+INFO 2026-11-11 11:32:32 /context.py:244 Captured initial robot position (7 keys)
+INFO 2026-11-11 11:32:32 /context.py:412 Creating inference engine (type=sync)...
+INFO 2026-11-11 11:32:32 /factory.py:100 Creating inference engine: sync
+INFO 2026-11-11 11:32:32 ence/sync.py:76 SyncInferenceEngine initialized (device=cuda, action_keys=7)
+INFO 2026-11-11 11:32:32 /context.py:435 Rollout context assembled successfully
+INFO 2026-11-11 11:32:32 _rollout.py:222 Rollout strategy: base
+INFO 2026-11-11 11:32:32 _rollout.py:223 Robot: so102_follower | FPS: 30 | Duration: 40.0s
+INFO 2026-11-11 11:32:32 gies/core.py:65 Starting inference engine...
+INFO 2026-11-11 11:32:32 ence/sync.py:92 Resetting sync inference state (policy + processors)
+INFO 2026-11-11 11:32:32 ence/sync.py:84 SyncInferenceEngine started (inline mode — no background thread)
+INFO 2026-11-11 11:32:32 gies/core.py:70 Inference engine started
+INFO 2026-11-11 11:32:32 nterlock.py:197 손 인터록 작동 중
+INFO 2026-11-11 11:32:32 gies/base.py:40 Base strategy ready
+INFO 2026-11-11 11:32:32 _rollout.py:232 Rollout setup complete, starting rollout...
+INFO 2026-11-11 11:32:32 gies/base.py:53 Base strategy control loop started
+WARNING 2026-11-11 11:32:33 gies/base.py:75 Record loop is running slower (3.4 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation
+WARNING 2026-11-11 11:32:36 gies/base.py:75 Record loop is running slower (16.4 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation
+WARNING 2026-11-11 11:32:39 gies/base.py:75 Record loop is running slower (18.8 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation
+WARNING 2026-11-11 11:32:43 gies/base.py:75 Record loop is running slower (19.6 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation
+WARNING 2026-11-11 11:32:46 gies/base.py:75 Record loop is running slower (17.9 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation
+WARNING 2026-11-11 11:32:49 gies/base.py:75 Record loop is running slower (17.2 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation
+WARNING 2026-11-11 11:32:53 gies/base.py:75 Record loop is running slower (19.6 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation
+WARNING 2026-11-11 11:32:56 gies/base.py:75 Record loop is running slower (19.4 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation
+WARNING 2026-11-11 11:32:59 gies/base.py:75 Record loop is running slower (16.1 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation
+WARNING 2026-11-11 11:33:03 gies/base.py:75 Record loop is running slower (18.7 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation
+WARNING 2026-11-11 11:33:06 gies/base.py:75 Record loop is running slower (18.5 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation
+WARNING 2026-11-11 11:33:10 gies/base.py:75 Record loop is running slower (17.6 Hz) than the target FPS (30.0 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference taking too long 3) CPU starvation
+INFO 2026-11-11 11:33:12 gies/base.py:59 Duration limit reached (40s)
+INFO 2026-11-11 11:33:12 ies/core.py:122 Stopping inference engine...
+INFO 2026-11-11 11:33:12 ence/sync.py:88 SyncInferenceEngine stopped
+INFO 2026-11-11 11:33:12 ies/core.py:127 Returning robot to initial position before shutdown...
+INFO 2026-11-11 11:33:12 nterlock.py:154 시작 자세로 복귀 (20°/s, 손이 보이면 멈춤)
+INFO 2026-11-11 11:33:15 nterlock.py:173 시작 자세 도착
+INFO 2026-11-11 11:33:15 ies/core.py:133 Disconnecting robot...
+INFO 2026-11-11 11:33:16 follower.py:240 so102_follower SO102Follower disconnected.
+INFO 2026-11-11 11:33:16 gies/base.py:85 Base strategy teardown complete
+INFO 2026-11-11 11:33:16 _rollout.py:241 Rollout finished
+Loading weights from local directory

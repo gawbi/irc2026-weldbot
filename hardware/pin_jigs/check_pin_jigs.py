@@ -29,23 +29,25 @@ def check(name, m, pin_len, place_xy, angle, wall_test):
         print(f"  {label}: 구멍 중심 오차 최대 {max(err):.3f} mm, 판이 타공판 안 {inside}, 뒷벽까지 {143.3 - fp[:, 1].max():.1f} mm → {'OK' if ok else 'NG'}")
     wall_test(P)
 
-# T plate: place with plate center over every candidate hole column/row, report valid
-t = trimesh.load('hardware/pin_jigs/t_plate_9x3_thick.stl')
-xs = sorted(set(np.round(H[:, 0], 1))); ys = sorted(set(np.round(H[:, 1], 1)))
+# T plate: put pin 0 on every hole, keep placements where all pins hit holes and the plate stays on the board
+t = trimesh.load('hardware/pin_jigs/t_plate_8x3.stl')
+P, D = pins_of(t, -2)
 cand = []
-for x in xs:
-    for y in ys:
-        P, D = pins_of(t, -2)
-        Q = [p + (x, y) for p in P]
-        err = max(np.linalg.norm(H - q, axis=1).min() for q in Q)
-        fp = t.vertices[:, :2] + (x, y)
-        if err <= 0.25 and fp[:, 1].max() <= 143.3 and fp[:, 0].min() >= -150 and fp[:, 0].max() <= 150 and fp[:, 1].min() >= -156.7:
-            cand.append((x, y, round(err, 3)))
-print(f"\n[T판] 꽂히는 놓임 {len(cand)}곳 (가운데 x, y, 최대 오차): {cand}")
+for h in H:
+    off = h - P[0]
+    err = max(np.linalg.norm(H - (p + off), axis=1).min() for p in P)
+    fp = t.vertices[:, :2] + off
+    if err <= (HD.min() - max(D)) / 2 and fp[:, 1].max() <= 143.3 and fp[:, 0].min() >= -150 \
+            and fp[:, 0].max() <= 150 and fp[:, 1].min() >= -156.7:
+        cand.append((round(float(off[0]), 1), round(float(off[1]), 1), round(float(err), 3)))
+print(f"\n[T판] 핀 {len(P)}개 Ø{min(D):.2f}~{max(D):.2f}, 길이 {-t.bounds[0][2]:.1f} (판 두께 {BOARD_T} 안), "
+      f"반지름 틈 {(HD.min() - max(D)) / 2:.2f} mm")
+print(f"[T판] 꽂히는 놓임 {len(cand)}곳, 최대 오차 {max(c[2] for c in cand):.3f} mm, 판 가운데 x {sorted(set(c[0] for c in cand))}, "
+      f"y {sorted(set(c[1] for c in cand))}")
 def t_wall(P):
     r = 1.5
-    print(f"  핀↔바닥판 끝 최소 {min(min(102.05 - abs(p[0]), 37.4 - abs(p[1])) for p in P) - r:.1f} mm, "
-          f"핀↔세로판(두께 {J.T9_TW}) 최소 {min(abs(p[1]) for p in P) - r - J.T9_TW / 2:.1f} mm (핀은 바닥판 밑, 겹쳐도 문제 없음)")
+    print(f"  핀↔바닥판 끝 최소 {min(min(J.TP_L / 2 - abs(p[0]), J.TP_W / 2 - abs(p[1])) for p in P) - r:.1f} mm, "
+          f"핀↔세로판(두께 {J.TP_TW}) 최소 {min(abs(p[1]) for p in P) - r - J.TP_TW / 2:.1f} mm (핀은 바닥판 밑, 겹쳐도 문제 없음)")
 t_wall(pins_of(t, -2)[0])
 
 c = trimesh.load('hardware/pin_jigs/corner3_45.stl')

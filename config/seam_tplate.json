@@ -1,0 +1,18 @@
+{
+ "_doc": "T판 용접선(세로판 윗변이 위에서 보이는 밝은 막대) 템플릿. 상단 카메라 640x480 원본 기준. left/right = 템플릿 안에서 막대 양 끝(px). 시연은 오른쪽 끝(start)에서 레이저를 켜고 왼쪽 끝(end)으로 감. 기준 프레임 real_tplate_v1 ep0 frame0 (11-11).",
+ "template": "config/seam_template_tplate.png",
+ "image_size": [
+  640,
+  480
+ ],
+ "left": [
+  15,
+  58
+ ],
+ "right": [
+  271,
+  58
+ ],
+ "min_score": 0.6,
+ "source": "outputs/seam_endpoints/real_tplate_v1/ep000_frame0.png"
+}

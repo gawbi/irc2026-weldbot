@@ -88,3 +88,29 @@ R=$PWD/datasets
 # 에피소드·프레임 수 확인 후
 mv datasets/real_corner3_v2 datasets/.real_corner3_v2_before_delete && mv datasets/real_corner3_v2_new datasets/real_corner3_v2
 ```
+
+## LeRobot 녹화·실행 웹 GUI (11-11)
+
+```bash
+bash scripts/run_lerobot_gui.sh        # http://127.0.0.1:8780 (카메라 8770 화면 포함), 끄기: ... stop
+```
+
+- **에피소드 녹화**: 데이터셋 이름·목표 개수(총합)·최대 시간·리셋 최대 시간·작업 문장을 넣고 **녹화 세션 시작**. 내부적으로 `scripts/record_lerobot.py --control-dir outputs/gui/record`를 실행하고, 버튼이 키보드와 같은 신호를 보낸다(→ 저장, ← 다시 찍기, Esc 종료). GUI 녹화 중에는 키보드를 받지 않는다(11-11 다른 창에서 친 방향키·Esc가 세션을 끊음).
+- **녹화 방식(11-11부터)**: 용접이 끝나 레이저를 끄면 바로 **저장 →**. 원위치 복귀와 판 이동은 리셋 중에 하고, 끝나면 **다음 에피소드 시작 →**. 리셋 기본값은 60초(버튼으로 일찍 넘김). 복귀·정지 구간이 녹화되면 시작 자세와 끝 자세가 같아져 정책이 시작하자마자 끝 동작을 하는 문제가 생긴다(아래 "T판 v1에서 확인한 문제").
+- **로봇 실행**: 정책 폴더(outputs 아래 `config.json` + `model.safetensors`)와 시작 자세 데이터셋을 고르고 **로봇 실행**. `scripts/rollout_lerobot.py`를 실행하고 **정지 (복귀)**는 Ctrl+C와 같다(멈춘 뒤 시작 자세로 복귀). 손 감시 인터록은 그대로 켜져 있다.
+- **실행 기록**: 실행마다 `outputs/rollouts/<시각>/trace.jsonl`(매 step 관절 state·보낸 action)과 `images/`(상단·손목 3 Hz JPEG), `summary.json`. 잘 된 실행과 안 된 실행을 비교할 때 쓴다(`--no-trace`로 끔).
+- **데이터셋 목록**: 에피소드 길이를 누르면 그 에피소드를 지운다. 새 폴더에 만든 뒤 개수를 확인하고 바꾸며, 원본은 `datasets/.<이름>_before_delete_<시각>`에 남긴다.
+- 녹화와 로봇 실행은 동시에 못 한다(둘 다 팔 포트를 연다). 터미널에서 같은 스크립트가 돌고 있으면 GUI가 시작을 거부한다.
+
+### T판 v1에서 확인한 문제와 잘라낸 데이터셋 (11-11)
+
+- `real_tplate_v1` 29개는 모두 "원위치 → 용접(레이저 켬) → 레이저 끔 → 4~5초 복귀 → 원위치에서 손목 yaw 약 80° 돌린 채 5~8초 정지"로 끝난다. 시작 자세와 끝 자세가 손목 yaw 하나만 다르다.
+- 다른 컴퓨터에서 학습한 `danny1002/act_real_tplate_v1`(step-080000)은 시연 첫 프레임에서는 정상(첫 3.3초 동안 용접선 쪽으로 약 50°)이지만, 실물에서는 시작하자마자 끝 자세로 한 번에 가려는 실행이 있었다.
+- `scripts/trim_episodes.py real_tplate_v1 real_tplate_v1_cut`: 레이저 버튼을 마지막으로 뗀 뒤 1초에서 잘라 새 데이터셋을 만든다(영상 다시 인코딩, 원본 유지). 복귀는 실행 스크립트가 끝난 뒤 따로 한다.
+
+### 용접선 끝점 입력(A·B), 끝점 접근(C), 참고 에피소드 겹쳐 보기 (11-11)
+
+- **끝점 검출** `weldbot/seam_endpoint.py`: 상단 카메라에서 T판(세로판 윗변의 밝은 막대)을 템플릿(`config/seam_template_tplate.png`, `config/seam_tplate.json`)으로 찾고 막대 양 끝을 끝점으로 둔다. real_tplate_v1 첫 프레임 29/29 검출(점수 0.78~1.0). 레이저를 켠 지점은 오른쪽 끝에서 15~35 px 안쪽.
+- **A 표시**: 상단 영상에 시작(오른쪽, 자홍 원)·끝(왼쪽, 청록 고리)을 그려서 녹화·실행. **B 좌표**: `observation.state` 뒤에 `seam_right_u/v, seam_left_u/v`(0~1) 4개 → 11차원. 녹화 GUI 체크박스, 데이터셋 `meta/seam_features.json`에 기록, 실행 때 정책의 학습 데이터셋 설정을 보고 자동으로 같은 입력을 켠다. 기존 데이터: `scripts/trim_episodes.py real_tplate_v1 real_tplate_v1_seam --seam-marker --seam-state`.
+- **C 접근** `weldbot/seam_approach.py`(`rollout_lerobot.py --approach`, GUI "끝점 접근(C)"): 검출한 시작 끝점 → 시연에서 맞춘 선형 모델(`scripts/fit_seam_approach.py` → `config/seam_approach_tplate.json`, 레이저 켤 때 자세 LOO 오차 2.4~6.9°)로 경유점 3개를 15°/s로 지나 → 레이저 켜기 → 상단 카메라 초록 점을 목표(끝 + 시연 평균 −24, −9 px)에 맞추도록 어깨 회전·손목 굽힘을 관절당 최대 8° 보정 → 정책 시작. 손 감시 적용.
+- **참고 에피소드 겹쳐 보기**(GUI 왼쪽): 끝점에서 레이저를 잘 켠 순(`outputs/seam_endpoints/real_tplate_v1.json`, ep19가 11 px로 가장 가까움)으로 고르고, `scripts/make_reference.py`가 화면용 프레임을 만든다. 녹화가 시작되면 0초부터 같이 재생되며 레이저 구간을 막대로 보여 준다. 화면 표시만 하고 녹화 데이터에는 들어가지 않는다.

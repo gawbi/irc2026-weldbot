@@ -1,18 +1,19 @@
 """PAC 타공판에 핀으로 꽂는 용접 시연 지그 2종 STL/3MF 생성 (11-10 요청).
 
-  1. t9x3      두꺼운 역 T자: 바닥판 9 × 3 칸(가로 x 22.7 mm 간격 9구멍, 세로 y 25.0 mm 간격 3구멍),
-               세로판은 가운데 구멍 줄(y = 0) 위로 가로 전체 길이, 높이 T9_H(처음 L/2 = 102 → 11-10 95로 낮춤).
-               핀 4개 = 바닥판 네 모서리 구멍(x = ±4·22.7, y = ±25.0). Ø3.0 × 4 mm, 끝 모따기 0.4
+  1. t_plate_8x3 역 T자: 바닥판 8 × 3 칸(가로 x 22.7 mm 간격 8구멍, 세로 y 25.0 mm 간격 3구멍; 11-10 9 → 8칸),
+               바닥판 두께 5, 세로판(튀어나온 부분)만 두께 8 로 가운데(y = 0) 정렬,
+               세로판은 가운데 구멍 줄(y = 0) 위로 가로 전체 길이, 높이 TP_H(처음 L/2 = 102 → 11-10 95 → 65 → 55 → 65).
+               핀 4개 = 바닥판 네 모서리 구멍(x = ±3.5·22.7, y = ±25.0). Ø3.0 × 4 mm, 끝 모따기 0.4
                (처음 hardware/t_plate 와 같은 8 mm → 11-10 절반, 구멍 Ø3.5).
-  2. corner3_45 기존 3면 코너판(weldbot/corner3.py DIMS 바깥 140 × 160 × 140)을 판 두께만 5 mm로(11-10, T판과 통일;
-               원래 1 mm) 바꿔 타공판 위에 45° 돌려 꽂는
-               판. 원래 놓임(벽: 뒤·오른쪽)에서 45° 돌려 두 벽이 만나는 모서리가 로봇 반대쪽(타공판 +y)을 향하고 열린
-               쪽이 로봇을 본다. 핀 4개는 판 위쪽(벽 쪽) 삼각형 안, 판 가운데 아래 구멍 기준 (0,+3), (−1,+2), (0,+2),
-               (+1,+2) — 긴 대각선과 판 가운데·앞쪽은 비운다(11-10 사용자 스케치). 핀 = hardware/corner3 와 같은
-               Ø3.0 × 3 mm. 판은 정확히 45°, 핀은 그 자세에서 구멍 중심에 오도록 판 좌표로 계산(구멍 대각선은 47.8°).
-               기준 놓임은 판 가운데가 (5열, 5행) 구멍 위(y = −1.7, 핀은 7·8행). 한 칸 위(판 가운데 y = 23.3, 핀 8·9행)도
-               꽂히고 판 끝이 타공판 뒷벽(두께 13.3, y ≥ 143.3)에서 13.9 mm 떨어진다. 한 칸 아래는 핀 줄이 구멍 없는
-               6행(y = 23.3, 판 연결부)에 걸려 안 된다 — 두 줄짜리 핀 무늬로는 위·아래 둘 다는 불가능.
+  2. corner3_45 3면 코너판(weldbot/corner3.py 모양: 바닥·뒷면·오른쪽 면)을 깊이 C_DEPTH × 폭 C_WIDTH(11-10 140 × 160
+               → 100 × 110으로 줄임), 판 두께 5 mm(원래 1 mm), 높이 TP_H(65, T판과 같게)로 바꿔 타공판 위에 45° 돌려
+               꽂는 판. 원래 놓임(벽: 뒤·오른쪽)에서 45° 돌려 두 벽이 만나는 모서리가 로봇 반대쪽(타공판 +y)을 향하고 열린
+               쪽이 로봇을 본다. 핀 4개는 판 위쪽(벽 쪽) 삼각형 안, 판 가운데 기준 (0,+2), (−1,+1), (0,+1), (+1,+1)
+               — 사용자 스케치(위 1개 + 아래 줄 3개)를 판이 작아진 만큼 한 줄 당겼다. 긴 대각선과 판 앞쪽은 비운다.
+               핀 = hardware/corner3 와 같은 Ø3.0 × 3 mm. 판은 정확히 45°, 핀은 그 자세에서 구멍 중심에 오도록 판 좌표로
+               계산(구멍 대각선은 47.8°). 기준 놓임은 판 가운데가 (5열, 6행) 자리(구멍 없는 줄 y = 23.3 — 판 가운데에는
+               핀이 없어 상관없음), 핀은 7·8행. 한 칸 위(핀 8·9행)도 꽂힌다. 판 가운데 2·3행(앞쪽)도 꽂힌다. 한 칸 아래(5행)는 핀 줄이 구멍 없는 6행에 걸려
+               안 된다 — 두 줄짜리 핀 무늬로는 위·아래 둘 다는 불가능.
 
 좌표(mm): 타공판(pac) 위에서 본 x = 22.7 mm 간격(12열), y = 25.0 mm 간격(11행, y = 23.3 행 없음).
 불리언은 manifold3d (venv 에 없으면 `pip install --target <dir> manifold3d` 후 PYTHONPATH=<dir>; numpy 는 venv 것 사용).
@@ -67,33 +68,35 @@ def union(parts):
     return m
 
 
-# ── 1. 두꺼운 역 T (9 × 3 칸) ────────────────────────────────────────────────────────────────
-T9_N, T9_M = 9, 3
-T9_L, T9_W = T9_N * PX - GAP, T9_M * PY - GAP       # 204.1 × 74.8
-T9_T, T9_TW = 5.0, 5.0                              # 바닥판 두께, 세로판 두께 (11-10: 8 → 5)
-T9_H = 95.0                                         # 밑면 → 세로판 윗면 (처음 L/2 = 102.05)
-T9_PIN = dict(d=3.0, length=4.0, chamfer=0.4)
-T9_PINS = [(sx * (T9_N - 1) / 2 * PX, sy * (T9_M - 1) / 2 * PY) for sx in (-1, 1) for sy in (-1, 1)]   # 네 모서리 구멍
+# ── 1. 역 T (8 × 3 칸) ────────────────────────────────────────────────────────────────
+TP_N, TP_M = 8, 3
+TP_L, TP_W = TP_N * PX - GAP, TP_M * PY - GAP       # 204.1 × 74.8
+TP_T, TP_TW = 5.0, 8.0                              # 바닥판 두께, 세로판 두께 (11-10: 8/8 → 5/5 → 5/8)
+TP_H = 65.0                                         # 밑면 → 세로판 윗면 (처음 L/2 = 102.05 → 95 → 65 → 55 → 65)
+TP_PIN = dict(d=3.0, length=4.0, chamfer=0.4)
+TP_PINS = [(sx * (TP_N - 1) / 2 * PX, sy * (TP_M - 1) / 2 * PY) for sx in (-1, 1) for sy in (-1, 1)]   # 네 모서리 구멍
 
 
-def build_t9x3():
-    parts = [box([-T9_L / 2, -T9_W / 2, 0], [T9_L / 2, T9_W / 2, T9_T]),
-             box([-T9_L / 2, -T9_TW / 2, T9_T - 0.5], [T9_L / 2, T9_TW / 2, T9_H])]
-    parts += [pin(x, y, **T9_PIN) for x, y in T9_PINS]
+def build_tplate():
+    parts = [box([-TP_L / 2, -TP_W / 2, 0], [TP_L / 2, TP_W / 2, TP_T]),
+             box([-TP_L / 2, -TP_TW / 2, TP_T - 0.5], [TP_L / 2, TP_TW / 2, TP_H])]
+    parts += [pin(x, y, **TP_PIN) for x, y in TP_PINS]
     return union(parts)            # 원점 = 바닥판 밑면 가운데
 
 
 # ── 2. 3면 코너판 45° ────────────────────────────────────────────────────────────────────────
 C_PIN = dict(d=3.0, length=3.0)
-C_THICK = 5.0                                      # 바닥판·벽 두께 (T판 T9_T·T9_TW 와 같게)
+C_THICK = 5.0                                      # 바닥판·벽 두께 (T판 TP_T·TP_TW 와 같게)
+C_DEPTH, C_WIDTH = 100.0, 110.0                    # 바깥 깊이(x, 뒷벽 방향) × 폭(y, 오른쪽 벽 방향), 원래 140 × 160
 
 
 def c_dims():
     from weldbot.corner3 import DIMS
-    return {**DIMS, "base_mm": C_THICK, "wall_mm": C_THICK}
+    return {**DIMS, "depth_mm": C_DEPTH, "width_mm": C_WIDTH, "base_mm": C_THICK, "wall_mm": C_THICK,
+            "height_mm": TP_H}   # 높이도 T판과 같게(원래 140 × 160 × 140)
 C_ANGLE = 135.0                                    # 판 +y(폭) 방향, 타공판 +x 에서 반시계(위에서 봄). 원래 놓임 = 180°
-C_GRID = [(0, 3), (-1, 2), (0, 2), (1, 2)]         # 판 가운데 아래 구멍 기준 (칸, 줄): 벽 쪽 삼각형 안
-C_CENTER = (5, 5)                                  # 기준 놓임에서 판 가운데 아래 구멍 (열 0…11, 행 0…10), 핀 없음
+C_GRID = [(0, 2), (-1, 1), (0, 1), (1, 1)]         # 판 가운데 기준 (칸, 줄): 벽 쪽 삼각형 안
+C_CENTER = (5, 6)                                  # 기준 놓임에서 판 가운데 자리 (열 0…11, 행 0…10), 핀 없음
 C_SHIFTS = (-1, 0, 1)                              # 검사할 위아래 이동(줄)
 BOARD = dict(x=(-150.0, 150.0), y=(-156.7, 143.3), wall_y=(143.3, 156.6))   # 타공판 윗면, 뒷벽(assets/pac_board/pegboard.stl)
 
@@ -159,7 +162,7 @@ def report(m, name, extra):
     print(name, json.dumps(info, ensure_ascii=False))
 
 
-def preview_t9x3(m):
+def preview_t8x3(m):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -169,19 +172,19 @@ def preview_t9x3(m):
     ax.add_collection3d(Poly3DCollection(m.triangles, facecolor="#666", edgecolor="#333", linewidth=0.1))
     lo, hi = m.bounds; c = (lo + hi) / 2; s = (hi - lo).max() / 2
     ax.set_xlim(c[0] - s, c[0] + s); ax.set_ylim(c[1] - s, c[1] + s); ax.set_zlim(c[2] - s, c[2] + s)
-    ax.view_init(22, -60); ax.set_title("t9x3 (iso)")
+    ax.view_init(22, -60); ax.set_title("t_plate_8x3 (iso)")
     ax2 = fig.add_subplot(1, 2, 2)
-    ax2.add_patch(plt.Rectangle((-T9_L / 2, 0), T9_L, T9_T, color="#555"))
-    ax2.add_patch(plt.Rectangle((-T9_L / 2, T9_T), T9_L, T9_H - T9_T, color="#888"))
-    for x, _ in T9_PINS:
-        ax2.add_patch(plt.Rectangle((x - 1.5, -T9_PIN["length"]), 3, T9_PIN["length"], color="#c33"))
-    for x in np.arange(-(T9_N - 1) / 2, (T9_N - 1) / 2 + 1) * PX:
+    ax2.add_patch(plt.Rectangle((-TP_L / 2, 0), TP_L, TP_T, color="#555"))
+    ax2.add_patch(plt.Rectangle((-TP_L / 2, TP_T), TP_L, TP_H - TP_T, color="#888"))
+    for x, _ in TP_PINS:
+        ax2.add_patch(plt.Rectangle((x - 1.5, -TP_PIN["length"]), 3, TP_PIN["length"], color="#c33"))
+    for x in np.arange(-(TP_N - 1) / 2, (TP_N - 1) / 2 + 1) * PX:
         ax2.plot([x, x], [-12, -9], color="#36c", lw=1)
-    ax2.annotate("", (-T9_L / 2, -16), (T9_L / 2, -16), arrowprops=dict(arrowstyle="<->"))
-    ax2.text(0, -22, f"L = {T9_L:.1f}  (9 holes x 22.7)", ha="center")
-    ax2.text(T9_L / 2 + 4, T9_H / 2, f"H = {T9_H:.1f}", rotation=90, va="center")
+    ax2.annotate("", (-TP_L / 2, -16), (TP_L / 2, -16), arrowprops=dict(arrowstyle="<->"))
+    ax2.text(0, -22, f"L = {TP_L:.1f}  ({TP_N} holes x 22.7)", ha="center")
+    ax2.text(TP_L / 2 + 4, TP_H / 2, f"H = {TP_H:.1f}", rotation=90, va="center")
     ax2.set_aspect("equal"); ax2.set_xlim(-120, 120); ax2.set_ylim(-30, 115); ax2.set_title("front view (x-z), pins red, hole columns blue")
-    fig.tight_layout(); fig.savefig(os.path.join(OUT, "preview_t9x3.png"), dpi=110); plt.close(fig)
+    fig.tight_layout(); fig.savefig(os.path.join(OUT, "preview_t8x3.png"), dpi=110); plt.close(fig)
 
 
 def corner_placements():
@@ -221,7 +224,7 @@ def preview_corner3_45(m):
     fig = plt.figure(figsize=(6 + 6 * len(places), 6.5))
     ax = fig.add_subplot(1, 1 + len(places), 1, projection="3d")
     ax.add_collection3d(Poly3DCollection(m.triangles, facecolor="#888", edgecolor="#444", linewidth=0.1, alpha=0.9))
-    ax.set_xlim(0, 160); ax.set_ylim(0, 160); ax.set_zlim(-10, 150); ax.view_init(25, -130); ax.set_title("corner3_45 (part coords)")
+    ax.set_xlim(0, w); ax.set_ylim(0, w); ax.set_zlim(-10, w - 10); ax.view_init(25, -130); ax.set_title("corner3_45 (part coords)")
     for n, pl in enumerate(places):
         ax2 = fig.add_subplot(1, 1 + len(places), 2 + n)
         ax2.add_patch(plt.Rectangle((BOARD["x"][0], BOARD["y"][0]), BOARD["x"][1] - BOARD["x"][0],
@@ -255,12 +258,12 @@ def write_stl(m, path):
 
 
 if __name__ == "__main__":
-    t9 = build_t9x3()
-    write_stl(t9, os.path.join(OUT, "t_plate_9x3_thick.stl")); write_3mf(t9, os.path.join(OUT, "t_plate_9x3_thick.3mf"), "t_plate_9x3_thick", (0, 0, 0))
-    report(t9, "t_plate_9x3_thick", {"base_mm": [T9_L, T9_W, T9_T], "web_thickness_mm": T9_TW, "height_mm": T9_H,
-                                     "pins_xy_mm": T9_PINS, "pin": T9_PIN, "origin": "바닥판 밑면 가운데",
+    t9 = build_tplate()
+    write_stl(t9, os.path.join(OUT, "t_plate_8x3.stl")); write_3mf(t9, os.path.join(OUT, "t_plate_8x3.3mf"), "t_plate_8x3", (0, 0, 0))
+    report(t9, "t_plate_8x3", {"base_mm": [TP_L, TP_W, TP_T], "web_thickness_mm": TP_TW, "height_mm": TP_H,
+                                     "pins_xy_mm": TP_PINS, "pin": TP_PIN, "origin": "바닥판 밑면 가운데",
                                      "seams": "세로판 양쪽 밑동 필릿 2줄, 각 길이 L", "pin_holes": "네 모서리"})
-    preview_t9x3(t9)
+    preview_t8x3(t9)
     c3 = build_corner3_45()
     pins, *_ = corner_layout()
     write_stl(c3, os.path.join(OUT, "corner3_45.stl")); write_3mf(c3, os.path.join(OUT, "corner3_45.3mf"), "corner3_45", (0, 0, 0))

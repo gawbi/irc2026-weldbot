@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>용접선 YOLO</title>
+<style>
+  :root { --bg:#111418; --panel:#1b2027; --text:#e8ebef; --muted:#8a94a3; --line:#2c333d; --blue:#286eff; --red:#ff2828; --accent:#ffd84a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, "Noto Sans KR", sans-serif; }
+  header { display:flex; gap:16px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  h1 { font-size:16px; margin:0; }
+  .tabs button { background:none; border:1px solid var(--line); color:var(--muted); padding:5px 12px; border-radius:6px; cursor:pointer; }
+  .tabs button.on { color:var(--text); border-color:var(--accent); }
+  .legend { display:flex; align-items:center; gap:8px; color:var(--muted); margin-left:auto; }
+  .legend i { display:inline-block; width:140px; height:10px; border-radius:3px; background:linear-gradient(90deg,var(--blue),var(--red)); }
+  main { padding:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:16px; }
+  .cam { background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .cam h2 { font-size:14px; margin:0; padding:8px 12px; display:flex; justify-content:space-between; gap:8px; }
+  .cam h2 span { color:var(--muted); font-weight:normal; font-variant-numeric:tabular-nums; }
+  .cam img { width:100%; display:block; background:#000; min-height:200px; }
+  .bar { display:flex; height:8px; margin:0 12px 10px; border-radius:3px; overflow:hidden; background:#000; }
+  .bar div { flex:1; }
+  #label { display:none; }
+  .lab-wrap { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
+  #canvas { max-width:100%; border:1px solid var(--line); border-radius:6px; cursor:crosshair; background:#000; }
+  .side { max-width:340px; }
+  .side p { color:var(--muted); margin:6px 0; }
+  .side button { margin:4px 4px 0 0; padding:7px 12px; border-radius:6px; border:1px solid var(--line); background:var(--panel); color:var(--text); cursor:pointer; }
+  .side button.primary { border-color:var(--accent); }
+  kbd { border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:12px; }
+  @media (max-width:520px) { .grid { grid-template-columns:1fr; } main { padding:16px 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>용접선 YOLO</h1>
+  <div class="tabs"><button id="t-live" class="on">실시간</button> <button id="t-label">손목 라벨</button></div>
+  <div class="legend">보임 <i></i> 가림</div>
+</header>
+<main>
+  <section id="live">
+    <div class="grid">
+      <div class="cam"><h2>상단 <span id="s-top">…</span></h2><img src="/stream/top.mjpg" alt="상단"><div class="bar" id="b-top"></div></div>
+      <div class="cam"><h2>손목 <span id="s-wrist">…</span></h2><img src="/stream/wrist.mjpg" alt="손목"><div class="bar" id="b-wrist"></div></div>
+    </div>
+  </section>
+  <section id="label">
+    <div class="lab-wrap">
+      <canvas id="canvas" width="960" height="540"></canvas>
+      <div class="side">
+        <p><b>용접선 양 끝을 순서 없이 두 번 클릭</b>하세요. 공구에 가려진 부분도 선이 지나가는 곳이면 그 너머 끝을 찍습니다.</p>
+        <p>선이 안 보이는 장면이면 <b>선 없음</b>.</p>
+        <p id="lab-info">…</p>
+        <button class="primary" id="save">저장 <kbd>Enter</kbd></button>
+        <button id="none">선 없음 <kbd>N</kbd></button>
+        <button id="undo">다시 찍기 <kbd>Z</kbd></button>
+        <button id="skip">건너뛰기 <kbd>S</kbd></button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const col = o => { o = Math.max(0, Math.min(1, o)); return `rgb(${Math.round(40+215*o)},${Math.round(110-70*o)},${Math.round(255-215*o)})`; };
+function tab(name) {
+  $('live').style.display = name === 'live' ? '' : 'none';
+  $('label').style.display = name === 'label' ? '' : 'none';
+  $('t-live').classList.toggle('on', name === 'live');
+  $('t-label').classList.toggle('on', name === 'label');
+  if (name === 'label' && !cur) next();
+}
+$('t-live').onclick = () => tab('live');
+$('t-label').onclick = () => tab('label');
+
+async function poll() {
+  try {
+    const s = await (await fetch('/api/status')).json();
+    for (const r of ['top', 'wrist']) {
+      const i = s[r]; const el = $('s-' + r); const bar = $('b-' + r);
+      if (!i) { el.textContent = '꺼짐'; continue; }
+      if (i.error) el.textContent = '카메라: ' + i.error;
+      else if (!i.model) el.textContent = '모델 없음(원본만)';
+      else if (!i.occlusion) el.textContent = '용접선 없음';
+      else {
+        const frac = i.occlusion.filter(o => o > 0.5).length / i.occlusion.length;
+        el.textContent = `가림 ${Math.round(frac*100)}% · conf ${i.conf.toFixed(2)} · ${i.infer_ms} ms${i.detected ? '' : ' · 유지'}`;
+      }
+      bar.innerHTML = (i.occlusion || []).map(o => `<div style="background:${col(o)}"></div>`).join('');
+    }
+  } catch (e) {}
+  setTimeout(poll, 300);
+}
+poll();
+
+// 손목 라벨
+let cur = null, pts = [], img = new Image();
+const cv = $('canvas'), ctx = cv.getContext('2d');
+function paint() {
+  ctx.drawImage(img, 0, 0, cv.width, cv.height);
+  ctx.lineWidth = 3; ctx.strokeStyle = '#ffd84a'; ctx.fillStyle = '#ffd84a';
+  if (pts.length === 2) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); ctx.stroke(); }
+  for (const p of pts) { ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, 7); ctx.fill(); }
+}
+async function next() {
+  const r = await (await fetch('/api/label/next')).json();
+  cur = r; pts = [];
+  $('lab-info').textContent = r.done ? '라벨할 프레임이 없습니다' : `${r.id} · 저장 ${r.labeled}장 (선 있음 ${r.with_line})`;
+  if (r.done) return;
+  img = new Image(); img.onload = () => { cv.width = img.width; cv.height = img.height; paint(); };
+  img.src = '/api/label/frame/' + encodeURIComponent(r.id) + '.jpg';
+}
+cv.onclick = e => {
+  if (!cur || pts.length >= 2) return;
+  const b = cv.getBoundingClientRect();
+  pts.push([(e.clientX - b.left) * cv.width / b.width, (e.clientY - b.top) * cv.height / b.height]);
+  paint();
+};
+async function save(line) {
+  if (!cur) return;
+  if (line && pts.length !== 2) { $('lab-info').textContent = '두 점을 찍어 주세요'; return; }
+  await fetch('/api/label', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({id: cur.id, points: line ? pts.map(p => [p[0]/cv.width, p[1]/cv.height]) : null})});
+  next();
+}
+$('save').onclick = () => save(true);
+$('none').onclick = () => save(false);
+$('undo').onclick = () => { pts = []; paint(); };
+$('skip').onclick = next;
+document.addEventListener('keydown', e => {
+  if ($('label').style.display === 'none') return;
+  if (e.key === 'Enter') save(true); else if (e.key === 'n') save(false);
+  else if (e.key === 'z') { pts = []; paint(); } else if (e.key === 's') next();
+});
+</script>
+</body>
+</html>

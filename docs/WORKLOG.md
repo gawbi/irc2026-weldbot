@@ -1489,3 +1489,32 @@ Recorded the actual web browser with the 3D overview at left and native raw top/
 - **ACT(로컬)**: 26회 학습/4회 검증(4·13·20·28), 20k step × batch 4(batch 8은 8 GB에서 OOM), chunk 50·temporal ensemble, 최종 loss 0.139. 검증 첫 행동 MAE: lift 4.0°, wrist_flex 5.5°, gripper 2.1%. 매 tick 추론 41 ms라 이 GPU에서 30 Hz 불가. Hub `danny1002/act_real_corner3_v1_local_b4`.
 - **ACT(다른 컴퓨터, 100k)**: Hub `danny1002/act_real_corner3_v1_100k` `step-020000`(30회 전부, batch 8, chunk 100). `scripts/rollout_lerobot.py`로 실물 실행: 첫 회는 움직였으나 이후 시작 자세에서 정지. 원인: 시연이 원위치에서 시작·끝나 시작/끝 상태가 같음(차이 0–2.6°, 그리퍼 중앙값 둘 다 28.3%) → 시작 자세에서 100프레임 전체를 "정지"로 예측(팔 최대 2°). 해결안: 끝의 복귀·정지와 시작 1.7초 정지를 잘라 재학습, 이후 녹화는 복귀를 리셋 구간에서.
 - 정리 예정: `.env.hf` 토큰 삭제(공용 컴퓨터).
+
+## 2026-11-11 — T판 정책 실물 실행, "시작하자마자 끝 자세" 원인, 녹화·실행 웹 GUI
+
+- **실물 실행**: 다른 컴퓨터 학습 `danny1002/act_real_tplate_v1`(100k 중 step-080000, chunk 100, n_action_steps 100)을 `outputs/hf_act_real_tplate_v1_step-080000`에 받아 40초 실행 1회 정상. 이후 실행에서 시작하자마자 끝 자세로 한 번에 가려는 동작(사용자 관찰). 제어 루프는 30 Hz 목표에 19~26 Hz.
+- **원인**: `real_tplate_v1` 29개 모두 레이저 끈 뒤 4~5초 복귀 + 원위치에서 손목 yaw 약 80° 돌린 채 5~8초 정지로 끝남. 시작 자세(lift −101, elbow 98, wflex 67, yaw −5)와 끝 자세가 yaw만 다름 → 시작 장면을 "끝난 장면"으로 읽을 수 있음. 시연 첫 프레임을 넣으면 정책은 정상(3.3초 동안 용접선 쪽 약 50°)이라 모델 자체 오류는 아님. 데이터 시작부는 명령-자세 차이 약 1.5°, 첫 1초 튐 없음.
+- **조치**: `scripts/trim_episodes.py` → `datasets/real_tplate_v1_cut`(레이저 버튼 마지막으로 뗀 뒤 1초에서 자름, 38,088/45,067프레임, 시작-끝 거리 130~143°, state·action 원본과 동일, 영상 재인코딩 평균 차이 1~12/255). 로컬 학습 `outputs/act_real_tplate_v1_cut_20261111_115305`(29개 전부, chunk 100, n_action_steps 100, batch 4, 20k).
+- 11/10 23:19 로컬 학습(`act_real_tplate_v1_trim_20261110_231958`)은 컴퓨터가 00:13 무렵 비정상 종료돼 8.8k step에서 끊김(체크포인트 8000까지).
+- **위빙 측정**: 상단 카메라 초록 점 추적으로 용접선 직각 방향 ±1.2~2.3 mm, 주기성 약함(0.6~1.1 Hz 비중 25~31%). 정기구학 토치 끝 좌우 7.6 mm(corner3 6.9 mm). 위에서 보는 카메라라 세로판 방향 움직임은 잘 안 보임.
+- **GUI** `scripts/lerobot_gui.py` + `web/lerobot_gui.html`(`bash scripts/run_lerobot_gui.sh`, :8780): LeRobot 녹화(버튼 = → ← Esc, `record_lerobot.py --control-dir`), 리셋 중 "다음 에피소드 시작", 로봇 실행/정지(SIGINT → 복귀), 데이터셋 에피소드 안전 삭제. `rollout_lerobot.py`는 실행마다 `outputs/rollouts/<시각>/`에 state·action(매 step)과 상단·손목 3 Hz 영상 기록.
+- **카메라**: 상단 카메라(YHTek) 11:37:47 USB 끊김(11/10 21:09에도 1회). 케이블·포트 점검 필요.
+
+## 2026-11-11 오후 — 실행 스파이크 수정, 위빙 덧입히기, 끝점 A·B·C, 녹화 GUI 보강
+
+- **스파이크 원인**: "부드러운 시작"이 목표를 현재 위치 ±1°로 잘라 서보가 반응하지 않았고(3초간 정지), 3초에 한도가 30°/step로 풀리며 팔꿈치가 0.3초에 38° 이동(14:19~14:28 실행 5회 모두). 직전 명령 기준 속도 제한(처음 3초 30°/s, 이후 120°/s, 그리퍼 10%/step)으로 교체, 기록 재생 시 최대 2°/step.
+- **위빙**: `rollout_lerobot.py --weave-deg/--weave-hz/--weave-joint`, 레이저 명령(그리퍼 < 17%) 동안만 사인파, 0.5초 페이드. ACT·VLA 공통.
+- **끝점 A·B·C와 참고 영상 겹쳐 보기**: docs/EPISODE_COLLECTION.md 참고. 학습 `outputs/act_real_tplate_v1_seam_20261111_144139`(A+B, 시작 정지 구간 포함 100%, chunk 100, batch 4, 20k).
+- **비교(시연 시작 프레임 첫 동작)**: 다른 컴퓨터 trim1s 20k 중앙값 7.7°/최대 68°, 원본 100k 2.2°/86°, 시작 구간 뺀 cut 20k 30.6°/41°.
+- **GUI**: 데이터셋 드롭다운, 학습용 정리 버튼, 마지막 에피소드 지우기, 손 감시 표시·켜기/끄기, 녹화 시 키보드 비활성, 멀리 있어도 천천히 맞추기(녹화·실행), 빈 데이터셋 자동 정리.
+- 노트북 GPU 학습 중 종료 3회(00:13, 11:56, 12:13) → 팬 최대 + 1000 step 저장 + 이어 학습, `logs/thermal/` 기록. 이후 12:16~13:38 학습은 끝까지 완료.
+
+## 2026-11-11 저녁 — T판 용접선 YOLO-pose(직선 + 가림 파랑→빨강), 템플릿 끝점 밀림 발견
+
+- **목표**: 상단·손목 영상에서 T판 용접선(세로판 윗변 막대)을 YOLO로 찾아 가려진 구간까지 한 직선으로 잇고, 가려지는 정도를 파랑→빨강으로 표시.
+- **모델 형식**: YOLO11n-pose, 객체 1개 + 키포인트 22개. 앞 11개 = 선 위 등간격 위치(가려도 v=2로 위치 학습), 뒤 11개 = 같은 위치에 가리면 v=0 → 신뢰도가 '보임 확률'. 표시할 때 k에 대한 1차식으로 맞춰 항상 한 직선(`weldbot/seam_yolo.py`), 가림은 시간 EMA로 서서히 색 변화, 검출이 끊기면 1.5초 유지하며 빨강 쪽으로.
+- **상단 데이터** `seamdet/tplate_data.py` → `datasets/tplate_yolo/top`(학습 7,708장 중 합성 2,226, 검증 954장 = v1 ep26~28 + v3). 사람 라벨 없음: 에피소드 첫 프레임 템플릿 검출 끝점을 전 프레임에 사용(첫·끝 프레임 위치 차 0~1 px). 실제 녹화는 팔이 막대 위에 떠 있어 가림이 레이저 끝 1~2점뿐 → 영상에서 잘라낸 팔 조각·손 모양을 막대 위에 붙인 합성 가림을 섞음. 사진 `docs/images/seam_yolo/`.
+- **템플릿 끝점 밀림**: 막대가 길고 밋밋해서 `weldbot/seam_endpoint.py` 템플릿이 막대 방향으로 밀려 맞음 — ep4~7·21~24 2~4 px, ep8~11·25~26 6~7 px, ep12~15·27~28 10~11 px(약 4 mm, 선 전체가 오른쪽으로). 법선 방향은 0~3 px. YOLO 라벨은 `refine_ends`(선 따라 밝기 → 실제 막대 끝)로 보정, 31개 모두 끝점 바깥 어둡고 안쪽 밝음 확인(`top_ends_template_only.jpg` → `top_ends_refined.jpg`). ACT 입력(`real_tplate_v1_seam/_mark` 끝점 특징·표시)은 같은 밀림이 있으나 학습·실행이 같은 검출기를 써서 서로 일관 — 다음 데이터 재생성 때 보정 적용 여부 결정 필요.
+- **손목**: 카메라가 계속 움직이고 공구·판 면이 화면을 채워 자동 정답이 없음(실물 손목 보정도 없음). 보기 화면의 '손목 라벨' 탭에서 녹화 프레임 751장(`wrist_pool`)에 두 점 클릭 → `seamdet/tplate_wrist_data.py`. 공구는 손목 화면에서 늘 같은 자리라 전체 프레임 빨간색 평균으로 고정 공구 마스크를 만들어 그 안의 점을 가림으로 라벨.
+- **보기** `bash scripts/run_seam_yolo.sh` → http://127.0.0.1:8792 (ZMQ 카메라 구독만, 서보 명령 없음), 검증 영상 `scripts/seam_yolo_view.py render`. 학습 `seamdet/train_tplate.py`(Ultralytics 8.4.190은 `outputs/yolo_runtime`에 --target 설치 + polars).
+- 상단 카메라(YHTek)가 15:31 무렵 다시 USB에서 빠짐.

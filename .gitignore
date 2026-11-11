@@ -19,3 +19,6 @@ logs/camera_zmq_pub.log
 # Hugging Face 토큰 등 로컬 비밀값 (커밋 금지)
 .env
 .env.*
+
+# 손 감시 전용 가상환경(MediaPipe)
+.venv-guard/

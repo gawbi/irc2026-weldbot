@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeldBot 관제</title>
+<style>
+/* 관제 화면(보기 전용, scripts/monitor_gui.py :8790). 외부 글꼴·라이브러리 없이 동작한다.
+   색 규칙: 평소에는 회색과 보라만. 빨강은 정지·손 감지, 주황은 레이저 ON에만 쓴다. */
+:root{--bg:#101013;--card:#1b1b20;--card2:#25252c;--line:#2f2f38;--fg:#f2f2f5;--muted:#9291a0;
+  --accent:#a88cf8;--accent-deep:#7a59e0;--on-accent:#fff;--stop:#e0353b;--on-stop:#fff;--warn:#f5b547;--ok:#4ad295;--video:#060608;
+  --camh:clamp(200px,42vh,560px);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.4 "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+.mono,.pill,.clock,.jrow .v,.log,.bar-l{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+body.alarm{box-shadow:inset 0 0 0 4px var(--stop)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-size:15px;letter-spacing:.06em}
+.logo svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round}
+.tabs{display:flex;gap:6px;margin:0 auto}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 14px;border-radius:9px;color:var(--muted);font-size:11px;white-space:nowrap;text-decoration:none}
+.tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{background:var(--accent-deep);color:var(--on-accent)}
+a.tab:hover{color:var(--fg);background:var(--card2)}
+a.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tab[aria-disabled="true"]{opacity:.4}
+.right{display:flex;gap:8px;align-items:center}
+main{display:flex;flex-direction:column;gap:14px;padding:14px 20px 20px;max-width:1720px;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:var(--card2);white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
+.chip.run{background:var(--accent-deep);color:var(--on-accent);font-weight:600}
+.chip.run i{background:var(--on-accent)}
+.chip.laser{color:var(--warn);font-weight:700;box-shadow:inset 0 0 0 1px var(--warn)}
+.chip.laser i{background:var(--warn)}
+.chip.clear i{background:var(--ok)}
+.chip.warn{color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn)}
+.chip.warn i{background:var(--warn)}
+.chip.alarm{background:var(--stop);color:var(--on-stop);font-weight:700}
+.chip.alarm i{background:var(--on-stop)}
+.spacer{flex:1 1 0}
+.clock{padding:6px 12px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
+.pill{font-size:11px;padding:3px 8px;border-radius:6px;background:var(--card2);color:var(--muted);white-space:nowrap}
+.pill b{color:var(--fg);font-weight:500}
+.pill.bad{background:var(--stop);color:var(--on-stop)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:var(--muted)}
+.rowA{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
+.cam{flex:0 1 auto}
+.screen{position:relative;width:fit-content;max-width:100%;background:var(--video);border-radius:8px;overflow:hidden}
+.screen canvas{display:block;height:var(--camh);width:auto;max-width:100%;object-fit:contain}
+.screen.stale canvas{opacity:.2}
+.screen .off{position:absolute;inset:0;display:none;place-items:center;color:var(--muted);text-align:center;padding:0 12px}
+.screen.stale .off{display:grid}
+.boxes{position:absolute;inset:0;pointer-events:none}
+.boxes div{position:absolute;border:3px solid var(--stop)}
+.boxes span{position:absolute;left:-3px;top:-22px;background:var(--stop);color:var(--on-stop);font-weight:700;padding:1px 6px;white-space:nowrap}
+.joints{flex:1 1 300px;display:flex;flex-direction:column}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend .sw{width:14px;height:8px;border-radius:4px;background:var(--accent)}
+.legend .tk{width:2px;height:12px;background:var(--fg)}
+.jrows{display:flex;flex-direction:column;justify-content:space-evenly;flex:1}
+.jrow{display:grid;grid-template-columns:6.2em minmax(0,1fr) 4.6em;gap:8px;align-items:center;padding:6px 0}
+.jrow .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jrow .v{text-align:right}
+.track{position:relative;height:8px;background:var(--card2);border-radius:4px}
+.track .zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.track .fill{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--accent)}
+.track .cmd{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--fg)}
+.jrow.laser-on .fill{background:var(--warn)}
+.joints.old .jrows{opacity:.35}
+.note{margin:8px 0 0;font-size:12px;color:var(--muted);min-height:1.4em}
+.rowB{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,.55fr));gap:14px}
+.big{font-size:26px;line-height:1.15;font-weight:500;font-variant-numeric:tabular-nums}
+.big small{font-size:13px;color:var(--muted);font-weight:400;margin-left:6px}
+.chart{overflow-x:auto;margin-top:6px}
+.chart svg{display:block;width:100%;min-width:460px;height:auto}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .ax{fill:var(--muted);font:10px ui-monospace,Menlo,Consolas,monospace}
+.chart .line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.chart .dot{fill:var(--fg);stroke:var(--accent);stroke-width:2}
+.chart .area{fill:url(#errfill)}
+.chart .lane{fill:var(--card2)}
+.chart .on{fill:var(--warn)}
+.chart .halt{fill:var(--stop)}
+.chart .empty{fill:var(--muted);font-size:12px}
+.log{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px;margin-top:6px;min-height:3.2em}
+.log .bad{color:var(--stop);font-weight:500}
+.log span:last-child{color:var(--fg)}
+.log .bad:last-child{color:var(--stop)}
+.tile{display:flex;flex-direction:column;gap:6px}
+.ico{width:30px;height:30px;border-radius:8px;background:var(--card2);display:grid;place-items:center;margin-bottom:4px}
+.ico svg{width:16px;height:16px;stroke:var(--fg);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile .lab{color:var(--muted)}
+.tile .big{font-size:24px}
+.bar{height:5px;border-radius:3px;background:var(--card2);overflow:hidden;margin-top:auto}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--accent)}
+.bar.warn i{background:var(--warn)}
+.bar-l{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.tile.alarm{border-color:var(--stop)}
+.tile.alarm .big{color:var(--stop)}
+.tile.alarm .bar i{background:var(--stop)}
+.tile.warn .big{color:var(--warn)}
+.tile.dim .big{color:var(--muted)}
+body.lost main{opacity:.45}
+@media (max-width:1100px){.rowB{grid-template-columns:repeat(3,minmax(0,1fr))}.rowB .wide{grid-column:1/-1}}
+@media (max-width:820px){
+  .tabs{order:3;width:100%;justify-content:center;margin:0}
+  .right{margin-left:auto}
+  .top,main{padding-inline:14px}
+  .cam,.screen{width:100%}
+  .screen canvas{width:100%;height:auto;max-height:70vh}
+  .rowB{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<body>
+<header class="top">
+  <div class="logo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h3l2-6 3 12 3-9 2 3h3"/></svg><span><b>WELD</b>BOT</span></div>
+  <nav class="tabs" aria-label="화면">
+    <span class="tab on" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.5"/><path d="M7 17h6M10 13.5V17"/></svg>관제</span>
+    <span class="tab" aria-disabled="true" title="준비 중"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3.5v3h3M10 7v3l2 1.5"/></svg>다시보기</span>
+    <a class="tab" id="tab-work" target="_blank" rel="noopener" title="기존 녹화·실행 GUI를 새 탭으로 엽니다"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2.5"/></svg>녹화·실행</a>
+    <span class="tab" aria-disabled="true" title="준비 중"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16V9M8 16V4M13 16v-5M17 16V7"/></svg>데이터</span>
+  </nav>
+  <div class="right"><span class="pill">보기 전용</span><span class="pill" id="link">연결 중</span></div>
+</header>
+
+<main>
+  <div class="row">
+    <span class="chip" id="chip-phase"><i></i><span>대기</span></span>
+    <span class="chip" id="chip-laser" hidden><i></i><span>레이저 OFF</span></span>
+    <span class="chip" id="chip-hand"><i></i><span>손 감시 확인 중</span></span>
+    <span class="spacer"></span>
+    <span class="clock" id="clock">— / — s</span>
+  </div>
+
+  <div class="rowA">
+    <section class="card cam">
+      <div class="card-h"><span>상단 카메라</span><span class="pill" id="top-pill">연결 대기</span></div>
+      <div class="screen stale" id="top-screen"><canvas id="top-canvas" width="640" height="480" aria-label="상단 카메라 영상"></canvas><div class="boxes" id="top-boxes"></div><div class="off">영상 없음</div></div>
+    </section>
+    <section class="card cam">
+      <div class="card-h"><span>손목 카메라</span><span class="pill" id="wrist-pill">연결 대기</span></div>
+      <div class="screen stale" id="wrist-screen"><canvas id="wrist-canvas" width="720" height="1280" aria-label="손목 카메라 영상"></canvas><div class="off">영상 없음</div></div>
+    </section>
+    <section class="card joints" id="joints">
+      <div class="card-h"><span>관절 7축</span><span class="pill" id="joints-pill">—</span></div>
+      <div class="legend"><span><i class="sw"></i>현재 위치</span><span><i class="tk"></i>명령값</span></div>
+      <div class="jrows" id="jrows"></div>
+      <p class="note" id="joints-note"></p>
+    </section>
+  </div>
+
+  <div class="rowB">
+    <section class="card wide">
+      <div class="card-h"><span id="chart-title">이번 실행 · 명령과 현재 위치 차이</span><span class="pill">최대 관절 기준</span></div>
+      <div class="big" id="err-big">—</div>
+      <div class="chart" id="chart"></div>
+      <div class="log" id="log"></div>
+    </section>
+    <section class="card tile" id="tile-time">
+      <div class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6 1.5h4"/></svg></div>
+      <div class="big">—</div><div class="lab">경과 시간</div>
+      <div class="bar"><i></i></div><div class="bar-l"><span>제한 —</span><span>—</span></div>
+    </section>
+    <section class="card tile" id="tile-laser">
+      <div class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.5 3.5l2 2M10.5 10.5l2 2M12.5 3.5l-2 2M5.5 10.5l-2 2"/></svg></div>
+      <div class="big">—</div><div class="lab">레이저 켠 시간</div>
+      <div class="bar warn"><i></i></div><div class="bar-l"><span>실행 시간 대비</span><span>—</span></div>
+    </section>
+    <section class="card tile" id="tile-hand">
+      <div class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8V3.5a1 1 0 0 1 2 0V7M7 7V2.5a1 1 0 0 1 2 0V7M9 7V3.5a1 1 0 0 1 2 0V9c0 3-1.5 5-4 5-2 0-3-1-4.5-4.5a1 1 0 0 1 1.8-.8L5 9.5"/></svg></div>
+      <div class="big">—</div><div class="lab">손 감시 · 상단 카메라</div>
+      <div class="bar"><i></i></div><div class="bar-l"><span>검출 점수</span><span>—</span></div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wsBase=`${location.protocol==='https:'?'wss':'ws'}://${location.host}`;
+$('#tab-work').href=`${location.protocol}//${location.hostname}:8780/`;
+
+// ---------- cameras ----------
+// Display-only rotation (degrees clockwise), same defaults as the 8770 page. Override: ?top=180&wrist=270
+const params=new URLSearchParams(location.search);
+const rotation={top:Number(params.get('top')??180),wrist:Number(params.get('wrist')??270)};
+const turnOf=role=>(((rotation[role]||0)%360)+360)%360;
+const previewBudgetMs=500;
+const views={};
+for(const role of ['top','wrist'])views[role]={busy:false,times:[],meta:null,drawAt:undefined,error:'영상 없음'};
+
+async function show(meta,jpeg){
+  const m=views[meta.role];if(!m)return;
+  if(!meta.connected){m.error=meta.error||'새 프레임 없음';return;}
+  if(m.busy)return;                       // one decode per camera: late frames are skipped, never queued
+  m.busy=true;
+  try{
+    const bitmap=await createImageBitmap(new Blob([jpeg],{type:'image/jpeg'}));
+    const canvas=$(`#${meta.role}-canvas`),turn=turnOf(meta.role),side=turn===90||turn===270;
+    const w=side?bitmap.height:bitmap.width,h=side?bitmap.width:bitmap.height;
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+    const ctx=canvas.getContext('2d');
+    ctx.setTransform(1,0,0,1,0,0);ctx.translate(w/2,h/2);ctx.rotate(turn*Math.PI/180);
+    ctx.drawImage(bitmap,-bitmap.width/2,-bitmap.height/2);bitmap.close();
+    const now=performance.now();
+    m.drawAt=now;m.times=m.times.concat(now).slice(-30);m.meta=meta;m.error=null;
+  }catch(e){m.error=e.message;}
+  finally{m.busy=false;}
+}
+function connectCameras(){
+  const ws=new WebSocket(`${wsBase}/ws/cam`);ws.binaryType='arraybuffer';
+  ws.onclose=()=>setTimeout(connectCameras,1000);
+  ws.onmessage=event=>{
+    const size=new DataView(event.data).getUint32(0);
+    show(JSON.parse(new TextDecoder().decode(new Uint8Array(event.data,4,size))),new Uint8Array(event.data,4+size));
+  };
+}
+// A frozen picture would look live, so an expired frame is dimmed and loses its LIVE mark.
+setInterval(()=>{
+  const now=performance.now();
+  for(const [role,m] of Object.entries(views)){
+    const live=m.drawAt!==undefined&&now-m.drawAt<=previewBudgetMs;
+    const pill=$(`#${role}-pill`),screen=$(`#${role}-screen`);
+    screen.classList.toggle('stale',!live);
+    if(live){
+      const span=m.times.length>1?(m.times[m.times.length-1]-m.times[0])/(m.times.length-1):0;
+      pill.innerHTML=`<b>LIVE</b> · ${span?(1000/span).toFixed(1):'—'} fps · ${Math.round(m.meta.age_ms)} ms`;
+    }else{
+      pill.textContent='끊김';
+      screen.querySelector('.off').textContent=m.error||'영상 없음';
+    }
+    pill.classList.toggle('bad',!live);
+  }
+},200);
+
+// ---------- joints ----------
+const JOINTS=[['J1','어깨 회전'],['J2','어깨 들기'],['J3','팔꿈치'],['J4','손목 굽힘'],['J5','손목 좌우'],['J6','손목 회전'],['J7','레이저 버튼']];
+const RANGE=120,LASER_CLOSED=17;
+$('#jrows').innerHTML=JOINTS.map(([id,name],i)=>`<div class="jrow" id="j${i}"><span class="n">${id} ${name}</span><div class="track"><i class="zero" style="left:${i<6?50:LASER_CLOSED}%"></i><i class="fill"></i><i class="cmd"></i></div><span class="v">—</span></div>`).join('');
+const pct=v=>Math.max(0,Math.min(100,v));
+function drawJoints(run){
+  for(let i=0;i<7;i++){
+    const row=$(`#j${i}`),fill=row.querySelector('.fill'),cmd=row.querySelector('.cmd'),value=row.querySelector('.v');
+    if(!run.state){fill.style.width='0';cmd.hidden=true;value.textContent='—';continue;}
+    const s=run.state[i],c=run.sent[i];cmd.hidden=false;
+    if(i<6){
+      const p=pct((s+RANGE)/(2*RANGE)*100);
+      fill.style.left=Math.min(50,p)+'%';fill.style.width=Math.abs(p-50)+'%';
+      cmd.style.left=pct((c+RANGE)/(2*RANGE)*100)+'%';
+      value.textContent=s.toFixed(1).replace('-','−')+'°';
+    }else{
+      fill.style.left='0';fill.style.width=pct(s)+'%';cmd.style.left=pct(c)+'%';
+      value.textContent=s.toFixed(0)+' %';
+      row.classList.toggle('laser-on',c<LASER_CLOSED);
+    }
+  }
+}
+
+// ---------- chart ----------
+const X0=44,X1=588,Y0=100,Y1=16,BUCKET=0.25;
+let series={t:[],err:[],laser:[],marks:[]};
+function drawChart(limit){
+  const n=series.t.length,last=n?series.t[n-1]:0;
+  // four equal x ticks on round numbers: 60 s -> 0,15,30,45,60; 62 s -> 0,20,40,60,80
+  const need=Math.max(limit||0,last,10),step=[2.5,5,10,15,20,30,60,120,300].find(v=>v*4>=need)||Math.ceil(need/4);
+  const span=step*4;
+  const top=Math.max(10,Math.ceil(Math.max(0,...series.err)/5)*5);
+  const x=t=>X0+(X1-X0)*Math.min(1,t/span),y=e=>Y0-(Y0-Y1)*Math.min(1,e/top);
+  let svg=`<svg viewBox="0 0 600 162" role="img" aria-label="실행 시간에 따른 추종 차이, 레이저 구간, 손 감지 시점"><defs><linearGradient id="errfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a88cf8" stop-opacity=".45"/><stop offset="1" stop-color="#a88cf8" stop-opacity="0"/></linearGradient></defs>`;
+  for(const f of [0,.5,1]){
+    const gy=Y0-(Y0-Y1)*f;
+    svg+=`<line class="grid" x1="${X0}" y1="${gy}" x2="${X1}" y2="${gy}"/><text class="ax" x="${X0-8}" y="${gy+4}" text-anchor="end">${top*f}°</text>`;
+  }
+  if(n){
+    const pts=series.t.map((t,i)=>`${x(t).toFixed(1)},${y(series.err[i]).toFixed(1)}`).join(' ');
+    svg+=`<polygon class="area" points="${X0},${Y0} ${pts} ${x(last).toFixed(1)},${Y0}"/><polyline class="line" points="${pts}"/>`;
+    svg+=`<circle class="dot" cx="${x(last).toFixed(1)}" cy="${y(series.err[n-1]).toFixed(1)}" r="3.5"/>`;
+  }else svg+=`<text class="empty" x="${(X0+X1)/2}" y="${(Y0+Y1)/2+4}" text-anchor="middle">실행 기록 없음</text>`;
+  svg+=`<text class="ax" x="${X0-8}" y="123" text-anchor="end">레이저</text><rect class="lane" x="${X0}" y="114" width="${X1-X0}" height="10" rx="3"/>`;
+  for(let i=0;i<n;i++){
+    if(!series.laser[i])continue;
+    let j=i;while(j+1<n&&series.laser[j+1])j++;
+    const a=x(series.t[i]),b=x(series.t[j]+BUCKET);
+    svg+=`<rect class="on" x="${a.toFixed(1)}" y="114" width="${Math.max(2,b-a).toFixed(1)}" height="10" rx="3"/>`;
+    i=j;
+  }
+  svg+=`<text class="ax" x="${X0-8}" y="139" text-anchor="end">손</text><rect class="lane" x="${X0}" y="130" width="${X1-X0}" height="10" rx="3"/>`;
+  for(const t of series.marks){
+    const mx=x(t);
+    svg+=`<rect class="halt" x="${(mx-1).toFixed(1)}" y="${Y1}" width="2" height="${Y0-Y1}"/><rect class="halt" x="${(mx-4).toFixed(1)}" y="130" width="8" height="10" rx="3"/>`;
+  }
+  for(const f of [0,.25,.5,.75,1]){
+    const label=(span*f).toFixed(span*f%1?1:0)+(f===1?' s':'');
+    svg+=`<text class="ax" x="${X0+(X1-X0)*f}" y="156" text-anchor="middle">${label}</text>`;
+  }
+  $('#chart').innerHTML=svg+'</svg>';
+}
+
+// ---------- state ----------
+const PHASE={idle:'대기',record:'녹화 중',prepare:'시작 준비 중',run:'자율 실행 중'};
+function setChip(id,cls,text){const el=$(id);el.className='chip'+(cls?' '+cls:'');el.lastElementChild.textContent=text;}
+function setTile(id,cls,big,ratio,right,left){
+  const el=$(id);el.className='card tile'+(cls?' '+cls:'');
+  el.querySelector('.big').textContent=big;
+  el.querySelector('.bar i').style.width=pct((ratio||0)*100)+'%';
+  const labels=el.querySelectorAll('.bar-l span');
+  if(left!==undefined)labels[0].textContent=left;
+  labels[1].textContent=right;
+}
+function topBoxes(guard,active){
+  const turn=turnOf('top');
+  const map=(x,y)=>turn===180?[1-x,1-y]:turn===90?[1-y,x]:turn===270?[y,1-x]:[x,y];
+  $('#top-boxes').innerHTML=(guard.on&&guard.hand?guard.boxes:[]).map(([x0,y0,x1,y1])=>{
+    const [ax,ay]=map(x0,y0),[bx,by]=map(x1,y1);
+    const l=Math.min(ax,bx),t=Math.min(ay,by),w=Math.abs(bx-ax),h=Math.abs(by-ay);
+    return `<div style="left:${l*100}%;top:${t*100}%;width:${w*100}%;height:${h*100}%"><span>손 ${Number(guard.score).toFixed(2)}</span></div>`;
+  }).join('');
+}
+let lastStateAt=0,limitDrawn=null;
+function render(s){
+  const run=s.run||{},guard=s.guard,live=s.phase==='run'||s.phase==='return',moving=live||s.phase==='prepare';
+  const hand=guard.on&&guard.hand===true,blind=guard.on&&guard.hand===null;
+  const stopped=s.phase==='return'&&s.tripped;
+  document.body.classList.toggle('alarm',(moving&&(hand||blind))||stopped);
+
+  if(s.phase==='return')setChip('#chip-phase',stopped?'alarm':'',stopped?'정지 · 원위치 복귀 중':'종료 · 원위치 복귀 중');
+  else setChip('#chip-phase',s.phase==='run'?'run':'',PHASE[s.phase]||s.phase);
+  $('#chip-laser').hidden=s.phase!=='run';
+  setChip('#chip-laser',run.laser_on?'laser':'',run.laser_on?'레이저 ON':'레이저 OFF');
+  if(!guard.on)setChip('#chip-hand',moving?'alarm':'','손 감시 꺼짐');
+  else if(hand)setChip('#chip-hand',moving?'alarm':'warn','손 감지');
+  else if(blind)setChip('#chip-hand','warn','손 감시가 카메라를 못 봄');
+  else setChip('#chip-hand','clear','손 없음');
+  topBoxes(guard);
+
+  const has=run.steps>0,t=has?run.t:0,limit=s.limit_s;
+  const lim=limit?limit.toFixed(0):'—';
+  $('#clock').textContent=s.current?`${t.toFixed(1)} / ${lim} s`:has?`마지막 실행 ${t.toFixed(1)} s`:`— / ${lim} s`;
+
+  drawJoints(run);
+  $('#joints').classList.toggle('old',!s.current);
+  $('#joints-pill').textContent=s.current?(s.phase==='run'?'실시간':'복귀 중'):has?'마지막 실행':'기록 없음';
+  $('#joints-note').textContent=s.current?(stopped?'정책 명령 차단됨. 손이 빠지면 복귀를 이어갑니다.':'')
+    :has?'관절값은 실행 중에만 들어옵니다. 지금은 마지막 실행의 끝 자세입니다.':'관절값은 실행 중에만 들어옵니다.';
+
+  $('#chart-title').textContent=(s.current?'이번 실행':'마지막 실행'+(run.id?` (${run.id})`:''))+' · 명령과 현재 위치 차이';
+  $('#err-big').innerHTML=has?`${run.error.deg.toFixed(1)}°<small>${JOINTS[run.error.joint].join(' ')}${s.current&&s.phase==='run'?'':' · 마지막 값'}</small>`:'—';
+  if(s.series){series=s.series;limitDrawn=null;}
+  if(limitDrawn!==(limit||0)){limitDrawn=limit||0;drawChart(limit);}
+  $('#log').innerHTML=has?run.events.map(e=>`<span class="${e.kind==='hand'?'bad':''}">+${e.t.toFixed(1).padStart(5)} s  ${esc(e.text)}</span>`).join('')
+    :'<span>실행 기록 없음. 실행은 녹화·실행 화면에서 시작합니다.</span>';
+
+  setTile('#tile-time',has?'':'dim',has?t.toFixed(1)+' s':'—',limit&&has?t/limit:0,limit&&has?Math.round(100*t/limit)+'%':'—','제한 '+(limit?limit.toFixed(0)+' s':'—'));
+  setTile('#tile-laser',has?'':'dim',has?run.laser_s.toFixed(1)+' s':'—',has&&t?run.laser_s/t:0,has&&t?Math.round(100*run.laser_s/t)+'%':'—');
+  const score=guard.on?Number(guard.score||0):0;
+  if(!guard.on)setTile('#tile-hand','dim','꺼짐',0,'—');
+  else if(hand)setTile('#tile-hand','alarm','손 감지',score,score.toFixed(2));
+  else if(blind)setTile('#tile-hand','warn','카메라 못 봄',0,'—');
+  else setTile('#tile-hand','','손 없음',score,score.toFixed(2));
+}
+function connectState(){
+  const ws=new WebSocket(`${wsBase}/ws/state`);
+  ws.onclose=()=>setTimeout(connectState,1000);
+  ws.onmessage=event=>{lastStateAt=performance.now();render(JSON.parse(event.data));};
+}
+setInterval(()=>{
+  const ok=lastStateAt&&performance.now()-lastStateAt<1000;
+  document.body.classList.toggle('lost',!ok);
+  const link=$('#link');link.textContent=ok?'서버 연결됨':'서버 끊김';link.classList.toggle('bad',!ok);
+},300);
+drawChart(null);
+connectCameras();
+connectState();
+</script>
+</body></html>
