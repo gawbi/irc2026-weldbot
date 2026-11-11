@@ -1,10 +1,12 @@
 """T판 상단 카메라 YOLO-pose 데이터: 용접선(세로판 윗변 막대) 위 키포인트 N개 + 가림 여부 자동 라벨.
+선의 양 끝은 막대 끝이 아니라 바닥판 옆변과 만나는 점이다(clip_to_plate — 막대는 위에서 보면 바닥판보다 길게 찍힌다).
 
   .venv/bin/python -m seamdet.tplate_data --out datasets/tplate_yolo/top
 
 라벨 만드는 법(사람 라벨 없음):
   - 판 위치: 에피소드 첫 프레임에서 기존 템플릿 검출(weldbot/seam_endpoint.SeamDetector)로 막대 양 끝을 찾는다.
     핀 지그라서 판은 에피소드 안에서 움직이지 않으므로 그 끝점을 그 에피소드 전 프레임에 쓴다.
+  - 선 끝: 막대 양 끝을 바닥판 옆변 위치로 자른다(clip_to_plate). 상자는 전과 같이 막대 끝 기준.
   - 키포인트: 오른쪽 끝(시작, k=0)부터 왼쪽 끝(k=N-1)까지 등간격 N개.
   - 가림: 키포인트 주변 작은 창을 첫 프레임(팔이 홈 자세라 막대가 다 보임)과 비교해 많이 달라졌으면 가림.
     가린 점은 visibility 0 → Ultralytics 에서 그 점의 신뢰도(kobj)가 0 으로 학습되어 '가림 확률'로 쓸 수 있다.
@@ -84,6 +86,63 @@ def refine_ends(rgb, right, left, margin=40):
     return tuple(R + d * t0 + shift), tuple(R + d * t1 + shift)
 
 
+def plate_edges(rgb, right, left, margin=45, offsets=range(12, 38, 2)):
+    """바닥판 양 옆변이 막대 선과 만나는 위치(오른쪽 끝에서 선 따라 px) 와 줄별 측정값.
+    막대(세로판 윗변)는 바닥판보다 카메라에 가까워서 위에서 보면 더 길게 찍힌다(실측 약 1.13배, 한쪽 9~19 px).
+    선과 나란한 줄들(막대 양쪽 12~36 px = 바닥판 위)에서 가운데부터 바깥으로 가며 밝기가 배경 쪽으로 떨어지는
+    지점을 찾고(줄마다 배경이 달라 문턱도 줄·끝마다 따로), 줄들의 중앙값을 쓴다. 세로판 옆면이 비치는 줄이나
+    타공판 구멍에 걸린 줄은 중앙값에서 빠진다."""
+    g = cv2.GaussianBlur(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), (3, 3), 0).astype(np.float32)
+    R, L = np.asarray(right, float), np.asarray(left, float)
+    length = float(np.linalg.norm(L - R))
+    d = (L - R) / length
+    n = np.array([-d[1], d[0]])
+    ts = np.arange(-margin, length + margin + 1.0)
+    mid = len(ts) // 2
+    core = slice(int(margin + 0.25 * length), int(margin + 0.75 * length))
+    rows = []
+    for off in [o * sign for sign in (-1, 1) for o in offsets]:
+        P = R[None] + d[None] * ts[:, None] + n[None] * off
+        prof = cv2.remap(g, np.float32(P[:, :1]), np.float32(P[:, 1:]), cv2.INTER_LINEAR)[:, 0]
+        fg = float(np.median(prof[core]))
+        edge = []
+        for outward, tail in ((-1, prof[:12]), (1, prof[-12:])):
+            bg = float(np.median(tail))
+            thr = (bg + fg) / 2
+            i = mid
+            while 0 < i < len(ts) - 1 and not (prof[i] < thr and prof[i + outward] < thr):
+                i += outward
+            if fg - bg < 35 or not 0 < i < len(ts) - 1:
+                edge.append(np.nan)
+                continue
+            a, b = prof[i - outward], prof[i]          # 문턱을 지나는 두 표본 사이를 보간
+            edge.append(ts[i] - outward * (thr - b) / (a - b) if a > b else ts[i])
+        rows.append((off, *edge))
+    rows = np.asarray(rows)
+    return length, rows
+
+
+def clip_to_plate(rgb, right, left):
+    """(오른쪽 끝, 왼쪽 끝, 정보) — 막대 끝을 바닥판 옆변 위치로 잘라 낸 선. 믿을 수 없으면 (None, None, 정보)."""
+    length, rows = plate_edges(rgb, right, left)
+    R, L = np.asarray(right, float), np.asarray(left, float)
+    d = (L - R) / length
+    t, spread, used = [], [], []
+    for col in (1, 2):
+        v = rows[:, col][np.isfinite(rows[:, col])]
+        med = float(np.median(v)) if len(v) else np.nan
+        t.append(med)
+        spread.append(float(np.median(np.abs(v - med))) if len(v) else np.nan)
+        used.append(int(len(v)))
+    ratio = (t[1] - t[0]) / length
+    info = {"bar_px": round(length, 1), "start_in_px": round(t[0], 1), "end_in_px": round(length - t[1], 1),
+            "ratio": round(ratio, 3), "spread_px": [round(x, 2) for x in spread], "rows": used}
+    ok = min(used) >= len(rows) // 2 and max(spread) <= 2.0 and 0.80 <= ratio <= 0.97 and t[0] >= 0 and t[1] <= length
+    if not ok:
+        return None, None, info
+    return tuple(R + d * t[0]), tuple(R + d * t[1]), info
+
+
 def line_points(right, left, n=N_KPT):
     r, l = np.asarray(right, float), np.asarray(left, float)
     return np.stack([r + (l - r) * k / (n - 1) for k in range(n)])
@@ -108,12 +167,13 @@ def occlusion_scores(rgb, ref, pts, half=(5, 4)):
     return np.asarray(out)
 
 
-def yolo_line(pts, vis, size=(640, 480), pad=BOX_PAD):
+def yolo_line(pts, vis, size=(640, 480), pad=BOX_PAD, bar=None):
     """한 줄 라벨: 상자 + 키포인트 2N 개. 앞 N 개 = 선 위치(가려도 v=2, 위치 학습), 뒤 N 개 = 같은 위치, 가리면 v=0
-    (그 점의 신뢰도가 '보임 확률'로 학습됨)."""
+    (그 점의 신뢰도가 '보임 확률'로 학습됨). bar = 막대 양 끝(2,2): 상자는 잘라 낸 선이 아니라 막대 끝 기준으로 잡는다."""
     w, h = size
-    x0, y0 = pts[:, 0].min() - pad[0], pts[:, 1].min() - pad[1]
-    x1, y1 = pts[:, 0].max() + pad[2], pts[:, 1].max() + pad[3]
+    box = pts if bar is None else np.asarray(bar, float)
+    x0, y0 = box[:, 0].min() - pad[0], box[:, 1].min() - pad[1]
+    x1, y1 = box[:, 0].max() + pad[2], box[:, 1].max() + pad[3]
     x0, y0, x1, y1 = max(0, x0), max(0, y0), min(w - 1, x1), min(h - 1, y1)
     vals = [f"{v:.6f}" for v in ((x0 + x1) / 2 / w, (y0 + y1) / 2 / h, (x1 - x0) / w, (y1 - y0) / h)]
     for (x, y), v in list(zip(pts, [True] * len(pts))) + list(zip(pts, vis)):
@@ -230,7 +290,7 @@ def main():
     rng = random.Random(0)
     nrng = np.random.default_rng(0)
     cutouts = {"train": [], "val": []}
-    clean = []  # (split, stem, pts) 가림 없는 실물 프레임 → 합성 바탕
+    clean = []  # (split, stem, pts, bar) 가림 없는 실물 프레임 → 합성 바탕
     for root in a.datasets:
         name = Path(root).name
         eps = episodes(root)
@@ -243,7 +303,12 @@ def main():
                     if not d["ok"]:
                         print(f"{name} ep{ep}: 첫 프레임 검출 실패 score={d['score']:.2f} → 건너뜀", flush=True)
                         break
-                    ref, pts = rgb, line_points(*refine_ends(rgb, d["right"], d["left"]))
+                    bar = refine_ends(rgb, d["right"], d["left"])
+                    right, left, clip = clip_to_plate(rgb, *bar)
+                    if right is None:
+                        print(f"{name} ep{ep}: 바닥판 옆변을 못 찾음 {clip} → 건너뜀", flush=True)
+                        break
+                    ref, pts = rgb, line_points(right, left)
                     score0 = d["score"]
                 if i % 45 == 20 and len(cutouts[split]) < 400:
                     cut = arm_cutout(rgb, ref)
@@ -259,19 +324,19 @@ def main():
                 stem = f"{name}_ep{ep:03d}_{i:05d}"
                 cv2.imwrite(str(out / "images" / split / f"{stem}.jpg"), cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR),
                             [cv2.IMWRITE_JPEG_QUALITY, 92])
-                (out / "labels" / split / f"{stem}.txt").write_text(yolo_line(pts, vis) + "\n")
+                (out / "labels" / split / f"{stem}.txt").write_text(yolo_line(pts, vis, bar=bar) + "\n")
                 kept += 1
                 occ_frames += busy
                 if not busy:
-                    clean.append((split, stem, pts))
+                    clean.append((split, stem, pts, bar))
             if pts is not None:
                 meta["episodes"].append({"dataset": name, "episode": int(ep), "split": split, "score0": score0,
-                                         "right": pts[0].tolist(), "left": pts[-1].tolist(),
+                                         "right": pts[0].tolist(), "left": pts[-1].tolist(), "clip": clip,
                                          "frames": kept, "occluded_frames": occ_frames})
                 print(f"{name} ep{ep} {split}: score0={score0:.2f} 저장 {kept}장(가림 {occ_frames})", flush=True)
     print(f"팔 조각 train {len(cutouts['train'])} val {len(cutouts['val'])}", flush=True)
     n_syn = {"train": 0, "val": 0}
-    for split, stem, pts in clean:
+    for split, stem, pts, bar in clean:
         k = int(a.synthetic) + (rng.random() < a.synthetic - int(a.synthetic))
         if not cutouts[split]:
             continue
@@ -285,7 +350,7 @@ def main():
             sstem = f"syn_{stem}_{j}"
             cv2.imwrite(str(out / "images" / split / f"{sstem}.jpg"), cv2.cvtColor(img, cv2.COLOR_RGB2BGR),
                         [cv2.IMWRITE_JPEG_QUALITY, 92])
-            (out / "labels" / split / f"{sstem}.txt").write_text(yolo_line(pts, ~occ) + "\n")
+            (out / "labels" / split / f"{sstem}.txt").write_text(yolo_line(pts, ~occ, bar=bar) + "\n")
             n_syn[split] += 1
     meta["synthetic"] = n_syn
     print(f"합성 가림 {n_syn}", flush=True)

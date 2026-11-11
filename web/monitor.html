@@ -41,6 +41,11 @@ main{display:flex;flex-direction:column;gap:14px;padding:14px 20px 20px;max-widt
 .pill{font-size:11px;padding:3px 8px;border-radius:6px;background:var(--card2);color:var(--muted);white-space:nowrap}
 .pill b{color:var(--fg);font-weight:500}
 .pill.bad{background:var(--stop);color:var(--on-stop)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+button.pill{border:0;cursor:pointer;line-height:inherit;margin:0}
+button.pill:hover{color:var(--fg)}
+button.pill:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button.pill.off{text-decoration:line-through}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:var(--muted)}
 .rowA{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
@@ -135,7 +140,7 @@ body.lost main{opacity:.45}
 
   <div class="rowA">
     <section class="card cam">
-      <div class="card-h"><span>상단 카메라</span><span class="pill" id="top-pill">연결 대기</span></div>
+      <div class="card-h"><span>상단 카메라</span><span class="pills"><button class="pill" id="seam-pill" type="button" title="용접선 YOLO 선 표시 켜기/끄기">YOLO —</button><span class="pill" id="top-pill">연결 대기</span></span></div>
       <div class="screen stale" id="top-screen"><canvas id="top-canvas" width="640" height="480" aria-label="상단 카메라 영상"></canvas><div class="boxes" id="top-boxes"></div><div class="off">영상 없음</div></div>
     </section>
     <section class="card cam">
@@ -190,6 +195,37 @@ const previewBudgetMs=500;
 const views={};
 for(const role of ['top','wrist'])views[role]={busy:false,times:[],meta:null,drawAt:undefined,error:'영상 없음'};
 
+// Weld line from the seam YOLO viewer (via this server): one straight line, blue = visible → red = occluded.
+const mapTop=(x,y)=>{const turn=turnOf('top');return turn===180?[1-x,1-y]:turn===90?[1-y,x]:turn===270?[y,1-x]:[x,y];};
+const occColor=o=>{o=Math.min(1,Math.max(0,o));return `rgb(${Math.round(40+215*o)},${Math.round(110-70*o)},${Math.round(255-215*o)})`;};
+let seam=null,seamShown=true;
+try{seamShown=localStorage.getItem('seam')!=='0';}catch(e){}
+$('#seam-pill').onclick=()=>{seamShown=!seamShown;try{localStorage.setItem('seam',seamShown?'1':'0');}catch(e){}seamPill();};
+function seamPill(){
+  const pill=$('#seam-pill'),line=seam&&seam.line;
+  pill.classList.toggle('off',!seamShown);
+  if(!seam||!seam.on)pill.textContent='YOLO 꺼짐';
+  else if(!seam.model)pill.textContent='YOLO 모델 없음';
+  else if(!line)pill.textContent=seam.fresh?'YOLO · 용접선 없음':'YOLO 멈춤';
+  else{
+    const hidden=Math.round(100*line.occ.filter(o=>o>.5).length/line.occ.length);
+    pill.innerHTML=`<b>YOLO</b> · 가림 ${hidden}% · ${Number(line.conf).toFixed(2)}${line.detected?'':' · 유지'}`;
+  }
+}
+function drawSeam(ctx,w,h){
+  const line=seamShown&&seam&&seam.line;if(!line)return;
+  const p=line.pts.map(([x,y])=>{const [a,b]=mapTop(x,y);return [a*w,b*h];}),n=p.length,k=Math.max(1,w/640);
+  const path=()=>{ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(const q of p.slice(1))ctx.lineTo(q[0],q[1]);};
+  ctx.setTransform(1,0,0,1,0,0);ctx.lineCap='round';
+  path();ctx.strokeStyle='#000';ctx.lineWidth=9*k;ctx.stroke();
+  const shade=ctx.createLinearGradient(p[0][0],p[0][1],p[n-1][0],p[n-1][1]);   // points are evenly spaced on the line
+  line.occ.forEach((o,i)=>shade.addColorStop(i/(n-1),occColor(o)));
+  path();ctx.strokeStyle=shade;ctx.lineWidth=5*k;ctx.stroke();
+  ctx.beginPath();ctx.arc(p[0][0],p[0][1],7*k,0,7);ctx.fillStyle=occColor(line.occ[0]);ctx.fill();   // start = dot
+  ctx.strokeStyle='#fff';ctx.lineWidth=1.5*k;ctx.stroke();
+  ctx.beginPath();ctx.arc(p[n-1][0],p[n-1][1],7*k,0,7);ctx.strokeStyle=occColor(line.occ[n-1]);ctx.lineWidth=2.5*k;ctx.stroke();   // end = ring
+}
+
 async function show(meta,jpeg){
   const m=views[meta.role];if(!m)return;
   if(!meta.connected){m.error=meta.error||'새 프레임 없음';return;}
@@ -203,6 +239,7 @@ async function show(meta,jpeg){
     const ctx=canvas.getContext('2d');
     ctx.setTransform(1,0,0,1,0,0);ctx.translate(w/2,h/2);ctx.rotate(turn*Math.PI/180);
     ctx.drawImage(bitmap,-bitmap.width/2,-bitmap.height/2);bitmap.close();
+    if(meta.role==='top')drawSeam(ctx,w,h);
     const now=performance.now();
     m.drawAt=now;m.times=m.times.concat(now).slice(-30);m.meta=meta;m.error=null;
   }catch(e){m.error=e.message;}
@@ -309,8 +346,7 @@ function setTile(id,cls,big,ratio,right,left){
   labels[1].textContent=right;
 }
 function topBoxes(guard,active){
-  const turn=turnOf('top');
-  const map=(x,y)=>turn===180?[1-x,1-y]:turn===90?[1-y,x]:turn===270?[y,1-x]:[x,y];
+  const map=mapTop;
   $('#top-boxes').innerHTML=(guard.on&&guard.hand?guard.boxes:[]).map(([x0,y0,x1,y1])=>{
     const [ax,ay]=map(x0,y0),[bx,by]=map(x1,y1);
     const l=Math.min(ax,bx),t=Math.min(ay,by),w=Math.abs(bx-ax),h=Math.abs(by-ay);
@@ -333,6 +369,7 @@ function render(s){
   else if(blind)setChip('#chip-hand','warn','손 감시가 카메라를 못 봄');
   else setChip('#chip-hand','clear','손 없음');
   topBoxes(guard);
+  seam=s.seam;seamPill();
 
   const has=run.steps>0,t=has?run.t:0,limit=s.limit_s;
   const lim=limit?limit.toFixed(0):'—';

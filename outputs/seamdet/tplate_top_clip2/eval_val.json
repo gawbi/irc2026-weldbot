@@ -1,0 +1,26 @@
+{
+ "real": {
+  "images": 690,
+  "missed": 0,
+  "end_px_median": 1.05,
+  "end_px_p95": 1.73,
+  "end_px_max": 2.0,
+  "perp_px_p95": 1.6,
+  "kpt_vis_acc": 0.9822,
+  "occluded_kpt_recall": 0.9929,
+  "visible_kpt_acc": 0.9816,
+  "occluded_kpts": 423
+ },
+ "syn": {
+  "images": 257,
+  "missed": 0,
+  "end_px_median": 1.26,
+  "end_px_p95": 2.32,
+  "end_px_max": 4.57,
+  "perp_px_p95": 1.87,
+  "kpt_vis_acc": 0.9508,
+  "occluded_kpt_recall": 0.9262,
+  "visible_kpt_acc": 0.961,
+  "occluded_kpts": 826
+ }
+}

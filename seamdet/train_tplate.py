@@ -24,6 +24,8 @@ def main():
     ap.add_argument("--project", default="outputs/seamdet")
     ap.add_argument("--kobj", type=float, default=1.0, help="키포인트 보임(가림) 손실 가중치. 1.0이면 가림 경계가 1~3점 번짐 → 4.0")
     ap.add_argument("--lr0", type=float, default=0.01)
+    ap.add_argument("--patience", type=int, default=12, help="조기 종료(0 = 끔). 검증 mAP 가 0.995 로 붙어 있어서 "
+                    "이어 학습에서는 2 에포크째를 best 로 잡고 14 에포크에 멈춘 적이 있다 → 이어 학습은 0, 평가는 last.pt")
     ap.add_argument("--resume", default=None, help="last.pt 경로 — 끊긴 학습 이어 가기")
     a = ap.parse_args()
     if a.resume:
@@ -32,7 +34,7 @@ def main():
     YOLO(a.model).train(
         data=os.path.abspath(os.path.join(a.data, a.view, "data.yaml")), epochs=a.epochs, imgsz=a.imgsz,
         batch=a.batch, device=0, workers=a.workers, project=os.path.abspath(a.project),
-        name=a.name or f"tplate_{a.view}", exist_ok=True, patience=12, save_period=5,
+        name=a.name or f"tplate_{a.view}", exist_ok=True, patience=a.patience, save_period=5,
         fliplr=0.5, flipud=0.0, degrees=5.0, translate=0.15, scale=0.4, mosaic=0.5, close_mosaic=8, mixup=0.0,
         hsv_h=0.01, hsv_s=0.4, hsv_v=0.4, cos_lr=True, plots=True, kobj=a.kobj, lr0=a.lr0)
 

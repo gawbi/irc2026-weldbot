@@ -7,6 +7,7 @@
 이미 돌고 있는 것을 읽기만 한다:
   - 카메라: weldbot/camera_zmq.py 퍼블리셔(tcp 5558)를 구독해 WebSocket으로 전달
   - 손 감시: scripts/hand_guard.py 방송(tcp 5561)
+  - 용접선 YOLO: scripts/seam_yolo_view.py(:8792)의 /api/status 를 조회(꺼져 있으면 선만 안 보인다)
   - 관절·명령: scripts/rollout_lerobot.py 가 step마다 쓰는 outputs/rollouts/<시각>/trace.jsonl
   - 실행 여부: 프로세스 목록(pgrep)
 팔의 USB 포트를 열지 않고, 어떤 프로세스도 시작·정지하지 않는다. 그래서 실행 중이 아닐 때는
@@ -23,6 +24,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.request
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
@@ -35,6 +37,9 @@ LASER_CLOSED = 17.0   # gripper command below this % presses the laser button (r
 BUCKET_S = 0.25       # chart resolution
 STALL_S = 1.0         # no new trace line for this long while the process lives = the policy loop ended
 GUARD_OFF_S = 1.0     # the guard sends a heartbeat every 0.1 s; silence this long = not running
+SEAM_URL = "http://127.0.0.1:8792"   # seam YOLO viewer; this monitor loads no model itself
+SEAM_OFF_S = 1.0      # no answer from the viewer for this long = not running
+SEAM_STALE_S = 0.5    # a result older than this is not drawn (same budget as the camera picture)
 ROLLOUTS = ROOT / "outputs/rollouts"
 
 
@@ -178,6 +183,7 @@ class Monitor:
         self.guard, self.guard_at = {}, 0.0       # last guard message, monotonic receive time
         self.hand_seen = False                    # edge detector for hand events during a run
         self.tripped_run = None                   # run id in which a hand was seen while running
+        self.seam, self.seam_at = {}, 0.0         # last seam YOLO status, monotonic receive time
 
     def refresh(self):
         self.processes = self.processes_fn()
@@ -192,6 +198,18 @@ class Monitor:
             scores = max(scores, default=0.0)
         return {"on": True, "hand": self.guard.get("hand"), "score": scores,
                 "boxes": self.guard.get("boxes") or [], "error": self.guard.get("error")}
+
+    def seam_view(self, now, wall=None):
+        """Top-camera weld line from the YOLO viewer. pts are 0..1 in the unrotated picture, k=0 = start."""
+        top = self.seam.get("top") or {}
+        if not self.seam or now - self.seam_at > SEAM_OFF_S:
+            return {"on": False, "model": False, "line": None}
+        fresh = (time.time() if wall is None else wall) - (top.get("t") or 0.0) <= SEAM_STALE_S
+        line = None
+        if fresh and top.get("pts") and top.get("occlusion"):
+            line = {"pts": top["pts"], "occ": top["occlusion"], "detected": bool(top.get("detected")),
+                    "conf": top.get("conf") or 0.0, "infer_ms": top.get("infer_ms")}
+        return {"on": True, "model": bool(top.get("model")), "fresh": fresh, "line": line}
 
     def snapshot(self):
         now = time.monotonic()
@@ -208,11 +226,12 @@ class Monitor:
         limit = rollout.get("seconds") if current or phase == "prepare" else (summary or {}).get("seconds")
         tripped = (summary or {}).get("hand_guard_tripped") or self.tripped_run == run.get("id")
         return {"phase": phase, "current": current, "limit_s": limit, "guard": guard, "run": run,
+                "seam": self.seam_view(now),
                 "tripped": bool(tripped) and bool(run.get("steps")),
                 "series_key": [run.get("id"), len(self.tracker.buckets), len(self.tracker.events)]}
 
 
-def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None):
+def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None, seam_url=None):
     import zmq
     import zmq.asyncio
     from weldbot.camera_zmq import ENDPOINT as CAMERA, HWM, encode_browser_frame
@@ -220,6 +239,7 @@ def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None):
 
     monitor = monitor or Monitor()
     camera_endpoint, guard_endpoint = camera_endpoint or CAMERA, guard_endpoint or GUARD
+    seam_url = (seam_url or os.environ.get("WELDBOT_SEAM_YOLO_URL", SEAM_URL)).rstrip("/") + "/api/status"
     frames = {}
     changed = asyncio.Condition()
 
@@ -244,6 +264,18 @@ def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None):
                 pass
             await asyncio.sleep(0.1)
 
+    def read_seam():
+        with urllib.request.urlopen(seam_url, timeout=0.5) as response:
+            return json.load(response)
+
+    async def follow_seam():
+        while True:
+            try:
+                monitor.seam, monitor.seam_at = await asyncio.to_thread(read_seam), time.monotonic()
+            except Exception:  # noqa: BLE001 - viewer off or restarting: seam_view turns it off after SEAM_OFF_S
+                await asyncio.sleep(0.4)
+            await asyncio.sleep(0.1)
+
     @contextlib.asynccontextmanager
     async def lifespan(_app):
         context = zmq.asyncio.Context()
@@ -254,7 +286,7 @@ def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None):
             socket.setsockopt_string(zmq.SUBSCRIBE, "")
             socket.connect(endpoint)
         tasks = [asyncio.create_task(receive_frames(cameras)), asyncio.create_task(receive_guard(guard)),
-                 asyncio.create_task(follow())]
+                 asyncio.create_task(follow()), asyncio.create_task(follow_seam())]
         try:
             yield
         finally:

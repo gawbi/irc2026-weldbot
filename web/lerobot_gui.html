@@ -44,10 +44,16 @@ pre{background:#0b1016;border-radius:6px;padding:8px;font-size:12px;max-height:1
 <section>
   <div class="panel ghost-panel">
     <h2>카메라 + 참고 에피소드 겹쳐 보기 <span class="hint">화면 표시만, 녹화 영상에는 안 들어감</span></h2>
-    <div class="row" style="grid-template-columns:2fr 1fr 1fr">
+    <div class="row" style="grid-template-columns:2fr 1fr 1fr 1fr">
       <div><label>참고 에피소드 (끝점에서 레이저를 잘 켠 순)</label><select id="g-ref"></select></div>
       <div><label>겹침 진하기</label><input id="g-alpha" type="range" min="0" max="80" value="40"></div>
-      <div><label>재생</label><select id="g-mode"><option value="sync">녹화 시작에 맞춰</option><option value="loop">계속 반복</option><option value="first">첫 장면 고정</option><option value="off">겹치지 않음</option></select></div>
+      <div><label>재생</label><select id="g-mode"><option value="sync">녹화 시작에 맞춰</option><option value="loop">계속 반복</option><option value="first">첫 장면 고정</option><option value="off" selected>겹치지 않음</option></select></div>
+      <div><label>YOLO 용접선 (:8792)</label><label class="hint"><input id="g-yolo" type="checkbox" checked> 실시간 카메라에 표시</label> <button id="g-yolo-reset" type="button" title="레이저가 지나간(또는 가려진) 점은 빨강으로 남는다. 누르면 다시 파랑부터">색 초기화</button></div>
+    </div>
+    <div class="shot-row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">
+      <label style="margin:0">YOLO용 사진 이름</label><input id="shot-tag" value="corner3" style="width:150px" title="datasets/yolo_photos/<이름>/ 에 저장. 영문·숫자·_·-">
+      <button id="shot" type="button" class="primary">📷 사진 찍기</button>
+      <span id="shot-info" class="hint">상단·손목 원본을 함께 저장(덧그림 없음, :8792)</span>
     </div>
     <div class="ghost-status"><span id="g-time">참고 영상 준비 중</span><span id="g-cue"></span></div>
     <div class="ghost-bar"><div id="g-laser"></div><div id="g-now"></div></div>
@@ -60,7 +66,7 @@ pre{background:#0b1016;border-radius:6px;padding:8px;font-size:12px;max-height:1
 <section>
   <div class="panel" id="rec">
     <h2>에피소드 녹화 <span id="rec-count" class="idle"></span></h2>
-    <div class="row" style="grid-template-columns:2fr 1fr 1fr">
+    <div class="row" style="grid-template-columns:2fr 1fr 1fr 1fr">
       <div><label>데이터셋</label><select id="r-dataset-sel"></select><input id="r-dataset-new" placeholder="새 이름 예: real_tplate_v4" hidden style="margin-top:4px"></div>
       <div><label>목표 개수(총)</label><input id="r-episodes" type="number" value="10" min="1"></div>
       <div><label>에피소드 최대(초)</label><input id="r-seconds" type="number" value="60" min="5"></div>
@@ -145,6 +151,58 @@ function drawRot(ctx,img,turn,w,h,alpha){
   ctx.save();ctx.globalAlpha=alpha;ctx.translate(w/2,h/2);ctx.rotate(turn*Math.PI/180);
   const side=turn===90||turn===270,dw=side?h:w,dh=side?w:h;ctx.drawImage(img,-dw/2,-dh/2,dw,dh);ctx.restore();
 }
+// ---- YOLO 용접선 덧그리기: scripts/seam_yolo_view.py(:8792)의 결과(원본 영상 기준 0..1 좌표·가림 정도)를 받아 그림 ----
+const yolo={top:null,wrist:null,ok:false};
+async function pollYolo(){
+  if($('g-yolo').checked){
+    try{const r=await fetch(`${location.protocol}//${location.hostname}:8792/api/status`,{cache:'no-store'});
+      const j=await r.json();yolo.top=j.top||null;yolo.wrist=j.wrist||null;yolo.ok=true;}
+    catch(e){yolo.ok=false;yolo.top=yolo.wrist=null;}
+  }
+  setTimeout(pollYolo,100);
+}
+// 가림은 래치(한 번 빨강이면 계속 빨강) → 이 버튼으로 :8792 상태를 지워 다시 파랑부터
+// YOLO 학습용 사진: scripts/seam_yolo_view.py(:8792)가 상단·손목 원본 JPEG을 datasets/yolo_photos/<이름>/에 저장
+$('shot').onclick=async()=>{
+  const tag=$('shot-tag').value.trim()||'corner3';$('shot').disabled=true;
+  try{const r=await fetch(`${location.protocol}//${location.hostname}:8792/api/capture`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tag})});
+    const j=await r.json();if(!r.ok)throw new Error(j.detail||r.statusText);
+    const miss=Object.keys(j.missing||{});
+    $('shot-info').textContent=`${j.tag}: ${j.count}번 찍음 · 방금 ${Object.keys(j.files).join('+')}${miss.length?' (빠짐: '+miss.join(',')+')':''}`;}
+  catch(e){$('shot-info').textContent='저장 실패: '+(e.message==='Failed to fetch'?':8792 꺼짐(bash scripts/run_seam_yolo.sh)':e.message);}
+  $('shot').disabled=false;
+};
+$('g-yolo-reset').onclick=async()=>{try{await fetch(`${location.protocol}//${location.hostname}:8792/api/reset`,{method:'POST'});}catch(e){}};
+const occColor=o=>{o=Math.max(0,Math.min(1,o));return `rgb(${Math.round(40+215*o)},${Math.round(110-70*o)},${Math.round(255-215*o)})`;};
+// 상단은 모델 여러 개(T판 직선 + corner3 V): info.lines 의 선을 모두 그림. 없으면 예전 형식(info.pts) 하나
+function drawYolo(ctx,info,turn,w,h){
+  if(!info||Date.now()/1000-info.t>1.5)return;
+  if(info.lines){for(const l of info.lines)drawYoloOne(ctx,{...l,t:info.t},turn,w,h);return;}
+  drawYoloOne(ctx,info,turn,w,h);
+}
+function drawYoloOne(ctx,info,turn,w,h){
+  if(!info||!info.pts||!info.occlusion||Date.now()/1000-info.t>1.5)return;
+  const side=turn===90||turn===270,dw=side?h:w,dh=side?w:h,P=info.pts.map(([u,v])=>[u*dw-dw/2,v*dh-dh/2]),O=info.occlusion,n=P.length;
+  const lw=Math.max(3,Math.round(Math.max(w,h)/130));
+  ctx.save();ctx.translate(w/2,h/2);ctx.rotate(turn*Math.PI/180);ctx.lineCap='round';
+  // 점 11개를 차례로 따라 그림(T판 직선이든 corner3 V 든 같은 코드). 이웃 점 사이를 6조각으로 나눠 가림 색을 보간
+  ctx.strokeStyle='#000';ctx.lineWidth=lw+4;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(...P[0]);for(let k=1;k<n;k++)ctx.lineTo(...P[k]);ctx.stroke();
+  const S=6;ctx.lineWidth=lw;
+  for(let k=0;k<n-1;k++)for(let j=0;j<S;j++){const fa=j/S,fb=(j+1)/S,o=O[k]+(O[k+1]-O[k])*(fa+fb)/2;
+    const pa=[P[k][0]+(P[k+1][0]-P[k][0])*fa,P[k][1]+(P[k+1][1]-P[k][1])*fa],pb=[P[k][0]+(P[k+1][0]-P[k][0])*fb,P[k][1]+(P[k+1][1]-P[k][1])*fb];
+    ctx.strokeStyle=occColor(o);ctx.beginPath();ctx.moveTo(...pa);ctx.lineTo(...pb);ctx.stroke();}
+  const r=lw*1.6;ctx.fillStyle=occColor(O[0]);ctx.beginPath();ctx.arc(...P[0],r,0,7);ctx.fill();   // 시작 = 채운 원
+  ctx.strokeStyle=occColor(O[n-1]);ctx.lineWidth=Math.max(2,lw/2);ctx.beginPath();ctx.arc(...P[n-1],r,0,7);ctx.stroke(); // 끝 = 고리
+  ctx.restore();
+}
+function yoloText(info){
+  if(!$('g-yolo').checked)return '';if(!yolo.ok)return ' · YOLO 꺼짐(:8792)';if(!info)return '';
+  if(!info.model)return ' · YOLO 모델 없음';
+  const ls=(info.lines||[info]).filter(l=>l.pts&&l.occlusion);if(!ls.length)return ' · 용접선 없음';
+  const word=info.color_mode==='laser'?'용접':'가림';
+  return ls.map(l=>{const f=l.occlusion.filter(o=>o>0.5).length/l.occlusion.length;
+    const nm=(l.name||'').includes('corner3')?'V':(l.name?'직선':'');return ` · ${nm?nm+' ':''}${word} ${Math.round(f*100)}%`;}).join('');
+}
 function refTime(){
   const m=ghost.meta;if(!m)return null;const mode=$('g-mode').value;
   if(mode==='off')return null;if(mode==='first')return 0;
@@ -157,13 +215,14 @@ function drawCams(){
   const t=refTime(),alpha=+$('g-alpha').value/100;
   for(const role of ['top','wrist']){
     const c=$('live-'+role),ctx=c.getContext('2d'),v=live[role],fresh=v.bmp&&performance.now()-v.at<500;
-    $(`live-${role}-state`).textContent=fresh?'수신 중':'끊김';
+    $(`live-${role}-state`).textContent=(fresh?'수신 중':'끊김')+yoloText(yolo[role]);
     if(v.bmp){const side=ROT[role]%180!==0,w=side?v.bmp.height:v.bmp.width,h=side?v.bmp.width:v.bmp.height;
       if(c.width!==w||c.height!==h){c.width=w;c.height=h;}}
     ctx.fillStyle='#000';ctx.fillRect(0,0,c.width,c.height);
     if(fresh)drawRot(ctx,v.bmp,ROT[role],c.width,c.height,1);
     if(t!==null&&ghost.meta){const i=Math.min(ghost.meta.frames-1,Math.floor(t*ghost.meta.fps)),img=ghost.imgs[role][i];
       if(img&&img.complete&&img.naturalWidth)drawRot(ctx,img,ROT[role],c.width,c.height,alpha);}
+    if(fresh&&$('g-yolo').checked)drawYolo(ctx,yolo[role],ROT[role],c.width,c.height);
   }
   const m=ghost.meta;
   if(m){const tt=t??0;$('g-time').textContent=`참고 ep${m.episode} · ${tt.toFixed(1)} / ${m.seconds}초 · 레이저 ${m.laser_on_s}~${m.laser_off_s}초`;
@@ -193,7 +252,7 @@ $('g-ref').onchange=async()=>{const o=$('g-ref').selectedOptions[0];
   try{await api('/api/reference/prepare',{dataset:o.dataset.ds,episode:+o.dataset.ep});}catch(e){alert(e.message);}
   const iv=setInterval(async()=>{await loadRefs();if(!refs.preparing){clearInterval(iv);loadRefs();}},2000);};
 $('g-mode').onchange=()=>{ghost.start=performance.now();};
-connectLive();loadRefs();requestAnimationFrame(drawCams);
+connectLive();loadRefs();pollYolo();requestAnimationFrame(drawCams);
 let S=null,catalog=null,serverOffset=0;
 async function api(path,body){
   const r=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});

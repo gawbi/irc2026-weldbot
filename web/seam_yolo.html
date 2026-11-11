@@ -30,20 +30,52 @@
   .side button { margin:4px 4px 0 0; padding:7px 12px; border-radius:6px; border:1px solid var(--line); background:var(--panel); color:var(--text); cursor:pointer; }
   .side button.primary { border-color:var(--accent); }
   kbd { border:1px solid var(--line); border-radius:4px; padding:0 4px; font-size:12px; }
+  .shot { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; padding:10px 12px; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+  .shot input { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 8px; }
+  .shot button { padding:8px 16px; border-radius:6px; border:1px solid var(--accent); background:var(--bg); color:var(--text); cursor:pointer; font-size:15px; }
+  .shot button:active { background:var(--accent); color:#000; }
+  #shot-info { color:var(--muted); font-variant-numeric:tabular-nums; }
+  #shot-info.ok { color:var(--accent); }
+  #shot-thumbs { display:flex; gap:6px; width:100%; }
+  #shot-thumbs img { height:64px; border-radius:4px; border:1px solid var(--line); }
   @media (max-width:520px) { .grid { grid-template-columns:1fr; } main { padding:16px 16px; } }
 </style>
 </head>
 <body>
 <header>
   <h1>용접선 YOLO</h1>
-  <div class="tabs"><button id="t-live" class="on">실시간</button> <button id="t-label">손목 라벨</button></div>
-  <div class="legend">보임 <i></i> 가림</div>
+  <div class="tabs"><button id="t-live" class="on">실시간</button> <button id="t-photo">사진 라벨(corner3)</button> <button id="t-label">손목 라벨(T판)</button></div>
+  <div class="legend">파랑 <i></i> 빨강(레이저 지나감 / 가림)</div>
 </header>
 <main>
   <section id="live">
+    <div class="shot">
+      <label>이름 <input id="shot-tag" value="corner3" size="14" title="datasets/yolo_photos/<이름>/ 에 저장. 영문·숫자·_·-"></label>
+      <button id="shot" class="primary">📷 사진 찍기 <kbd>Space</kbd></button>
+      <span id="shot-info">상단·손목 원본을 함께 저장(덧그림 없음)</span>
+      <div id="shot-thumbs"></div>
+    </div>
     <div class="grid">
       <div class="cam"><h2>상단 <span id="s-top">…</span></h2><img src="/stream/top.mjpg" alt="상단"><div class="bar" id="b-top"></div></div>
       <div class="cam"><h2>손목 <span id="s-wrist">…</span></h2><img src="/stream/wrist.mjpg" alt="손목"><div class="bar" id="b-wrist"></div></div>
+    </div>
+  </section>
+  <section id="photo" style="display:none">
+    <div class="lab-wrap">
+      <canvas id="pcanvas" width="640" height="480"></canvas>
+      <div class="side">
+        <p>이름 <input id="p-tag" value="corner3" size="12" style="background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 6px"> <span id="p-count"></span></p>
+        <p><b>안쪽 V 선</b>(밝은 바닥판이 벽 안쪽 면과 만나는 선)의 점 3개를 찍으세요:<br>
+          <b>① 한쪽 끝 → ② 모서리(V 꼭짓점) → ③ 다른 쪽 끝</b>. 바깥쪽 흰 V(벽 윗변)가 아닙니다.<br>
+          끝 순서는 상관없고 저장 때 왼쪽 끝이 ①이 되게 맞춥니다. 휠로 확대.</p>
+        <p id="p-info">…</p>
+        <button class="primary" id="p-save">저장 <kbd>Enter</kbd></button>
+        <button id="p-none">판 없음 <kbd>N</kbd></button>
+        <button id="p-undo">한 점 지우기 <kbd>Z</kbd></button><br>
+        <button id="p-prev">← 이전</button>
+        <button id="p-next">다음 →</button>
+        <div id="p-strip" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:10px"></div>
+      </div>
     </div>
   </section>
   <section id="label">
@@ -67,12 +99,91 @@ const col = o => { o = Math.max(0, Math.min(1, o)); return `rgb(${Math.round(40+
 function tab(name) {
   $('live').style.display = name === 'live' ? '' : 'none';
   $('label').style.display = name === 'label' ? '' : 'none';
+  $('photo').style.display = name === 'photo' ? '' : 'none';
   $('t-live').classList.toggle('on', name === 'live');
   $('t-label').classList.toggle('on', name === 'label');
+  $('t-photo').classList.toggle('on', name === 'photo');
   if (name === 'label' && !cur) next();
+  if (name === 'photo') ploadList(true);
 }
 $('t-live').onclick = () => tab('live');
 $('t-label').onclick = () => tab('label');
+$('t-photo').onclick = () => tab('photo');
+
+// 사진 라벨(corner3 안쪽 V, 점 3개)
+const P = {items: [], i: 0, pts: [], img: new Image(), zoom: 1, cx: 0.5, cy: 0.5};
+const pc = $('pcanvas'), pctx = pc.getContext('2d');
+const ptag = () => $('p-tag').value.trim() || 'corner3';
+function pview() {   // 확대: 화면 좌표 ↔ 영상 0..1
+  const z = P.zoom, w = 1 / z, h = 1 / z;
+  const x0 = Math.min(1 - w, Math.max(0, P.cx - w / 2)), y0 = Math.min(1 - h, Math.max(0, P.cy - h / 2));
+  return {x0, y0, w, h};
+}
+function ppaint() {
+  if (!P.img.naturalWidth) return;
+  const v = pview(), W = P.img.naturalWidth, H = P.img.naturalHeight;
+  pctx.drawImage(P.img, v.x0 * W, v.y0 * H, v.w * W, v.h * H, 0, 0, pc.width, pc.height);
+  const toC = p => [(p[0] - v.x0) / v.w * pc.width, (p[1] - v.y0) / v.h * pc.height];
+  pctx.lineWidth = 2; pctx.strokeStyle = '#ffd84a';
+  if (P.pts.length > 1) { pctx.beginPath(); P.pts.forEach((p, k) => k ? pctx.lineTo(...toC(p)) : pctx.moveTo(...toC(p))); pctx.stroke(); }
+  P.pts.forEach((p, k) => { const c = toC(p); pctx.fillStyle = k === 1 ? '#ff4ad8' : '#ffd84a';
+    pctx.beginPath(); pctx.arc(c[0], c[1], 5, 0, 7); pctx.fill(); pctx.fillStyle = '#000'; pctx.font = 'bold 11px sans-serif'; pctx.fillText(k + 1, c[0] - 3, c[1] + 4); });
+}
+function pstrip() {
+  $('p-strip').innerHTML = P.items.map((it, k) => `<span data-k="${k}" style="cursor:pointer;padding:2px 6px;border-radius:4px;border:1px solid ${k === P.i ? 'var(--accent)' : 'var(--line)'};color:${it.done ? (it.label ? '#7ee787' : 'var(--muted)') : 'var(--text)'}">${k}${it.done ? (it.label ? '✓' : '–') : ''}</span>`).join('');
+  $('p-strip').querySelectorAll('span').forEach(s => s.onclick = () => pshow(+s.dataset.k));
+  const n = P.items.filter(i => i.done).length;
+  $('p-count').textContent = `${n} / ${P.items.length} 완료`;
+}
+function pshow(k) {
+  if (!P.items.length) { $('p-info').textContent = '사진이 없습니다'; return; }
+  P.i = Math.max(0, Math.min(P.items.length - 1, k)); const it = P.items[P.i];
+  P.pts = it.label ? it.label.map(p => p.slice()) : (!it.done && it.draft ? it.draft.map(p => p.slice()) : []); P.zoom = 1;
+  P.img = new Image(); P.img.onload = () => { pc.width = P.img.naturalWidth; pc.height = P.img.naturalHeight; ppaint(); };
+  P.img.src = `/photos/${ptag()}/${it.file}`;
+  $('p-info').textContent = `${P.i} · ${it.stamp}${it.done ? (it.label ? ' · 저장됨(다시 찍으면 덮어씀)' : ' · 판 없음으로 저장됨')
+    : it.draft ? ' · 자동 초안: 맞으면 Enter, 틀리면 Z 세 번으로 지우고 다시 찍기' : ''}`;
+  pstrip();
+}
+async function ploadList(jump) {
+  try { const r = await (await fetch(`/api/photolabel/${encodeURIComponent(ptag())}/top`)).json(); P.items = r.items || []; }
+  catch (e) { P.items = []; }
+  if (jump) { const k = P.items.findIndex(i => !i.done); pshow(k < 0 ? 0 : k); } else pstrip();
+}
+pc.onclick = e => {
+  if (P.pts.length >= 3) return;
+  const b = pc.getBoundingClientRect(), v = pview();
+  P.pts.push([v.x0 + (e.clientX - b.left) / b.width * v.w, v.y0 + (e.clientY - b.top) / b.height * v.h]); ppaint();
+};
+pc.onwheel = e => {
+  e.preventDefault(); const b = pc.getBoundingClientRect(), v = pview();
+  P.cx = v.x0 + (e.clientX - b.left) / b.width * v.w; P.cy = v.y0 + (e.clientY - b.top) / b.height * v.h;
+  P.zoom = Math.max(1, Math.min(6, P.zoom * (e.deltaY < 0 ? 1.25 : 0.8))); ppaint();
+};
+async function psave(withLine) {
+  const it = P.items[P.i]; if (!it) return;
+  if (withLine && P.pts.length !== 3) { $('p-info').textContent = '점 3개를 찍어 주세요 (지금 ' + P.pts.length + '개)'; return; }
+  let pts = withLine ? P.pts : null;
+  if (pts && pts[0][0] > pts[2][0]) pts = [pts[2], pts[1], pts[0]];   // ① = 왼쪽 끝
+  const r = await fetch('/api/photolabel', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({tag: ptag(), stamp: it.stamp, role: 'top', points: pts})});
+  if (!r.ok) { $('p-info').textContent = '저장 실패: ' + ((await r.json()).detail || r.statusText); return; }
+  it.done = true; it.label = pts;
+  const k = P.items.findIndex((x, j) => j > P.i && !x.done); const k2 = P.items.findIndex(x => !x.done);
+  pshow(k >= 0 ? k : k2 >= 0 ? k2 : P.i);
+}
+$('p-save').onclick = () => psave(true);
+$('p-none').onclick = () => psave(false);
+$('p-undo').onclick = () => { P.pts.pop(); ppaint(); };
+$('p-prev').onclick = () => pshow(P.i - 1);
+$('p-next').onclick = () => pshow(P.i + 1);
+$('p-tag').onchange = () => ploadList(true);
+document.addEventListener('keydown', e => {
+  if ($('photo').style.display === 'none' || e.target.tagName === 'INPUT') return;
+  if (e.key === 'Enter') psave(true); else if (e.key === 'n') psave(false);
+  else if (e.key === 'z') { P.pts.pop(); ppaint(); }
+  else if (e.key === 'ArrowLeft') pshow(P.i - 1); else if (e.key === 'ArrowRight') pshow(P.i + 1);
+});
 
 async function poll() {
   try {
@@ -85,7 +196,7 @@ async function poll() {
       else if (!i.occlusion) el.textContent = '용접선 없음';
       else {
         const frac = i.occlusion.filter(o => o > 0.5).length / i.occlusion.length;
-        el.textContent = `가림 ${Math.round(frac*100)}% · conf ${i.conf.toFixed(2)} · ${i.infer_ms} ms${i.detected ? '' : ' · 유지'}`;
+        el.textContent = `${i.color_mode === "laser" ? "용접" : "가림"} ${Math.round(frac*100)}% · conf ${i.conf.toFixed(2)} · ${i.infer_ms} ms${i.detected ? '' : ' · 유지'}`;
       }
       bar.innerHTML = (i.occlusion || []).map(o => `<div style="background:${col(o)}"></div>`).join('');
     }
@@ -93,6 +204,38 @@ async function poll() {
   setTimeout(poll, 300);
 }
 poll();
+
+// 사진 찍기
+const tagNow = () => $('shot-tag').value.trim() || 'corner3';
+function thumbs(rows, tag) {
+  $('shot-thumbs').innerHTML = (rows || []).slice(0, 3).flatMap(r => ['top', 'wrist'].filter(k => r.files[k])
+    .map(k => `<img src="/photos/${tag}/${r.files[k].file}" title="${r.stamp} ${k}">`)).join('');
+}
+async function shotCount() {
+  try { const r = await (await fetch('/api/capture/' + encodeURIComponent(tagNow()))).json();
+    $('shot-info').textContent = `${r.tag}: ${r.count}번 찍음`; thumbs(r.last, r.tag); } catch (e) {}
+}
+let shooting = false;
+async function shoot() {
+  if (shooting) return; shooting = true;
+  try {
+    const r = await fetch('/api/capture', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({tag: tagNow()})});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || r.statusText);
+    const miss = Object.keys(j.missing || {});
+    $('shot-info').textContent = `${j.tag}: ${j.count}번 찍음 · 방금 ${Object.keys(j.files).join('+')}${miss.length ? ' (빠짐: ' + miss.join(',') + ')' : ''}`;
+    $('shot-info').className = 'ok'; setTimeout(() => $('shot-info').className = '', 600);
+    const prev = await (await fetch('/api/capture/' + encodeURIComponent(j.tag))).json(); thumbs(prev.last, j.tag);
+  } catch (e) { $('shot-info').textContent = '저장 실패: ' + e.message; }
+  shooting = false;
+}
+$('shot').onclick = shoot;
+$('shot-tag').onchange = shotCount;
+document.addEventListener('keydown', e => {
+  if ($('live').style.display === 'none' || e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space') { e.preventDefault(); shoot(); }
+});
+shotCount();
 
 // 손목 라벨
 let cur = null, pts = [], img = new Image();

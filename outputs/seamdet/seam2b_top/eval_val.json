@@ -1,0 +1,54 @@
+{
+ "통합": {
+  "tplate": {
+   "images": 947,
+   "detected": 947,
+   "other_plate_false": 0,
+   "end_px_median": 0.88,
+   "end_px_p95": 1.56,
+   "end_px_max": 4.44,
+   "corner_px_median": null,
+   "corner_px_max": null,
+   "occluded_recall": 0.9528,
+   "visible_acc": 0.9806
+  },
+  "corner3": {
+   "images": 63,
+   "detected": 63,
+   "other_plate_false": 0,
+   "end_px_median": 1.33,
+   "end_px_p95": 2.77,
+   "end_px_max": 4.58,
+   "corner_px_median": 1.01,
+   "corner_px_max": 3.58,
+   "occluded_recall": 0.9654,
+   "visible_acc": 0.9584
+  }
+ },
+ "예전 두 모델": {
+  "tplate": {
+   "images": 947,
+   "detected": 947,
+   "other_plate_false": 0,
+   "end_px_median": 0.98,
+   "end_px_p95": 1.74,
+   "end_px_max": 4.57,
+   "corner_px_median": null,
+   "corner_px_max": null,
+   "occluded_recall": 0.9488,
+   "visible_acc": 0.9771
+  },
+  "corner3": {
+   "images": 63,
+   "detected": 63,
+   "other_plate_false": 17,
+   "end_px_median": 1.19,
+   "end_px_p95": 2.91,
+   "end_px_max": 5.36,
+   "corner_px_median": 1.98,
+   "corner_px_max": 5.71,
+   "occluded_recall": 0.9346,
+   "visible_acc": 0.9053
+  }
+ }
+}

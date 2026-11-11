@@ -86,3 +86,18 @@ def test_phase_and_hand_event(tmp_path):
 
     monitor.guard_at -= mg.GUARD_OFF_S + 0.1                      # guard silent = off
     assert not monitor.snapshot()["guard"]["on"]
+
+
+def test_seam_line_needs_a_live_fresh_answer(tmp_path):
+    monitor = mg.Monitor(tmp_path, dict)
+    assert monitor.seam_view(time.monotonic()) == {"on": False, "model": False, "line": None}
+    now, wall = time.monotonic(), 1000.0
+    top = {"role": "top", "model": True, "detected": True, "conf": 0.98, "infer_ms": 11.0, "t": wall - 0.1,
+           "pts": [[0.7, 0.66], [0.3, 0.66]], "occlusion": [0.0, 1.0]}
+    monitor.seam, monitor.seam_at = {"top": top, "wrist": {"role": "wrist", "model": False}}, now
+    view = monitor.seam_view(now, wall)
+    assert view["on"] and view["model"] and view["line"]["pts"] == top["pts"] and view["line"]["occ"] == [0.0, 1.0]
+    assert monitor.seam_view(now, wall + 1.0)["line"] is None          # YOLO stopped answering new frames
+    assert monitor.seam_view(now + 2.0, wall)["on"] is False           # viewer gone
+    monitor.seam = {"top": {"role": "top", "model": False}}
+    assert monitor.seam_view(now, wall) == {"on": True, "model": False, "fresh": False, "line": None}
