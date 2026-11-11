@@ -1,0 +1,4 @@
+# Install into outputs/yolo_runtime with --target and --no-deps using .venv.
+# Reuse the existing torch/torchvision/numpy/opencv runtime; do not upgrade ACT.
+ultralytics==8.4.190
+ultralytics-thop==2.2.4

@@ -31,13 +31,14 @@
       0.65
     ],
     "color_temperature_k": 4500,
-    "intensity_usd": 10000,
+    "intensity_usd": 3000.0,
     "dome_intensity_usd": 2400,
     "random_intensity_multiplier": [
       0.7,
       1.3
     ],
-    "note": "로봇 등 뒤 열린 면으로 들어오는 실내광. 광원 면적·색온도·상대 세기는 추정이며 실측 lux가 아님."
+    "note": "로봇 등 뒤 열린 면으로 들어오는 실내광. 광원 면적·색온도·상대 세기는 추정이며 실측 lux가 아님.",
+    "web_intensity_scale": 0.3
   },
   "lights": [
     {

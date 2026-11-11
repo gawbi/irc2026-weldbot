@@ -56,6 +56,20 @@ class CommandSlew:
         self.previous = dict(sent)
 
 
+def relative_teleop_action(action, leader_start, follower_start, calibration, gripper_only=False):
+    """Follow operator motion from the current poses without a startup jump."""
+    if (set(action)!=set(leader_start) or set(action)!=set(follower_start) or
+        not all(math.isfinite(v) for data in (action,leader_start,follower_start) for v in data.values())):
+        raise ValueError('Invalid relative teleop input')
+    result={}
+    for key,start in follower_start.items():
+        name=key.removesuffix('.pos');cal=calibration[name]
+        value=start+action[key]-leader_start[key] if not gripper_only or name=='gripper' else start
+        low,high=(0,100) if name=='gripper' else (-(cal.range_max-cal.range_min)*180/4095,(cal.range_max-cal.range_min)*180/4095)
+        result[key]=max(low,min(high,value))
+    return result
+
+
 def relative_target_limits(default, overrides, joints):
     """Build the full motor-keyed cap map required by LeRobot, before connecting."""
     if not math.isfinite(default) or default <= 0:

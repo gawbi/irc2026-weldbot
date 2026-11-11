@@ -1,44 +1,16 @@
 <!doctype html>
 <html lang="ko">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WeldBot · Isaac Sim 5.1</title>
-<link rel="stylesheet" href="/static/navigation.css">
-<script src="/static/navigation.js" defer></script>
-<style>.camera-placeholder[hidden]{display:none}</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeldBot · Isaac Sim</title>
+<link rel="stylesheet" href="/static/navigation.css"><script src="/static/navigation.js" defer></script>
 <style>
-body{margin:0;background:#12171e;color:#e5edf5;font:16px system-ui}header{display:flex;align-items:center;gap:24px;padding:20px 4vw;border-bottom:1px solid #35404e}a{color:#8edfc2}main{max-width:1700px;margin:20px auto;padding:0 20px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:20px}.camera-card{background:#1c2633;border:1px solid #35404e;border-radius:10px;padding:12px;margin-bottom:14px}.camera-card img{min-height:0;aspect-ratio:4/3;object-fit:contain;border-radius:6px}.camera-card h2{font-size:17px;margin:0 0 10px}.camera-card p{font-size:13px;margin:8px 0;white-space:pre-line}.camera-card .state{color:#8edfc2}.camera-placeholder{aspect-ratio:4/3;display:grid;place-items:center;background:#111820;color:#9aaabc;border-radius:6px}button{padding:7px 12px;background:#253548;color:#e5edf5;border:1px solid #516278;border-radius:5px;cursor:pointer}@media(max-width:1000px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}}@media(max-width:650px){aside{display:block}header{flex-wrap:wrap;gap:10px}}img[hidden]{display:none}img{display:block;width:100%;min-height:300px;background:#1c2633;border-radius:12px}p{line-height:1.6;color:#c1cddb}#status{color:#8edfc2}pre{white-space:pre-wrap;line-height:1.6}h1{font-size:22px;margin:0}
+body{margin:0;background:#12171e;color:#e5edf5;font:16px system-ui}a{color:#8edfc2}header{max-width:1660px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:16px}h1{font-size:21px;margin:0}#status{font-size:13px;color:#8edfc2}header a{margin-left:auto;font-size:13px;text-decoration:none}.layout{max-width:1660px;margin:0 auto;padding:0 20px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(480px,44%);gap:20px}.layout>section,.layout>aside{min-width:0}#viewport canvas{display:block}#viewport{height:72vh;min-height:420px;background:#19212b;border-radius:10px;overflow:hidden}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.controls label{margin-left:auto;font-size:14px}button:disabled{opacity:.45;cursor:not-allowed}button{padding:7px 12px;background:#253548;color:#e5edf5;border:1px solid #516278;border-radius:5px;cursor:pointer}.camera-card{background:#1c2633;border:1px solid #35404e;border-radius:10px;padding:12px;margin-bottom:16px}.camera-card h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:10px}.camera-card h2 button{margin-left:auto;font-size:13px}.camera-state{font-size:12px;font-weight:400;color:#9aaabc}.camera-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:6px}.camera-placeholder{aspect-ratio:4/3;display:grid;place-items:center;background:#111820;color:#9aaabc;border-radius:6px}[hidden]{display:none!important}#frame{width:100%;border-radius:10px}.camera-card:fullscreen{box-sizing:border-box;background:#12171e;padding:20px;display:flex;flex-direction:column}.camera-card:fullscreen img{flex:1;min-height:0;object-fit:contain}@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#viewport{height:60vh}}@media(max-width:650px){aside{display:block}.layout{padding:0 12px 16px}.controls label{margin-left:0}header{padding:14px 12px;gap:10px}#viewport{min-height:340px}}
 </style>
-<style>
-.layout{grid-template-columns:minmax(0,1fr) minmax(480px,44%)}
-.camera-card:fullscreen{background:#12171e;box-sizing:border-box;padding:20px;display:flex;flex-direction:column}
-.camera-card:fullscreen img{flex:1;min-height:0;width:100%;object-fit:contain}
-.camera-card h2{display:flex;align-items:center;justify-content:space-between;gap:8px}
-@media(max-width:1100px){.layout{grid-template-columns:1fr}}
-</style>
-<nav class="site-nav" aria-label="주 메뉴"><div class="site-nav__inner">
-  <a class="site-nav__brand" href="/isaac">WeldBot</a>
-  <div class="site-nav__links"><a class="site-link" href="/isaac" aria-current="page">Isaac Sim</a><a class="site-link" href="/cameras">실물 카메라</a><a class="site-link" href="/setup">데이터 수집 · 학습</a></div>
-</div></nav>
-<header><h1>Isaac Sim 5.1</h1><a href="/api/workpieces/corner3.stl">3면 STL 다운로드</a><span id="status">상태 확인 중</span></header>
-<main class="layout"><section>
-<section id="collection" class="camera-card"><h2>시뮬레이션 데이터 수집 <span id="collection-phase">상태 확인 중</span></h2>
-<p id="collection-progress"></p><progress id="collection-bar" value="0" max="50" style="width:100%"></progress>
-<p id="collection-note">영상·관절값·동작 명령을 함께 저장한 시연만 완료로 집계합니다.</p>
-</section>
-<section id="sim-recording" class="camera-card" hidden><h2>X → Y → Z · 세 카메라 연속 녹화 <a href="/api/sim-recording/video.mp4?download=true">MP4 저장</a></h2><video id="sim-recording-video" controls playsinline preload="metadata" style="display:block;width:100%;background:#101923"></video><p id="sim-recording-note"></p></section>
-<div id="viewport" style="height:65vh;min-height:380px;position:relative"></div>
-<img id="frame" hidden alt="Isaac Sim RTX 영상">
-<p><button data-view="iso">전체</button> <button data-view="booth">부스·조명</button> <button data-view="ceiling">천장 LED</button> <button id="light-toggle">가상 조명 확인 중</button> <button data-view="top">상단</button> <button data-view="close">용접선</button> <label><input id="walls" type="checkbox" checked> 부스 표시</label></p>
-<p>Isaac Sim 5.1 PhysX의 관절 위치를 3D로 표시합니다. 수집 중에는 왼쪽 3D와 오른쪽 RTX 카메라가 같은 수집 장면을 따릅니다. 마우스로 회전·확대할 수 있습니다. 수집이 끝나면 마지막 수집 자세를 표시합니다.</p>
-<pre id="detail"></pre>
-</section><aside aria-label="Isaac RTX 가상 카메라">
-<div class="camera-card"><h2>가상 상단 카메라 · RTX <button data-sim-fullscreen>전체 화면</button></h2><img id="sim-top" hidden alt="Isaac RTX 상단 수집 영상"><div class="camera-placeholder" id="sim-top-wait">RTX 수집 프레임 준비 중</div><p>수집 장면의 마지막 렌더 프레임</p></div>
-<div class="camera-card"><h2>가상 손목 카메라 · RTX <button data-sim-fullscreen>전체 화면</button></h2><img id="sim-wrist" hidden alt="Isaac RTX 손목 수집 영상"><div class="camera-placeholder" id="sim-wrist-wait">RTX 수집 프레임 준비 중</div><p>가상 팔의 손목 자세에 따라 이동합니다.</p></div>
-<div class="camera-card"><h2>가상 고정 대각 카메라 · RTX <button data-sim-fullscreen>전체 화면</button></h2><img id="sim-side" hidden alt="열린 코너를 향한 고정 대각 RTX 영상"><div class="camera-placeholder" id="sim-side-wait">고정 카메라 녹화 준비 중</div><p>열린 코너 쪽의 제안 위치입니다. 관찰·녹화용이며 현재 ACT 입력에는 포함하지 않습니다.</p></div>
-<div class="camera-card"><h2>시뮬 조명</h2><p>천장 LED 바 2개와 로봇 등 뒤 개방면으로 들어오는 실내광을 반영합니다. 치수·광도·카메라 장착 위치는 추정값입니다. 수집 중에는 오른쪽 가상 카메라가 갱신되고, 정지 후에는 마지막 저장 프레임이 남습니다.</p></div>
-</aside></main>
+<nav class="site-nav" aria-label="주 메뉴"><div class="site-nav__inner"><a class="site-nav__brand" href="/isaac">WeldBot</a><div class="site-nav__links"><a class="site-link" href="/isaac" aria-current="page">Isaac Sim</a><a class="site-link" href="/cameras">실물 카메라</a><a class="site-link" href="/setup">수집 · 학습</a></div></div></nav>
+<header><h1>Isaac Sim</h1><span id="status" role="status">연결 중</span><a href="/api/workpieces/corner3.stl">STL 다운로드</a></header>
+<main class="layout"><section aria-label="3D 화면"><div id="viewport"></div><img id="frame" hidden alt="Isaac Sim 영상"><div class="controls"><button data-view="iso">전체</button><button data-view="top">상단</button><button data-view="close">용접선</button><button id="sim-demo-start" disabled>X→Y→Z 시연</button><button id="sim-demo-stop" disabled>시연 정지</button><span id="sim-demo-state" class="camera-state"></span><label><input id="walls" type="checkbox" checked> 부스 표시</label></div></section>
+<aside aria-label="가상 카메라"><label style="display:block;margin-bottom:12px"><input id="sim-yolo" type="checkbox" checked> YOLO 용접선</label><section class="camera-card"><h2>전면 카메라 <span id="sim-front-state" class="camera-state"></span><button data-sim-fullscreen>전체 화면</button></h2><img id="sim-front" hidden alt="보라색 로봇 받침대 앞 위치의 가상 전면 카메라"><div class="camera-placeholder" id="sim-front-wait">연결 중</div></section><section class="camera-card"><h2>상단 카메라 <span id="sim-top-state" class="camera-state"></span><button data-sim-fullscreen>전체 화면</button></h2><img id="sim-top" hidden alt="가상 상단 카메라 영상"><div class="camera-placeholder" id="sim-top-wait">연결 중</div></section>
+<section class="camera-card"><h2>손목 카메라 <span id="sim-wrist-state" class="camera-state"></span><button data-sim-fullscreen>전체 화면</button></h2><img id="sim-wrist" hidden alt="가상 손목 카메라 영상"><div class="camera-placeholder" id="sim-wrist-wait">연결 중</div></section></aside></main>
 <script type="importmap">{"imports":{"three":"/static/vendor/three.module.js"}}</script>
-<script type="module" src="/static/isaac.js?v=20261101-e114"></script>
-<script src="/static/sim_collection.js?v=20261101-e116-video" defer></script>
+<script type="module" src="/static/isaac.js?v=flat-preview-20261105c"></script><script src="/static/sim_collection.js?v=front-preview-20261105" defer></script>
 </html>

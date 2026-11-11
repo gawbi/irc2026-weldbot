@@ -1,6 +1,28 @@
 {
-  "printed_rgba": [0.32, 0.055, 0.68, 1.0],
-  "motor_rgba": [0.035, 0.035, 0.045, 1.0],
+  "printed_rgba": [
+    0.32,
+    0.055,
+    0.68,
+    1.0
+  ],
+  "motor_rgba": [
+    0.035,
+    0.035,
+    0.045,
+    1.0
+  ],
   "measured": false,
-  "note": "실물 사진 기준 보라색 프린트 링크·브래킷과 검정 서보. 용접판 재질과는 별도이며 색상 실측값 아님."
+  "note": "실물 사진 기준 보라색 프린트 링크·브래킷과 검정 서보. 용접판 재질과는 별도이며 색상 실측값 아님.",
+  "end_effector_rgba": [
+    0.9,
+    0.9,
+    0.9,
+    1.0
+  ],
+  "end_effector_geoms": [
+    "laser_tool_base_visual",
+    "laser_tool_holder_visual",
+    "laser_tool_lever_visual",
+    "wrist_cam_bracket"
+  ]
 }

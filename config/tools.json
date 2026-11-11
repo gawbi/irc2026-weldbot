@@ -1,114 +1,132 @@
 {
- "_doc": "용접봉·토치 프로파일(E60). length = gripper_link 원점(손목 롤 축 위)에서 봉 끝까지(m), radius = 충돌 모델 반지름(m). defaults = 이음 무관 기본 공정 조건(LLM·계획기가 사용자 지시 없을 때 적용). 실물은 봉마다 scripts/kincal_real.py --tool <name> 으로 장착 보정 → config/tool_calibration_<name>.json",
- "active": "mock_torch",
- "tools": {
-  "mock_torch": {
-   "label": "모의 토치(LED/레이저, 현재)",
-   "type": "mock",
-   "length": 0.135,
-   "radius": 0.006,
-   "mass": 0.03,
-   "rgba": [
-    0.15,
-    0.2,
-    0.35,
-    1
-   ],
-   "defaults": {
-    "standoff_mm": 12.0,
-    "technique": "push",
-    "travel_angle_deg": 10.0
-   }
-  },
-  "mig_mini": {
-   "label": "소형 MIG 토치(노즐 Ø12)",
-   "type": "mig",
-   "length": 0.15,
-   "radius": 0.007,
-   "mass": 0.06,
-   "rgba": [
-    0.2,
-    0.2,
-    0.22,
-    1
-   ],
-   "defaults": {
-    "standoff_mm": 12.0,
-    "technique": "push",
-    "travel_angle_deg": 10.0
-   }
-  },
-  "smaw_26": {
-   "label": "피복아크 용접봉 Ø2.6 (돌출 짧게)",
-   "type": "smaw",
-   "length": 0.17,
-   "radius": 0.0025,
-   "mass": 0.02,
-   "rgba": [
-    0.55,
-    0.5,
-    0.4,
-    1
-   ],
-   "defaults": {
-    "standoff_mm": 3.0,
-    "technique": "drag",
-    "travel_angle_deg": 15.0
-   }
-  },
-  "smaw_32": {
-   "label": "피복아크 용접봉 Ø3.2",
-   "type": "smaw",
-   "length": 0.2,
-   "radius": 0.003,
-   "mass": 0.028,
-   "rgba": [
-    0.55,
-    0.5,
-    0.4,
-    1
-   ],
-   "defaults": {
-    "standoff_mm": 3.5,
-    "technique": "drag",
-    "travel_angle_deg": 15.0
-   }
-  },
-  "smaw_40_long": {
-   "label": "피복아크 용접봉 Ø4.0 (길게)",
-   "type": "smaw",
-   "length": 0.24,
-   "radius": 0.0035,
-   "mass": 0.04,
-   "rgba": [
-    0.55,
-    0.5,
-    0.4,
-    1
-   ],
-   "defaults": {
-    "standoff_mm": 4.0,
-    "technique": "drag",
-    "travel_angle_deg": 15.0
-   }
-  },
-  "tig_filler_16": {
-   "label": "TIG 필러봉 Ø1.6 (모의)",
-   "type": "tig",
-   "length": 0.18,
-   "radius": 0.002,
-   "mass": 0.01,
-   "rgba": [
-    0.75,
-    0.7,
-    0.55,
-    1
-   ],
-   "defaults": {
-    "standoff_mm": 2.0,
-    "technique": "push",
-    "travel_angle_deg": 15.0
-   }
+  "_doc": "용접봉·토치 프로파일(E60). length = gripper_link 원점(손목 롤 축 위)에서 봉 끝까지(m), radius = 충돌 모델 반지름(m). defaults = 이음 무관 기본 공정 조건(LLM·계획기가 사용자 지시 없을 때 적용). 실물은 봉마다 scripts/kincal_real.py --tool <name> 으로 장착 보정 → config/tool_calibration_<name>.json",
+  "active": "laser_aprime",
+  "tools": {
+    "mock_torch": {
+      "label": "모의 토치(LED/레이저, 현재)",
+      "type": "mock",
+      "length": 0.135,
+      "radius": 0.006,
+      "mass": 0.03,
+      "rgba": [
+        0.15,
+        0.2,
+        0.35,
+        1
+      ],
+      "defaults": {
+        "standoff_mm": 12.0,
+        "technique": "push",
+        "travel_angle_deg": 10.0
+      }
+    },
+    "mig_mini": {
+      "label": "소형 MIG 토치(노즐 Ø12)",
+      "type": "mig",
+      "length": 0.15,
+      "radius": 0.007,
+      "mass": 0.06,
+      "rgba": [
+        0.2,
+        0.2,
+        0.22,
+        1
+      ],
+      "defaults": {
+        "standoff_mm": 12.0,
+        "technique": "push",
+        "travel_angle_deg": 10.0
+      }
+    },
+    "smaw_26": {
+      "label": "피복아크 용접봉 Ø2.6 (돌출 짧게)",
+      "type": "smaw",
+      "length": 0.17,
+      "radius": 0.0025,
+      "mass": 0.02,
+      "rgba": [
+        0.55,
+        0.5,
+        0.4,
+        1
+      ],
+      "defaults": {
+        "standoff_mm": 3.0,
+        "technique": "drag",
+        "travel_angle_deg": 15.0
+      }
+    },
+    "smaw_32": {
+      "label": "피복아크 용접봉 Ø3.2",
+      "type": "smaw",
+      "length": 0.2,
+      "radius": 0.003,
+      "mass": 0.028,
+      "rgba": [
+        0.55,
+        0.5,
+        0.4,
+        1
+      ],
+      "defaults": {
+        "standoff_mm": 3.5,
+        "technique": "drag",
+        "travel_angle_deg": 15.0
+      }
+    },
+    "smaw_40_long": {
+      "label": "피복아크 용접봉 Ø4.0 (길게)",
+      "type": "smaw",
+      "length": 0.24,
+      "radius": 0.0035,
+      "mass": 0.04,
+      "rgba": [
+        0.55,
+        0.5,
+        0.4,
+        1
+      ],
+      "defaults": {
+        "standoff_mm": 4.0,
+        "technique": "drag",
+        "travel_angle_deg": 15.0
+      }
+    },
+    "tig_filler_16": {
+      "label": "TIG 필러봉 Ø1.6 (모의)",
+      "type": "tig",
+      "length": 0.18,
+      "radius": 0.002,
+      "mass": 0.01,
+      "rgba": [
+        0.75,
+        0.7,
+        0.55,
+        1
+      ],
+      "defaults": {
+        "standoff_mm": 2.0,
+        "technique": "push",
+        "travel_angle_deg": 15.0
+      }
+    },
+    "laser_aprime": {
+      "label": "A′ STL 토치·레이저 스위치",
+      "type": "mock",
+      "length": 0.09,
+      "radius": 0.0065,
+      "mass": 0.03,
+      "rgba": [
+        0.025,
+        0.025,
+        0.03,
+        1
+      ],
+      "defaults": {
+        "standoff_mm": 12.0,
+        "technique": "push",
+        "travel_angle_deg": 10.0
+      }
+    }
   }
- }
 }

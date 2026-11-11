@@ -24,6 +24,7 @@ def main():
     ap.add_argument('--steps',type=int,default=20000)
     ap.add_argument('--batch',type=int)
     ap.add_argument('--seed',type=int,default=42)
+    ap.add_argument('--workers',type=int,default=0)
     ap.add_argument('--dry-run',action='store_true')
     a=ap.parse_args()
     a.output=a.output.resolve()
@@ -32,7 +33,7 @@ def main():
         if a.output.exists():raise ValueError('Output already exists; choose a new run directory')
         if a.policy=='smolvla' and not (ROOT/'outputs/pretrained/smolvla_so102/weldbot_base_provenance.json').is_file():
             raise ValueError('Run .venv/bin/python scripts/prepare_smolvla_local.py first')
-        cmd=training_command(a.policy,a.dataset_root,a.repo,a.output,steps=a.steps,batch=a.batch,seed=a.seed)
+        cmd=training_command(a.policy,a.dataset_root,a.repo,a.output,steps=a.steps,batch=a.batch,seed=a.seed,workers=a.workers)
     except (ValueError,OSError,KeyError) as exc:raise SystemExit(str(exc))
     print(json.dumps({'dataset':contract,'command':cmd,'dry_run':a.dry_run},ensure_ascii=False,indent=2),flush=True)
     if a.dry_run:return 0

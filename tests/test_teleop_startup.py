@@ -93,3 +93,17 @@ def test_per_joint_cap_only_changes_the_requested_motor():
 def test_invalid_joint_caps_are_rejected_before_motor_connection(overrides):
     with pytest.raises(ValueError):
         teleop_setup.relative_target_limits(2., overrides, ["shoulder_lift", "gripper"])
+
+
+def test_relative_teleop_has_no_startup_jump_and_follows_all_joint_deltas():
+    from types import SimpleNamespace
+    from weldbot.teleop_setup import relative_teleop_action
+    initial_l={'shoulder_pan.pos':40.,'wrist_roll.pos':90.,'gripper.pos':0.}
+    initial_f={'shoulder_pan.pos':-10.,'wrist_roll.pos':-6.,'gripper.pos':1.}
+    cal={name:SimpleNamespace(range_min=0,range_max=4095) for name in ('shoulder_pan','wrist_roll','gripper')}
+    assert relative_teleop_action(initial_l,initial_l,initial_f,cal)==initial_f
+    changed={'shoulder_pan.pos':42.,'wrist_roll.pos':93.,'gripper.pos':10.}
+    assert relative_teleop_action(changed,initial_l,initial_f,cal)=={'shoulder_pan.pos':-8.,'wrist_roll.pos':-3.,'gripper.pos':11.}
+    assert relative_teleop_action(changed,initial_l,initial_f,cal,True)=={'shoulder_pan.pos':-10.,'wrist_roll.pos':-6.,'gripper.pos':11.}
+    assert relative_teleop_action({**changed,'wrist_roll.pos':1000},initial_l,initial_f,cal)['wrist_roll.pos']==180
+    with pytest.raises(ValueError):relative_teleop_action({**changed,'gripper.pos':float('nan')},initial_l,initial_f,cal)

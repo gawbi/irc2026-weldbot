@@ -1,71 +1,94 @@
 const $=s=>document.querySelector(s);
-// Capture/HTTP/decode/draw are separate clocks and rates. One request per camera.
 const timing=window.cameraTiming={};
-for(const role of ['top','wrist'])timing[role]={drawn:0,rejected:0,duplicates:0,busy:false};
+const roles=['front','wrist','top'];const inferenceRoles=new Set(['top','wrist']);
+for(const role of roles)timing[role]={drawn:0,rejected:0,duplicates:0,busy:false};
 const previewBudgetMs=500;
-async function preview(role){
- const m=timing[role],img=$(`#${role}-image`),placeholder=$(`#${role}-placeholder`);
- const started=performance.now();m.busy=true;let url=null;
+function yoloEnabled(){return $('#real-yolo').checked;}
+function inferenceLabel(role,label){
+ const el=$(`#${role}-yolo-state`);el.textContent=label;
+ el.style.color=label==='검출'?'#8edfc2':label==='추론 오류'?'#ff8b8b':'#9aaabc';
+}
+function age(frame){return frame?frame.ageAtReady+performance.now()-frame.readyAt:Infinity;}
+function prune(m){
+ const keep=new Set([m.raw?.url,m.yolo?.url,m.display?.url]);
+ for(const url of m.urls||[])if(!keep.has(url)){URL.revokeObjectURL(url);m.urls.delete(url);}
+}
+async function readFrame(role,kind){
+ const m=timing[role],started=performance.now();let url=null;
  try{
-  const response=await fetch(`/api/cameras/live/${role}.jpg?t=${Date.now()}`,{cache:'no-store',signal:AbortSignal.timeout(1500)});
-  if(!response.ok)throw Error(`영상 HTTP ${response.status}`);
+  const response=await fetch(`/api/cameras/${kind==='yolo'?'yolo':'live'}/${role}.jpg?t=${Date.now()}`,{cache:'no-store',signal:AbortSignal.timeout(1000)});
+  if(!response.ok)return;
   const id=Number(response.headers.get('X-Frame-Id')),stream=response.headers.get('X-Stream-Id');
-  const age=Number(response.headers.get('X-Frame-Age-Ms')),verified=response.headers.get('X-Timestamp-Verified')==='true';
+  const previous=m[kind];
+  if(previous?.stream===stream&&id<=previous.id){m.duplicates++;return;}
+  const sourceAge=Number(response.headers.get('X-Frame-Age-Ms'));
   const captureNs=Number(response.headers.get('X-Capture-Mono-Ns'));
-  const blob=await response.blob();
-  if(!Number.isFinite(age)||age<0)throw Error('프레임 시각 오류');
-  if(stream===m.stream&&id<=m.frameId){m.duplicates++;return;}
-  url=URL.createObjectURL(blob);const decoded=new Image();decoded.src=url;await decoded.decode();
-  await new Promise(resolve=>requestAnimationFrame(()=>{
-   // age at server send + full request/decode/draw duration is a conservative upper bound.
-   const ageUpper=age+performance.now()-started;
-   if(ageUpper>previewBudgetMs||document.hidden){m.rejected++;resolve();return;}
-   if(m.url)URL.revokeObjectURL(m.url);
-   img.src=url;m.url=url;url=null;img.hidden=false;placeholder.style.display='none';
-   m.skipped=(m.skipped||0)+(stream===m.stream?Math.max(0,id-(m.frameId||id)-1):0);
-   m.stream=stream;m.frameId=id;m.captureNs=captureNs;m.timestampVerified=verified;
-   m.drawn++;m.drawAtMs=performance.now();m.ageUpperAtDrawMs=ageUpper;m.requestToDrawMs=m.drawAtMs-started;
-   m.drawTimes=(m.drawTimes||[]).concat(m.drawAtMs).slice(-40);m.error=null;
-   resolve();
-  }));
- }catch(e){m.error=e.message;}
- finally{
-  if(url)URL.revokeObjectURL(url);m.busy=false;
-  // Slower consumers skip source frames; they never enqueue a sequence of HTTP requests.
-  setTimeout(()=>preview(role),Math.max(0,250-(performance.now()-started)));
+  const verified=response.headers.get('X-Timestamp-Verified')==='true';
+  if(!Number.isFinite(sourceAge)||sourceAge<0)return;
+  const blob=await response.blob();url=URL.createObjectURL(blob);
+  const image=new Image();image.src=url;await image.decode();
+  const ageAtReady=sourceAge+performance.now()-started;
+  if(ageAtReady>=previewBudgetMs){m.rejected++;return;}
+  m.urls??=new Set();m.urls.add(url);
+  m[kind]={url,id,stream,captureNs,verified,kind,readyAt:performance.now(),ageAtReady,
+   state:response.headers.get('X-Inference-State')==='detected'?'검출':'미검출'};
+  url=null;prune(m);
+ }catch(error){m.error=error.message;}
+ finally{if(url)URL.revokeObjectURL(url);}
+}
+function render(role){
+ const m=timing[role];if(document.hidden)return;
+ let next=null;
+ const y=yoloEnabled()?m.yolo:null;
+ // Prefer completed inference. Keep a fresh raw frame ready in a separate
+ // single slot, so inference gaps never insert a blank frame into live video.
+ const newer=frame=>!m.display||frame.captureNs>=m.display.captureNs;
+ if(y&&age(y)<350&&newer(y))next=y;
+ else if(age(m.display)<350&&(!(!yoloEnabled()&&m.display.kind==='yolo')))return;
+ else if(m.raw&&age(m.raw)<400&&newer(m.raw))next=m.raw;
+ if(next){
+  if(next!==m.display){
+   const img=$(`#${role}-image`);img.src=next.url;img.hidden=false;
+   $(`#${role}-placeholder`).style.display='none';m.display=next;
+   m.stream=next.stream;m.frameId=next.id;m.kind=next.kind;m.captureNs=next.captureNs;
+   m.timestampVerified=next.verified;m.ageUpperAtDrawMs=age(next);m.drawAtMs=performance.now();m.drawn++;m.error=null;
+   if(next.kind==='yolo'){m.lastInferenceAtMs=performance.now();m.inferenceState=next.state;inferenceLabel(role,next.state);}
+   prune(m);
+  }
+ }else if(age(m.display)>450){
+  $(`#${role}-image`).hidden=true;
+  const placeholder=$(`#${role}-placeholder`);placeholder.style.display='grid';placeholder.textContent='연결 대기';
  }
 }
-function displayAge(role){const m=timing[role];return m.drawAtMs===undefined?Infinity:m.ageUpperAtDrawMs+performance.now()-m.drawAtMs;}
-setInterval(()=>{
- for(const role of ['top','wrist'])if(displayAge(role)>previewBudgetMs){
-  $(`#${role}-image`).hidden=true;
-  const p=$(`#${role}-placeholder`);p.style.display='grid';p.textContent=timing[role].error||'표시 영상 만료 — 최신 프레임 대기';
- }
-},100);
+async function preview(role){
+ const m=timing[role],started=performance.now();m.busy=true;
+ try{
+  if(!document.hidden){
+   await Promise.allSettled([readFrame(role,'raw'),...(yoloEnabled()&&inferenceRoles.has(role)?[readFrame(role,'yolo')]:[])]);
+   render(role);
+  }
+ }finally{m.busy=false;setTimeout(()=>preview(role),Math.max(0,125-(performance.now()-started)));}
+}
+setInterval(()=>{for(const role of roles)render(role);},50);
 async function cameras(){
  try{
-  const response=await fetch('/api/cameras/live/status',{cache:'no-store',signal:AbortSignal.timeout(1500)});if(!response.ok)throw Error(`HTTP ${response.status}`);
-  const data=await response.json();let calibrated=true,live=true;
+  const options={cache:'no-store',signal:AbortSignal.timeout(1500)};
+  const [response,yResponse]=await Promise.all([fetch('/api/cameras/live/status',options),fetch('/api/cameras/yolo/status',options)]);
+  if(!response.ok)throw Error('Camera unavailable');const data=await response.json();
+  const yolo=yResponse.ok?await yResponse.json():{cameras:{}};
   for(const c of data.cameras){
-   const m=timing[c.role],times=m.drawTimes||[];
-   const drawFps=times.length>1?(times.length-1)*1000/(times.at(-1)-times[0]):0;
-   $(`#${c.role}-state`).textContent=c.connected?'● 수신 중':'○ 연결 끊김';
-   const warnings=[];if(c.mean_brightness!==null&&c.mean_brightness<40)warnings.push('영상 어두움');if(c.sharpness!==null&&c.sharpness<20)warnings.push('초점 확인');
-   const calibration=c.intrinsics_calibrated&&c.extrinsics_calibrated;
-   const shownAge=displayAge(c.role);
-   $(`#${c.role}-info`).textContent=`실물 USB ${c.size?.join('×')||'—'} · 캡처 ${(c.capture_fps||0).toFixed(1)} / 웹 그리기 ${drawFps.toFixed(1)} fps
-서버 프레임 나이: ${c.timestamp_verified?c.age_ms.toFixed(1)+'ms':'측정 불가'} · 표시 나이 상한: ${shownAge<=previewBudgetMs&&m.timestampVerified?shownAge.toFixed(0)+'ms':'영상 대기'}
-프레임 #${m.frameId??'—'} · 웹 건너뜀 ${m.skipped||0} · 지연 폐기 ${m.rejected}
-앱 버퍼 1장 · 모델: 미연결 (입력 어댑터 준비)
-보정 파일: ${calibration?'있음':'없음'} · ${warnings.join(' / ')||'영상 수신 정상'}`;
-   calibrated&&=calibration;live&&=c.connected;
+   $(`#${c.role}-state`).textContent=c.connected?'수신 중':'연결 끊김';
+   const y=yolo.cameras[c.role],m=timing[c.role];
+   if(!c.connected){inferenceLabel(c.role,'연결 없음');continue;}
+   if(!inferenceRoles.has(c.role)){inferenceLabel(c.role,'YOLO 미설정');continue;}
+   if(y?.ready){m.lastInferenceAtMs=performance.now();inferenceLabel(c.role,y.detections.drawn_segments>0?'검출':'미검출');continue;}
+   // Text describes the latest completed inference, not each image expiry.
+   if(y?.reason!=='inference_error'&&performance.now()-(m.lastInferenceAtMs||-Infinity)<1200)continue;
+   inferenceLabel(c.role,y?.reason==='inference_error'?'추론 오류':y?.reason==='stale_result'||y?.reason==='inference_too_old'?'추론 지연':'추론 대기');
   }
-  $('#vision-state').textContent=(!live?'카메라 연결 복구 필요':!calibrated?'영상 수신 중 · 카메라 보정 필요':'보정 파일 있음 · 검출 검증 필요')+
-   `
-모델 입력: 최신 프레임만 / ${data.model_budget_ms}ms 초과 거부. 학습 모델·실제 추론은 아직 미연결.
-표시 나이는 드라이버 시각부터 브라우저 그리기 요청까지의 보수적 상한입니다. 실제 디스플레이 발광 시각은 측정하지 않았습니다.`;
- }catch(e){$('#vision-state').textContent='카메라 상태 확인 실패: '+e.message;}
+ }catch(error){for(const role of roles){$(`#${role}-state`).textContent='연결 대기';inferenceLabel(role,'추론 대기');}}
  setTimeout(cameras,500);
 }
-for(const role of ['top','wrist'])preview(role);
+$('#real-yolo').onchange=()=>{for(const role of roles)render(role);};
+for(const role of roles)preview(role);
 cameras();

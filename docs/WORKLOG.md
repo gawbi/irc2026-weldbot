@@ -1267,3 +1267,208 @@
 - 이후 소비자 구조 변경: USB는 pub만 열고 `live_cameras.capture()`는 기본으로 ZMQ를 구독(`ZmqCapture`, `WELDBOT_CAMERA_TRANSPORT=usb`면 기존 직접 열기). 메인 서버 실시간 API·모델/관측 입력·웹이 수정 없이 같은 스트림을 읽음. `run_server.sh`가 pub을 함께 띄움(서버 종료 후에도 pub은 계속 실행). `camera_sources.json`은 학습 설정 해시 대상이라 변경 안 함.
 - 동시 실측 30초(메인 서버 + /cameras + ZMQ 페이지 + 모델 입력 약 9회/초): `/dev/video*` 보유 pub 1개, 모델 입력 280/280·거부0, 프레임 나이 중앙 상단55.6/손목53.1ms·최대93.7ms, 두 카메라 시간차 최대48.4ms, JPEG 560/560, 관측 280/280, ZMQ 페이지 끊김0. pub 중지 시 모델 409·JPEG 503·상태에 원인 표시, 재시작 0.6초 복구.
 - 한계: `--device`로 카메라를 직접 여는 보정 스크립트(calibrate_camera, wrist_intrinsics, kincal_real, handeye_real, preflight)는 pub을 끄고 실행. 프레임 나이가 CLOCK_MONOTONIC 기준이라 구독자는 같은 PC에서만 사용. 장시간/실제 추론 부하/LAN 미측정. 결과 experiments/E118_camera_zmq.json.
+
+
+## E119: donghee worktree 후속 작업 인수인계 검토 (2026-11-02)
+- 사용자 요청으로 d7e9617→999dca1의3커밋/20파일을 비교했다. 후속기준dev-zmq, 기존gawbi는그대로. 카메라손상프레임복구/ZMQ공유, p28주부품이름변경, ㄱ자XY 인식 합성데이터·YOLO학습코드가 추가됐다. docs/ONBOARDING_20261101.md 맨 위에 최신 인수인계 반영, 근거experiments/E119_donghee_review.json.
+- 실제데이터확인: top/wrist 각각6000/600/600 이미지·라벨·GT=총14,400. 상단pose40에폭, 손목seg9에폭기록(설정40). 현재trainer없음. 별도test평가/실물정확도/제어통합은확인안됨. 서버기본모델v12_s 유지, 수직Z선라벨없음. 신규STL은아래3mm형상이추가됐지만생성코드는기존assets STL을사용.
+- 원시텔레옵3로그70,500행 약39분, 영상짝ACT데이터아님. 이전ACT50회와Downloads모델은원래worktree에존재. 가상환경은symlink공유하나outputs/datasets는서로별도. 기본.venv ultralytics 미설치로 새YOLO 재추론은실행하지못함(의존성설치안함). 카메라 관련4모듈23테스트통과4.19초. 서버·모터·학습시작및브랜치병합/푸시없음.
+
+
+### E119 후속 코드 반영
+사용자 추가 요청으로 gawbi를 dev-zmq의999dca1까지 fast-forward 동기화했다. 카메라 ZMQ/손상프레임 복구, p28파일명변경, corner3 합성데이터/검출학습코드20파일을 원본 커밋 이력 그대로 반영했다. 인수인계 문서와 검토 보고서도 포함했다. 원래 ACT 데이터와 Downloads 모델, 새 폴더의 검출모델/이미지/텔레옵 로그는 이동·덮어쓰기하지 않았다. 서버·물리팔·학습 시작 없음.
+기존worktree에서카메라ZMQ/지연/시각정렬/시연기록/학습계약/장면/웹테스트14모듈72개통과(8.20초). 두worktree는동일후속코드와인수인계문서기준으로정리한다.
+
+
+### E119 커밋·푸시 취소 및 wang 분리 (사용자 지시)
+직전 커밋/푸시는 사용자 의도와 달라 취소했다. 원격gawbi는예상최신ef5929f에대한force-with-lease로d7e9617로복원, 로컬gawbi도d7e9617·원래dev-zmq도999dca1로복원했다. 코드/인수인계변경은백업후새 /home/hsgawbi/icr2026-wang worktree, wang 브랜치(기준999dca1)에보존했다. 이곳의검토·인수인계변경은미커밋이며wang원격푸시없음. 가상환경만기존폴더와공유, 데이터/모델파일이동없음. 앞으로이폴더에서이어서작업한다.
+
+
+## wang 로컬: Isaac 라이브 두 카메라와 최신 STL 반영 (2026-11-02)
+- 사용자 요청으로 고정 대각 카메라를 config에서비활성화하고 웹카드를 제거했다. 손목은원래실물마운트config/wrist_camera.json의광학중심(그리퍼좌표약17.9/-2.5/62.0mm)·세로화각70도로복원해집게가보이는프로필로변경했다. gripper_visible=true에따라시야검사도원하는가시성기준으로검증한다.
+- 실제장면은hardware/corner3/corner3_xyz.stl(핀3mm,948삼각형,z=-3..45mm)을사용하고다운로드API도같은파일을제공한다. 기존생성용무핀ASSET과판치수JSON은보존,위쪽작업공간의3개상자충돌분해는유지(핀-구멍끼움물리검증아님). API의948삼각형과다운로드파일SHA일치확인.
+- collect_sim_demonstrations.py에preview-only추가: 실제PhysX링크변환과동결된시각의RTX상단/손목두영상을최신슬롯으로갱신,프레임/시연데이터는저장하지않는다. 실제팔에명령하지않고백엔드q를관측한다. 별도데이터녹화루프와구분해phase=preview/saved_frames=0이며5초이상멈춘미리보기를라이브로표시하지않는다.
+- 최신STL로장면재생성후outputs/isaac_live_20261102에서라이브실행,웹5000/isaac에표시. 코너형상/가시성상태API/조명/단위테스트18통과,손목실제RTX집게표시확인. 커밋/푸시없음.
+
+
+### wang 웹 표시 정리 (2026-11-02)
+사용자 요청으로 Isaac 페이지의 수집패널·관절/엔진정보·설명문·조명안내를 제거하고3D/상단/손목영상과기본버튼만남겼다. 실물카메라/ZMQ페이지도프레임·버퍼·밝기등상세수치표시를없앴으며,캡처시간검사·오래된프레임폐기·ZMQ동작은유지한다. 브라우저실제영상표시/화면버튼/페이지오류검사수행. 재부팅후꺼져있던프로세스는사용자systemd transient units(wang-backend,wang-flask,wang-camera-web,wang-isaac)로재기동했다. 부팅자동실행등록없음,실물제어없음,커밋푸시없음.
+
+
+### 2026-11-02 — Wang live preview memory limits
+
+Live preview defaults to two 480x360 RTX cameras at at most 5 fps, four CPU worker threads and two physics threads; texture streaming stays enabled with a 20% VRAM budget. Browser 3D uses pixel ratio 1 and at most 10 fps; hidden tabs stop camera polling. Recording remains 640x480/20 Hz with its existing validation defaults. Launch with `bash scripts/run_isaac_preview.sh` (backend on port 8765 required); the transient user unit caps RAM at 10 GiB, uses MemoryHigh=8 GiB, swap max 512 MiB and CPU quota 400%.
+
+A bounded 45-second native RTX test produced 218 camera pairs and exited normally: cgroup RAM peak about 4.23 GiB, no swap, total GPU usage peak about 2.53 GiB including desktop. See `build/freeze_diagnostics_20261102/optimized_preview_summary.json`; 19 relevant Python tests passed. No matched before/after RAM benchmark and no long-run freeze claim. The earlier boot showed blocked DRM/AMD GPU tasks; memory caps cannot fix kernel/display deadlocks. Test viewer was stopped after verification. No commit or push.
+
+
+### 2026-11-02 — Black surfaces and live simulated-camera YOLO
+
+`config/sim_surfaces.json` supplies matte black table/pegboard appearance to MuJoCo, USD export, cached-stage RTX preview and browser 3D. The coupon retains its silver material and the robot its purple finish. The USD preview explicitly rebinds materials, so an old exported stage cannot retain gray surfaces.
+
+Copied the existing donghee `corner3_top` pose and `corner3_wrist` segmentation checkpoints into this worktree's ignored `outputs/seamdet/` directory. An isolated Ultralytics 8.4.190 runtime in `outputs/yolo_runtime` uses the existing shared torch environment without dependency upgrades. Model SHA256/task/classes are included in inference output. The CPU-only sidecar (`bash scripts/run_sim_yolo.sh`) has a 3 GiB RAM cap, 200% CPU quota and two actual PyTorch worker threads (restored after Ultralytics predictor initialization). Maximum inference request rate is 2 Hz; RTX source stays at 5 Hz. No robot commands or automatic motion are added.
+
+The producer atomically replaces a single `camera_packet.json` with both raw JPEGs and their shared session/frame/time. YOLO reads the latest pair, draws only actual model keypoints/masks onto copies, and replaces one `yolo_packet.json`. No image queue and no overlays in training images. `/api/sim-yolo/latest` rejects results older than two seconds, future timestamps and old sessions. The web checkbox selects overlays or the original RGB; a missing detection is explicitly shown as such. Existing checkpoints cover floor XY lines only, not the vertical Z seam. In the current stationary pose the top model returns one object/two segments; wrist returns no detection because its view is away from the coupon. This verifies integration, not localization accuracy or closed-loop control. Darker materials/current RTX imagery differ from the MuJoCo training domain, so accuracy needs annotated validation before use for control.
+
+Checks: 26 relevant Python tests pass; `build/wang_yolo_live_check.json` records live freshness/resource samples, and `build/wang_yolo_browser_check.json` records actual browser/toggle checks. Web link remains `http://10.30.4.154:5000/isaac`. No commit or push.
+
+
+### 2026-11-02 — Whole XYZ simulated web demonstration
+
+Prepared one fresh collision-checked full XYZ trajectory against this worktree's current STL in `outputs/sim_web_demo_20261102` (56.5 simulated seconds). The low-memory native preview can load it with `--demo-plan`; the launcher discovers this local plan automatically. The web has simulation-only start/stop/replay controls, phase/seam and laser state. Requests are scoped to the current preview session and rejected for stale/unavailable simulators. The native PhysX robot advances targets at the original 20 Hz within 60 Hz physics, while both RTX cameras render at most 5 Hz. No dataset is recorded. User start resets the simulated robot to the plan's HOME; stop holds the arm, commands gripper open and disables the laser. Existing YOLO latest-pair overlays remain active.
+
+This demonstration uses CAD expert commands, not YOLO feedback or a trained ACT policy. The existing YOLO XY models are observations only, including while the expert traces Z. First full-cycle observation confirmed X/Y/Z weld phases, laser ray hits during observed welds and laser OFF/gripper open during observed travel; maximum sampled joint error 0.349 degrees and sampled YOLO age at most 0.918 seconds. Evidence: `build/sim_web_demo/summary.json` and phase camera images. Browser start/stop/replay check is in `build/sim_web_demo/browser_check.json`. Control/freshness/data tests: 20 passed. The simulator and web services remain running; no physical robot commands, commit or push.
+
+Replay verification exposed a USD/PhysX pose mismatch when resetting from a mid-path pose to HOME. Fixed by applying the HOME drive and advancing one non-rendered physics step before RGB capture. Re-tested mid-motion stop, gripper open/laser off, and replay through multiple subsequent frames successfully (`build/sim_web_demo/replay_after_sync_fix.json`). Viewer is running again.
+
+
+### 2026-11-02 — Recorded camera visibility review
+
+Recorded one native XYZ cycle using exact matching raw/YOLO frame IDs in a four-panel H.264 video, saved in Downloads as `Isaac_XYZ_camera_visibility_20261102_204047.mp4`. Comparison contact sheet and Korean findings JSON are also in Downloads. Analysis scripts, raw RGB and overlay samples remain in ignored `build/camera_visibility_review`. The initial frame preceding the new start command was removed; final video was decoded to verify integrity.
+
+The Y midpoint visibly places the arm over the work point. A qualified offline MuJoCo ray diagnostic using actual native joints classified 24/32 Y weld frames as top-camera robot occlusion. The stale XML top-camera housing was excluded because the native viewer has already relocated it behind the optical center. This is a CAD diagnostic, not RTX pixel-ground-truth or real-camera calibration. Top projected Z seam is approximately 3.6 pixels versus 29.2 pixels at the wrist. The wrist view shows the work point better, but the existing YOLO frequently misses seams and sometimes outlines tool/arm regions. Recommendation: retain two complementary views by moving the current overhead camera to an open-corner oblique fixed view, then collect/train for that fixed setup; do not assume wrist-only is validated. No camera relocation/removal, physical control, commit or push performed.
+
+
+### 2026-11-02 — Real USB YOLO overlays and flicker fix
+
+The CPU YOLO sidecar now shares the same two model instances across simulation and real top/wrist camera sources. Real readers subscribe to the existing ZMQ publisher; they do not reopen USB devices or write servo commands. Visualization settings: real input 320 px, up to 4 requests/s per camera, verified input age <=200 ms, result age <=500 ms; simulated inference 384 px at most 1 pair/s to leave CPU headroom. Latest results are separate atomic files per real camera. The real API rejects old timestamps, unverified timestamps and camera reconnection/session mismatches; JPEG/header/state belong to the same inference frame. Existing raw camera/model/data endpoints remain intact.
+
+`/cameras` has a YOLO overlay checkbox and per-camera connection plus inference text. The original implementation hid the image when an inference frame expired before the next update, causing visible blank flashes. The corrected renderer keeps independent bounded latest raw/annotated slots, predecodes replacements, prefers fresh inference and uses the current raw frame during inference gaps. Capture timestamps cannot move backward when switching modes. It never extends the image age limit to hide lag. Brief result-update gaps no longer reset inference text; the tooltip identifies it as the latest completed inference, and sustained failure/disconnection remains distinct from no detection.
+
+Verification: live top/wrist inference works; shared worker RAM sampled about 655 MiB. Browser checks in `build/real_yolo_browser_check.json`: no JS errors, no blank samples in 4 s of normal operation or 3 s of forced inference-image HTTP 503 failures, and both images hide after simulated total image-feed loss. 32 camera/YOLO/Flask tests pass, including stale/session/input-verification rejection. Initial model warmup may show a one-time transition from waiting/delay to result; stable sampling did not oscillate. Real frames remain 640x480. Current models were trained on synthetic imagery; this is integration/latency validation, not verified real-world seam accuracy or policy control. No commit or push.
+
+
+### 2026-11-02 — Teleop preparation
+
+Read-only bus check found leader ACM1/follower ACM0 with both existing servo calibrations matching their files. Current leader/follower wrist_roll differs by about 92.5 degrees, so physical teleop has not been started; user was asked to align the leader and clear the workspace. The existing tested launcher retains 30 Hz, 10 deg/s commanded speed and corrected shoulder/elbow relative caps. Added a transient service launcher with Restart=no and a real-camera-page stop button using the existing /api/stop signal. Native preview prioritizes actual teleop joint observations over scripted demonstrations and rejects simulated demo starts while teleop is active. This mirror sends no physical commands. Startup/view tests: 21 passed; JavaScript and shell syntax checks pass. Awaiting the user physical readiness response before activation; no commit/push.
+
+
+### 2026-11-02 — Three-screen demonstration video without YOLO
+
+Recorded the actual web browser with the 3D overview at left and native raw top/wrist RTX cameras at right. YOLO display was unchecked in the recording browser; the rest of the website and model services were not changed. Local recording CSS fits all three views into 1920x1080 and hides buttons/status clutter. One complete XYZ expert demo was observed, with no page errors. H.264 MP4 saved to Downloads as `Isaac_XYZ_3screens_noYOLO_20261102_214541.mp4`: 58.96 s, 1474 decoded frames, 5,013,844 bytes. Decoded beginning and later weld images were visually inspected to confirm the three views and no YOLO overlays; the red mock laser remains visible during welding. Browser and export metadata/scripts are in ignored `build/record_three_screens/`. No physical motion, commit or push.
+
+
+## 2026-11-03
+
+### 16:59 — 왕 작업 폴더: 시뮬 30회 수집, ACT 학습, 가상·실물 입력 추론
+- 사용자 범위: 시뮬 시연 30개를 수집하고 ACT를 학습한 뒤 Isaac 가상 로봇과 연결된 실물 팔로워 양쪽에서 추론 확인. 커밋·푸시 금지 유지.
+- 데이터: `datasets/sim_xyz30_20261103_150637/`, native Isaac Sim 5.1 PhysX/RTX, 30×1,130=33,900 프레임, 두 원본 RGB640×480, 시뮬 20Hz. 전체 품질 검증 30/30 통과. 고정 판 위치에서 조명만 변화했으므로 배치 일반화는 입증하지 않음. YOLO 선은 학습 입력에서 제외.
+- 학습: `outputs/act_sim_xyz30_20261103_150637/`, 에피소드 단위 24개 학습/6개 검증, ACT 20,000 업데이트·batch4·seed42, chunk30·temporal ensemble0.01. 실제 checkpoint training_state step=20,000 확인. 로더가 액션 청크 조회 중 불필요한 이미지 디코딩을 하지 않도록 프로젝트 adapter를 추가했고 기존 결과와 동일함을 비교했다. 설치된 LeRobot 패키지는 수정하지 않음.
+- 검증 데이터 추론: 6,780개 출력 전부 유한. 관절별 MAE는 0.726/1.497/0.673/1.480/1.051/0.0000185도, 그리퍼0.666%p. 모델 추론 중앙값12.95ms(카메라 캡처 등을 포함한 종단 지연 아님). 오프라인 오류는 작업 성공 지표가 아님.
+- 실제 native Isaac 폐루프: 모델이 두 원본 카메라+실측 PhysX 관절을 받아 명령. 첫 시험422프레임(21.1초 시뮬 시간) 후 predicted_collision 정지, 중앙값14.91ms. 레이저 최근접 용접선 거리5.49~9.31mm, 2mm 허용범위 X/Y/Z 커버리지 전부0%. 독립 재검사433프레임 후 measured_collision 정지, nominal model 접촉 쌍 `torch_nozzle<->corner3_right`. **작업 smoke test 실패, 실물 배포 준비 안 됨.** CAD는 평가·충돌 검사에만 사용하고 정책 명령 경로로 사용하지 않음.
+- 실물은 읽기 전용 입력 추론: 두 실제 USB 영상과 팔로워 엔코더로30초간567개 유효 출력, 시간/신선도 조건 등에 맞지 않는22개 거절. 모델 추론 중앙값14.28ms, p95 19.36ms. Goal_Position·토크 변경 명령0, 실물 움직임 없음. 현재 실물 시작 자세는 학습 시작과 최대46.8도 차이. 카메라 고정·초점 사용자 확인도 미완료.
+- 제어 경로: `run_act_simulation.py`, `run_act_follower.py`, `align_act_start.py`, 공통 `policy_runtime.py`. 실물 실행은 별도 --execute, 보정 해시·초기 자세·카메라 시간 정렬·속도/오차·명목 충돌·정지 표식 검사. 초기 자세 정렬은 읽기 전용 경로 감사만 수행. 가상 시험 실패 때문에 실제 모터 실행은 진행하지 않음.
+- 웹: 두 페이지에 정책 실행 중에만 보이는 ACT 정지 버튼·상태 추가. 텔레옵 버튼은 계속 제거 상태. 시험 후 Isaac은 일반 idle 미리보기로 복원; ACT가 계속 실행 중인 것으로 설명하지 않는다.
+- 모델: `/home/hsgawbi/Downloads/ACT_sim_xyz30_20261103_150637/` 및 ZIP. 저장된 정규화 processor, 데이터 계약, 버전, 평가 결과, 소스 진입점, 파일 해시 포함. 실패 결과를 README와 evaluation_summary.json에 명시.
+- 확인: 관련 단위 테스트21개 통과, Python 구문 및 git diff --check 통과. 다음은 폐루프 이탈·전환 구간 복구 시연 보강과 재평가이며, 시뮬 검증 실패 모델로 실물 용접 성공을 주장하지 않는다.
+
+### 17:08 — ACT 가상 재추론 실패 영상 저장
+- 사용자 요청으로 동일 최종 ACT 체크포인트를 native Isaac에서 재시험하고 전체 3D·상단·손목 웹 화면을 함께 녹화. 학습·정책·충돌 기준은 변경하지 않았으며 실물 모터 명령 없음.
+- 433개 명령 후 시뮬 시각21.65초, 다음 명령의 중간/끝 자세에서 `torch_nozzle<->corner3_right` 충돌 예측으로 정지. X/Y/Z 2mm 커버리지0%; 작업 성공 아님. 실패 직전 원본 관측까지434쌍을 빠짐없이 저장.
+- `run_act_simulation.py --record-observations` 옵션: 정책이 실제로 받은 원본 두 JPG, 관절·레이저·시뮬/캡처 시각을 저장하며 안전 검사에서 거절된 마지막 관측도 보존.
+- Downloads `ACT_sim_inference_20261103_170418_3screens.mp4`: 실제 웹 렌더링 속도로 3화면 녹화, YOLO 선 숨김. `_raw_cameras.mp4`: 434쌍 입력을20fps 시뮬 시간으로 재생하고 마지막 실패 정지화면3초 추가. `_failure.jpg`와 JSON에 접촉 쌍·체크포인트·시간 기준 기록.
+- 두 MP4 전체 디코딩 프레임수 검증 및 녹화 이미지 직접 확인, 브라우저 오류0. 종료 후 Isaac을 일반 idle 미리보기로 복구. 커밋/푸시 없음.
+
+
+### 17:25 — 웹에서 ACT 가상 추론 시작·상태 확인
+- Isaac 페이지에 ACT 추론 버튼 추가. `/api/policy/simulation/start`는 고정된 로컬 체크포인트와 배포 계약을 사용해 가상 작업자와 native Isaac만 시작하며 실물 실행 API를 제공하지 않음. 중복 실행·다른 동작 중 실행·outputs 외 모델 경로 차단.
+- 새 `start_act_simulation.py` 실행기는 별도 systemd 단위로 준비 상태를 표시하고 준비 중에도 웹 정지 표식을 확인. 기존 뷰어 종료 지연은 최대12초 후 해당 가상 단위만 종료; 새 뷰어에도 종료 제한10초 적용.
+- 웹에서 모델 프레임/시뮬 시간·시작 준비·충돌/사용자 정지 이유 출력. ACT 시작 시 해당 브라우저의 YOLO 선을 숨김. 종료 후 마지막 카메라 영상을 정지 화면으로 표시하여 라이브로 오인하지 않게 함. 텔레옵 버튼은 추가하지 않음.
+- 실물 사전 읽기 검사: 팔로워 보정 일치, 7모터 응답·온도29~33도, 모든 토크0. 작은 베이스2도 왕복 경로 감사는 명령0으로 통과. 실물 작업 공간 준비에 대한 사용자 답변 전에는 실행하지 않으며, 가상에서 실패한 ACT 실물 경로는 실행하지 않음.
+- 관련 API·정책 검사13개 통과. 웹 시작은 systemd와 실제 모델을 연결해 확인 중이며, 실물 모터 명령 없음. 커밋·푸시 없음.
+- 웹 브라우저 인수 검사 완료: ACT 시작 클릭→native 영상/관절로456명령 실행→현재 자세 명목 충돌 검사 정지. 실행 중 중복 시작409, 정지 버튼 노출, 원본 두 카메라 표시 확인. 종료6.5초 후에도 마지막 영상에 정지 화면 표시, 버튼 재활성화, 브라우저 오류0. 증거 `build/act_web_check/report.json`, `running.png`, `stopped.png`.
+- 정지 후 3D 로봇도 마지막 native 자세로 유지하도록 보완. 라이브 응답으로 표시하지 않고 헤더·두 카메라를 정지 화면으로 표시. 새 브라우저에서 `ACT 가상 로봇 추론 · 현재 자세 충돌 검사로 정지 (22.80초)`와 3D/두 영상 보존 확인(`stopped_fixed.png`).
+
+
+### 실물 베이스 소각도 점검 — 사용자 작업 공간 확인 후 실행
+- 사용자가 보이는 케이블이 이동 공간 밖이라고 확인하고 실물 실행을 요청. ACT 경로 대신 고지한 베이스 관절2도·초당2도 왕복 점검만 수행. 다른 관절에는 Goal_Position·토크 명령을 쓰지 않음.
+- 첫 실행 실측 최대1.5824도 이동. 목표2도와 실측 차이가 기존0.35도 도착 판정에 미달해10초 시간 제한으로 복귀 전 정지, 베이스 토크를 원래0으로 복구. 이때 복귀 미완료임을 사용자에게 즉시 알림.
+- 승인된 복귀 동작을 별도 제한 루프로 마무리: 원래 베이스 -11.8242도 → 최종 -11.4725도, 잔차+0.35165도. 다른6관절 실측 변화0, 모든7모터 최종 토크0 확인. `outputs/physical_small_motion_execute_20261103_1730/`의 summary/return_summary 및 trace에 기록.
+- 다음 소각도 검사에서 작은 정적 추종 오차 때문에 복귀 단계가 시작되지 않지 않도록, 목표 도달 후1초 유지하면 반드시 복귀로 전환하고 최종 잔차를 별도로 판정하게 보완. 재검사를 위한 추가 실물 움직임은 실행하지 않음.
+- 실물 모터 통신·소각도 구동만 확인한 결과이며 ACT 학습 정책의 실물 추론/용접 성공은 아님. 커밋·푸시 없음.
+
+
+### 17:46 — ACT 정렬 중 집게 응답 없음, 집게 전용 텔레옵 진단
+- 사용자가 카메라 고정을 재확인하고 자동 정렬을 지시. 현재 두 원본 영상을 직접 검토한 뒤 카메라 확인 API 등록. 손목 영상은 부드러운 초점 상태이며 정밀 초점/기하 보정 완료를 주장하지 않음. 확인 출처·한계를 `build/physical_motion_readiness/camera_review.json`에 기록.
+- 실제 `align_act_start.py --execute`를5도/초로 수행했으나 집게 열림 단계에서30초 시간 제한. 최대2% 현재 위치 대비 목표 오차 내에서 명령을 전송했으나 집게 실측1.0183% 고정. 팔 정렬 단계로는 넘어가지 않음. 종료 시 현재 위치 목표로 유지, 토크는 유지 상태.
+- 독립 집게2% 명령 진단: raw Goal_Position2050, Present_Position2021 고정, Torque_Enable1, 전류7~9(레지스터 단위), Status0. 명령 전달은 확인했으나 실제 구동 미확인. 큰 힘/가동범위를 추가하지 않음. 사용자: 물건 끼임이나 다른 부품 접촉 없음.
+- 같은 실제 입력으로 ACT 읽기 전용 추론3초: 유효48출력·거절3, 모터 명령0. 실제 ACT 모터 실행은 정렬 실패로 아직 수행되지 않음.
+- 사용자 요청에 따라 텔레옵 진단 준비. 두 보정 모두 일치하나 손목 회전 자세가 약92도 달라 전체 위치 추종 시작 금지. `teleop_bridge.py --gripper-only` 추가: 팔6관절은 시작 자세 유지, 집게는 리더 시작 대비 변화량만 반영하여 시작점 점프 방지. 기존 속도/상대 목표 제한은 유지.
+- `wang-teleop`에서 집게만4%/초, 실측 상대 목표2%,20Hz,120초 제한으로 실행(17:46:19 시작). 사용자가 리더 집게를 열고 닫는 입력과 실제 응답을 확인하도록 요청. 실측·요청·전송 값은 `outputs/gripper_teleop_diagnostic_20261103_1745.jsonl`에 기록. 텔레옵 웹 시작 버튼은 추가하지 않음. ACT 실행과 동시에 모터 포트를 열지 않음.
+- `run_act_follower.py --motion-budget-deg`는 기존 카메라 확인·보정·시작 자세·명목 충돌 검사를 모두 유지하며 짧은 실물 시험의 전체 변화량과 집게 고정을 제한하는 추가 옵션. 실제 실행에는 아직 사용하지 않음. 제한·NaN거절 단위 검사4개 통과, 구문/diff 검사 통과. 커밋·푸시 없음.
+
+
+## 2026-11-04
+
+### 14:10 — Isaac Sim 6.2 별도 설치와 기존 포토부스 웹 미리보기 이관
+- 사용자 요청으로 최신 공식 버전6.2.0.0을 Python3.12 전용 `.venv-isaacsim62`에 설치. 기존5.1 Python3.11 환경과 학습용`.venv`는 보존, GPU드라이버580.178.04 변경 없음. PyTorch2.11.0+cu130,6.2 all 패키지, packaging 설치; pip check 통과. 전체 의존성 캐시는 첫 실행에 필요한 것만 받음.
+- 첫 기본 경험 파일은 없는 `isaacsim.anim.robot.schema` 의존성으로 종료. 프로젝트 소유 `config/isaac62/weldbot.kit`를 만들어 로봇·PhysX·Replicator/RTX에 필요한 확장만 활성화. 제공된 deprecated core API/World/SingleArticulation을 의도적으로 유지하는 호환 이관이며 새 experimental API 전체 재작성은 아님.6.2 필수 Fabric stage history3, multi-tick, 동기 렌더링·DLSSG off·renderer asyncInit 등 설정 적용.
+- 최초 작업 중 사용자 노트북이 멈춰 강제 재부팅. 재부팅 전 마지막 로그는 RTX 확장 압축 해제였으며 그 사실만으로 정지 원인을 확정하지 않음. 재개 시 RTX 바이너리/0바이트 설정 등 손상 캐시 발견. 원본 CDN archive CRC 검사 후 RTX 패키지와 설정이0바이트인10개 확장을 별도 데이터 작업으로 복구. 기존 손상본은 `build/isaac62_migration/quarantine`에 보존. 큰 Vulkan shader cache도 전체 CRC 비교 통과.5.1 캐시를 삭제하거나 복사하지 않음.
+- 첫6.2 셰이더/RTX pipeline 컴파일 약400초. CPU4코어 제한·RAM6GB high/8GB max 때문에 스왑이 생겨 이후8GB high/10GB max로 조정. 노트북 여유20GB 확인. 이후6.2 재기동 약4초.32비트 NumPy 방향 벡터를 Gf.Vec3d가 받지 않는 레이저 표시 오류는 Python float 명시 변환으로 수정.
+- 저해상도320×240,2fps,65초 미리보기로 기존X→Y→Z 전체 전문가 스크립트 시연 완료(56.5초 시뮬 시간),128프레임·두 카메라 nonblank 확인. Native 실제6.2 PhysX/RTX 출력임을 engine·dataset·프레임 일치와 이미지로 확인. 단위 메모리 표본 피크3.69GB, VRAM2116MiB. 실제6.2 데이터셋 수집/ACT 작업 성공은 검증하지 않음.
+- 웹서버와 동시 재시작한 별도 시험은 Vulkan vkCreateDevice ERROR_DEVICE_LOST, 커널 NVIDIA Xid32로 실패. 메모리 OOM이 아니며 통신/드라이버 계층 오류의 정확한 원인은 아직 미확정. 이후320×240 설정으로 native를 먼저 시작하고 웹을 뒤에 연결하여 재시험/현재 실행 성공. 한 번 성공했다고 장시간·반복 시작 안정성을 보장하지 않음.
+- 현재 기본 runtime `config/isaac_runtime.json`=6.2. 공통 `run_isaac_preview.sh`가 런타임을 선택하고 현재 `wang-isaac`에서6.2 실행. 독립 `run_isaac62_preview.sh`도 제공.5.1로 되돌릴 때 현재 wang-isaac을 정지한 뒤 `WELDBOT_ISAAC_VERSION=5.1 bash scripts/run_isaac_preview.sh` 사용. 기존 환경 제거 없음.
+- 웹5000 `/isaac`에6.2 제목·전체3D·원본 상단/손목 화면 연결. 브라우저에서 프레임115→120 증가·320폭 원본2개·페이지 오류0 확인(`web_verification.json`, `web_isaac62.png`). 오래된 ACT 종료 문구는10분 후 숨겨 현재 시연과 혼동하지 않게 함. 웹/backend를 뒤에 시작했으며 실물 카메라 publisher·서보 제어는 실행하지 않음; real.connected=false 및 USB포트 소유자 없음 확인.
+- 증거: `build/isaac62_migration/`의 inventory, pip 설치/검사, 캐시 CRC, probe_report, web_verification, migration_result. 관련 시뮬/API 검사15개 통과, Python/JS/shell 구문 및 diff 체크 통과. 커밋·푸시 없음.
+
+
+### 14:40 — 사용자 제공 STL 기반 A′ 엔드이펙터 교체 (실물 구동 없음)
+- `raser_stl`의 JPG 7173~7179 조립 참고. 최신 A′안으로 02베이스, 03토치/레이저 홀더, 04원본 p28 카메라 마운트, 06스위치 레버를 적용. 01체결 확인용 쿠폰은 조립에서 제외. 원본 파일은 변경하지 않음.
+- `scripts/prepare_laser_tool.py`가 mm STL을 기존 gripper_link 기준 m 메시로 생성. 03은321,570→50,000면으로 줄여 렌더 비용 제한. 별도 STS3215 모터를 레이저 옆으로 옮기고 jaw_link를 스위치 레버로 교체. 사진상 치수90×13mm의 검정 레이저 몸통 추가. 부품은 보라색, 모터/레이저는 검정. `config/laser_tool_assembly.json`에 원본 SHA256, 배치·단위·추정 한계 기록.
+- 02 위38.050293mm에03을 장착한 명목 배치. 기존 손목 카메라 광학 위치와 FOV는 유지하고 브래킷 STL만 제공된04로 교체. 레이저 출구 gripper_link 좌표 [149.015,-62.686,-15.998]mm, 방향 [0.707107,-0.707107,0]. 레이저 버튼 누름 위치/레버 각도·조립 공차·관성은 실측 전 추정이며 실제 스위치 탄성 접촉 검증은 하지 않음.
+- MuJoCo/웹 canonical 형상, PhysX 관절 프레임·충돌 형상, RTX 레이저 ray 원점/방향을 함께 갱신. 충돌은 STL의 보수적 convex hull 근사이며 정밀 분해 충돌/질량 보정 완료를 의미하지 않음. 기존 물리 관성은 명목 근사 유지.
+- 옛 TCP 기준 X→Y→Z 시연과 기존 ACT 모델은 새 장착물에서 미검증이므로 자동 재생/웹 시작을 차단. 새 TCP 기준 경로 재계획 및 새 관측 데이터/모델 검증이 필요. 이 작업에서 새 용접 경로·학습·실물 움직임은 수행하지 않음.
+- native6.2 저부하320×240·2fps로 재시작 후 웹 연결. 새 토치가 RTX 상단/손목 및 웹3D에 표시됨. PhysX 실제 자세와 MuJoCo의 gripper/jaw/torch 위치 차이 최대0.66µm, 회전 차이0.000044도 확인. 브라우저 연결됨·JS오류0, 관련 검사17개 통과. 증거 `build/laser_tool/web_assembly.png`, `physics_alignment.json`; 커밋·푸시 없음.
+- 최종 대기 자세는 기존 입력 단위30% 열림으로 설정, native 실측29.999999%·레이저OFF 확인. 최종 브라우저에서도 연결됨/JS오류0, 구형 ACT 시작 버튼 비활성 확인. JS 구문은 Playwright 제공 Node로 검사(시스템 PATH에 node 없음).
+- 사용자 요청으로 레이저 빔/점 색을 초록 RGB[0.01,1,0.05]로 변경. RTX 재질과 웹3D 표시 모두 반영; ON/OFF 조건 유지.
+
+
+### 시연 버튼 점검 도중 사용자 요청으로 ACT UI 삭제·웹 종료
+- 새 A′ 장착물에서 기존25mm 경로는 홀더/벽 충돌로 거절.60mm 레이저 거리와 충돌 없는 IK 가지를 탐색한 후보는 전체 충돌0이었으나 원시 궤적 shoulder_pan 속도2.36rad/s 제한 초과로 미승인. 새 시연 경로 생성/최종 시간 재조정/native 재생 검증은 미완료이며 시연 버튼을 복구했다고 주장하지 않음. 탐색 자료는 `build/laser_tool/` 보존. 미완성 생성기 변경은 되돌림.
+- 계획 파일에 현재 엔드이펙터 구성 해시가 일치해야 재생/수집하도록 검사 추가. 구형 경로를 무조건 풀지 않음. 향후 검증된 경로는 config/isaac_demo.json의 plan으로 선택 가능.
+- 사용자 최신 지시로 Isaac/실물 카메라 페이지의 ACT 추론 버튼·ACT 정지 버튼·상태 표시·자동 상태 조회 스크립트 연결 삭제. YOLO 검출 표시는 유지, 모델/데이터 파일 삭제 없음.
+- wang-flask, wang-backend, wang-isaac 정지.5000/8765 리스닝 없음 확인. 커밋·푸시 없음.
+
+
+### 16:28 — 새 A′ 시연 버튼 복구 및 초록 레이저 자기 충돌 수정
+- 사용자 요청으로 `prepare_laser_preview.py` 추가. 레이저 포인터에 한정해60mm 조명 거리·충돌 없는 IK 가지를 선택하고 모든 구간을9.5도/초로 재시간화. 아크 시작 정착 포함 실제 광점 `tip + distance*axis`를 직접 최적화해 끝점 누락 방지. 일반 용접 공정의 거리 제한은 변경하지 않음.
+- `outputs/sim_demo_aprime_validated_20261104_c/episode_000.{json,npz}` 생성, config/isaac_demo.json으로 기본 시연 연결. 현재 엔드이펙터 구성 해시가 맞는 전체 XYZ 경로만 허용. 명목 충돌0, 최대 명령속도9.479도/초, 전체85.15초. ACT UI는 복구하지 않음.
+- 사용자가 레이저가 안 보인다고 제보. native 추적 결과 ON/레버 실측 약2%는 정상이지만 ray가 자기 `torch/LaserToolCollision0`에서 distance0으로 반환되어 빔 길이0으로 소멸. 실제 측정 torch 링크의 출구 좌표를 쓰고 raycast_all에서 방출 몸통만 제외하도록 수정. 팔/환경의 차폐는 유지.6.2 RaycastHit는 dict가 아닌 속성 객체임을 설치된 NVIDIA `_physx.pyi`로 확인·적용. actual_tcp_m 메타데이터도 새 출구를 사용.
+- 최종 native 전체 시연 추적: X ON15/적중15, Y15/15, Z6/6, 모두 공작물 Collider11/12/13 적중. 용접선 대비 최대 광점 오차 X0.8373mm/Y0.2038mm/Z0.0812mm. 빔길이 약59~60mm, 비작업 구간 ON 위반0, 최대 관절 추종오차0.3492도. 원본 RTX 손목/상단 JPG를 직접 확인해 초록 빔/점 표시 확인. 완료 시 레버30%열림·레이저OFF.
+- 독립 웹 버튼 검사에서는 무거운3D 렌더만 생략하고 실제 sim_collection.js/HTTP로 시작·정지·재시작 활성 및 ACT UI 제거·JS오류0 확인. native3D 자세와 RTX는 별도 원본 추적으로 검증. 증거 `build/laser_tool/native_trace/{trace.jsonl,report.json,top_on.jpg,wrist_on.jpg}`와 `demo_verification/controls.json`, `report.json`. 관련 검사18개 통과, 구문/diff 검사 통과.
+- 웹/backend/native6.2는 켜 둠. 실물 서보 제어 없음, 커밋·푸시 없음. 실제 용접·학습 정책 성공을 의미하지 않는 CAD 레이저 시연임.
+
+### 2026-11-05 — 교체한 엔드이펙터 프린트 부품 흰색 적용
+- 사용자 요청으로 새 베이스·토치 홀더·스위치 레버·손목 카메라 브래킷을 흰색으로 지정. 기존 팔 링크는 보라색, 모터와 레이저 몸통은 검정 유지. shared render_rgba를 통해 웹3D/RTX 원본에 동일 반영. 형상·경로·초록 레이저 조건 변경 없음.
+
+
+### 2026-11-05 — 철판 X14cm/Y16cm/Z14cm, 전체1T 변경
+- 사용자 단위cm·두께1T 확인. 외형140×160×140mm, 바닥/두 벽 모두1mm. 원래 STL/기준 JSON은 build/workpiece_140x160x140_1t 백업. 개방 방향·은색·고정 중심 유지.
+- assets STL/JSON, active hardware STL, imitation 치수 갱신. 아래3mm 핀의 직경/간격/월드 위치는 유지하는 중앙 좌표 구간으로 재배치. active z=-3..140mm. Downloads/corner3_140x160x140_1T.stl 저장.
+- MuJoCo 충돌 상자 반두께0.0005m와 XYZ seam 동기화. 새 isaac_workpiece.py로 native USD의 내장 mesh points/faces/normals와 collider 크기·자세를 canonical 모델로 부팅 때 갱신. 웹/RTX 상단 원본에서 새 철판 확인.
+- 형상 ID 검사 추가: 작은 철판 기준 구형 시연을 차단. 새 치수 전체 경로 재계획/동작 검증은 아직 수행하지 않아 시연은 비활성임을 사용자에게 알림. ACT/기존 데이터 변경·재학습 없음.
+- 관련 검사22개 통과, 웹 mesh140×160×143mm(아래 핀 포함) 확인. native6.2·웹 활성. 실물 움직임/커밋/푸시 없음.
+
+
+### 2026-11-05 — 새 철판 XYZ 시연 복구, 불규칙 검은 천·표면 초록 후광, USB 영상 복구
+- 140×160×140mm/1T 철판에서 구형 접근/후퇴 IK가 측면 모터를 벽에 넣는 충돌을 확인하여 거절. coarse seam별 가지 탐색 후 새 laser_path.py로 각 용접선의 실제 광점을 추종하고, 높이 여유가 있는 자세에서 손목/어깨/팔꿈치를 함께 바꾸는 joint-space 이동을 생성. 연속 관절 구간도 충돌 검사, 갑작스러운 IK 가지 전환을 막고 모든 구간9.5도/초로 재시간화. 충돌검사를 끄거나 용접선을 부분만 잘라 성공 처리하지 않음.
+- 새 outputs/sim_demo_140x160x140_1t_continuous_20261105/episode_000 경로를 config/isaac_demo.json에 연결. 전체197.85초, 명령 최대9.4984도/초, 전체XYZ·끝점·명목 충돌0 확인. 실제 native 완주398관측 추적: X53/53,Y26/26,Z65/65 레이저 적중 및 표면 후광, 최대 광점 오차X0.0407/Y0.0369/Z1.8227mm. 실측 관절 명목 충돌0, 최대 추종오차0.4438도, 이동 중 레이저ON 위반0, 완료 시 집게30%열림·OFF. 6팔관절 모두 움직이는 전체 관절 범위를 report에 저장. 실물 모터 구동 없음.
+- 사용자의 ‘빛번짐’ 의미를 렌즈 블룸으로 잘못 해석하여 흰 홀더까지 뿌옇게 보이던 효과는 끔. 실제 요구는 금속 표면의 원형 초록 산란이므로 radius9mm radial-alpha 후광을 USD 면/텍스처로 만들고 동일한 world vertices/UV를 웹3D에 전달. 철판 면 경계에 잘라 공중으로 퍼지는 decal 방지. 블룸/카메라 전체 흐림 없이 ON 구간에만 보임. 사용자 실측 레이저 광학값이 없는 시각 근사이며 금속의 실제 BSDF 산란 측정/완전한 광학 물리 모델을 뜻하지 않음.
+- 부스 바닥은 seed702의 불규칙 곡선 주름110개·미세 굴곡을 가진 검은 천 메시로 교체. 사용자 피드백으로 주름이 어두운 조명에서 안 보여 높이를 최종 약10mm(타공판14.3mm 아래)로 조정. 천장광 반사가 약간 있는 거칠기0.45 검은 비금속 재질. 실내 개방면 광도10000→3000(30%)로 낮추고 천장 조명 유지. 정적 외형 재현이며 천 역학/충돌은 기존 평면 모델 유지.
+- 왼쪽 Three.js 프리뷰는 RTX 자가음영이 없어 같은 메시도 평평하게 보이던 문제를 실제 웹 캡처로 확인. 같은 주름 메시의 골 깊이에서 가벼운 vertex AO를 계산하여 간접 diffuse/specular 음영에 적용. 최신 스크립트 cloth-folds-20261105b에서 타공판 주위 바닥 주름이 실제 왼쪽3D에 보이는 것을 full_scene.png로 재확인. 캐시 버전 갱신. 타공판 자체는 기존 고정 평면으로 유지.
+- USB1개 제보: Generic by-id가 video4로 정상 연결되었지만 ZMQ 퍼블리셔가 꺼져 영상 없던 것이 원인. wang-cameras 별도768MB/CPU100% unit 시작 후 손목 역할640×480 약30fps·age약40~65ms로 정상. YHTek 상단 장치는 미연결. run_flask.sh가 설정된 카메라 존재 시 단일 publisher를 켜도록 run_camera_publisher.sh 추가, 중복 읽기 방지. 실물 서보 포트 접근/움직임 없음.
+- 관련 검사25개 통과(표면 경계 후광 UV/면 클리핑 포함), Python/JS/shell 및 diff 검사 통과. 실제 전체 웹3D 캡처·JS오류0·연결됨 확인. 증거 build/workpiece_140x160x140_1t/{native_trace/report.json,green_halo_three_views.png,full_scene.png,cloth_3d_check.log}. 웹5000/backend8765/native6.2/카메라 publisher 켜 둠. 커밋·푸시 없음.
+
+### 사용자 요청 — 왼쪽3D 시연 주름 제거
+- 왼쪽 Three.js 화면에서 천 메시 추가와 골 음영 shader 제거, 평평한 검정 바닥으로 복원. RTX 카메라의 천 외형/재질은 유지. XYZ 경로·금속 표면 초록 후광·실물 카메라 변경 없음. 스크립트 캐시 버전 flat-preview-20261105c 적용.
+
+### 2026-11-05 — 새 C270을 상단 카메라로 연결
+- USB C270 video6 감지. 사라진 YHTek 상단 by-id 대신 C270의 안정 by-id 경로로 camera_sources.json 갱신. Generic video4 손목 역할은 유지. publisher/backend 재기동 후 두 영상640×480 연결·JPEG HTTP200 확인. 상단약10fps/127ms, 손목약30fps/58ms 표본. 웹 /cameras 표시. 로봇 제어·보정·모터 명령 없음.
+
+### 사용자 정정 — C270은 전면 추가 카메라, 상단은 미연결
+- 상단 YHTek 설정을 복구하고 Logitech C270을 별도 front 역할로 추가. 위치는 로봇 아래 보라색 박스 앞이라는 사용자 지정. USB publisher/상태·JPEG API/웹을3역할로 확장, 웹은 전면·손목을 먼저 표시하고 미연결 상단을 따로 유지. ACT 기본 입력 top+wrist는 유지, front를 기존 YOLO/보정값에 대입하지 않으며 원본만 표시. front 보정파일도 별도 이름 사용. 실제3역할 상태: front/wrist 연결, top 미연결. 브라우저 두실영상·상단미연결·JS오류0, 관련 검사22개 통과. 실제 서보 명령·커밋·푸시 없음.
+
+### 2026-11-05 — Isaac Sim 전면 카메라 추가
+- 사용자 지정 보라색 받침대 앞의 C270 위치를 별도 가상 front 카메라로 반영. 명목 위치[.055,0,.052]m, 용접판 내부[.27,0,.075]m를 바라보는HFOV64도. 실물 현재 영상은 위쪽 엔드이펙터/천장을 크게 보이며 아직 예정 장착 위치의 정밀 외부 보정이 없으므로 일치 보정 완료를 주장하지 않음.
+- Native 미리보기의 전면320×240 RTX RenderProduct/prim과웹전면패널 추가, 기존 상단/손목 유지. 저메모리2fps 유지. 구형 고정대각side 카메라 활성화 아님. 새 front는 원본 영상이며 YOLO 미설정으로 표시. YOLO top/wrist 결과가 있어도 전면원본갱신이 멈추지 않도록웹갱신분리. ACT/시연 저장 입력은 기존2개 계약 유지(front는현재preview용).
+- 실제 native 전면 영상에서14cm/1T 철판 안쪽과 바닥이 보임을 직접 확인. three active roles/frame front HTTP200, stale front API 차단 검사 포함18검사 통과. 브라우저3영상320폭표시·JS오류0 확인. config/sim_cameras.json에예정배치와실측전가정명시. 실물움직임·커밋·푸시 없음.

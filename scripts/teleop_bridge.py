@@ -26,7 +26,8 @@ import zmq
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lerobot_robot_so102 import SO102Follower, SO102FollowerConfig, SO102Leader, SO102LeaderConfig  # noqa: E402
 from weldbot.hardware import ALL_JOINTS, _ports_by_usb_serial  # noqa: E402
-from weldbot.teleop_setup import CommandSlew, connect_teleop, relative_target_limits, stop_requested  # noqa: E402
+from weldbot.teleop_setup import CommandSlew, connect_teleop, relative_target_limits, stop_requested, relative_teleop_action  # noqa: E402
+from weldbot.policy_runtime import policy_stop_requested
 
 TELEOP_ZMQ = os.environ.get("WELDBOT_TELEOP_ZMQ", "tcp://127.0.0.1:5557")
 
@@ -51,7 +52,11 @@ ap.add_argument("--seconds", type=float, default=0, help="0이면 계속, 양수
 ap.add_argument("--release-on-exit", action="store_true", help="종료 시 팔로워 토크 해제(기본: 마지막 자세 유지 → 낙하 없음)")
 ap.add_argument("--read-only", action="store_true",
                 help="팔로워 관절값만 읽어 방송(리더 없음, 명령·토크 변경 없음) — 손으로 움직이며 트윈 방향·영점 확인")
+ap.add_argument("--gripper-only",action="store_true",help="진단: 현재 리더 집게의 변화량만 반영하고 팔 관절은 시작 자세 유지")
+ap.add_argument("--relative-input",action="store_true",help="두 팔의 현재 자세를 시작점으로 삼아 리더의 관절 변화량을 추종")
 a = ap.parse_args()
+if (a.gripper_only or a.relative_input) and (a.read_only or a.speed_deg_s is None):
+    ap.error('Relative teleop requires velocity limits and cannot be read-only')
 for key in ("fps", "max_step", "run_step", "ramp_s", "gripper_percent_s", "speed_deg_s"):
     value = getattr(a, key)
     if value is not None and (not math.isfinite(value) or value <= 0):
@@ -132,6 +137,11 @@ follower = SO102Follower(SO102FollowerConfig(port=fport, id="so102_follower", ma
 leader = SO102Leader(SO102LeaderConfig(port=lport, id="so102_leader"))
 # calibrate=False: 보정이 서보와 다르면 대화형 재보정으로 빠지지 않고 멈춘다(lerobot-calibrate 로 다시 할 것)
 connect_teleop(leader, follower)
+diagnostic_follower=None
+diagnostic_leader=None
+if a.gripper_only or a.relative_input:
+    diagnostic_follower={k+'.pos':float(v) for k,v in follower.bus.sync_read('Present_Position').items()}
+    diagnostic_leader=leader.get_action()
 
 
 
@@ -191,7 +201,7 @@ def _terminate(*_):
 signal.signal(signal.SIGTERM, _terminate)
 try:
     while not a.seconds or time.monotonic()-session_started_mono < a.seconds:
-        if stop_requested(started_ns):
+        if stop_requested(started_ns) or (a.relative_input and policy_stop_requested(started_ns)):
             print("웹 ■ 정지 수신 — 팔로워 현재 자세 유지 후 텔레옵 종료", flush=True)
             break
         t0 = time.perf_counter()
@@ -201,6 +211,8 @@ try:
         try:
             leader_read_start = time.monotonic_ns()
             action = leader.get_action()
+            if a.gripper_only or a.relative_input:
+                action=relative_teleop_action(action,diagnostic_leader,diagnostic_follower,follower.bus.calibration,a.gripper_only)
             leader_read_end = time.monotonic_ns()
             state_before_start = time.monotonic_ns()
             state_before = follower.get_observation()
@@ -251,6 +263,10 @@ try:
                  "state_after_read_ns": [state_after_start,state_after_end],
                  "leader_read_ns": [leader_read_start,leader_read_end], "sent": sent}
         pub.send_string(json.dumps(trace))
+        if a.relative_input:
+            state={'phase':'running','mode':'real_jog','detail':'전체 팔 상대 텔레옵','time':time.time(),'motor_commands':True}
+            path=Path(__file__).resolve().parents[1]/'outputs/policy_runtime_status.json'
+            tmp=path.with_suffix('.teleop.tmp');tmp.write_text(json.dumps(state));tmp.replace(path)
         if record is not None:
             record.write(json.dumps({**trace, "requested": requested, "velocity_limited": action,
                                      "sent": sent, "observed": pos,
@@ -279,4 +295,7 @@ finally:
             print(f"{dev} 해제 실패: {e!r}", flush=True)
     if record is not None:
         record.close()
+    if a.relative_input:
+        path=Path(__file__).resolve().parents[1]/'outputs/policy_runtime_status.json'
+        tmp=path.with_suffix('.teleop.tmp');tmp.write_text(json.dumps({'phase':'complete','mode':'real_jog','stop_reason':'텔레옵 정지','time':time.time()}));tmp.replace(path)
     print("텔레옵 종료" + ("(팔로워 토크 해제)" if a.release_on_exit else "(팔로워 마지막 자세 유지)"), flush=True)

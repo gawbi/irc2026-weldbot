@@ -1,0 +1,4 @@
+{
+  "version": "6.2",
+  "note": "WeldBot preview tested with Isaac Sim 6.2.0.0; 5.1 remains installed. Set WELDBOT_ISAAC_VERSION=5.1 for the retained runtime."
+}

@@ -24,16 +24,18 @@ def dataset_contract(root):
             'units': ['deg']*6+['percent'], 'camera_roles': ['top', 'wrist']}
 
 
-def training_command(policy, root, repo, output, *, steps=20000, batch=None, seed=42):
+def training_command(policy, root, repo, output, *, steps=20000, batch=None, seed=42, workers=0):
     if policy not in ('act', 'smolvla'):
         raise ValueError('Choose act or smolvla')
     if steps < 1 or (batch is not None and batch < 1):
         raise ValueError('steps and batch must be positive')
+    if not 0 <= workers <= 8:
+        raise ValueError('workers must be between 0 and 8')
     cmd = [str(Path(__file__).resolve().parents[1]/'.venv/bin/lerobot-train'),
            f'--dataset.repo_id={repo}', f'--dataset.root={Path(root).resolve()}',
            '--policy.device=cuda', '--policy.push_to_hub=false',
            f'--batch_size={batch or (4 if policy == "act" else 1)}',
-           f'--steps={steps}', '--num_workers=0', '--env_eval_freq=0',
+           f'--steps={steps}', f'--num_workers={workers}', '--env_eval_freq=0',
            '--wandb.enable=false', f'--seed={seed}',
            f'--save_freq={min(2000, steps)}', '--log_freq=1',
            f'--output_dir={Path(output).resolve()}', f'--job_name={policy}_mock_welding']

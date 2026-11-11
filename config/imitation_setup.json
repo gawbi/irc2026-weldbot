@@ -2,7 +2,7 @@
   "schema": 1,
   "created": "2026-11-01 18:43:38",
   "stage1_report": "experiments/E95_stage1_camera_stability.json",
-  "physical_mount_and_focus_confirmed": false,
+  "physical_mount_and_focus_confirmed": true,
   "raw_resolution": [
     640,
     480
@@ -37,11 +37,11 @@
         480
       ],
       "negotiated_fps": 30.0,
-      "reference_image": "outputs/camera_setup/20261101_184337/top.jpg",
-      "reference_sha256": "35671b3d72d98c87d3c1c74711806f5f790dc5c93995df8c1257cd4ac6a320ac",
+      "reference_image": "outputs/camera_setup/20261103_173804/top.jpg",
+      "reference_sha256": "ec6de5bacff64a1588b60c0707ce912229610dfa08656f7c0375cc45d3c080b6",
       "focus_control": "not supported; physical lens adjustment/verification required",
-      "mount_verified": false,
-      "focus_verified": false
+      "mount_verified": true,
+      "focus_verified": true
     },
     "wrist": {
       "device": "/dev/v4l/by-id/usb-Generic_USB_Camera_200901010001-video-index0",
@@ -50,27 +50,29 @@
         480
       ],
       "negotiated_fps": 30.0,
-      "reference_image": "outputs/camera_setup/20261101_184337/wrist.jpg",
-      "reference_sha256": "16c322c81f161a3ec4af194e181f210c3017cabcf1d6e78b752e76965c8b8bc2",
+      "reference_image": "outputs/camera_setup/20261103_173804/wrist.jpg",
+      "reference_sha256": "b42ecaeaacaf398124ca88e93a5553d43ed36dd8bf52acaa67750c27d7ba4041",
       "focus_control": "not supported; physical lens adjustment/verification required",
-      "mount_verified": false,
-      "focus_verified": false
+      "mount_verified": true,
+      "focus_verified": true
     }
   },
   "workpiece": {
     "kind": "corner3_pac",
-    "stl": "assets/workpieces/corner_3face_xyz.stl",
+    "stl": "hardware/corner3/corner3_xyz.stl",
     "seams": [
       "X",
       "Y",
       "Z"
     ],
     "dimensions_mm": {
-      "width_mm": 90.6,
-      "depth_mm": 74.8,
-      "height_mm": 45.0,
-      "base_mm": 5.0,
-      "wall_mm": 6.0
+      "width_mm": 160.0,
+      "depth_mm": 140.0,
+      "height_mm": 140.0,
+      "base_mm": 1.0,
+      "wall_mm": 1.0
     }
-  }
+  },
+  "physical_confirmation_time": 1793695084.8031163,
+  "camera_config_sha256": "e8719be9061fc3f6d64732b0e600f26203f1c4d3804042eac058dc28f6a86e93"
 }

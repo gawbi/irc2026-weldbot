@@ -1,0 +1,49 @@
+# App-owned headless experience for the existing WeldBot USD/PhysX workflow.
+# Core API/prims/utils are intentionally retained during the 5.1 -> 6.2 migration.
+# No dependencies on the unavailable isaacsim.anim.robot.schema or demo agents.
+[package]
+title = "WeldBot Isaac Sim 6.2"
+version = "6.2.0"
+description = "Robot articulation and two raw RTX camera views"
+
+[dependencies]
+"isaacsim.common" = { order = -100 }
+"isaacsim.core.deprecation_manager" = { order = -100 }
+"isaacsim.core.api" = {}
+"isaacsim.core.prims" = {}
+"isaacsim.core.utils" = {}
+"isaacsim.core.simulation_manager" = {}
+"isaacsim.core.rendering_manager" = {}
+"isaacsim.core.throttling" = {}
+"isaacsim.core.version" = {}
+"isaacsim.robot.schema" = {}
+"isaacsim.simulation_app" = {}
+"isaacsim.storage.native" = {}
+"omni.kit.loop-isaac" = {}
+"omni.physx.tensors" = {}
+"omni.physx.commands" = {}
+"omni.replicator.core" = {}
+"omni.hydra.rtx" = {}
+"omni.hydra.usdrt_delegate" = {}
+"omni.kit.renderer.core" = {}
+"omni.kit.material.library" = {}
+
+[settings]
+app.name = "WeldBot-Isaac62"
+app.version = "6.2.0"
+app.settings.persistent = false
+app.settings.fabricDefaultStageFrameHistoryCount = 3
+app.window.title = "WeldBot Isaac Sim 6.2"
+app.vulkan = true
+app.fastShutdown = true
+omni.replicator.asyncRendering = false
+rtx.hydra.supportMultiTickRate = true
+rtx.rendering.perSensorTickTlas = true
+rtx.spg.enabled = true
+renderer.gpuEnumeration.glInterop.enabled = false
+renderer.asyncInit = true
+rtx.hydra.mdlMaterialWarmup = true
+rtx-transient.dlssg.enabled = false
+app.asyncRendering = false
+app.asyncRenderingLowLatency = false
+exts."omni.kit.renderer.core".present.enabled = false

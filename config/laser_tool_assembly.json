@@ -1,0 +1,77 @@
+{
+  "enabled": true,
+  "revision": "A-prime",
+  "measured": false,
+  "note": "Nominal CAD assembly from supplied JPGs; laser 90x13mm and servo/lever fit require physical measurement. Collision meshes use conservative convex hulls. Old plans/checkpoints require replanning/retraining.",
+  "base_to_holder_mm": 38.050293,
+  "laser_diameter_m": 0.013,
+  "laser_length_m": 0.09,
+  "laser_front_link_m": [
+    0.1490149778461589,
+    -0.06268561816175267,
+    -0.01599822073699997
+  ],
+  "laser_direction_link": [
+    0.7071067811865476,
+    -0.7071067811865474,
+    1.570092458683775e-16
+  ],
+  "tool_pos": [
+    0.08537536753936964,
+    0.0009539921450365946,
+    -0.015998220736999982
+  ],
+  "tool_quat": [
+    0.6532814824381883,
+    -0.6532814824381882,
+    0.2705980500730984,
+    -0.2705980500730985
+  ],
+  "jaw_pos": [
+    0.12191450941642049,
+    -0.017900409134538685,
+    -0.042898220736999976
+  ],
+  "jaw_quat": [
+    0.40557978767263897,
+    -0.12278780396897283,
+    0.6963642403200189,
+    -0.5792279653395692
+  ],
+  "jaw_rpy": [
+    -1.5707963267948963,
+    0.43633231299858233,
+    -2.356194490192345
+  ],
+  "fit_coupon_excluded": true,
+  "source_parts": [
+    {
+      "source": "02_SO101_카메라체결면유지_베이스.stl",
+      "sha256": "d6ead0571be092ee210c3d0a19bc7ac17c75e9de6b66186e7c5b436aae63d73b",
+      "source_faces": 6570,
+      "render_faces": 6570,
+      "output": "base_link.stl"
+    },
+    {
+      "source": "03_OPTi3_축소토치_레이저홀더일체형.stl",
+      "sha256": "1a9fd10e3666b87609e515e16ff98dd8fb6b27c503056c8f5127db655728242d",
+      "source_faces": 321570,
+      "render_faces": 50000,
+      "output": "holder_link.stl"
+    },
+    {
+      "source": "06_서보레버_집게혼결합.stl",
+      "sha256": "146dc509303f781cd2d54d5a71a4af1910603cf1d73ff07a49994d455e1b08eb",
+      "source_faces": 3692,
+      "render_faces": 3692,
+      "output": "lever_joint.stl"
+    }
+  ],
+  "camera_mount_source": "04_손목카메라_마운트_p28_원본그대로.stl",
+  "files": {
+    "base": "base_link.stl",
+    "holder": "holder_link.stl",
+    "motor": "sts3215_relocated.stl",
+    "lever": "lever_joint.stl"
+  }
+}

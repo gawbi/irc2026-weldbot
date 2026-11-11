@@ -90,13 +90,13 @@ def native_from_rad(q,calibration):
     return out
 
 
-def validate_capture(state,action,images,sim_time,camera_times,previous_time=None):
+def validate_capture(state,action,images,sim_time,camera_times,previous_time=None,*,resolution=(640,480)):
     if len(state)!=7 or len(action)!=7 or not np.isfinite([*state,*action]).all():
         raise ValueError('Invalid state/action')
     if set(images)!= {'top','wrist'} or set(camera_times)!=set(images):raise ValueError('Two cameras required')
     if not np.isfinite(sim_time) or (previous_time is not None and sim_time<=previous_time):
         raise ValueError('Simulation time is not increasing')
     for role,array in images.items():
-        if array.shape!=(480,640,3) or array.dtype!=np.uint8:raise ValueError(f'{role}: invalid RGB image')
+        if array.shape!=(resolution[1],resolution[0],3) or array.dtype!=np.uint8:raise ValueError(f'{role}: invalid RGB image')
         if abs(camera_times[role]-sim_time)>1e-6:raise ValueError('Camera/state simulation time mismatch')
         if float(array.std())<2:raise ValueError(f'{role}: image is empty or nearly uniform')

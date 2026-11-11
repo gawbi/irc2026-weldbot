@@ -1,4 +1,4 @@
-"""Build the three-face welding coupon matching the former T plate footprint."""
+"""Build the three-face welding coupon using current dimensions."""
 import argparse,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -11,5 +11,5 @@ a.output.parent.mkdir(parents=True,exist_ok=True);m.export(str(a.output))
 report={'units':'mm','dimensions':dims,'bounds_mm':m.bounds.tolist(),'volume_mm3':m.volume,
         'watertight':bool(m.is_watertight),'connected_solids':len(m.split()),'triangles':len(m.faces),
         'removed_faces':['top','left'],'remaining_faces':['bottom','back','right'],
-        'reference':'TalkFile_t_plate_black.stl footprint 90.6 x 74.8, plate top45; old 8mm locating pins omitted'}
+        'reference':'Current three-face plate dimensions; this generator omits locating pins'}
 a.output.with_suffix('.json').write_text(json.dumps(report,ensure_ascii=False,indent=2));print(a.output);print(json.dumps(report,ensure_ascii=False,indent=2))

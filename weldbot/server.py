@@ -1358,9 +1358,11 @@ def model_geometry():
     wpj["cameras"] = [{"name": "top_cam", "pos": dc.cam_xpos[m.camera("top_cam").id].round(5).tolist(),
                        "xmat": dc.cam_xmat[m.camera("top_cam").id].round(6).tolist(),
                        "fovy": float(m.cam_fovy[m.camera("top_cam").id]), "aspect": 640 / 480}]
+    from .laser_tool import assembly
     return {"bodies": bodies, "workpiece": wpj, "table": {"x": [-0.10, 0.65], "y": [-0.90, 0.90]},
             "markers": markers,
-            "joints": ALL_JOINTS, "home": HOME_Q}
+            "joints": ALL_JOINTS, "home": HOME_Q,
+            "tool_assembly": assembly()}
 
 
 @app.post("/api/workpiece")
@@ -1966,6 +1968,8 @@ from .isaac_view import router as isaac_router
 app.include_router(isaac_router)
 from .live_cameras import router as camera_router
 app.include_router(camera_router)
+from .real_yolo import router as real_yolo_router
+app.include_router(real_yolo_router)
 
 @app.on_event("shutdown")
 def close_camera_streams():

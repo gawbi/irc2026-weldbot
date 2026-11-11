@@ -34,7 +34,8 @@ def get_json(base, path):
 
 
 def prepare_urdf(output, tcp):
-    tree = ET.parse(ROOT / "soarm101_7dof_description/urdf/soarm101_7dof.urdf")
+    from weldbot.laser_tool import urdf_text
+    tree = ET.ElementTree(ET.fromstring(urdf_text(ROOT / "soarm101_7dof_description/urdf/soarm101_7dof.urdf")))
     for mesh in tree.iter("mesh"):
         prefix = "package://soarm101_7dof_description/"
         name = mesh.attrib["filename"]
@@ -51,15 +52,21 @@ def prepare_urdf(output, tcp):
     for i, element in enumerate(tree.iter("visual")):
         element.set("name", f"visual_{i}")
     # The source URDF excludes the replaceable torch; mirror the active TCP length.
-    length = float(tcp[0])
+    from weldbot.scene import tool_mount
+    from scipy.spatial.transform import Rotation as Rot
+    tool = tool_mount()
+    length = float(tool['length'])
     link = ET.SubElement(tree.getroot(), "link", name="torch")
     visual = ET.SubElement(link, "visual")
     ET.SubElement(visual, "origin", xyz=f"{length / 2} 0 0", rpy=f"0 {math.pi / 2} 0")
     geometry = ET.SubElement(visual, "geometry")
-    ET.SubElement(geometry, "cylinder", radius="0.006", length=str(length))
+    ET.SubElement(geometry, "cylinder", radius=str(tool.get("radius", .006)), length=str(length))
     joint = ET.SubElement(tree.getroot(), "joint", name="isaac_torch_fixed", type="fixed")
     ET.SubElement(joint, "parent", link="gripper_link")
     ET.SubElement(joint, "child", link="torch")
+    q=tool['quat']
+    rpy=Rot.from_quat([q[1],q[2],q[3],q[0]]).as_euler('xyz')
+    ET.SubElement(joint, "origin", xyz=" ".join(map(str,tool['pos'])),rpy=" ".join(map(str,rpy)))
     path = output / "soarm101_isaac.urdf"
     tree.write(path, encoding="unicode", xml_declaration=True)
     return path
@@ -231,6 +238,8 @@ def main():
                     bind_pbr(mesh.GetPrim(), f"Pbr{i}", item["rgba"], pbr)
 
         workpiece(geometry)
+        from weldbot.sim_surfaces import apply_usd_surfaces
+        apply_usd_surfaces(stage,geometry)
         if render:
             camera = Camera(prim_path="/World/Camera", position=np.array([-.08, -.38, .38]),
                             orientation=euler_angles_to_quat(np.array([0, 28, 40]), degrees=True),
@@ -262,6 +271,7 @@ def main():
                     if source["wp_version"] != version:
                         geometry = get_json(args.server, "/api/model")
                         workpiece(geometry)
+                        apply_usd_surfaces(stage,geometry)
                         stage.GetRootLayer().Export(str(args.output / "weldbot_scene.usda"))
                         f = get_json(args.server, "/api/frames")
                         geometry['robot_base_world_m']=f['base_link']['xyz']

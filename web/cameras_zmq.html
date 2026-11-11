@@ -2,10 +2,10 @@
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WeldBot · ZMQ 카메라</title>
 <style>body{margin:0;background:#12171e;color:#e5edf5;font:16px system-ui}main{max-width:1400px;margin:24px auto;padding:0 20px}h1{font-size:24px}.real-cameras{display:grid;grid-template-columns:1fr 1fr;gap:20px}.camera-card{padding:18px;background:#1c2633;border:1px solid #35404e;border-radius:10px}.camera-card h2{font-size:19px}.camera-card canvas{display:block;width:100%;aspect-ratio:4/3;background:#111820}.camera-card p{white-space:pre-line;line-height:1.6;font-size:14px;color:#c1cddb}.camera-placeholder{aspect-ratio:4/3;display:grid;place-items:center;background:#111820;color:#9aaabc;text-align:center;padding:0 16px}.state{color:#8edfc2}.state.off{color:#ffb4a8}canvas[hidden],.camera-placeholder[hidden]{display:none!important}@media(max-width:700px){.real-cameras{grid-template-columns:1fr}}</style>
-<main><h1>ZMQ 카메라</h1><p id="socket-state">웹소켓 연결 중</p>
+<main><h1>실물 카메라</h1>
 <div class="real-cameras">
-<section class="camera-card"><h2>상단 카메라 <span class="state off" id="top-state">연결 중</span></h2><canvas id="top-canvas" width="640" height="480" hidden aria-label="실물 상단 USB 카메라 영상"></canvas><div class="camera-placeholder" id="top-placeholder">영상 대기 중</div><p id="top-info"></p></section>
-<section class="camera-card"><h2>손목 카메라 <span class="state off" id="wrist-state">연결 중</span></h2><canvas id="wrist-canvas" width="640" height="480" hidden aria-label="실물 손목 USB 카메라 영상"></canvas><div class="camera-placeholder" id="wrist-placeholder">영상 대기 중</div><p id="wrist-info"></p></section>
+<section class="camera-card"><h2>상단 카메라 <span class="state off" id="top-state">연결 중</span></h2><canvas id="top-canvas" width="640" height="480" hidden aria-label="실물 상단 USB 카메라 영상"></canvas><div class="camera-placeholder" id="top-placeholder">영상 대기 중</div></section>
+<section class="camera-card"><h2>손목 카메라 <span class="state off" id="wrist-state">연결 중</span></h2><canvas id="wrist-canvas" width="640" height="480" hidden aria-label="실물 손목 USB 카메라 영상"></canvas><div class="camera-placeholder" id="wrist-placeholder">영상 대기 중</div></section>
 </div></main>
 <script>
 const $=s=>document.querySelector(s);
@@ -35,8 +35,7 @@ async function show(meta,jpeg){
 function connect(){
  const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws`);
  ws.binaryType='arraybuffer';
- ws.onopen=()=>{$('#socket-state').textContent='ZMQ → 웹소켓 수신 중. 실제 USB 카메라의 최신 원본 영상입니다.';};
- ws.onclose=()=>{$('#socket-state').textContent='웹 서버 연결 끊김 — 다시 연결 중';setTimeout(connect,1000);};
+ ws.onclose=()=>setTimeout(connect,1000);
  ws.onmessage=event=>{
   const size=new DataView(event.data).getUint32(0);
   show(JSON.parse(new TextDecoder().decode(new Uint8Array(event.data,4,size))),new Uint8Array(event.data,4+size));
@@ -53,12 +52,9 @@ setInterval(()=>{
   if(!live){
    $(`#${role}-canvas`).hidden=true;
    const placeholder=$(`#${role}-placeholder`);placeholder.hidden=false;
-   placeholder.textContent=m.error||'표시 영상 만료 — 최신 프레임 대기';
+   placeholder.textContent='연결 대기';
   }
-  if(m.meta&&m.times.length>1){
-   const fps=(m.times.length-1)*1000/(m.times[m.times.length-1]-m.times[0]);
-   $(`#${role}-info`).textContent=`표시 ${fps.toFixed(1)}fps · 프레임 ${m.meta.frame_id} · 나이 ${m.meta.age_ms.toFixed(0)}ms\n밝기 ${m.meta.brightness} · 선명도 ${m.meta.sharpness} · 손상 프레임 ${m.meta.corrupt_frames}`;
-  }
+
  }
 },200);
 connect();

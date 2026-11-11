@@ -43,11 +43,13 @@ def check():
                 candidates=int(np.all(np.any(planes[faces]>=0,axis=1),axis=1).sum())
                 report.append({'gripper_percent':float(pct),'body':body['name'],
                     'geometry':geom.get('name') or geom.get('mesh'),'possible_visible_triangles':candidates})
-    return {'passed':all(x['possible_visible_triangles']==0 for x in report),'camera':cfg,'checks':report}
+    expected=cfg.get('gripper_visible',False)
+    per_angle=[sum(x['possible_visible_triangles'] for x in report if x['gripper_percent']==pct)>0 for pct in np.linspace(2,30,15)]
+    return {'passed':all(per_angle) if expected else not any(per_angle),'expected_gripper_visible':expected,'camera':cfg,'checks':report}
 
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args()
     report=check();a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2))
-    print('Gripper/jaw outside wrist frustum:',report['passed'])
+    print('Wrist camera matches configured gripper visibility:',report['passed'])
     if not report['passed']:raise SystemExit(1)
