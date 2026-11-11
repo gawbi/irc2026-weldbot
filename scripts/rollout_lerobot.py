@@ -90,9 +90,9 @@ def ramp_follower_to(port, pose, deg_s, hz=50, timeout_s=30.0, interlock=None, m
 
 
 def policy_seam_inputs(policy_dir):
-    """Which seam inputs (A marker / B state) and detector the policy was trained with: the training dataset's
-    meta/seam_features.json if it is here (no 'detector' key = template, datasets before 2026-11-11),
-    else an 11-dim state means B (and marker unknown -> off, template)."""
+    """Which seam inputs (A marker / B state) and YOLO weights the policy was trained with: the training dataset's
+    meta/seam_features.json if it is here, else an 11-dim state means B (and marker unknown -> off).
+    Endpoints always come from YOLO now; 'detector' is missing for datasets made before 2026-11-11 (template)."""
     import json
     from weldbot.seam_endpoint import read_sidecar
     policy_dir = Path(policy_dir)
@@ -107,9 +107,9 @@ def policy_seam_inputs(policy_dir):
     try:
         cfg = json.loads((policy_dir / "config.json").read_text())
         dim = cfg["input_features"]["observation.state"]["shape"][0]
-        return {"marker": False, "state": dim == 11, "detector": "template"}
+        return {"marker": False, "state": dim == 11}
     except (OSError, ValueError, KeyError):
-        return {"marker": False, "state": False, "detector": "template"}
+        return {"marker": False, "state": False}
 
 
 def install_rate_limit(start_s=3.0, start_deg=1.0, run_deg=4.0, gripper_pct=10.0, fps=30):
@@ -262,8 +262,6 @@ def main():
     ap.add_argument("--no-dot-servo", action="store_true", help="--approach에서 레이저 점 보정 생략")
     ap.add_argument("--seam-marker", choices=["auto", "on", "off"], default="auto", help="A: 영상에 끝점 표시")
     ap.add_argument("--seam-state", choices=["auto", "on", "off"], default="auto", help="B: 끝점 좌표를 state에 추가")
-    ap.add_argument("--seam-detector", choices=["auto", "yolo", "template"], default="auto",
-                    help="A/B 끝점 검출기. auto: 학습 데이터셋의 meta/seam_features.json 그대로(없으면 template)")
     ap.add_argument("--weave-deg", type=float, default=0.0, help="위빙 폭 ±°(0이면 끔). 레이저 켜진 동안만")
     ap.add_argument("--weave-hz", type=float, default=1.0, help="위빙 주기(Hz)")
     ap.add_argument("--weave-joint", default="wrist_flex", choices=["wrist_flex", "wrist_yaw", "wrist_roll"])
@@ -305,13 +303,14 @@ def main():
     seam_auto = policy_seam_inputs(a.policy)
     seam_marker = seam_auto["marker"] if a.seam_marker == "auto" else a.seam_marker == "on"
     seam_state = seam_auto["state"] if a.seam_state == "auto" else a.seam_state == "on"
-    seam_detector = seam_auto["detector"] if a.seam_detector == "auto" else a.seam_detector
     if seam_marker or seam_state:
         from weldbot.seam_endpoint import install as install_seam
-        tracker = install_seam(marker=seam_marker, state=seam_state, detector=seam_detector,
-                               weights=seam_auto.get("weights") if seam_detector == seam_auto["detector"] else None)
+        tracker = install_seam(marker=seam_marker, state=seam_state, weights=seam_auto.get("weights"))
         print(f"용접선 끝점 입력: 표시(A) {'켬' if seam_marker else '끔'}, 좌표(B) {'켬' if seam_state else '끔'}, "
-              f"검출기 {seam_detector}" + (f" ({tracker.detector.weights})" if seam_detector == "yolo" else ""), flush=True)
+              f"YOLO {tracker.detector.weights}", flush=True)
+        if seam_auto.get("detector") != "yolo":
+            print("  주의: 이 정책은 예전 템플릿 끝점(YOLO보다 시작 19 px·끝 10 px 밖)으로 학습됨 — 표시 위치가 학습 때와 다름",
+                  flush=True)
 
     os.environ.setdefault("SVT_LOG", "1")
     os.environ["PATH"] = str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", "")
@@ -347,7 +346,7 @@ def main():
         if trace:
             trace.close(policy=str(a.policy), dataset=a.dataset, task=a.task, seconds=a.seconds,
                         weave={"deg": a.weave_deg, "hz": a.weave_hz, "joint": a.weave_joint},
-                        approach=approach_report, seam={"marker": seam_marker, "state": seam_state, "detector": seam_detector},
+                        approach=approach_report, seam={"marker": seam_marker, "state": seam_state},
                         start_pose=pose, hand_guard_tripped=bool(interlock and interlock.tripped.is_set()))
     if interlock and interlock.tripped.is_set():
         print(f"손 인터록으로 중단됨: {interlock.reason}", flush=True)

@@ -4,7 +4,7 @@
   .venv/bin/python -m seamdet.tplate_data --out datasets/tplate_yolo/top
 
 라벨 만드는 법(사람 라벨 없음):
-  - 판 위치: 에피소드 첫 프레임에서 기존 템플릿 검출(weldbot/seam_endpoint.SeamDetector)로 막대 양 끝을 찾는다.
+  - 판 위치: 에피소드 첫 프레임에서 템플릿 검출(아래 SeamDetector, YOLO 이전 방식)로 막대 양 끝을 찾는다.
     핀 지그라서 판은 에피소드 안에서 움직이지 않으므로 그 끝점을 그 에피소드 전 프레임에 쓴다.
   - 선 끝: 막대 양 끝을 바닥판 옆변 위치로 자른다(clip_to_plate). 상자는 전과 같이 막대 끝 기준.
   - 키포인트: 오른쪽 끝(시작, k=0)부터 왼쪽 끝(k=N-1)까지 등간격 N개.
@@ -27,9 +27,30 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from weldbot.seam_endpoint import SeamDetector  # noqa: E402
 
 N_KPT = 11
+TEMPLATE_CONFIG = ROOT / "config/seam_tplate.json"
+
+
+class SeamDetector:
+    """YOLO 이전 T판 템플릿 검출(세로판 윗변 막대). 이 라벨 생성에서만 쓴다 — 실행·녹화의 끝점은 YOLO(weldbot/seam_endpoint.py).
+    config/seam_tplate.json 의 템플릿 영상을 640x480 회색조에서 matchTemplate 으로 찾고, 템플릿 안 막대 양 끝 오프셋을 더한다."""
+
+    def __init__(self, config=TEMPLATE_CONFIG):
+        self.cfg = json.loads(Path(config).read_text())
+        self.template = cv2.imread(str(ROOT / self.cfg["template"]), cv2.IMREAD_GRAYSCALE)
+        if self.template is None:
+            raise FileNotFoundError(self.cfg["template"])
+        self.size = tuple(self.cfg["image_size"])
+
+    def detect(self, rgb):
+        gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY) if rgb.ndim == 3 else rgb
+        if (gray.shape[1], gray.shape[0]) != self.size:
+            gray = cv2.resize(gray, self.size, interpolation=cv2.INTER_AREA)
+        _, score, _, (x, y) = cv2.minMaxLoc(cv2.matchTemplate(gray, self.template, cv2.TM_CCOEFF_NORMED))
+        right = (x + self.cfg["right"][0], y + self.cfg["right"][1])
+        left = (x + self.cfg["left"][0], y + self.cfg["left"][1])
+        return {"right": right, "left": left, "score": float(score), "ok": score >= self.cfg["min_score"]}
 BOX_PAD = (6, 52, 6, 42)  # 막대 기준 판 상자 여백(px, 640x480): 왼, 위, 오른, 아래 — ep0 프레임에서 잼
 
 

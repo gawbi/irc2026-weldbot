@@ -1,18 +1,20 @@
-"""T-plate seam endpoints from the top camera, and the two policy inputs built from them.
+"""Seam endpoints from the top camera (YOLO), and the two policy inputs built from them.
 
-Detection: the T-plate seen from the fixed top camera is a bright bar (top edge of the vertical
-plate) on a light rectangle (base plate); the pin jig only allows one orientation, so a template
-match gives the plate position and the bar ends follow from fixed template offsets
-(config/seam_tplate.json). On real_tplate_v1 frame 0 of all 29 demos it matched with score
-0.78-1.0, and the laser-on point sat 15-35 px left of / 8 px above the detected right end.
+Detection: the top-camera YOLO-pose model outputs/seamdet/seam2b_top (T-plate line + corner3 V, 2 classes;
+TensorRT FP16 engine when one is newer than the .pt, docs/YOLO_TENSORRT.md). Start (right) = keypoint k0,
+end (left) = k N-1 of the fitted line (corner3: the two outer ends of the V); the class with the highest
+confidence wins. The ends are where the seam meets the base plate's side edge. Coordinates are in the
+640x480 top frame. On real_tplate_v1 frame 0 of all 29 demos it found the seam (conf 0.98) in 6.4 ms.
+(The template matcher used before 2026-11-11 is gone from the runtime; seamdet/tplate_data.py keeps it
+only to rebuild the original YOLO labels.)
 
 Policy inputs (both added in SO102Follower.get_observation, so recording and rollout match):
   A. marker: draw the two ends on the top image (start = right end, filled; end = left end, ring)
   B. state: append [right_u, right_v, left_u, left_v] (pixels / image size, 0..1) to the joint
      state as four extra float features seam_right_u.pos ... -> observation.state is 11-dim.
-A tracker keeps the last good detection while the arm hides the plate (score drop) and accepts a
-new plate position only after it is seen in 3 consecutive checks, so a moved plate is picked up
-during the reset but a passing arm does not shift the features.
+A tracker keeps the last good detection while the arm hides the plate and accepts a new plate
+position only after it is seen in 3 consecutive checks, so a moved plate is picked up during the
+reset but a passing arm does not shift the features.
 """
 from __future__ import annotations
 
@@ -25,56 +27,25 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "config/seam_tplate.json"
-# T-plate + corner3 YOLO-pose (2 classes, k0 = right end on both). New ACT datasets use it from 2026-11-11.
-YOLO_WEIGHTS = ROOT / "outputs/seamdet/seam2b_top/weights/last.pt"
+WEIGHTS = ROOT / "outputs/seamdet/seam2b_top/weights/last.pt"   # T-plate + corner3, k0 = right end on both
 STATE_KEYS = ("seam_right_u", "seam_right_v", "seam_left_u", "seam_left_v")
 START_COLOR = (255, 0, 255)  # RGB magenta
 END_COLOR = (0, 255, 255)    # RGB cyan
 
 
 class SeamDetector:
-    def __init__(self, config=CONFIG):
-        self.cfg = json.loads(Path(config).read_text())
-        tpl = cv2.imread(str(ROOT / self.cfg["template"]), cv2.IMREAD_GRAYSCALE)
-        if tpl is None:
-            raise FileNotFoundError(self.cfg["template"])
-        self.template = tpl
-        self.size = tuple(self.cfg["image_size"])
-
-    def detect(self, rgb):
-        """rgb: HxWx3 uint8 top-camera frame (640x480). Returns dict(right, left, score, ok)."""
-        gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY) if rgb.ndim == 3 else rgb
-        if (gray.shape[1], gray.shape[0]) != self.size:
-            gray = cv2.resize(gray, self.size, interpolation=cv2.INTER_AREA)
-        result = cv2.matchTemplate(gray, self.template, cv2.TM_CCOEFF_NORMED)
-        _, score, _, (x, y) = cv2.minMaxLoc(result)
-        right = (x + self.cfg["right"][0], y + self.cfg["right"][1])
-        left = (x + self.cfg["left"][0], y + self.cfg["left"][1])
-        return {"right": right, "left": left, "score": float(score), "ok": score >= self.cfg["min_score"]}
-
-    def features(self, det):
-        w, h = self.size
-        return [det["right"][0] / w, det["right"][1] / h, det["left"][0] / w, det["left"][1] / h]
-
-
-class YoloSeamDetector(SeamDetector):
-    """Same interface as SeamDetector, from the T-plate + corner3 YOLO-pose model (TensorRT engine when one is
-    newer than the .pt, docs/YOLO_TENSORRT.md). Start (right) = keypoint k0, end (left) = k N-1 of the fitted line
-    (corner3: the two outer ends of the V). The class with the highest confidence wins. Coordinates are mapped to
-    the 640x480 frame like the template detector, so draw_marker / features are unchanged."""
-
     def __init__(self, weights=None, conf=0.5, size=(640, 480)):
         from weldbot.seam_yolo import prefer_engine, trackers
-        self.weights_pt = Path(weights or YOLO_WEIGHTS)
+        self.weights_pt = Path(weights or WEIGHTS)
         if not self.weights_pt.is_absolute():  # sidecars store it relative to the repo
             self.weights_pt = ROOT / self.weights_pt
         self.weights = prefer_engine(self.weights_pt)
         self.trackers = trackers(self.weights, conf=conf)
         self.size = tuple(size)
-        self.cfg = {"min_score": conf}
+        self.conf = conf
 
     def detect(self, rgb):
+        """rgb: HxWx3 uint8 top-camera frame. Returns dict(right, left, score, ok, plate) in the 640x480 frame."""
         res = self.trackers[0].infer(rgb)
         best, name = None, None
         for t in self.trackers:
@@ -88,31 +59,21 @@ class YoloSeamDetector(SeamDetector):
         return {"right": (float(p0[0] * sx), float(p0[1] * sy)), "left": (float(p1[0] * sx), float(p1[1] * sy)),
                 "score": best["conf"], "ok": True, "plate": name}
 
-
-def make_detector(kind="yolo", weights=None):
-    """'yolo' (default for new datasets from 2026-11-11) or 'template' (datasets recorded before: no 'detector' key)."""
-    if kind == "template":
-        return SeamDetector()
-    if kind == "yolo":
-        return YoloSeamDetector(weights)
-    raise ValueError(f"unknown seam detector: {kind}")
+    def features(self, det):
+        w, h = self.size
+        return [det["right"][0] / w, det["right"][1] / h, det["left"][0] / w, det["left"][1] / h]
 
 
 def sidecar(marker, state, detector):
-    """meta/seam_features.json contents: rollout rebuilds the same inputs from it."""
-    yolo = isinstance(detector, YoloSeamDetector)
-    d = {"marker": bool(marker), "state": bool(state), "detector": "yolo" if yolo else "template"}
-    if yolo:
-        d["weights"] = str(detector.weights_pt.relative_to(ROOT) if detector.weights_pt.is_relative_to(ROOT)
-                           else detector.weights_pt)
-    return d
+    """meta/seam_features.json contents: rollout rebuilds the same inputs (same weights) from it."""
+    w = detector.weights_pt
+    return {"marker": bool(marker), "state": bool(state), "detector": "yolo",
+            "weights": str(w.relative_to(ROOT) if w.is_relative_to(ROOT) else w)}
 
 
 def read_sidecar(path):
-    """Old sidecars have no 'detector' key: those datasets were made with template matching."""
-    d = json.loads(Path(path).read_text())
-    d.setdefault("detector", "template")
-    return d
+    """Datasets made before 2026-11-11 have no 'detector' key (template ends, 9-19 px outside the plate)."""
+    return json.loads(Path(path).read_text())
 
 
 def draw_marker(rgb, det, size=(640, 480)):
@@ -161,14 +122,13 @@ class SeamTracker:
             return self.current
 
 
-def install(marker=True, state=True, role="top", detector="yolo", weights=None):
+def install(marker=True, state=True, role="top", weights=None):
     """Patch SO102Follower so its observation carries the seam inputs (A marker / B state).
-    Must be installed identically (same detector and weights) for recording and for rollout of a policy trained
-    on that data. detector: 'yolo' or 'template' (see make_detector)."""
+    Must be installed identically (same weights) for recording and for rollout of a policy trained on that data."""
     from lerobot_robot_so102 import SO102Follower
     if not (marker or state):
         return None
-    tracker = SeamTracker(make_detector(detector, weights))
+    tracker = SeamTracker(SeamDetector(weights))
     import functools
     descriptor = next(c.__dict__["observation_features"] for c in SO102Follower.__mro__
                       if "observation_features" in c.__dict__)

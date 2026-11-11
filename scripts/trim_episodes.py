@@ -50,8 +50,6 @@ def main():
     ap.add_argument("--replace", action="store_true", help="target이 있으면 숨김 폴더로 옮기고 새로 만듦")
     ap.add_argument("--seam-marker", action="store_true", help="상단 영상에 용접선 양 끝 표시(A, weldbot/seam_endpoint.py)")
     ap.add_argument("--seam-state", action="store_true", help="observation.state 뒤에 끝점 좌표 4개(B)")
-    ap.add_argument("--seam-detector", choices=["yolo", "template"], default="yolo",
-                    help="A/B 끝점 검출기(2026-11-11부터 yolo, 그 전 데이터셋은 template)")
     a = ap.parse_args()
     a.target = a.target or f"{a.source}_cut"
 
@@ -81,9 +79,9 @@ def main():
     features = {k: v for k, v in src.meta.features.items() if k not in DEFAULT_KEYS}
     seam = None
     if a.seam_marker or a.seam_state:
-        from weldbot.seam_endpoint import STATE_KEYS, draw_marker, make_detector, sidecar as seam_sidecar
-        seam = make_detector(a.seam_detector)
-        print(f"용접선 끝점 검출기 {a.seam_detector}" + (f" ({seam.weights})" if a.seam_detector == "yolo" else ""), flush=True)
+        from weldbot.seam_endpoint import STATE_KEYS, SeamDetector, draw_marker, sidecar as seam_sidecar
+        seam = SeamDetector()
+        print(f"용접선 끝점 YOLO {seam.weights}", flush=True)
     no_seam = []
     if a.seam_state:
         st = dict(features["observation.state"])
@@ -113,9 +111,9 @@ def main():
         if seam:  # the plate does not move during an episode: detect once on frame 0 (arm at home)
             key = "observation.images.top"
             det = seam.detect(decoders[key].get_frames_played_at([starts[key]]).data[0].permute(1, 2, 0).numpy())
-            if not det["ok"] and a.seam_detector == "yolo":
-                # YOLO misses give no position at all (template still returns its best match): try the first 2 s,
-                # and leave the episode out rather than draw a marker at (0, 0)
+            if not det["ok"]:
+                # a YOLO miss gives no position at all: try the first 2 s, and leave the episode out
+                # rather than draw a marker at (0, 0)
                 for t in np.linspace(0.25, 2.0, 8):
                     t = min(float(t), float(rows[cut - 1]["timestamp"]))
                     det = seam.detect(decoders[key].get_frames_played_at([starts[key] + t]).data[0].permute(1, 2, 0).numpy())
@@ -125,10 +123,8 @@ def main():
                     print(f"  ep{ep} 뺌: 처음 2 s 동안 YOLO가 용접선을 못 찾음", flush=True)
                     no_seam.append(ep)
                     continue
-            if not det["ok"]:
-                print(f"  ep{ep}: 용접선 검출 점수 낮음 {det['score']:.2f}", flush=True)
             seam_report[ep] = {"right": det["right"], "left": det["left"], "score": round(det["score"], 3),
-                               **({"plate": det["plate"]} if det.get("plate") else {})}
+                               "plate": det["plate"]}
         for s in range(0, cut, 120):
             idx = list(range(s, min(cut, s + 120)))
             images = {}
