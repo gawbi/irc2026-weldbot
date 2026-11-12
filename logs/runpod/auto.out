@@ -1,0 +1,13 @@
+11-12 05:48:33 변환 시작: real_corner3_v4 → real_corner3_v4_cut / real_corner3_v4_mark, 조각 0:25 25:50 50:74
+11-12 06:13:54 조각 변환 완료 (프레임 수 검사 통과)
+11-12 06:14:00 완료: /home/hsgawbi/irc2026-donghee/datasets/real_corner3_v4_cut (74개, 108536프레임, 조각 3개)
+11-12 06:14:06 완료: /home/hsgawbi/irc2026-donghee/datasets/real_corner3_v4_mark (74개, 108536프레임, 조각 3개)
+11-12 06:14:07 전송 시작: real_corner3_v4_cut (1629 MB)
+11-12 06:16:36 전송 완료: real_corner3_v4_cut (해시 일치)
+11-12 06:16:37 전송 시작: real_corner3_v4_mark (1647 MB)
+11-12 06:19:10 전송 완료: real_corner3_v4_mark (해시 일치)
+11-12 06:19:15 학습 시작 요청: act_real_corner3_v4_cut_100k
+11-12 06:19:19 학습 시작 요청: act_real_corner3_v4_mark_100k
+11-12 06:23:24 act_real_corner3_v4_cut_100k: Training:   0%|          | 482/100000 [03:44<12:29:22,  2.21step/s]
+11-12 06:23:27 act_real_corner3_v4_mark_100k: Training:   0%|          | 493/100000 [03:48<10:30:48,  2.63step/s]
+11-12 06:23:27 끝 (학습은 RunPod에서 계속)

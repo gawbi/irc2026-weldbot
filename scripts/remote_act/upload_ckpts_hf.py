@@ -9,6 +9,7 @@ main = 가장 최근에 올린 step. 받기: hf download <repo> --revision step-
   last 가 가리키는 step 이하만 올린다.
 - 올린 step 은 <run>/.hf_uploaded.json 에 적어 두어, 다시 띄워도(이어 학습) 같은 step 을 두 번 올리지 않는다.
 - 네트워크 오류는 다음 확인(--every 초 뒤)에서 다시 시도한다.
+- --full: 그 step 의 checkpoints/<step>/{pretrained_model,training_state} 도 올린다(이어 학습용, pull_runpod_to_hf.py 와 같은 구조).
 - 끝: 마지막 step(--steps)까지 올렸거나, 학습 프로세스(--pid)가 끝난 뒤 남은 것까지 다 올렸을 때.
 토큰은 --env 파일(HF_TOKEN=..., chmod 600)에서 이 프로세스에만 넣는다(~/.cache/huggingface 에 로그인을 남기지 않음).
 """
@@ -86,6 +87,8 @@ def main():
     ap.add_argument("--pid", type=int)
     ap.add_argument("--env", default=".env.hf")
     ap.add_argument("--every", type=float, default=60.0)
+    ap.add_argument("--full", action="store_true",
+                    help="checkpoints/<step>/{pretrained_model,training_state} 도 올림 — lerobot-train --config_path=<repo> --resume=true 로 이어 학습")
     a = ap.parse_args()
     os.environ["HF_TOKEN"] = read_env(a.env)["HF_TOKEN"]
     from huggingface_hub import HfApi
@@ -100,6 +103,9 @@ def main():
             folder = a.run / "checkpoints" / f"{step:06d}" / "pretrained_model"
             try:
                 t0 = time.time()
+                if a.full:  # + training_state under checkpoints/<step>/ (lerobot 0.6 Hub resume layout)
+                    api.upload_folder(repo_id=a.repo, folder_path=folder.parent, path_in_repo=f"checkpoints/{step:06d}",
+                                      commit_message=f"step {step} checkpoint")
                 info = api.upload_folder(repo_id=a.repo, folder_path=folder, commit_message=f"step {step}")
                 api.create_branch(a.repo, branch=f"step-{step:06d}", revision=info.oid, exist_ok=True)
                 done.append(step)

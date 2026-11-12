@@ -1,0 +1,52 @@
+원본 1개 중 1개 사용, 1604/1655 프레임 (96.9%)
+Loading /home/hsgawbi/irc2026-donghee/outputs/seamdet/seam2b_top/weights/last.engine for TensorRT inference...
+[11/12/2026-05:48:41] [TRT] [I] Loaded engine size: 8 MiB
+[11/12/2026-05:48:41] [TRT] [I] [MS] Running engine with multi stream info
+[11/12/2026-05:48:41] [TRT] [I] [MS] Number of aux streams is 4
+[11/12/2026-05:48:41] [TRT] [I] [MS] Number of total worker streams is 5
+[11/12/2026-05:48:41] [TRT] [I] [MS] The main stream provided by execute/enqueue calls is the first worker stream
+[11/12/2026-05:48:41] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +19, now: CPU 0, GPU 25 (MiB)
+용접선 끝점 YOLO /home/hsgawbi/irc2026-donghee/outputs/seamdet/seam2b_top/weights/last.engine
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 2
+Svt[info]: Number of PPCS 42
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M10.
+Svt[info]: Level of Parallelism: 2
+Svt[info]: Number of PPCS 42
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 1280 / 720 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 10 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+Map:   0%|          | 0/1604 [00:00<?, ? examples/s]Map:  14%|█▎        | 218/1604 [00:00<00:00, 2145.79 examples/s]Map:  31%|███▏      | 502/1604 [00:00<00:00, 1970.54 examples/s]Map:  44%|████▍     | 709/1604 [00:00<00:00, 1408.91 examples/s]Map:  54%|█████▍    | 874/1604 [00:00<00:00, 1272.44 examples/s]Map:  71%|███████   | 1133/1604 [00:00<00:00, 1250.70 examples/s]Map:  88%|████████▊ | 1408/1604 [00:00<00:00, 1579.94 examples/s]Map: 100%|██████████| 1604/1604 [00:01<00:00, 1600.65 examples/s]
+ep0: 55.2s → 53.5s
+완료: /home/hsgawbi/irc2026-donghee/datasets/mtest_a (1개, 1604프레임)

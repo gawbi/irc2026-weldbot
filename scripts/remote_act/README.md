@@ -28,9 +28,45 @@ ssh danny@100.93.33.92 'cd /data/danny/irc2026_act && NAME=act_real_tplate_v4_10
 | act_real_tplate_v4_100k (11-12) | 3090 Ti, batch 8 | real_tplate_v4 (40개, 원본, YOLO 없음) | 100k / 10k | danny1002/act_real_tplate_v4 |
 | act_real_tplate_v4_mark_100k (11-12) | OMEN 2호, batch 4 | real_tplate_v4_mark (40개, 레이저 끈 뒤 1 s 컷 + YOLO 끝점 표시) | 100k / 10k | danny1002/act_real_tplate_v4_mark |
 
+| act_tplate_v4_cut_b8_50k (11-12) | 3090 Ti, batch 8, seed 1000, workers 6 | real_tplate_v4_cut (40개, 1 s 컷, YOLO 없음) | 50k / 10k | danny1002/act_tplate_v4_cut_b8_50k |
+| act_tplate_v4_mark_b8_50k (11-12) | 3090 Ti, batch 8, seed 1000, workers 6 (위와 동시) | real_tplate_v4_mark (같은 1 s 컷 + YOLO 끝점 표시) | 50k / 10k | danny1002/act_tplate_v4_mark_b8_50k |
+
+YOLO 비교: 두 데이터는 같은 원본·같은 컷(40개, 44,869프레임)이라 차이는 상단 영상의 YOLO 표시뿐이다. corner3_v4_b16 은
+22k 에서 멈춤(checkpoints/last=020000, RESUME=1 로 이어 감).
+
+TensorBoard(노트북, lerobot 은 W&B 만 지원해서 로그 줄을 옮김): 환경은 `~/tbenv`(tensorboard 만 설치).
+```bash
+setsid nohup ~/tbenv/bin/python scripts/remote_act/log_to_tb.py --host danny@100.93.33.92 \
+  --remote-dir /data/danny/outputs/irc2026 --runs act_tplate_v4_cut_b8_50k act_tplate_v4_mark_b8_50k \
+  --logdir outputs/tb_act_yolo_compare > outputs/tb_act_yolo_compare/_sync.log 2>&1 < /dev/null &
+setsid nohup ~/tbenv/bin/tensorboard --logdir outputs/tb_act_yolo_compare --port 6006 --host 127.0.0.1 \
+  > outputs/tb_act_yolo_compare/_tb.log 2>&1 < /dev/null &      # http://127.0.0.1:6006
+```
+
 OMEN 2호 실행(경로·batch 를 환경 변수로):
 ```bash
 ssh ubuntu@100.77.131.80 'cd ~/irc2026_act && (NAME=act_real_tplate_v4_mark_100k DATASET=real_tplate_v4_mark \
   REPO=danny1002/act_real_tplate_v4_mark ENV=$HOME/irc2026_act/.venv OUTS=$HOME/irc2026_act/outputs \
   DATA=$HOME/irc2026_act/datasets BATCH=4 setsid nohup bash run_act_3090.sh > /dev/null 2>&1 < /dev/null &)'
 ```
+
+## RunPod → HF, 이어 학습 (11-12)
+
+RunPod(A100 80 GB, Jupyter 접속 `.env.runpod`)에는 HF 토큰을 두지 않는다. 체크포인트는 노트북이 Jupyter `/files/`로 받아서
+노트북에서 HF로 올린다.
+
+- 학습: `run_act_runpod.sh`(팟 `/root/irc2026_act`), 설정은 3090과 같음(batch 8, 100k / 10k 저장). 데이터 변환·전송·학습 시작은 `auto_runpod_v4.sh`.
+- 업로드: `pull_runpod_to_hf.py`가 노트북에서 계속 돌면서 새 10k 체크포인트를 받아(`outputs/runpod/<run>/checkpoints/<step>/`) 올린다.
+  ```bash
+  setsid nohup .venv/bin/python scripts/remote_act/pull_runpod_to_hf.py --run act_real_corner3_v4_mark_100k \
+    --repo danny1002/act_real_corner3_v4_mark --steps 100000 >> logs/runpod/hf_pull_mark.log 2>&1 < /dev/null &
+  ```
+  주의: Jupyter는 `…/checkpoints`로 끝나는 contents 주소를 자기 노트북 체크포인트 API로 보내서 그 폴더 목록을 못 받는다 → step 폴더를 하나씩 확인한다.
+- HF 저장소 구조: `checkpoints/<step>/{pretrained_model,training_state}`(lerobot 0.6 Hub 이어 학습 구조) + 루트 = 가장 최근 pretrained_model(추론용) + 브랜치 `step-0X0000`.
+- 이어 학습(어느 컴퓨터든, 데이터셋은 그 컴퓨터에 rsync):
+  ```bash
+  lerobot-train --config_path=danny1002/act_real_corner3_v4_mark --resume=true \
+    --dataset.root=<datasets>/real_corner3_v4_mark --output_dir=<outputs>/act_real_corner3_v4_mark_100k_resume --num_workers=8
+  ```
+  main 의 가장 큰 step 을 받아 그 step 부터 이어간다(옵티마이저·RNG 포함). 더 늘리려면 `--steps=150000` 처럼 덧붙인다.
+  로컬 사본에서 이어 갈 때는 `--config_path=outputs/runpod/<run>/checkpoints/<step>/pretrained_model/train_config.json --resume=true` + 같은 덮어쓰기.

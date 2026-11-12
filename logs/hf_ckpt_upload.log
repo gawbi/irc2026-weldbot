@@ -1,0 +1,175 @@
+[act_real_tplate_v1_seam_20261111_144139] 22 파일 1.2 GB → danny1002/act_real_tplate_v1_seam_20261111_144139_ckpts | 마지막 002000, 지울 step 1개 (0.6 GB)
+/home/hsgawbi/irc2026-donghee/scripts/hf_upload_checkpoints.py:68: FutureWarning: 
+================================================================================
+`upload_large_folder` is DEPRECATED and will be removed in a future release.
+
+Use `upload_folder` instead:
+
+    api.upload_folder(repo_id="danny1002/act_real_tplate_v1_seam_20261111_144139_ckpts", repo_type="model", folder_path="/home/hsgawbi/irc2026-donghee/outputs/act_real_tplate_v1_seam_20261111_144139")
+================================================================================
+
+  api.upload_large_folder(repo_id=repo, folder_path=str(run), repo_type="model", num_workers=a.workers,
+[act_real_tplate_v1_seam_20261111_144139] 올림 61 s, 확인: 로컬 22 / 원격 일치 22
+[act_real_tplate_v1_seam_20261111_144139] 지움: 001000 (0.6 GB)
+[act_real_tplate_v1_trim_20261110_231958] 44 파일 2.5 GB → danny1002/act_real_tplate_v1_trim_20261110_231958_ckpts | 마지막 008000, 지울 step 3개 (1.9 GB)
+/home/hsgawbi/irc2026-donghee/scripts/hf_upload_checkpoints.py:68: FutureWarning: 
+================================================================================
+`upload_large_folder` is DEPRECATED and will be removed in a future release.
+
+Use `upload_folder` instead:
+
+    api.upload_folder(repo_id="danny1002/act_real_tplate_v1_trim_20261110_231958_ckpts", repo_type="model", folder_path="/home/hsgawbi/irc2026-donghee/outputs/act_real_tplate_v1_trim_20261110_231958")
+================================================================================
+
+  api.upload_large_folder(repo_id=repo, folder_path=str(run), repo_type="model", num_workers=a.workers,
+[act_real_tplate_v1_trim_20261110_231958] 올림 62 s, 확인: 로컬 44 / 원격 일치 44
+[act_real_tplate_v1_trim_20261110_231958] 지움: 002000, 004000, 006000 (1.9 GB)
+[act_real_corner3_v1_20261108_181345] 111 파일 6.2 GB → danny1002/act_real_corner3_v1_20261108_181345_ckpts | 마지막 020000, 지울 step 9개 (5.6 GB)
+/home/hsgawbi/irc2026-donghee/scripts/hf_upload_checkpoints.py:68: FutureWarning: 
+================================================================================
+`upload_large_folder` is DEPRECATED and will be removed in a future release.
+
+Use `upload_folder` instead:
+
+    api.upload_folder(repo_id="danny1002/act_real_corner3_v1_20261108_181345_ckpts", repo_type="model", folder_path="/home/hsgawbi/irc2026-donghee/outputs/act_real_corner3_v1_20261108_181345")
+================================================================================
+
+  api.upload_large_folder(repo_id=repo, folder_path=str(run), repo_type="model", num_workers=a.workers,
+[act_real_corner3_v1_20261108_181345] 올림 161 s, 확인: 로컬 111 / 원격 일치 111
+[act_real_corner3_v1_20261108_181345] 지움: 002000, 004000, 006000, 008000, 010000, 012000, 014000, 016000, 018000 (5.6 GB)
+[act_real_tplate_v1_cut_20261111_115946] 209 파일 11.8 GB → danny1002/act_real_tplate_v1_cut_20261111_115946_ckpts | 마지막 020000, 지울 step 18개 (11.2 GB)
+/home/hsgawbi/irc2026-donghee/scripts/hf_upload_checkpoints.py:68: FutureWarning: 
+================================================================================
+`upload_large_folder` is DEPRECATED and will be removed in a future release.
+
+Use `upload_folder` instead:
+
+    api.upload_folder(repo_id="danny1002/act_real_tplate_v1_cut_20261111_115946_ckpts", repo_type="model", folder_path="/home/hsgawbi/irc2026-donghee/outputs/act_real_tplate_v1_cut_20261111_115946")
+================================================================================
+
+  api.upload_large_folder(repo_id=repo, folder_path=str(run), repo_type="model", num_workers=a.workers,
+[act_real_tplate_v1_cut_20261111_115946] 올림 334 s, 확인: 로컬 209 / 원격 일치 209
+[act_real_tplate_v1_cut_20261111_115946] 지움: 002000, 003000, 004000, 005000, 006000, 007000, 008000, 009000, 010000, 011000, 012000, 013000, 014000, 015000, 016000, 017000, 018000, 019000 (11.2 GB)
+[act_real_tplate_v1_mark_20261111_150113] 220 파일 12.4 GB → danny1002/act_real_tplate_v1_mark_20261111_150113_ckpts | 마지막 020000, 지울 step 19개 (11.8 GB)
+/home/hsgawbi/irc2026-donghee/scripts/hf_upload_checkpoints.py:68: FutureWarning: 
+================================================================================
+`upload_large_folder` is DEPRECATED and will be removed in a future release.
+
+Use `upload_folder` instead:
+
+    api.upload_folder(repo_id="danny1002/act_real_tplate_v1_mark_20261111_150113_ckpts", repo_type="model", folder_path="/home/hsgawbi/irc2026-donghee/outputs/act_real_tplate_v1_mark_20261111_150113")
+================================================================================
+
+  api.upload_large_folder(repo_id=repo, folder_path=str(run), repo_type="model", num_workers=a.workers,
+Failed to commit: (Request ID: Root=1-6af46a3c-5d107b537a6ed0c15d8f3425;c1125a8f-3604-48e6-a98d-43ec9b049a32)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 95 files at once. Will retry with less files in next batch.
+Failed to commit: (Request ID: Root=1-6af46a3d-49780923450677b6498c0c54;1f2e41de-f568-4016-8eb9-ca9c56394921)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 75 files at once. Will retry with less files in next batch.
+Failed to commit: (Request ID: Root=1-6af46a3f-66cbd9f46496ffa40878aa29;e951fc75-9e0f-46b8-8942-70d7e500fc46)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 45 files at once. Will retry with less files in next batch.
+Failed to commit: (Request ID: Root=1-6af46a40-4364b0604a443f6b4481d473;2beb574e-841a-4944-8fbc-252c01b09109)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 45 files at once. Will retry with less files in next batch.
+Failed to commit: (Request ID: Root=1-6af46a42-3d5b54fe5fd5e8947052bc1c;7a07d303-794f-40a1-83df-92703ebfdb83)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 25 files at once. Will retry with less files in next batch.
+Failed to commit: (Request ID: Root=1-6af46a43-4ef5b1dd76f805d30a634544;2a3b7cda-a858-4767-b8c6-598c124297ef)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 5 files at once. Will retry with less files in next batch.
+Failed to commit: (Request ID: Root=1-6af46a44-2101c0e40dc73efd0bc99bf8;26d06c27-8a5a-4a56-adc1-3143084cb49f)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 5 files at once. Will retry with less files in next batch.
+Failed to commit: (Request ID: Root=1-6af46a44-79b3ffd9339d52fe11461459;d3c2de0f-f534-4fb9-826c-3408177dd532)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 5 files at once. Will retry with less files in next batch.
+Failed to commit: (Request ID: Root=1-6af46a45-015e354b5e503c56125a51cf;083b7697-f5e7-4141-94b1-58d2f409454d)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 5 files at once. Will retry with less files in next batch.
+Failed to commit: (Request ID: Root=1-6af46a45-534a76625ca8811c75f0e908;56b6a987-6b46-4aef-b002-fa83b1c1d4e6)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 5 files at once. Will retry with less files in next batch.
+Failed to commit: (Request ID: Root=1-6af46a45-5d55f80231ca33f068813bbe;ffade6b7-2d3d-41c6-8b0d-65a282a2cf84)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 5 files at once. Will retry with less files in next batch.
+Failed to commit: (Request ID: Root=1-6af46a46-0eaaad491283321e3bdfed86;2e773150-715d-4528-a78b-cf1b8e3f341f)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 5 files at once. Will retry with less files in next batch.
+Failed to commit: (Request ID: Root=1-6af46a46-2a7095ff75e1455202d9c922;b3900fd6-70b9-4867-9a1a-053c22f2f8a7)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+Failed to commit 5 files at once. Will retry with less files in next batch.
+Too many consecutive errors (8): exiting main loop
+Traceback (most recent call last):
+  File "/home/hsgawbi/irc2026-donghee/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 836, in hf_raise_for_status
+    response.raise_for_status()
+  File "/home/hsgawbi/irc2026-donghee/.venv/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://huggingface.co/api/models/danny1002/act_real_tplate_v1_mark_20261111_150113_ckpts/commit/main'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hsgawbi/irc2026-donghee/.venv/lib/python3.12/site-packages/huggingface_hub/_upload_large_folder.py", line 547, in _worker_job
+    _commit(items, api=api, repo_id=repo_id, repo_type=repo_type, revision=revision)
+  File "/home/hsgawbi/irc2026-donghee/.venv/lib/python3.12/site-packages/huggingface_hub/_upload_large_folder.py", line 730, in _commit
+    api.create_commit(
+  File "/home/hsgawbi/irc2026-donghee/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/hsgawbi/irc2026-donghee/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 2140, in _inner
+    return fn(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hsgawbi/irc2026-donghee/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 5349, in create_commit
+    commit_info = _send_commit(
+                  ^^^^^^^^^^^^^
+  File "/home/hsgawbi/irc2026-donghee/.venv/lib/python3.12/site-packages/huggingface_hub/_commit_api.py", line 1068, in _send_commit
+    hf_raise_for_status(response, endpoint_name="commit")
+  File "/home/hsgawbi/irc2026-donghee/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 929, in hf_raise_for_status
+    raise _format(BadRequestError, message, response) from e
+huggingface_hub.errors.BadRequestError: (Request ID: Root=1-6af46a46-2a7095ff75e1455202d9c922;b3900fd6-70b9-4867-9a1a-053c22f2f8a7)
+
+Bad request for commit endpoint:
+Private storage limit reached for user danny1002, please upgrade your plan to increase your private storage limit
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hsgawbi/irc2026-donghee/scripts/hf_upload_checkpoints.py", line 90, in <module>
+    main()
+  File "/home/hsgawbi/irc2026-donghee/scripts/hf_upload_checkpoints.py", line 68, in main
+    api.upload_large_folder(repo_id=repo, folder_path=str(run), repo_type="model", num_workers=a.workers,
+  File "/home/hsgawbi/irc2026-donghee/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 6474, in upload_large_folder
+    return upload_large_folder_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hsgawbi/irc2026-donghee/.venv/lib/python3.12/site-packages/huggingface_hub/_upload_large_folder.py", line 287, in upload_large_folder_internal
+    raise RuntimeError(
+RuntimeError: Upload aborted after 8 consecutive errors. Progress is saved locally: re-run the same command to resume.

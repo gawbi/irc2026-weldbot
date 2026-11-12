@@ -1,0 +1,3 @@
+Validate all meta data:   0%|          | 0/3 [00:00<?, ?it/s]Validate all meta data: 100%|██████████| 3/3 [00:00<00:00, 26886.56it/s]
+Copy data and videos:   0%|          | 0/3 [00:00<?, ?it/s]Copy data and videos:  33%|███▎      | 1/3 [00:00<00:00,  3.68it/s]Copy data and videos:  67%|██████▋   | 2/3 [00:00<00:00,  2.93it/s]Copy data and videos: 100%|██████████| 3/3 [00:01<00:00,  2.72it/s]Copy data and videos: 100%|██████████| 3/3 [00:01<00:00,  2.83it/s]
+완료: /home/hsgawbi/irc2026-donghee/datasets/real_corner3_v4_mark (74개, 108536프레임, 조각 3개)

@@ -40,6 +40,47 @@ def cut_points(src, closed, after_s):
     return cuts
 
 
+def blocking_encoder():
+    """Offline conversion must not lose frames. lerobot 0.6's streaming encoder drops a frame when its
+    queue is full (fine while recording live, 11-12: 6 parallel trims dropped 1-26 frames per episode,
+    shifting every later video frame against its state/action). Here the feed waits instead."""
+    import queue
+    from lerobot.datasets.video_utils import StreamingVideoEncoder
+    original = StreamingVideoEncoder.feed_frame
+
+    def feed_frame(self, video_key, image):
+        if not self._episode_active:
+            return original(self, video_key, image)
+        q, thread = self._frame_queues[video_key], self._threads[video_key]
+        frame = image.copy()
+        while thread.is_alive():
+            try:
+                q.put(frame, timeout=1.0)
+                return
+            except queue.Full:
+                continue
+        return original(self, video_key, image)  # encoder thread died: raises with its error
+
+    StreamingVideoEncoder.feed_frame = feed_frame
+
+
+def check_frame_counts(root):
+    """Every video file must hold exactly the frames its episodes claim; returns [(key, file, short), ...]."""
+    import av
+    import pandas as pd
+    E = pd.concat(pd.read_parquet(f) for f in sorted(Path(root).glob("meta/episodes/*/*.parquet")))
+    bad = []
+    for key in [c.removeprefix("videos/").removesuffix("/chunk_index") for c in E.columns
+                if c.startswith("videos/") and c.endswith("/chunk_index")]:
+        for (c, f), g in E.groupby([f"videos/{key}/chunk_index", f"videos/{key}/file_index"]):
+            path = Path(root) / f"videos/{key}/chunk-{c:03d}/file-{f:03d}.mp4"
+            with av.open(str(path)) as ct:
+                n = ct.streams.video[0].frames
+            if n != int(g["length"].sum()):
+                bad.append((key, path.name, int(g["length"].sum()) - n))
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("source", help="datasets/<source>")
@@ -50,6 +91,7 @@ def main():
     ap.add_argument("--replace", action="store_true", help="target이 있으면 숨김 폴더로 옮기고 새로 만듦")
     ap.add_argument("--seam-marker", action="store_true", help="상단 영상에 용접선 양 끝 표시(A, weldbot/seam_endpoint.py)")
     ap.add_argument("--seam-state", action="store_true", help="observation.state 뒤에 끝점 좌표 4개(B)")
+    ap.add_argument("--episodes", help="원본 에피소드 범위만 처리 'a:b'(b 미포함) — 여러 조각을 동시에 만든 뒤 합칠 때(RunPod, 11-12)")
     a = ap.parse_args()
     a.target = a.target or f"{a.source}_cut"
 
@@ -66,6 +108,9 @@ def main():
         print(f"기존 {out_root.name} → {aside.name}", flush=True)
     import json
     cuts = cut_points(src, a.closed, a.after)
+    if a.episodes:
+        lo_ep, hi_ep = (int(x) if x else None for x in a.episodes.split(":"))
+        cuts = {ep: c for ep, c in cuts.items() if (lo_ep is None or ep >= lo_ep) and (hi_ep is None or ep < hi_ep)}
     use = [ep for ep, (_, _, laser) in cuts.items() if laser >= a.min_laser_s]
     dropped = {ep: round(laser, 1) for ep, (_, _, laser) in cuts.items() if laser < a.min_laser_s}
     if not use:
@@ -76,6 +121,7 @@ def main():
     for ep, laser in dropped.items():
         print(f"  ep{ep} 뺌: 레이저 켠 시간 {laser}s < {a.min_laser_s}s", flush=True)
 
+    blocking_encoder()
     features = {k: v for k, v in src.meta.features.items() if k not in DEFAULT_KEYS}
     seam = None
     if a.seam_marker or a.seam_state:
@@ -145,6 +191,8 @@ def main():
         dst.save_episode()
         print(f"ep{ep}: {n / src.fps:.1f}s → {cut / src.fps:.1f}s", flush=True)
     dst.finalize()
+    if bad := check_frame_counts(out_root):
+        sys.exit(f"영상 프레임 수가 안 맞음(인코더가 프레임을 잃음): {bad[:6]}")
     use = [ep for ep in use if ep not in no_seam]
     dropped.update({ep: "no_seam" for ep in no_seam})
     (out_root / "meta/trim_report.json").write_text(json.dumps({
