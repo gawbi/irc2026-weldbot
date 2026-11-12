@@ -1,0 +1,6 @@
+/* Local font files; see provenance.json and the accompanying OFL licenses. */
+@font-face{font-family:"Pretendard Variable";font-style:normal;font-weight:45 920;font-display:swap;src:url("./PretendardVariable.woff2") format("woff2-variations")}
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url("./Geist-Variable.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:400;font-display:swap;src:url("./IBMPlexSansKR-Regular.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:500;font-display:swap;src:url("./IBMPlexSansKR-Medium.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:600;font-display:swap;src:url("./IBMPlexSansKR-SemiBold.woff2") format("woff2")}

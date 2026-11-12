@@ -1,242 +1,815 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WeldBot 관제</title>
-<style>
-/* 관제 화면(scripts/monitor_gui.py :8790). 외부 글꼴·라이브러리 없이 동작한다.
-   조작 버튼은 서버가 녹화·실행 GUI(:8780)로 넘긴다.
-   색 규칙: 평소에는 회색과 보라만. 빨강은 정지·손 감지, 주황은 레이저 ON에만 쓴다. */
-:root{--bg:#101013;--card:#1b1b20;--card2:#25252c;--line:#2f2f38;--fg:#f2f2f5;--muted:#9291a0;
-  --accent:#a88cf8;--accent-deep:#7a59e0;--on-accent:#fff;--stop:#e0353b;--on-stop:#fff;--warn:#f5b547;--ok:#4ad295;--video:#060608;
-  --camh:clamp(200px,42vh,560px);color-scheme:dark}
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/monitor-assets/fonts/fonts.css">
+<meta name="theme-color" content="#112D4E"><title>WeldBot 용접 모니터링</title><style>/* Stageshow craft pass for the live WeldBot console. Real state and control DOM are preserved. */
+/* Color Hunt: https://colorhunt.co/palette/f9f7f7dbe2ef3f72af112d4e — #F9F7F7 #DBE2EF #3F72AF #112D4E */
+:root{--bg:#F9F7F7;--header:#FFFFFF;--card:#FFFFFF;--card2:#EEF2F8;--line:#DBE2EF;--fg:#112D4E;--muted:#52657D;--secondary:#5B6E85;--accent:#3F72AF;--accent-deep:#315D92;--accent-ink:#315D92;--chart:#3F72AF;--on-accent:#FFFFFF;--stop:#C55046;--on-stop:#FFFFFF;--warn:#A36A20;--ok:#24734E;--video:#112D4E;--camh:clamp(300px,45vh,440px);--motion-fast:160ms;--motion-ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.4 "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
-.mono,.pill,.clock,.jrow .v,.log,.bar-l{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-body.alarm{box-shadow:inset 0 0 0 4px var(--stop)}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:8px;font-size:15px;letter-spacing:.06em}
-.logo svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round}
-.tabs{display:flex;gap:6px;margin:0 auto}
-.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 14px;border-radius:9px;color:var(--muted);font-size:11px;white-space:nowrap;text-decoration:none}
-.tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tab.on{background:var(--accent-deep);color:var(--on-accent)}
-a.tab:hover{color:var(--fg);background:var(--card2)}
-a.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.tab[aria-disabled="true"]{opacity:.4}
-.right{display:flex;gap:8px;align-items:center}
-main{display:flex;flex-direction:column;gap:14px;padding:14px 20px 20px;max-width:1720px;margin:0 auto}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:var(--card2);white-space:nowrap}
-.chip i{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
-.chip.run{background:var(--accent-deep);color:var(--on-accent);font-weight:600}
-.chip.run i{background:var(--on-accent)}
-.chip.laser{color:var(--warn);font-weight:700;box-shadow:inset 0 0 0 1px var(--warn)}
-.chip.laser i{background:var(--warn)}
-.chip.clear i{background:var(--ok)}
-.chip.warn{color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn)}
-.chip.warn i{background:var(--warn)}
-.chip.alarm{background:var(--stop);color:var(--on-stop);font-weight:700}
-.chip.alarm i{background:var(--on-stop)}
-.spacer{flex:1 1 0}
-.clock{padding:6px 12px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
-.pill{font-size:11px;padding:3px 8px;border-radius:6px;background:var(--card2);color:var(--muted);white-space:nowrap}
-.pill b{color:var(--fg);font-weight:500}
-.pill.bad{background:var(--stop);color:var(--on-stop)}
-.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-button.pill{border:0;cursor:pointer;line-height:inherit;margin:0}
-button.pill:hover{color:var(--fg)}
-button.pill:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-button.pill.off{text-decoration:line-through}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
-.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:var(--muted)}
-.rowA{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
-.cam{flex:0 1 auto}
-.screen{position:relative;width:fit-content;max-width:100%;background:var(--video);border-radius:8px;overflow:hidden}
-.screen canvas{display:block;height:var(--camh);width:auto;max-width:100%;object-fit:contain}
-.screen.stale canvas{opacity:.2}
-.screen .off{position:absolute;inset:0;display:none;place-items:center;color:var(--muted);text-align:center;padding:0 12px}
-.screen.stale .off{display:grid}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a,button{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mono,.clock,.jrow .v,.big,.bar-l,.camera-orientation,.section-index{font-family:"Pretendard Variable","Pretendard",sans-serif;font-variant-numeric:tabular-nums}
+.app-shell{display:flex;align-items:stretch;min-height:100vh;min-height:100dvh}
+.topbar{position:sticky;top:0;z-index:20;min-height:60px;flex:none;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--header);border-bottom:1px solid var(--line)}
+.topbar a:focus-visible{outline-color:var(--accent)}
+.brand-lockup,.wordmark,.top-meta,.mobile-work{display:flex;align-items:center}
+.brand-lockup{gap:0;min-width:0;padding:0 18px;height:60px;flex:none}
+.wordmark{gap:0;font-size:18px;line-height:1;font-weight:650;letter-spacing:-.5px;color:var(--fg);white-space:nowrap}
+.brand-monogram,.brand-icon{display:none;width:24px;height:24px;place-items:center;flex:none;color:var(--fg)}
+.brand-monogram svg,.brand-icon svg{width:20px;height:20px}
+.brand-caption{display:none}
+.top-meta{gap:22px;flex:none}
+.mobile-work{gap:7px;color:var(--muted);font-size:12px;font-weight:500;white-space:nowrap}
+.mobile-work .icon{width:15px;height:15px}
+#link{font-size:11px;gap:7px;background:transparent;padding:0;border:0;color:var(--muted)}
+#link:before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+#link.bad{color:var(--secondary);background:transparent}
+.workspace-nav{display:flex;flex-direction:column;gap:5px;padding:0 12px;margin-top:24px}
+.workspace-nav a{display:flex;align-items:center;gap:10px;position:relative;min-height:44px;padding:10px 12px;border-radius:7px;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;transition:background-color var(--motion-fast),color var(--motion-fast)}
+.workspace-nav a .icon{width:18px;height:18px}
+.workspace-nav a[aria-current="page"]{background:#E9EFF7;color:var(--accent-ink);font-weight:600}
+.workspace-nav a:hover:not([aria-current="page"]){background:var(--bg);color:var(--fg)}
+main{flex:1;width:100%;max-width:1680px;margin:0 auto;padding:24px;min-width:0}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.monitor-column{min-width:0}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px}
+.section-heading h2{margin:0;font-size:14px;font-weight:600;letter-spacing:-.2px}
+.section-heading .label,.channel-count{font-size:10px;color:var(--secondary);letter-spacing:.5px}
+.section-index{color:var(--secondary);font-size:10px;letter-spacing:.5px;margin-right:3px;font-weight:400}
+.rowA{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.card-h,.metric-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.card-heading{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-width:0}
+.card-heading .icon{width:16px;height:16px;color:var(--secondary)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:10px;line-height:1.4;padding:4px 7px;border:1px solid transparent;border-radius:4px;background:var(--card2);color:var(--muted);white-space:nowrap;font-weight:400}
+.pill b{color:var(--ok);font-weight:600}
+.pill.bad{color:var(--secondary);background:var(--card2);border-color:transparent}
+.pill.off{color:var(--secondary)}
+button.pill{background:transparent;border:1px solid var(--line);font-size:10px;color:var(--muted)}
+button.pill:hover{border-color:var(--chart);color:var(--accent-ink)}
+.pills{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.cam{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.cam .card-h{padding:12px 14px;margin:0;min-height:48px;flex-wrap:wrap;row-gap:8px}
+.cam .card-heading{font-size:14px;gap:8px;white-space:nowrap}
+.camera-well{position:relative;min-height:var(--camh);height:var(--camh);display:flex;align-items:center;justify-content:center;background:var(--video);overflow:hidden;border-block:1px solid #112D4E}
+.screen{position:relative;max-width:100%;width:fit-content;max-height:100%;overflow:hidden}
+.screen canvas{display:block;width:auto;height:auto;max-height:calc(var(--camh) - 2px);max-width:100%}
+.screen.stale canvas{opacity:.12}
+.screen .off{display:none}
+.camera-empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:24px 16px;min-width:0;text-align:center;pointer-events:none}
+.camera-well:has(.stale) .camera-empty{display:flex}
+.empty-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;margin-bottom:10px;color:#A6B8D2}
+.empty-icon .icon{width:28px;height:28px;stroke-width:1.75}
+.camera-empty b{max-width:100%;font-size:14px;line-height:1.5;font-weight:500;color:#F9F7F7;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere}
+.camera-orientation{width:100%;max-width:260px;margin-top:8px;text-align:center;font-size:12px;line-height:1.65;color:#DBE2EF;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.camera-empty small{max-width:100%;margin-top:10px;text-align:center;font-size:11px;line-height:1.6;color:#E5BD78;white-space:normal;overflow-wrap:anywhere}
+.camera-empty small:empty{display:none}
+.camera-id{display:none}
+.camera-footer{padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--secondary);font-size:11px;min-height:36px;line-height:1.4;margin-top:auto}
+.camera-footer span:first-child{display:flex;align-items:center;gap:7px;min-width:0}
+.camera-footer .camera-ref{flex:none;white-space:nowrap}
+.camera-footer i{width:5px;height:5px;background:#A6B2C4;border-radius:50%}
+.cam:has(.screen:not(.stale)) .camera-footer i{background:var(--ok)}
+.camera-footer .camera-ref{font:10px "Pretendard Variable","Pretendard",sans-serif;letter-spacing:.6px;color:var(--secondary)}
 .boxes{position:absolute;inset:0;pointer-events:none}
 .boxes div{position:absolute;border:3px solid var(--stop)}
-.boxes span{position:absolute;left:-3px;top:-22px;background:var(--stop);color:var(--on-stop);font-weight:700;padding:1px 6px;white-space:nowrap}
-.joints{flex:1 1 300px;display:flex;flex-direction:column}
-.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-bottom:6px}
-.legend span{display:inline-flex;align-items:center;gap:5px}
-.legend .sw{width:14px;height:8px;border-radius:4px;background:var(--accent)}
-.legend .tk{width:2px;height:12px;background:var(--fg)}
-.jrows{display:flex;flex-direction:column;justify-content:space-evenly;flex:1}
-.jrow{display:grid;grid-template-columns:6.2em minmax(0,1fr) 4.6em;gap:8px;align-items:center;padding:6px 0}
-.jrow .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jrow .v{text-align:right}
-.track{position:relative;height:8px;background:var(--card2);border-radius:4px}
-.track .zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
-.track .fill{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--accent)}
-.track .cmd{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--fg)}
-.jrow.laser-on .fill{background:var(--warn)}
-.joints.old .jrows{opacity:.35}
-.note{margin:8px 0 0;font-size:12px;color:var(--muted);min-height:1.4em}
-.rowB{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,.55fr));gap:14px}
-.big{font-size:26px;line-height:1.15;font-weight:500;font-variant-numeric:tabular-nums}
-.big small{font-size:13px;color:var(--muted);font-weight:400;margin-left:6px}
-.chart{overflow-x:auto;margin-top:6px}
-.chart svg{display:block;width:100%;min-width:460px;height:auto}
-.chart .grid{stroke:var(--line);stroke-width:1}
-.chart .ax{fill:var(--muted);font:10px ui-monospace,Menlo,Consolas,monospace}
-.chart .line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
-.chart .dot{fill:var(--fg);stroke:var(--accent);stroke-width:2}
-.chart .area{fill:url(#errfill)}
-.chart .lane{fill:var(--card2)}
-.chart .on{fill:var(--warn)}
-.chart .halt{fill:var(--stop)}
-.chart .empty{fill:var(--muted);font-size:12px}
-.log{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px;margin-top:6px;min-height:3.2em}
-.log .bad{color:var(--stop);font-weight:500}
-.log span:last-child{color:var(--fg)}
-.log .bad:last-child{color:var(--stop)}
-.tile{display:flex;flex-direction:column;gap:6px}
-.ico{width:30px;height:30px;border-radius:8px;background:var(--card2);display:grid;place-items:center;margin-bottom:4px}
-.ico svg{width:16px;height:16px;stroke:var(--fg);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tile .lab{color:var(--muted)}
-.tile .big{font-size:24px}
-.bar{height:5px;border-radius:3px;background:var(--card2);overflow:hidden;margin-top:auto}
-.bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--accent)}
+.boxes span{position:absolute;left:-3px;top:-22px;background:var(--stop);color:var(--on-stop);font-weight:600;padding:1px 6px;white-space:nowrap}
+.control-panel{position:sticky;top:84px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:20px;min-width:0}
+.control-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.control-heading h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.2px}
+#mode-pill{padding:4px 7px;font-size:10px;max-width:100%;white-space:normal;text-align:left}
+.run-status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.run-status>.label,.timer-label{font-size:12px;color:var(--secondary)}
+.chip{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;line-height:1.6;min-width:0;overflow-wrap:anywhere}
+.chip i{display:block;width:5px;height:5px;flex:none;border-radius:50%;background:#A6B2C4}
+.chip.run,.chip.clear{color:var(--ok)}
+.chip.run i,.chip.clear i{background:var(--ok)}
+.chip.warn,.chip.laser{color:var(--warn)}
+.chip.warn i,.chip.laser i{background:var(--warn)}
+.chip.alarm{color:var(--stop)}
+.chip.alarm i{background:var(--stop)}
+.timer{padding:0 0 18px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.clock{display:block;color:var(--fg);font-size:32px;font-weight:500;line-height:1.3;letter-spacing:-1px;margin:0 0 6px;overflow-wrap:anywhere}
+.ctl{padding:0;min-width:0}
+.ctl-content{display:flex;flex-direction:column;gap:14px}
+.ilk{display:flex;gap:9px;align-items:flex-start;padding:12px;border:1px solid #EADDC5;border-radius:8px;background:#FBF3E6;color:#8B622E}
+.ilk>.icon{width:16px;height:16px;flex:none;margin-top:2px}
+.ilk .t{font-size:12px;font-weight:500;line-height:1.5;margin-bottom:5px}
+.ilk .d{font-size:12px;color:#8B622E;line-height:1.65;overflow-wrap:anywhere}
+.ilk.bad,.ilk.warn{border-color:#EADDC5;background:#FBF3E6;color:#8B622E}
+.ilk.ok{color:var(--ok);border-color:#CCE1D4;background:#EFF7F1}
+.ilk.ok .d{color:var(--ok)}
+body.alarm .ilk.bad{border-color:#E4BDB6;background:#FCF0ED;color:var(--stop)}
+body.alarm .ilk.bad .d{color:#A15D52}
+.acts{display:flex;flex-direction:column;gap:11px;min-width:0}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;padding:10px 8px;border:1px solid var(--line);border-radius:6px;color:var(--fg);background:var(--card);font-size:13px;font-weight:500;transition:background-color .12s,border-color .12s}
+.btn-label{display:flex;align-items:center;justify-content:center;gap:7px}
+.btn .icon{width:16px;height:16px}
+.btn small{font-size:10px;font-weight:400;color:inherit;opacity:.75}
+.btn:hover:not(:disabled){background:#EEF2F8;border-color:var(--chart)}
+#b-setup,#b-torque{grid-column:1/-1}
+#b-setup{flex-direction:row;justify-content:space-between;padding-inline:12px;min-height:52px}
+#b-torque{flex-direction:row;justify-content:space-between;padding-inline:12px;min-height:52px;margin-top:4px}
+.btn.go{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.go:not(:disabled) small{opacity:1}
+.btn.go:hover:not(:disabled){background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn.halt{background:#FFF7F4;color:#AD443B;border-color:#E7C7BE}
+.btn.halt:hover:not(:disabled){background:#FAECE6;border-color:#CC988A}
+.btn.tq{background:#FFFFFF;color:var(--muted);border-color:#DBE2EF}
+.btn:disabled{opacity:1;background:#E8EDF4;border-color:#DBE2EF;color:#8290A3}
+.msg{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere;line-height:1.65}
+.msg .err{color:var(--stop)}
+.control-footnote{font-size:11px;line-height:1.65;color:var(--secondary);border-top:1px solid var(--line);padding-top:14px;margin:18px 0 0}
+.detail-panel{margin-top:20px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-width:0}
+.detail-panel>summary{min-height:56px;display:flex;align-items:center;gap:13px;padding:15px 18px;cursor:pointer;list-style:none;font-size:14px;font-weight:500;color:var(--fg);user-select:none}
+.detail-panel>summary::-webkit-details-marker{display:none}
+.detail-panel>summary>.icon{width:14px;height:14px;margin-left:auto;color:var(--secondary);transition:transform .15s}
+.detail-panel[open]>summary>.icon{transform:rotate(90deg)}
+.detail-panel[open]>summary{border-bottom:1px solid var(--line)}
+.detail-description{font-size:12px;font-weight:400;color:var(--secondary)}
+.detail-content{padding:18px;display:flex;flex-direction:column;gap:18px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:138px;background:var(--card)}
+.metric-heading{gap:8px;margin:0}
+.lab{font-size:11px;color:var(--muted)}
+.ico{display:grid;place-items:center;color:var(--secondary)}
+.ico .icon{width:15px;height:15px}
+.big{font-size:27px;line-height:1.25;letter-spacing:-.8px;font-weight:500;color:var(--fg)}
+.big small{font:10px/1.5 "Pretendard Variable","Pretendard",sans-serif;letter-spacing:0;color:var(--muted);margin-left:7px}
+.tile.dim .big{color:var(--secondary)}
+.bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:auto}
+.bar i{display:block;height:100%;width:0;background:var(--chart);border-radius:2px;transition:width .2s}
 .bar.warn i{background:var(--warn)}
-.bar-l{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-.tile.alarm{border-color:var(--stop)}
+.bar-l{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:10px;color:var(--secondary)}
+.tile.alarm{border-color:#E7C1B9;background:#FFF4F0}
 .tile.alarm .big{color:var(--stop)}
 .tile.alarm .bar i{background:var(--stop)}
 .tile.warn .big{color:var(--warn)}
-.tile.dim .big{color:var(--muted)}
-body.lost main{opacity:.45}
-.ctl{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.6fr);gap:16px;align-items:stretch}
-.ilk{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:10px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line)}
-.ilk svg{width:34px;height:34px;flex:none;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ilk .t{font-size:18px;font-weight:600}
-.ilk .d{font-size:12px;color:var(--muted);margin-top:2px}
-.ilk.ok{box-shadow:inset 0 0 0 1px var(--ok)}.ilk.ok svg{stroke:var(--ok)}.ilk.ok .t{color:var(--ok)}
-.ilk.armed{background:color-mix(in srgb,var(--ok) 14%,var(--card2))}
-.ilk.warn{box-shadow:inset 0 0 0 1px var(--warn)}.ilk.warn svg{stroke:var(--warn)}.ilk.warn .t{color:var(--warn)}
-.ilk.bad{background:var(--stop);box-shadow:none}.ilk.bad svg,.ilk.bad .t,.ilk.bad .d{stroke:var(--on-stop);color:var(--on-stop)}
-.acts{display:flex;flex-direction:column;gap:8px;min-width:0}
-.btns{display:grid;grid-template-columns:1fr 1.4fr 1.2fr 1fr;gap:8px}
-.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:8px 10px;border:0;border-radius:10px;
-  background:var(--card2);color:var(--fg);font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
-.btn small{font-size:11px;font-weight:400;color:var(--muted)}
-.btn:hover:not(:disabled){filter:brightness(1.15)}
-.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.btn:disabled{opacity:.35;cursor:not-allowed}
-.btn.go{background:var(--accent-deep);color:var(--on-accent);box-shadow:none}.btn.go small{color:var(--on-accent);opacity:.8}
-.btn.halt{background:var(--stop);color:var(--on-stop);box-shadow:none}.btn.halt small{color:var(--on-stop);opacity:.85}
-.btn.tq{box-shadow:inset 0 0 0 1px var(--warn);color:var(--warn)}
-.msg{font-size:12px;color:var(--muted);min-height:2.8em;display:flex;flex-direction:column;gap:1px}
-.msg .err{color:var(--stop);font-weight:500}
-.msg span:last-child{color:var(--fg)}
-dialog{background:var(--card);color:var(--fg);border:1px solid var(--warn);border-radius:12px;padding:18px 20px;max-width:420px}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog h3{margin:0 0 8px;color:var(--warn);font-size:16px}
-dialog p{margin:0 0 14px;color:var(--muted)}
-dialog .row{justify-content:flex-end}
-@media (max-width:1100px){.ctl{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:620px){.btns{grid-template-columns:1fr 1fr}}
-@media (max-width:1100px){.rowB{grid-template-columns:repeat(3,minmax(0,1fr))}.rowB .wide{grid-column:1/-1}}
-@media (max-width:820px){
-  .tabs{order:3;width:100%;justify-content:center;margin:0}
-  .right{margin-left:auto}
-  .top,main{padding-inline:14px}
-  .cam,.screen{width:100%}
-  .screen canvas{width:100%;height:auto;max-height:70vh}
-  .rowB{grid-template-columns:minmax(0,1fr)}
+#tile-hand .big{font-family:inherit;font-size:22px;letter-spacing:-.5px}
+#tile-camera .big small{font-family:inherit;font-size:20px;color:var(--secondary)}
+.camera-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#A6B2C4;margin-right:4px}
+.camera-dot.live{background:var(--ok)}
+.joints{padding:18px;background:var(--card)}
+.legend{display:flex;gap:16px;font-size:10px;color:var(--secondary);margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .sw{height:4px;width:12px;border-radius:2px;background:var(--chart)}
+.legend .tk{height:9px;width:2px;background:var(--fg)}
+.jrows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 28px}
+.jrow{display:grid;grid-template-columns:93px minmax(0,1fr) 45px;gap:9px;align-items:center;padding:9px 0}
+.jrow .n{font-size:11px;color:var(--muted);white-space:nowrap}
+.jrow .n b{font:10px "Pretendard Variable","Pretendard",sans-serif;display:inline-block;padding:2px 4px;border:1px solid var(--line);border-radius:3px;color:var(--secondary);margin-right:6px}
+.jrow .v{font-size:11px;text-align:right;color:var(--muted)}
+.track{position:relative;height:4px;border-radius:2px;background:var(--line)}
+.track .zero{position:absolute;top:-3px;width:1px;height:10px;background:#A6B2C4}
+.track .fill{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--chart)}
+.track .cmd{position:absolute;top:-3px;width:2px;height:10px;background:var(--fg)}
+.jrow.laser-on .fill{background:var(--warn)}
+.joints.old .jrows{opacity:.65}
+.note{font-size:12px;color:var(--secondary);line-height:1.65;border-top:1px solid var(--line);padding-top:12px;margin:15px 0 0;min-height:26px}
+.analysis-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,1fr);gap:16px}
+.wide,.events-card{background:var(--card)}
+.wide .big{font-size:25px}
+.metric-hint{font-size:10px;color:var(--secondary);margin-top:5px}
+.chart{position:relative;height:300px;margin-top:16px;overflow:hidden;min-width:0}
+.chart svg{display:block;width:100%;height:auto}
+.chart .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.chart .ax{fill:var(--muted);font:10px "Pretendard Variable","Pretendard",sans-serif}
+.chart .line{fill:none;stroke:var(--chart);stroke-width:2;stroke-linejoin:round}
+.chart .dot{fill:#FFFFFF;stroke:var(--chart);stroke-width:2}
+.chart .area{fill:url(#errfill)}
+#errfill stop{stop-color:var(--chart)}
+.chart .lane{fill:var(--card2)}
+.chart .on{fill:var(--warn)}
+.chart .halt{fill:var(--stop)}
+.chart .empty{fill:var(--secondary);font-size:11px}
+.events-card{display:flex;flex-direction:column}
+.log{display:flex;flex-direction:column;gap:12px;font-size:12px;color:var(--muted);max-height:220px;overflow:auto;line-height:1.65}
+.log span{position:relative;padding-left:14px;overflow-wrap:anywhere}
+.log span:before{content:"";position:absolute;top:7px;left:0;width:4px;height:4px;border-radius:50%;background:var(--secondary)}
+.log .bad{color:var(--stop)}
+.log .bad:before{background:var(--stop)}
+.event-footer{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:24px;font-size:10px;color:var(--secondary)}
+.event-footer .icon{width:12px;height:12px}
+.workspace-footer{min-height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 24px;background:var(--card);border-top:1px solid var(--line);color:var(--secondary);font-size:10px;line-height:1.5}
+.footer-status{display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-width:0}
+.workspace-footer .chip{font-size:10px}
+#camera-summary{font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.alarm:after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;border:3px solid var(--stop)}
+body.lost .detail-panel{opacity:.78}
+dialog{border:1px solid var(--line);border-radius:10px;padding:26px;max-width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--fg)}
+dialog::backdrop{background:#112D4E80}
+dialog h3{font-size:19px;letter-spacing:-.5px;margin:0 0 12px;color:var(--warn);font-weight:600}
+dialog p{font-size:12px;line-height:1.9;color:var(--muted)}
+dialog .row{display:flex;justify-content:flex-end;gap:10px;margin-top:23px}
+dialog .btn{min-height:52px;padding:10px 16px}
+.skip-link{position:fixed;left:24px;top:-80px;z-index:100;background:var(--accent);color:var(--on-accent);padding:12px}
+.skip-link:focus{top:12px}
+.camera-loading{position:absolute;inset:0;z-index:3;padding:24px;display:grid;grid-template-rows:minmax(0,1fr) 10px 7px;gap:14px;justify-items:center;background:var(--video);pointer-events:none;--skullet-base:#1C3B60;--skullet-highlight:rgb(255 255 255 / .06);--skullet-speed:slow}
+.camera-well[data-loading] .camera-empty{visibility:hidden}
+.timer,.run-status{position:relative}
+[data-state-loading]>:not(.state-loading){visibility:hidden}
+.timer>.state-loading,.run-status>.state-loading{position:absolute;inset:0;z-index:2;background:var(--card);pointer-events:none;--skullet-base:#DBE2EF;--skullet-highlight:rgb(255 255 255 / .65);--skullet-animation:pulse;--skullet-speed:slow}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Application shell and navigation. */
+.sidebar{position:sticky;top:0;align-self:flex-start;z-index:30;flex:0 0 184px;width:184px;height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0;background:var(--card);border-right:1px solid var(--line)}
+.app-body{display:flex;flex-direction:column;flex:1;min-width:0;min-height:100vh;min-height:100dvh}
+.sidebar-note{margin:auto 16px 20px;padding-top:16px;border-top:1px solid var(--line);color:var(--secondary);font-size:11px;line-height:1.8;overflow-wrap:anywhere}
+.sidebar-note strong{display:block;margin-bottom:4px;color:var(--muted);font-weight:500}
+.topbar-start{display:flex;align-items:center;gap:14px;min-width:0}
+.page-crumb{display:flex;align-items:center;gap:10px;color:var(--secondary);font-size:12px;min-width:0;white-space:nowrap}
+.page-crumb strong{font-size:13px;color:var(--fg);font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.page-crumb .icon{width:13px;height:13px;color:#91A0B3}
+#sidebar-toggle,.icon-button,.tool-button,#camera-expand{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--muted);padding:7px 10px;font-size:12px;font-weight:500;white-space:nowrap}
+#sidebar-toggle:hover,.icon-button:hover,.tool-button:hover,#camera-expand:hover{background:var(--card2);color:var(--fg);border-color:#C5D1E2}
+#sidebar-toggle{display:none;width:38px;padding:9px;flex:none}
+#sidebar-toggle .icon,#camera-expand .icon{width:16px;height:16px}
+.sidebar-scrim{display:none}
+#camera-collapse{display:none}
+.view-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:34px;margin-bottom:20px}
+.view-heading h1{margin:0;font-size:22px;line-height:1.35;font-weight:650;letter-spacing:-.6px}
+.view-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none}
+body[data-view="data"] #cameras{display:none}
+body[data-view="data"] #monitor-details{margin-top:0}
+body[data-view="data"] .detail-panel>summary{background:var(--card);border-radius:10px 10px 0 0}
+body[data-view="data"] #camera-expand{display:none}
+body[data-view="data"] .detail-description{margin-left:auto}
+
+
+
+
+
+
+
+
+
+#chart{position:relative;height:300px;min-width:0}
+#chart canvas{display:block;width:100%!important;height:100%!important}
+#chart-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:20px;background:var(--card);color:var(--secondary);font-size:12px;text-align:center;pointer-events:none}
+#chart-empty strong{color:var(--muted);font-size:13px;font-weight:500}
+#cameras:fullscreen{display:flex;align-items:flex-start;justify-content:center;background:var(--bg);padding:72px 24px 24px;overflow:auto}
+#cameras:fullscreen #camera-collapse{position:absolute;top:16px;right:16px;z-index:2;display:inline-flex}
+#cameras:fullscreen .rowA{width:100%;--camh:max(240px,calc(100dvh - 180px))}
+#cameras:fullscreen .camera-well{--camh:max(240px,calc(100dvh - 180px))}
+@media(max-width:1350px) and (min-width:1101px){
+ .cam .card-h{align-items:flex-start;justify-content:center;flex-direction:column;min-height:80px}
+ .cam .pills{justify-content:flex-start}
+ .cam .card-heading{font-size:13px}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jrows,.analysis-grid{grid-template-columns:minmax(0,1fr)}
+ .camera-footer{padding-inline:12px;font-size:10px}
+ .camera-footer .camera-ref{font-size:10px;letter-spacing:.3px}
 }
-</style>
-<body>
-<header class="top">
-  <div class="logo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h3l2-6 3 12 3-9 2 3h3"/></svg><span><b>WELD</b>BOT</span></div>
-  <nav class="tabs" aria-label="화면">
-    <span class="tab on" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.5"/><path d="M7 17h6M10 13.5V17"/></svg>관제</span>
-    <span class="tab" aria-disabled="true" title="준비 중"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3.5v3h3M10 7v3l2 1.5"/></svg>다시보기</span>
-    <a class="tab" id="tab-work" target="_blank" rel="noopener" title="기존 녹화·실행 GUI를 새 탭으로 엽니다"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2.5"/></svg>녹화·실행</a>
-    <span class="tab" aria-disabled="true" title="준비 중"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16V9M8 16V4M13 16v-5M17 16V7"/></svg>데이터</span>
-  </nav>
-  <div class="right"><span class="pill" id="mode-pill">보기 전용</span><span class="pill" id="link">연결 중</span></div>
+@media(max-width:1100px){
+ .sidebar{width:72px;flex-basis:72px}
+ .brand-lockup{justify-content:center;padding-inline:0}
+ .brand-name,.sidebar .nav-label,.sidebar-note{display:none}
+ .brand-monogram,.brand-icon{display:grid}
+ .wordmark{gap:0}
+ .workspace-nav{padding-inline:12px}
+ .workspace-nav a{justify-content:center;padding:11px}
+ .workspace-nav a .icon{width:19px;height:19px}
+ .workspace{grid-template-columns:minmax(0,1fr)}
+
+ .control-panel{position:static;display:grid;grid-template-columns:minmax(190px,.7fr) minmax(0,1.3fr);column-gap:26px;padding:20px}
+ .control-heading{grid-column:1;margin-bottom:14px}
+ .run-status,.timer{grid-column:1}
+ .timer{margin-bottom:0;padding-bottom:0;border-bottom:0}
+ .ctl{grid-column:2;grid-row:1/4}
+ .ctl-content{display:grid;grid-template-columns:minmax(170px,.9fr) minmax(0,1fr);gap:16px;height:100%}
+ .ilk{align-self:start}
+ .control-footnote{grid-column:1/-1;margin-top:18px}
+ .analysis-grid{grid-template-columns:minmax(0,1.4fr) minmax(220px,1fr)}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jrows{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:980px){
+ .ctl-content{display:flex;gap:12px}
+ .analysis-grid{grid-template-columns:minmax(0,1fr)}
+ .cam .card-h{align-items:flex-start;justify-content:center;flex-direction:column;min-height:80px}
+ .cam .pills{justify-content:flex-start}
+ .camera-footer{padding-inline:12px}
+ .camera-footer .camera-ref{font-size:10px;letter-spacing:.3px}
+}
+@media(max-width:760px){
+ .sidebar{position:fixed;inset:0 auto 0 0;width:220px;max-width:calc(100vw - 48px);z-index:50;transform:translateX(-100%);visibility:hidden;transition:transform var(--motion-fast) var(--motion-ease),visibility var(--motion-fast)}
+ .app-shell.sidebar-open .sidebar{transform:translateX(0);visibility:visible}
+ .sidebar-scrim{display:block;position:fixed;inset:0;z-index:40;border:0;padding:0;background:rgb(17 45 78 / .28);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--motion-fast),visibility var(--motion-fast)}
+ .app-shell.sidebar-open .sidebar-scrim{opacity:1;visibility:visible;pointer-events:auto}
+ .brand-lockup{justify-content:flex-start;padding-inline:20px}
+ .brand-name,.sidebar .nav-label{display:inline}
+ .brand-monogram,.brand-icon{display:none}
+ .sidebar-note{display:block;margin-inline:20px}
+ .wordmark{gap:8px}
+ .workspace-nav{padding-inline:12px}
+ .workspace-nav a{justify-content:flex-start;padding:11px 12px}
+ #sidebar-toggle{display:inline-flex;width:40px;min-height:40px}
+ .topbar{padding-inline:16px;gap:12px}
+ .topbar-start{gap:10px}
+ .page-crumb{gap:7px;font-size:11px}
+ .page-crumb strong{font-size:12px}
+ .top-meta{gap:14px}
+ .mobile-work{font-size:11px;gap:5px}
+ .mobile-work .icon{width:14px;height:14px}
+ #link{font-size:10px;gap:5px}
+ main{padding:20px 16px}
+ .view-heading{margin-bottom:18px;gap:12px}
+ .view-heading h1{font-size:21px}
+ .workspace{gap:20px}
+ .control-panel{order:-1}
+ .monitor-column{order:0}
+
+ .control-panel{grid-template-columns:minmax(165px,.65fr) minmax(0,1.35fr);column-gap:20px}
+ .clock{font-size:28px}
+ .detail-description{font-size:11px}
+ .workspace-footer{padding-inline:16px}
+ .footer-status{gap:10px 16px}
+
+}
+@media(max-width:680px){
+ .topbar{min-height:58px}
+ .top-meta{gap:12px}
+ .mobile-work{font-size:10px}
+ .mobile-work .icon{display:none}
+ .page-crumb{max-width:170px}
+ .page-crumb>span:first-child{display:none}
+ .view-heading h1{font-size:20px}
+ #camera-expand{font-size:12px;min-height:38px;padding:8px 10px}
+ #camera-expand .icon{width:14px;height:14px}
+
+ .camera-well{--camh:290px}
+ .cam .card-h{flex-direction:row;align-items:center;justify-content:space-between;min-height:48px;padding:10px 13px}
+ .cam .card-heading{font-size:14px}
+ .cam .pills{justify-content:flex-end}
+ .camera-footer{padding:9px 13px}
+ .camera-empty b{font-size:14px}
+ .control-panel{display:block;padding:20px}
+ .control-heading{margin-bottom:20px}
+ .clock{font-size:31px}
+ .run-status{margin-bottom:8px}
+ .timer{margin-bottom:14px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+ .ctl-content{gap:14px}
+ .btns{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .btn{min-height:52px;font-size:13px;padding:10px 8px}
+ #b-setup,#b-torque{grid-column:1/-1;flex-direction:row;justify-content:space-between;padding-inline:12px;min-height:52px}
+ #b-torque{margin-top:4px;min-height:52px}
+ .detail-panel{margin-top:16px}
+ .detail-panel>summary{padding:15px;gap:9px}
+ .detail-description{display:none}
+ .detail-content{padding:14px;gap:16px}
+ .tile{padding:13px 12px;min-height:136px}
+ .lab{font-size:10px}
+ .ico .icon{width:14px;height:14px}
+ .big{font-size:25px}
+ .joints{padding:15px}
+ .jrow{grid-template-columns:90px minmax(0,1fr) 42px;gap:6px}
+ .workspace-footer{align-items:flex-start;padding:10px 16px;gap:12px}
+ .workspace-footer .chip,#camera-summary{font-size:10px}
+ .workspace-footer>span:last-child{font-size:10px;text-align:right}
+ .event-footer{font-size:10px}
+
+
+
+ #chart,.chart{height:260px}
+ #cameras:fullscreen{display:block;padding:72px 16px 16px}
+ #cameras:fullscreen .camera-well{--camh:max(180px,calc(50dvh - 135px))}
+}
+@media(max-width:420px){
+ .page-crumb{max-width:140px}
+ .page-crumb>span,.page-crumb>.icon{display:none}
+ .mobile-work{font-size:10px}
+ .top-meta{gap:10px}
+ .topbar-start{gap:8px}
+ #link{font-size:10px}
+ .cam .card-h{gap:8px;padding-inline:12px}
+ .cam .card-heading{font-size:13px;gap:6px}
+ .cam .pills{gap:4px}
+ .cam .pill{font-size:10px;padding-inline:6px}
+ .camera-orientation{font-size:12px}
+ .detail-panel>summary{font-size:13px}
+ .footer-status{gap:7px 12px}
+}
+@media(max-width:370px){
+ .topbar{padding-inline:13px;gap:8px}
+ .top-meta{gap:8px}
+ .mobile-work{font-size:10px}
+ .page-crumb{max-width:108px}
+ .page-crumb strong{font-size:11px}
+ #sidebar-toggle{width:38px;min-height:38px;padding:8px}
+ main{padding-inline:13px}
+ .camera-well{--camh:265px}
+ .workspace-footer{padding-inline:13px}
+ .tile{padding-inline:10px}
+ .lab{font-size:10px}
+ #tile-hand .big{font-size:20px}
+}
+#chart:has(#chart-empty:not([hidden])){height:130px}
+.analysis-grid:has(#chart-empty:not([hidden])){align-items:start}
+@media(max-width:760px){body:not([data-view="monitor"]) .control-panel,.control-panel[data-available="false"]{order:1}}
+/* Each real view enters once when selected; reduced-motion removes the transition. */
+body[data-view="monitor"] #cameras,
+body[data-view="data"] #monitor-details,
+
+@keyframes workspace-arrive{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style></head>
+<body data-view="monitor"><a class="skip-link" href="#overview">본문으로 이동</a>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+<!-- Lucide 1.72.0; source, ISC/MIT notices: /monitor-assets/vendor/lucide/ -->
+<symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+  <circle cx="12" cy="13" r="3" />
+</symbol>
+<symbol id="i-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" />
+  <circle cx="12" cy="12" r="10" />
+</symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />
+</symbol>
+<symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="m19 9-5 5-4-4-3 3" />
+</symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</symbol>
+<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</symbol>
+<symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="18" height="18" x="3" y="3" rx="2" />
+</symbol>
+<symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 2v10" />
+  <path d="M18.4 6.6a9 9 0 1 1-12.77.04" />
+</symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 18 6-6-6-6" />
+</symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6h4" />
+</symbol>
+<symbol id="i-robot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 8V4H8" />
+  <rect width="16" height="12" x="4" y="8" rx="2" />
+  <path d="M2 14h2" />
+  <path d="M20 14h2" />
+  <path d="M15 13v2" />
+  <path d="M9 13v2" />
+</symbol>
+<symbol id="i-log" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" />
+</symbol>
+<symbol id="i-laser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 12h10" />
+</symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</symbol>
+<symbol id="i-connection" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 22v-5" />
+  <path d="M15 8V2" />
+  <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" />
+  <path d="M9 8V2" />
+</symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" />
+</symbol>
+<symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 3H5a2 2 0 0 0-2 2v3" />
+  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+</symbol>
+</defs>
+</svg>
+
+<div class="app-shell">
+<aside class="sidebar" id="workspace-sidebar" aria-label="주 메뉴">
+<div class="brand-lockup"><a class="wordmark" href="#cameras" aria-label="WeldBot 모니터링"><span class="brand-monogram" aria-hidden="true"><svg class="icon"><use href="#i-robot"/></svg></span><span class="brand-name">WELDBOT</span></a></div>
+<nav class="workspace-nav" aria-label="관제 화면 탐색">
+<a href="#cameras" data-view="monitor" aria-current="page" aria-label="모니터링" title="모니터링"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span class="nav-label">모니터링</span></a>
+<a href="#monitor-details" data-view="data" aria-label="운전 데이터" title="운전 데이터"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="nav-label">운전 데이터</span></a>
+
+</nav>
+</aside>
+<button class="sidebar-scrim" type="button" aria-label="메뉴 닫기" tabindex="-1"></button>
+<div class="app-body">
+<header class="topbar">
+<div class="topbar-start"><button id="sidebar-toggle" type="button" aria-label="메뉴 열기" aria-controls="workspace-sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button><div class="page-crumb"><span>용접 셀</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg><strong id="page-label">모니터링</strong></div></div>
+<div class="top-meta"><a class="mobile-work" id="tab-work-mobile" target="_blank" rel="noopener" aria-label="녹화 및 실행 화면 새 탭으로 열기"><svg class="icon" aria-hidden="true"><use href="#i-record"/></svg>녹화 및 실행</a><span class="pill" id="link">서버 연결 중</span></div>
 </header>
+<main id="overview">
+<div class="view-heading"><h1 id="view-title" tabindex="-1">모니터링</h1><div class="view-tools"><button id="camera-expand" type="button"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span>영상 확대</span></button></div></div>
+<div class="workspace">
+<div class="monitor-column"><section id="cameras" aria-label="실시간 모니터링">
+<button id="camera-collapse" class="tool-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>확대 종료</button>
+<div class="rowA">
+<article class="card cam">
+<div class="card-h">
+<span class="card-heading">
+<span class="section-index">01</span>상단 카메라</span>
+<span class="pills">
+<button class="pill" id="seam-pill" type="button" title="용접선 표시 켜기/끄기">용접선 확인 중</button>
+<span class="pill" id="top-pill">연결 대기</span>
+</span>
+</div>
+<div class="camera-well">
+<span class="camera-id">CAM 01</span>
+<div class="screen stale" id="top-screen">
+<canvas id="top-canvas" width="640" height="480" aria-label="상단 카메라 영상">
+</canvas>
+<div class="boxes" id="top-boxes">
+</div>
+<div class="off">영상 없음</div>
+</div>
+<div class="camera-empty">
+<span class="empty-icon">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-camera"/>
+</svg>
+</span>
+<b>영상 입력 대기</b><span class="camera-orientation">카메라를 연결하면 자동으로 표시됩니다.</span>
+<small id="top-empty-detail"></small>
+</div>
+</div>
+<div class="camera-footer">
+<span>
+<i>
+</i>작업 영역 전체</span>
+<span class="camera-ref">CAM 01</span>
+</div>
+</article>
+<article class="card cam">
+<div class="card-h">
+<span class="card-heading">
+<span class="section-index">02</span>손목 카메라</span>
+<span class="pills">
+<span class="pill" id="wrist-pill">연결 대기</span>
+</span>
+</div>
+<div class="camera-well">
+<span class="camera-id">CAM 02</span>
+<div class="screen stale" id="wrist-screen">
+<canvas id="wrist-canvas" width="720" height="1280" aria-label="손목 카메라 영상">
+</canvas>
+<div class="off">영상 없음</div>
+</div>
+<div class="camera-empty">
+<span class="empty-icon">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-camera"/>
+</svg>
+</span>
+<b>영상 입력 대기</b><span class="camera-orientation">카메라를 연결하면 자동으로 표시됩니다.</span>
+<small id="wrist-empty-detail"></small>
+</div>
+</div>
+<div class="camera-footer">
+<span>
+<i>
+</i>로봇 엔드 이펙터</span>
+<span class="camera-ref">CAM 02</span>
+</div>
+</article>
 
-<main>
-  <div class="row">
-    <span class="chip" id="chip-phase"><i></i><span>대기</span></span>
-    <span class="chip" id="chip-laser" hidden><i></i><span>레이저 OFF</span></span>
-    <span class="chip" id="chip-hand"><i></i><span>손 감시 확인 중</span></span>
-    <span class="spacer"></span>
-    <span class="clock" id="clock">— / — s</span>
-  </div>
+</div>
+</section>
 
-  <section class="card ctl" id="ctl" hidden>
-    <div class="ilk" id="ilk" role="status" aria-live="polite">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-      <div><div class="t" id="ilk-t">인터록 확인 중</div><div class="d" id="ilk-d">손 감시 신호를 기다리는 중</div></div>
-    </div>
-    <div class="acts">
-      <div class="btns">
-        <button class="btn" id="b-setup" type="button" title="카메라·손 감시·YOLO 켜고, 판 종류를 보고 팔을 시작 자세로 천천히(15°/s) 옮깁니다">초기 설정<small>시작 자세로 이동</small></button>
-        <button class="btn go" id="b-run" type="button" title="rollout_lerobot.py --auto-plate --seconds 60">▶ 실행<small>판 자동 판정 · 60 s</small></button>
-        <button class="btn halt" id="b-stop" type="button" title="실행 중: 팔을 멈추고 시작 자세로 복귀 / 이동 중: 그 자리에서 멈춤 (Esc)">■ 정지<small>Esc</small></button>
-        <button class="btn tq" id="b-torque" type="button" title="팔로워 서보 토크를 끕니다. 팔이 중력으로 내려옵니다">토크 해제<small>손으로 받친 뒤</small></button>
-      </div>
-      <div class="msg" id="msg"></div>
-    </div>
-  </section>
-  <dialog id="tq-dialog">
-    <h3>토크를 해제할까요?</h3>
-    <p>팔로워의 모든 관절 힘이 빠져서 팔이 중력으로 내려옵니다. 팔을 손으로 받친 뒤 해제하세요. 다시 잡으려면 초기 설정을 누르세요.</p>
-    <div class="row"><button class="btn" id="tq-no" type="button">취소</button><button class="btn tq" id="tq-yes" type="button">팔을 받쳤음 · 해제</button></div>
-  </dialog>
 
-  <div class="rowA">
-    <section class="card cam">
-      <div class="card-h"><span>상단 카메라</span><span class="pills"><button class="pill" id="seam-pill" type="button" title="용접선 YOLO 선 표시 켜기/끄기">YOLO —</button><span class="pill" id="top-pill">연결 대기</span></span></div>
-      <div class="screen stale" id="top-screen"><canvas id="top-canvas" width="640" height="480" aria-label="상단 카메라 영상"></canvas><div class="boxes" id="top-boxes"></div><div class="off">영상 없음</div></div>
-    </section>
-    <section class="card cam">
-      <div class="card-h"><span>손목 카메라</span><span class="pill" id="wrist-pill">연결 대기</span></div>
-      <div class="screen stale" id="wrist-screen"><canvas id="wrist-canvas" width="720" height="1280" aria-label="손목 카메라 영상"></canvas><div class="off">영상 없음</div></div>
-    </section>
-    <section class="card joints" id="joints">
-      <div class="card-h"><span>관절 7축</span><span class="pill" id="joints-pill">—</span></div>
-      <div class="legend"><span><i class="sw"></i>현재 위치</span><span><i class="tk"></i>명령값</span></div>
-      <div class="jrows" id="jrows"></div>
-      <p class="note" id="joints-note"></p>
-    </section>
-  </div>
+<details class="detail-panel" id="monitor-details">
+<summary><span>운전 데이터</span><span class="detail-description">관절 상태와 실행 기록</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+<div class="detail-content"><section class="metrics" aria-label="작업 핵심 지표">
+<article class="card tile" id="tile-time">
+<div class="metric-heading">
+<span class="lab">작업 경과 시간</span>
+<span class="ico">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-clock"/>
+</svg>
+</span>
+</div>
+<div class="big">—</div>
+</article>
+<article class="card tile" id="tile-laser">
+<div class="metric-heading">
+<span class="lab">레이저 활성 시간</span>
+<span class="ico">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-laser"/>
+</svg>
+</span>
+</div>
+<div class="big">—</div>
+<div class="bar warn">
+<i>
+</i>
+</div>
+<div class="bar-l">
+<span>실행 시간 대비</span>
+<span>—</span>
+</div>
+</article>
+<article class="card tile" id="tile-hand">
+<div class="metric-heading">
+<span class="lab">작업 영역 감시</span>
+<span class="ico">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-shield"/>
+</svg>
+</span>
+</div>
+<div class="big">—</div>
+<div class="bar">
+<i>
+</i>
+</div>
+<div class="bar-l">
+<span>검출 점수</span>
+<span>—</span>
+</div>
+</article>
+<article class="card tile" id="tile-camera">
+<div class="metric-heading">
+<span class="lab">수신 중인 카메라</span>
+<span class="ico">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-camera"/>
+</svg>
+</span>
+</div>
+<div class="big">
+<span id="camera-count">0</span>
+<small>/ 2</small>
+</div>
+<div class="bar">
+<i id="camera-progress">
+</i>
+</div>
+<div class="bar-l">
+<span>
+<i class="camera-dot" id="top-dot">
+</i>상단</span>
+<span>
+<i class="camera-dot" id="wrist-dot">
+</i>손목</span>
+</div>
+</article>
+</section><section class="card joints" id="joints">
+<div class="card-h">
+<span class="card-heading">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-robot"/>
+</svg>관절 상태</span>
+<span class="pill" id="joints-pill">기록 없음</span>
+</div>
+<div class="legend">
+<span>
+<i class="sw">
+</i>현재 위치</span>
+<span>
+<i class="tk">
+</i>명령값</span>
+</div>
+<div class="jrows" id="jrows">
+</div>
+<p class="note" id="joints-note">
+</p>
+</section><section id="analysis">
+<div class="section-heading">
+<h2>실행 분석</h2>
+</div>
+<div class="analysis-grid">
+<section class="card wide">
+<div class="card-h">
+<span class="card-heading">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-chart"/>
+</svg>추종 오차</span>
+<span class="pill">최대 관절 기준</span>
+</div>
+<div class="big" id="err-big">—</div>
+<div class="metric-hint" id="chart-title">명령과 현재 위치 차이</div>
+<div class="chart" id="chart">
+<canvas id="run-chart" role="img" aria-label="실행 시간에 따른 추종 오차와 레이저 상태" hidden></canvas>
+<div id="chart-empty">실행 기록이 없습니다.</div>
+</div>
+</section>
+<section class="card events-card">
+<div class="card-h">
+<span class="card-heading">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-log"/>
+</svg>작업 이벤트</span>
+<span class="pill">실행 기록</span>
+</div>
+<div class="log" id="log">
+<span>실행 기록이 없습니다.</span>
+</div>
+<div class="event-footer">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-clock"/>
+</svg>발생 시간순</div>
+</section>
+</div>
+</section></div></details>
+</div><aside class="control-panel" aria-label="작업 상태와 제어" data-available="false">
+<div class="control-heading"><h2>작업 제어</h2><span class="pill" id="mode-pill">보기 전용</span></div>
+<div class="run-status"><span class="chip" id="chip-phase"><i></i><span>대기</span></span></div>
+<div class="timer"><span class="clock" id="clock">—</span><span class="timer-label">실행 시간</span></div>
 
-  <div class="rowB">
-    <section class="card wide">
-      <div class="card-h"><span id="chart-title">이번 실행 · 명령과 현재 위치 차이</span><span class="pill">최대 관절 기준</span></div>
-      <div class="big" id="err-big">—</div>
-      <div class="chart" id="chart"></div>
-      <div class="log" id="log"></div>
-    </section>
-    <section class="card tile" id="tile-time">
-      <div class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9" r="5.5"/><path d="M8 6v3l2 1.5M6 1.5h4"/></svg></div>
-      <div class="big">—</div><div class="lab">경과 시간</div>
-      <div class="bar"><i></i></div><div class="bar-l"><span>제한 —</span><span>—</span></div>
-    </section>
-    <section class="card tile" id="tile-laser">
-      <div class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.5 3.5l2 2M10.5 10.5l2 2M12.5 3.5l-2 2M5.5 10.5l-2 2"/></svg></div>
-      <div class="big">—</div><div class="lab">레이저 켠 시간</div>
-      <div class="bar warn"><i></i></div><div class="bar-l"><span>실행 시간 대비</span><span>—</span></div>
-    </section>
-    <section class="card tile" id="tile-hand">
-      <div class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8V3.5a1 1 0 0 1 2 0V7M7 7V2.5a1 1 0 0 1 2 0V7M9 7V3.5a1 1 0 0 1 2 0V9c0 3-1.5 5-4 5-2 0-3-1-4.5-4.5a1 1 0 0 1 1.8-.8L5 9.5"/></svg></div>
-      <div class="big">—</div><div class="lab">손 감시 · 상단 카메라</div>
-      <div class="bar"><i></i></div><div class="bar-l"><span>검출 점수</span><span>—</span></div>
-    </section>
-  </div>
-</main>
+<section class="ctl" aria-label="로봇 조작" id="ctl" hidden>
+<div class="ctl-content">
+<div class="ilk" id="ilk" role="status" aria-live="polite">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-shield"/>
+</svg>
+<div>
+<div class="t" id="ilk-t">인터록 확인 중</div>
+<div class="d" id="ilk-d">손 감시 신호를 기다리고 있습니다.</div>
+</div>
+</div>
+<div class="acts">
+<div class="btns">
+<button class="btn" id="b-setup" type="button" disabled title="카메라와 손 감시, 용접선 인식을 켜고 시작 자세로 이동합니다">
+<span class="btn-label">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-settings"/>
+</svg>초기 설정</span>
+<small>시작 자세로 이동</small>
+</button>
+<button class="btn go" id="b-run" type="button" disabled title="판재를 자동 판별한 뒤 작업을 실행합니다">
+<span class="btn-label">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-play"/>
+</svg>실행</span>
+</button>
+<button class="btn halt" id="b-stop" type="button" disabled title="실행 중: 정지 후 시작 자세로 복귀 / 이동 중: 그 자리에서 멈춤">
+<span class="btn-label">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-stop"/>
+</svg>정지</span>
+<small>Esc</small>
+</button>
+<button class="btn tq" id="b-torque" type="button" disabled title="서보 힘을 해제합니다. 팔을 손으로 받쳐 주세요">
+<span class="btn-label">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+<use href="#i-power"/>
+</svg>토크 해제</span>
+<small>손으로 받친 뒤</small>
+</button>
+</div>
+<div class="msg" id="msg" hidden>
+</div>
+</div>
+</div>
+</section>
+<p class="control-footnote">연결 후 초기 설정을 먼저 실행하세요.</p></aside></div><dialog id="tq-dialog">
+<h3>토크를 해제할까요?</h3>
+<p>토크를 해제하면 로봇 팔이 중력에 의해 내려옵니다. 팔을 지지한 상태에서 해제하세요. 토크를 다시 켜려면 초기 설정을 실행하세요.</p>
+<div class="row">
+<button class="btn" id="tq-no" type="button">취소</button>
+<button class="btn tq" id="tq-yes" type="button">팔을 지지한 상태에서 해제</button>
+</div>
+</dialog>
 
-<script>
+</main><footer class="workspace-footer"><div class="footer-status"><span class="chip" id="chip-hand"><i></i><span>손 감시 확인 중</span></span><span class="chip" id="chip-laser" hidden><i></i><span>레이저 OFF</span></span></div><span id="camera-summary">카메라 — / 2</span></footer></div></div><script>
+
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const wsBase=`${location.protocol==='https:'?'wss':'ws'}://${location.host}`;
-$('#tab-work').href=`${location.protocol}//${location.hostname}:8780/`;
+$('#tab-work-mobile').href=`${location.protocol}//${location.hostname}:8780/`;
 
 // ---------- cameras ----------
 // Display-only rotation (degrees clockwise), same defaults as the 8770 page. Override: ?top=180&wrist=270
@@ -244,6 +817,12 @@ const params=new URLSearchParams(location.search);
 const rotation={top:Number(params.get('top')??180),wrist:Number(params.get('wrist')??270)};
 const turnOf=role=>(((rotation[role]||0)%360)+360)%360;
 const previewBudgetMs=500;
+window.monitorLoading={startedAt:performance.now(),top:false,wrist:false,state:false};
+function settleCameraLoading(role){
+  if(window.monitorLoading[role])return;
+  window.monitorLoading[role]=true;
+  window.dispatchEvent(new CustomEvent('monitor:camera-ready',{detail:role}));
+}
 const views={};
 for(const role of ['top','wrist'])views[role]={busy:false,times:[],meta:null,drawAt:undefined,error:'영상 없음'};
 
@@ -256,12 +835,12 @@ $('#seam-pill').onclick=()=>{seamShown=!seamShown;try{localStorage.setItem('seam
 function seamPill(){
   const pill=$('#seam-pill'),line=seam&&seam.line;
   pill.classList.toggle('off',!seamShown);
-  if(!seam||!seam.on)pill.textContent='YOLO 꺼짐';
-  else if(!seam.model)pill.textContent='YOLO 모델 없음';
-  else if(!line)pill.textContent=seam.fresh?'YOLO · 용접선 없음':'YOLO 멈춤';
+  if(!seam||!seam.on)pill.textContent='용접선 인식 꺼짐';
+  else if(!seam.model)pill.textContent='인식 모델 없음';
+  else if(!line)pill.textContent=seam.fresh?'용접선 미검출':'용접선 갱신 중단';
   else{
     const hidden=Math.round(100*line.occ.filter(o=>o>.5).length/line.occ.length);
-    pill.innerHTML=`<b>YOLO</b> · 가림 ${hidden}% · ${Number(line.conf).toFixed(2)}${line.detected?'':' · 유지'}`;
+    pill.innerHTML=`<b>용접선</b><span>가림 ${hidden}%</span><span>신뢰도 ${Number(line.conf).toFixed(2)}</span>${line.detected?'':'<span>이전 결과</span>'}`;
   }
 }
 function drawSeam(ctx,w,h){
@@ -280,7 +859,7 @@ function drawSeam(ctx,w,h){
 
 async function show(meta,jpeg){
   const m=views[meta.role];if(!m)return;
-  if(!meta.connected){m.error=meta.error||'새 프레임 없음';return;}
+  if(!meta.connected){m.error=meta.error||'새 프레임 없음';settleCameraLoading(meta.role);return;}
   if(m.busy)return;                       // one decode per camera: late frames are skipped, never queued
   m.busy=true;
   try{
@@ -294,7 +873,9 @@ async function show(meta,jpeg){
     if(meta.role==='top')drawSeam(ctx,w,h);
     const now=performance.now();
     m.drawAt=now;m.times=m.times.concat(now).slice(-30);m.meta=meta;m.error=null;
-  }catch(e){m.error=e.message;}
+    $(`#${meta.role}-screen`).classList.remove('stale');
+    settleCameraLoading(meta.role);
+  }catch(e){m.error=e.message;settleCameraLoading(meta.role);}
   finally{m.busy=false;}
 }
 function connectCameras(){
@@ -314,19 +895,30 @@ setInterval(()=>{
     screen.classList.toggle('stale',!live);
     if(live){
       const span=m.times.length>1?(m.times[m.times.length-1]-m.times[0])/(m.times.length-1):0;
-      pill.innerHTML=`<b>LIVE</b> · ${span?(1000/span).toFixed(1):'—'} fps · ${Math.round(m.meta.age_ms)} ms`;
+      pill.innerHTML=`<b>수신 중</b><span>${span?(1000/span).toFixed(1):'—'} fps</span><span>${Math.round(m.meta.age_ms)} ms</span>`;
     }else{
-      pill.textContent='끊김';
+      pill.textContent=m.drawAt===undefined?'미연결':'수신 끊김';
       screen.querySelector('.off').textContent=m.error||'영상 없음';
+      const detail=$(`#${role}-empty-detail`);
+      const error=m.error&&m.error!=='영상 없음'?m.error:'';
+      const missingDevice=/No such file or directory|device.*not found|cannot find.*device/i.test(error);
+      detail.textContent=error?(missingDevice?'':'영상 수신에 문제가 있습니다. 카메라 연결을 확인해 주세요.')
+        :m.drawAt===undefined?'':'영상 수신이 중단되었습니다. 연결을 확인해 주세요.';
     }
+    pill.title=live?'실시간 카메라 영상':m.error&&m.error!=='영상 없음'?m.error:'';
     pill.classList.toggle('bad',!live);
+    $(`#${role}-dot`).classList.toggle('live',live);
   }
+  const receiving=Object.values(views).filter(m=>m.drawAt!==undefined&&now-m.drawAt<=previewBudgetMs).length;
+  $('#camera-count').textContent=receiving;
+  $('#camera-summary').textContent=`카메라 ${receiving} / 2`;
+  $('#camera-progress').style.width=(receiving*50)+'%';
 },200);
 
 // ---------- joints ----------
 const JOINTS=[['J1','어깨 회전'],['J2','어깨 들기'],['J3','팔꿈치'],['J4','손목 굽힘'],['J5','손목 좌우'],['J6','손목 회전'],['J7','레이저 버튼']];
 const RANGE=120,LASER_CLOSED=17;
-$('#jrows').innerHTML=JOINTS.map(([id,name],i)=>`<div class="jrow" id="j${i}"><span class="n">${id} ${name}</span><div class="track"><i class="zero" style="left:${i<6?50:LASER_CLOSED}%"></i><i class="fill"></i><i class="cmd"></i></div><span class="v">—</span></div>`).join('');
+$('#jrows').innerHTML=JOINTS.map(([id,name],i)=>`<div class="jrow" id="j${i}"><span class="n"><b>${id}</b>${name}</span><div class="track"><i class="zero" style="left:${i<6?50:LASER_CLOSED}%"></i><i class="fill"></i><i class="cmd"></i></div><span class="v">—</span></div>`).join('');
 const pct=v=>Math.max(0,Math.min(100,v));
 function drawJoints(run){
   for(let i=0;i<7;i++){
@@ -347,47 +939,12 @@ function drawJoints(run){
 }
 
 // ---------- chart ----------
-const X0=44,X1=588,Y0=100,Y1=16,BUCKET=0.25;
 let series={t:[],err:[],laser:[],marks:[]};
-function drawChart(limit){
-  const n=series.t.length,last=n?series.t[n-1]:0;
-  // four equal x ticks on round numbers: 60 s -> 0,15,30,45,60; 62 s -> 0,20,40,60,80
-  const need=Math.max(limit||0,last,10),step=[2.5,5,10,15,20,30,60,120,300].find(v=>v*4>=need)||Math.ceil(need/4);
-  const span=step*4;
-  const top=Math.max(10,Math.ceil(Math.max(0,...series.err)/5)*5);
-  const x=t=>X0+(X1-X0)*Math.min(1,t/span),y=e=>Y0-(Y0-Y1)*Math.min(1,e/top);
-  let svg=`<svg viewBox="0 0 600 162" role="img" aria-label="실행 시간에 따른 추종 차이, 레이저 구간, 손 감지 시점"><defs><linearGradient id="errfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a88cf8" stop-opacity=".45"/><stop offset="1" stop-color="#a88cf8" stop-opacity="0"/></linearGradient></defs>`;
-  for(const f of [0,.5,1]){
-    const gy=Y0-(Y0-Y1)*f;
-    svg+=`<line class="grid" x1="${X0}" y1="${gy}" x2="${X1}" y2="${gy}"/><text class="ax" x="${X0-8}" y="${gy+4}" text-anchor="end">${top*f}°</text>`;
-  }
-  if(n){
-    const pts=series.t.map((t,i)=>`${x(t).toFixed(1)},${y(series.err[i]).toFixed(1)}`).join(' ');
-    svg+=`<polygon class="area" points="${X0},${Y0} ${pts} ${x(last).toFixed(1)},${Y0}"/><polyline class="line" points="${pts}"/>`;
-    svg+=`<circle class="dot" cx="${x(last).toFixed(1)}" cy="${y(series.err[n-1]).toFixed(1)}" r="3.5"/>`;
-  }else svg+=`<text class="empty" x="${(X0+X1)/2}" y="${(Y0+Y1)/2+4}" text-anchor="middle">실행 기록 없음</text>`;
-  svg+=`<text class="ax" x="${X0-8}" y="123" text-anchor="end">레이저</text><rect class="lane" x="${X0}" y="114" width="${X1-X0}" height="10" rx="3"/>`;
-  for(let i=0;i<n;i++){
-    if(!series.laser[i])continue;
-    let j=i;while(j+1<n&&series.laser[j+1])j++;
-    const a=x(series.t[i]),b=x(series.t[j]+BUCKET);
-    svg+=`<rect class="on" x="${a.toFixed(1)}" y="114" width="${Math.max(2,b-a).toFixed(1)}" height="10" rx="3"/>`;
-    i=j;
-  }
-  svg+=`<text class="ax" x="${X0-8}" y="139" text-anchor="end">손</text><rect class="lane" x="${X0}" y="130" width="${X1-X0}" height="10" rx="3"/>`;
-  for(const t of series.marks){
-    const mx=x(t);
-    svg+=`<rect class="halt" x="${(mx-1).toFixed(1)}" y="${Y1}" width="2" height="${Y0-Y1}"/><rect class="halt" x="${(mx-4).toFixed(1)}" y="130" width="8" height="10" rx="3"/>`;
-  }
-  for(const f of [0,.25,.5,.75,1]){
-    const label=(span*f).toFixed(span*f%1?1:0)+(f===1?' s':'');
-    svg+=`<text class="ax" x="${X0+(X1-X0)*f}" y="156" text-anchor="middle">${label}</text>`;
-  }
-  $('#chart').innerHTML=svg+'</svg>';
-}
+function drawChart(){window.monitorCharts?.render(series);}
+window.addEventListener('monitor-charts-ready',drawChart);
 
 // ---------- state ----------
-const PHASE={idle:'대기',record:'녹화 중',prepare:'시작 준비 중',run:'자율 실행 중',home:'초기 설정 중 · 시작 자세로 이동',torque:'토크 해제 중'};
+const PHASE={idle:'대기',record:'녹화 중',prepare:'시작 준비 중',run:'자율 실행 중',home:'시작 자세로 이동 중',torque:'토크 해제 중'};
 function setChip(id,cls,text){const el=$(id);el.className='chip'+(cls?' '+cls:'');el.lastElementChild.textContent=text;}
 function setTile(id,cls,big,ratio,right,left){
   const el=$(id);el.className='card tile'+(cls?' '+cls:'');
@@ -405,7 +962,7 @@ function topBoxes(guard,active){
     return `<div style="left:${l*100}%;top:${t*100}%;width:${w*100}%;height:${h*100}%"><span>손 ${Number(guard.score).toFixed(2)}</span></div>`;
   }).join('');
 }
-let lastStateAt=0,limitDrawn=null;
+let lastStateAt=0;
 function render(s){
   const run=s.run||{},guard=s.guard,live=s.phase==='run'||s.phase==='return',moving=live||s.phase==='prepare';
   const hand=guard.on&&guard.hand===true,blind=guard.on&&guard.hand===null;
@@ -415,69 +972,76 @@ function render(s){
   const ctl=s.control||{};
   renderControl(s,ctl);
   if(s.phase==='idle'&&(ctl.busy==='home'||ctl.busy==='torque'))setChip('#chip-phase','run',PHASE[ctl.busy]);
-  else if(s.phase==='return')setChip('#chip-phase',stopped?'alarm':'',stopped?'정지 · 원위치 복귀 중':'종료 · 원위치 복귀 중');
+  else if(s.phase==='return')setChip('#chip-phase',stopped?'alarm':'',stopped?'정지 후 원위치 복귀 중':'작업 종료 후 복귀 중');
   else setChip('#chip-phase',s.phase==='run'?'run':'',PHASE[s.phase]||s.phase);
   $('#chip-laser').hidden=s.phase!=='run';
   setChip('#chip-laser',run.laser_on?'laser':'',run.laser_on?'레이저 ON':'레이저 OFF');
   if(!guard.on)setChip('#chip-hand',moving?'alarm':'','손 감시 꺼짐');
   else if(hand)setChip('#chip-hand',moving?'alarm':'warn','손 감지');
-  else if(blind)setChip('#chip-hand','warn','손 감시가 카메라를 못 봄');
-  else setChip('#chip-hand','clear','손 없음');
+  else if(blind)setChip('#chip-hand','warn','손 감시 영상 없음');
+  else setChip('#chip-hand','clear','손 감지 없음');
   topBoxes(guard);
   seam=s.seam;seamPill();
 
-  const has=run.steps>0,t=has?run.t:0,limit=s.limit_s;
-  const lim=limit?limit.toFixed(0):'—';
-  $('#clock').textContent=s.current?`${t.toFixed(1)} / ${lim} s`:has?`마지막 실행 ${t.toFixed(1)} s`:`— / ${lim} s`;
+  const has=run.steps>0,t=has?run.t:0;
+  $('#clock').textContent=s.current?`${t.toFixed(1)} s`:has?`마지막 실행 ${t.toFixed(1)} s`:'—';
 
   drawJoints(run);
   $('#joints').classList.toggle('old',!s.current);
   $('#joints-pill').textContent=s.current?(s.phase==='run'?'실시간':'복귀 중'):has?'마지막 실행':'기록 없음';
-  $('#joints-note').textContent=s.current?(stopped?'정책 명령 차단됨. 손이 빠지면 복귀를 이어갑니다.':'')
-    :has?'관절값은 실행 중에만 들어옵니다. 지금은 마지막 실행의 끝 자세입니다.':'관절값은 실행 중에만 들어옵니다.';
+  $('#joints-note').textContent=s.current?(stopped?'로봇 명령이 차단되었습니다. 손이 감지되지 않으면 복귀를 재개합니다.':'')
+    :has?'마지막 실행이 끝난 시점의 관절 위치입니다.':'관절 위치는 실행 중에 수신합니다.';
 
-  $('#chart-title').textContent=(s.current?'이번 실행':'마지막 실행'+(run.id?` (${run.id})`:''))+' · 명령과 현재 위치 차이';
-  $('#err-big').innerHTML=has?`${run.error.deg.toFixed(1)}°<small>${JOINTS[run.error.joint].join(' ')}${s.current&&s.phase==='run'?'':' · 마지막 값'}</small>`:'—';
-  if(s.series){series=s.series;limitDrawn=null;}
-  if(limitDrawn!==(limit||0)){limitDrawn=limit||0;drawChart(limit);}
+  $('#chart-title').textContent=(s.current?'현재 실행':'마지막 실행'+(run.id?` (${run.id})`:''))+'의 관절 추종 오차';
+  $('#err-big').innerHTML=has?`${run.error.deg.toFixed(1)}°<small>${JOINTS[run.error.joint].join(' ')}${s.current&&s.phase==='run'?'':' 마지막 값'}</small>`:'—';
+  if(s.series){series=s.series;drawChart();}
   $('#log').innerHTML=has?run.events.map(e=>`<span class="${e.kind==='hand'?'bad':''}">+${e.t.toFixed(1).padStart(5)} s  ${esc(e.text)}</span>`).join('')
-    :'<span>실행 기록 없음. 위의 실행 버튼으로 시작합니다.</span>';
+    :'<span>실행 기록이 없습니다.</span>';
 
-  setTile('#tile-time',has?'':'dim',has?t.toFixed(1)+' s':'—',limit&&has?t/limit:0,limit&&has?Math.round(100*t/limit)+'%':'—','제한 '+(limit?limit.toFixed(0)+' s':'—'));
+  $('#tile-time').classList.toggle('dim',!has);
+  $('#tile-time .big').textContent=has?t.toFixed(1)+' s':'—';
   setTile('#tile-laser',has?'':'dim',has?run.laser_s.toFixed(1)+' s':'—',has&&t?run.laser_s/t:0,has&&t?Math.round(100*run.laser_s/t)+'%':'—');
   const score=guard.on?Number(guard.score||0):0;
   if(!guard.on)setTile('#tile-hand','dim','꺼짐',0,'—');
   else if(hand)setTile('#tile-hand','alarm','손 감지',score,score.toFixed(2));
-  else if(blind)setTile('#tile-hand','warn','카메라 못 봄',0,'—');
-  else setTile('#tile-hand','','손 없음',score,score.toFixed(2));
+  else if(blind)setTile('#tile-hand','warn','영상 없음',0,'—');
+  else setTile('#tile-hand','','감지 없음',score,score.toFixed(2));
 }
 // ---------- controls (POST /api/control/<action> → :8780) ----------
 let ctlState={},note=null;   // note = {text, err, until} from the last button press
+function controlLogText(line){
+  // Omit configured run duration in the UI; retain the original backend logs.
+  return String(line)
+    .replace(/\s+--(?:seconds|duration)(?:=|\s+)\d+(?:\.\d+)?(?=\s|$)/g,'')
+    .replace(/^(자동 종료:.*?)\s*\(최대\s+\d+(?:\.\d+)?초\)\s*$/,'$1')
+    .replace(/^정책 실행\s+\d+(?:\.\d+)?초(?=\s|$)/,'정책 실행');
+}
 function renderControl(s,ctl){
+  $('.control-panel').dataset.available=String(!!ctl.enabled&&!!ctl.gui);
   $('#ctl').hidden=!ctl.enabled;
-  $('#mode-pill').textContent=ctl.enabled?(ctl.gui?'조작 가능':'조작 불가 · 8780 꺼짐'):'보기 전용';
+  $('#mode-pill').textContent=ctl.enabled?(ctl.gui?'조작 가능':'제어 서비스 미연결'):'보기 전용';
   $('#mode-pill').classList.toggle('bad',!!ctl.enabled&&!ctl.gui);
   if(!ctl.enabled)return;
   ctlState=ctl;
   const g=s.guard,hand=g.on&&g.hand===true,blind=g.on&&g.hand===null,live=s.phase==='run'||s.phase==='return'||s.phase==='prepare';
-  const ilk=$('#ilk'),stat=[g.fps?`${g.fps.toFixed(0)} fps`:null,g.age_ms!=null?`판정 지연 ${Math.round(g.age_ms)} ms`:null].filter(Boolean).join(' · ');
-  if(!g.on){ilk.className='ilk bad';$('#ilk-t').textContent='인터록 꺼짐';$('#ilk-d').textContent='손 감시가 꺼져 있어 실행할 수 없습니다. 초기 설정을 누르세요.';}
-  else if(hand){ilk.className='ilk bad';$('#ilk-t').textContent=live?'인터록 작동 · 정지':'손 감지됨';$('#ilk-d').textContent=live?'손이 보여 팔을 멈췄습니다. 손이 빠지면 시작 자세로 돌아갑니다.':'작업 영역에서 손을 빼야 실행할 수 있습니다.';}
-  else if(blind){ilk.className='ilk warn';$('#ilk-t').textContent='인터록 · 카메라 못 봄';$('#ilk-d').textContent='상단 카메라 영상이 없으면 팔은 움직이지 않습니다.';}
-  else{ilk.className='ilk ok'+(ctl.armed?' armed':'');$('#ilk-t').textContent=ctl.armed?'인터록 켜짐 · 실행 감시 중':'인터록 켜짐';
-    $('#ilk-d').textContent=`손 감시 ${stat||'동작 중'} — 상단 카메라에 손이 보이면 즉시 정지 후 원위치`;}
+  const ilk=$('#ilk'),stat=[g.fps?`${g.fps.toFixed(0)} fps`:null,g.age_ms!=null?`판정 지연 ${Math.round(g.age_ms)} ms`:null].filter(Boolean).join(', ');
+  if(!g.on){ilk.className='ilk bad';$('#ilk-t').textContent='인터록 꺼짐';$('#ilk-d').textContent=ctl.gui?'손 감시 연결이 필요합니다. 초기 설정을 진행해 주세요.':'손 감시 연결이 필요합니다. 제어 서비스 연결 후 초기 설정을 진행해 주세요.';}
+  else if(hand){ilk.className='ilk bad';$('#ilk-t').textContent=live?'손 감지로 정지':'손 감지됨';$('#ilk-d').textContent=live?'손이 감지되어 로봇을 정지했습니다. 손이 감지되지 않으면 시작 자세로 복귀합니다.':'작업 영역에서 손을 빼야 실행할 수 있습니다.';}
+  else if(blind){ilk.className='ilk warn';$('#ilk-t').textContent='손 감시 영상 없음';$('#ilk-d').textContent='상단 카메라 영상이 없으면 로봇은 움직이지 않습니다.';}
+  else{ilk.className='ilk ok'+(ctl.armed?' armed':'');$('#ilk-t').textContent=ctl.armed?'인터록 감시 중':'인터록 켜짐';
+    $('#ilk-d').textContent=`손 감시 ${stat||'동작 중'}. 손이 감지되면 즉시 정지합니다. 정지 후 손 감지가 해제되면 시작 자세로 복귀합니다.`;}
   const busy=ctl.busy,gui=ctl.gui,foreign=(ctl.foreign||[]).length>0;
   $('#b-setup').disabled=!gui||!!busy||foreign;
   $('#b-run').disabled=!gui||!!busy||foreign||!g.on||g.hand!==false;
   $('#b-stop').disabled=!gui||!(busy==='rollout'||busy==='home');
   $('#b-torque').disabled=!gui||!!busy||foreign;
-  $('#b-run').querySelector('small').textContent=`판 자동 판정 · ${ctl.seconds||60} s`;
   const lines=[];
-  if(!gui)lines.push(['err','녹화·실행 GUI(:8780)가 꺼져 있어 버튼을 쓸 수 없습니다 — bash scripts/run_lerobot_gui.sh']);
-  else if(foreign)lines.push(['err','다른 프로그램이 팔을 쓰고 있습니다: '+ctl.foreign[0].slice(0,100)]);
-  for(const l of ctl.log||[])lines.push(['',l]);
+  if(foreign)lines.push(['err','다른 프로그램이 로봇을 사용 중입니다: '+controlLogText(ctl.foreign[0]).slice(0,100)]);
+  for(const l of ctl.log||[])lines.push(['',controlLogText(l)]);
   if(note&&performance.now()<note.until)lines.push([note.err?'err':'',note.text]);
-  $('#msg').innerHTML=lines.slice(-4).map(([c,t])=>`<span class="${c}">${esc(t)}</span>`).join('')||'<span>대기 중 · 초기 설정 → 실행 순서로 누르세요</span>';
+  const msg=$('#msg');
+  msg.innerHTML=lines.slice(-4).map(([c,t])=>`<span class="${c}">${esc(t)}</span>`).join('')||(gui?'<span>초기 설정을 완료한 뒤 실행하세요.</span>':'');
+  msg.hidden=!msg.innerHTML;
 }
 async function act(action,label){
   note={text:`${label} 요청 중…`,err:false,until:performance.now()+4000};
@@ -501,15 +1065,30 @@ document.addEventListener('keydown',e=>{
 function connectState(){
   const ws=new WebSocket(`${wsBase}/ws/state`);
   ws.onclose=()=>setTimeout(connectState,1000);
-  ws.onmessage=event=>{lastStateAt=performance.now();render(JSON.parse(event.data));};
+  ws.onmessage=event=>{
+    lastStateAt=performance.now();
+    render(JSON.parse(event.data));
+    if(!window.monitorLoading.state){
+      window.monitorLoading.state=true;
+      window.dispatchEvent(new CustomEvent('monitor:state-ready'));
+    }
+  };
 }
 setInterval(()=>{
-  const ok=lastStateAt&&performance.now()-lastStateAt<1000;
-  document.body.classList.toggle('lost',!ok);
-  const link=$('#link');link.textContent=ok?'서버 연결됨':'서버 끊김';link.classList.toggle('bad',!ok);
+  const now=performance.now(),ok=lastStateAt&&now-lastStateAt<1000;
+  const waiting=!window.monitorLoading.state&&now-window.monitorLoading.startedAt<2500;
+  document.body.classList.toggle('lost',!ok&&!waiting);
+  const link=$('#link');link.textContent=waiting?'서버 연결 중':ok?'서버 연결됨':'서버 끊김';link.classList.toggle('bad',!ok&&!waiting);
 },300);
-drawChart(null);
+
+drawChart();
 connectCameras();
 connectState();
 </script>
+<script defer src="/monitor-assets/vendor/chartjs/chart.umd.min.js"></script>
+<script defer src="/monitor-assets/charts.js"></script>
+<script type="module" src="/monitor-assets/navigation.js"></script>
+<script type="module" src="/monitor-assets/loading.js"></script>
+<!-- Optional Figma capture bridge -->
+<script>if(location.hash.includes('figmacapture=')){const capture=document.createElement('script');capture.src='https://mcp.figma.com/mcp/html-to-design/capture.js';capture.async=true;document.head.append(capture);}</script>
 </body></html>

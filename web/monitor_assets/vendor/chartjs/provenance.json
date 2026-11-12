@@ -1,0 +1,24 @@
+{
+  "name": "Chart.js",
+  "package": "chart.js",
+  "version": "4.6.1",
+  "license": "MIT",
+  "source": "https://github.com/chartjs/Chart.js",
+  "documentation": "https://www.chartjs.org/docs/latest/",
+  "registry": "https://registry.npmjs.org/chart.js/4.6.1",
+  "tarball": "https://registry.npmjs.org/chart.js/-/chart.js-4.6.1.tgz",
+  "integrity": "sha512-hJyniucsFmq//EvXYvJ6c6mahPoI3kaxdjVH8awTaJ/fDNWeSqqqArixMJWkWNN6fcYvPU3HneSANFNYtRi61g==",
+  "files": {
+    "chart.umd.min.js": {
+      "source": "package/dist/chart.umd.min.js",
+      "sha256": "87364cc2b2a76a6684929e7d6b80b18a897794db38400caff1fcf1791c6925d2",
+      "bytes": 210082
+    },
+    "LICENSE.md": {
+      "source": "package/LICENSE.md",
+      "sha256": "41a84aa2caba645f966a18d9c2056b73e6d3a81d80bc0046bc0011a2634d4cce",
+      "bytes": 1093
+    }
+  },
+  "modifications": "None. Original UMD browser distribution and license copied from the verified npm package."
+}

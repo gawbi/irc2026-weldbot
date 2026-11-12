@@ -1,0 +1,140 @@
+{
+  "name": "Lucide",
+  "package": "lucide-static",
+  "version": "1.72.0",
+  "license": "ISC",
+  "license_note": "The bundled LICENSE also retains MIT notices for icons derived from Feather.",
+  "repository": "https://github.com/lucide-icons/lucide.git",
+  "documentation": "https://lucide.dev/guide/static",
+  "registry": "https://registry.npmjs.org/lucide-static/1.72.0",
+  "tarball": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.72.0.tgz",
+  "integrity": "sha512-QhdZ60O7Zcs/e8gw40uMfEn055xZTHBZoNi0xb+/1R2dTd0v4FXS46VL6rKSwC+V92tLBiqsAbCcijy7Wy4j4w==",
+  "files": {
+    "camera.svg": {
+      "source": "package/icons/camera.svg",
+      "sha256": "e91f9e2b3b87238c6969e05bed76c8706e5b88894a40afc06723752846566b33",
+      "bytes": 514,
+      "symbol_id": "i-camera"
+    },
+    "circle-play.svg": {
+      "source": "package/icons/circle-play.svg",
+      "sha256": "a703d7faaef0d1c1a21e6d812f47147a71cf07933150cbf621e791032cf0fec3",
+      "bytes": 434,
+      "symbol_id": "i-record"
+    },
+    "layout-dashboard.svg": {
+      "source": "package/icons/layout-dashboard.svg",
+      "sha256": "4d6b3f17c0dc7e22e08e036dfe715fd876d621d1cc0e4ba656b61fd0fc17fa0b",
+      "bytes": 503,
+      "symbol_id": "i-grid"
+    },
+    "chart-line.svg": {
+      "source": "package/icons/chart-line.svg",
+      "sha256": "f4c19d7609827a1ba3187e7485d75c3ce728d819463d6abf6d9f7d2ee94c80f1",
+      "bytes": 362,
+      "symbol_id": "i-chart"
+    },
+    "shield-check.svg": {
+      "source": "package/icons/shield-check.svg",
+      "sha256": "9fbef9331626d336e4cbb74cb9af7d969fd77ed3c04d375ae4747f1cdc68825d",
+      "bytes": 498,
+      "symbol_id": "i-shield"
+    },
+    "settings-2.svg": {
+      "source": "package/icons/settings-2.svg",
+      "sha256": "b7290cbcecab750dd2cf3fb97cc2089b8231bf1d864cca760d2e4386785c55dd",
+      "bytes": 405,
+      "symbol_id": "i-settings"
+    },
+    "play.svg": {
+      "source": "package/icons/play.svg",
+      "sha256": "dd00a3a2e883671b1467c49026d5fb65ffe7ab5fdb719a619cea3b6ee239b590",
+      "bytes": 381,
+      "symbol_id": "i-play"
+    },
+    "square.svg": {
+      "source": "package/icons/square.svg",
+      "sha256": "2c28b3a9facdae2ce9d998161c883e4cd32da389118110955e515f3f09891115",
+      "bytes": 338,
+      "symbol_id": "i-stop"
+    },
+    "power.svg": {
+      "source": "package/icons/power.svg",
+      "sha256": "53a3e57e5b6ea11d80ac548cbc88cc83cc90b7aa293688f92fc081ee4e769e0e",
+      "bytes": 352,
+      "symbol_id": "i-power"
+    },
+    "chevron-right.svg": {
+      "source": "package/icons/chevron-right.svg",
+      "sha256": "918d9cb1ac96f92c0f109f5a0d37baa71319e63d8c0cc43e4484a698833cb07b",
+      "bytes": 321,
+      "symbol_id": "i-chevron"
+    },
+    "clock-3.svg": {
+      "source": "package/icons/clock-3.svg",
+      "sha256": "892729bc416d588ad39cba2872fbe0a3ef33c967342d094dc47eb87803825a5b",
+      "bytes": 347,
+      "symbol_id": "i-clock"
+    },
+    "bot.svg": {
+      "source": "package/icons/bot.svg",
+      "sha256": "c7f9d13d28842556f6f48cddfa111b05275e8ec717f0bd4cce519dcc47a1ac93",
+      "bytes": 454,
+      "symbol_id": "i-robot"
+    },
+    "list.svg": {
+      "source": "package/icons/list.svg",
+      "sha256": "f83306bcf8144ddd5beec50372fce02b562a8bdd2e8efb2417916e66d54c00b4",
+      "bytes": 428,
+      "symbol_id": "i-log"
+    },
+    "scan-line.svg": {
+      "source": "package/icons/scan-line.svg",
+      "sha256": "927b63858519888cf1f25483ef291ba936787f4939bbb6c9ea345dd7d596aee6",
+      "bytes": 470,
+      "symbol_id": "i-laser"
+    },
+    "arrow-up-right.svg": {
+      "source": "package/icons/arrow-up-right.svg",
+      "sha256": "3c5285c21789f97f525d31cd57f722b1fa6fc2853b91d93835e7a82c76ff00e4",
+      "bytes": 345,
+      "symbol_id": "i-arrow"
+    },
+    "plug.svg": {
+      "source": "package/icons/plug.svg",
+      "sha256": "c6fe8f9179fc8ad49ef045a027e26b9d29a44f73138f96d450557baee1175bd6",
+      "bytes": 438,
+      "symbol_id": "i-connection"
+    },
+    "box.svg": {
+      "source": "package/icons/box.svg",
+      "sha256": "e6e068182d66382299cf45128e55b29e86ff1a064f6743de60245e96df55d9a8",
+      "bytes": 475,
+      "symbol_id": "i-box"
+    },
+    "panel-left.svg": {
+      "source": "package/icons/panel-left.svg",
+      "sha256": "999f9df8d5ba8fecea9aaca5065652daed49ccbdfeb5e1de322f722bde1965eb",
+      "bytes": 365,
+      "symbol_id": "i-menu"
+    },
+    "maximize.svg": {
+      "source": "package/icons/maximize.svg",
+      "sha256": "97c9c8c799583cf943a44ff2adb76a4333200db5835a424de08af7624a5d65bb",
+      "bytes": 445,
+      "symbol_id": "i-expand"
+    },
+    "rotate-ccw.svg": {
+      "source": "package/icons/rotate-ccw.svg",
+      "sha256": "cacfd4b75cd90fb248b0ac8c46fcdadc3b75e0238f87497f027effa09f214b03",
+      "bytes": 378,
+      "symbol_id": "i-reset"
+    },
+    "LICENSE": {
+      "source": "package/LICENSE",
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+      "bytes": 3208
+    }
+  },
+  "modifications": "Individual SVG files and LICENSE are unmodified. The separate symbol fragment changes only svg wrappers to symbol and assigns the existing application IDs."
+}

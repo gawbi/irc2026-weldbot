@@ -1,0 +1,26 @@
+{
+  "name": "skullet",
+  "version": "0.0.3",
+  "license": "MIT",
+  "upstream": "https://github.com/lochie/skullet",
+  "documentation": "https://github.com/lochie/skullet/blob/main/packages/skullet/README.md",
+  "tarball": "https://registry.npmjs.org/skullet/-/skullet-0.0.3.tgz",
+  "npm_integrity": "sha512-YPKHasYQxuZTQ6Tf6ap61lseIjdAklQlScg48HMKJW/AiGg8HaVdbfzg5XW/j6OdRuJbITpwsG5vJ8LAapmMJA==",
+  "retrieved": "2026-11-13",
+  "modified": false,
+  "files": {
+    "index.mjs": {
+      "source": "package/dist/index.mjs",
+      "sha256": "159653b71266900bcff7df3403c1e04cf34d1822074431a131716eedda15e71c"
+    },
+    "styles.css": {
+      "source": "package/dist/styles.css",
+      "sha256": "2d5fd47eb1956d1406cb5a6a6abcc8ecb90a7766015ea30425ffe6ce80491243"
+    },
+    "LICENSE": {
+      "source": "package/LICENSE",
+      "sha256": "352ea4bc404c267caeac26864b5a3fafb9ce9502cb1e1db32ec301ee33b51dbf"
+    }
+  },
+  "notes": "Vanilla ES module from official npm release. No runtime dependencies or CDN. Reveal injects its core CSS automatically; styles.css is also included unchanged for optional preload."
+}

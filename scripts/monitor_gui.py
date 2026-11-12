@@ -37,6 +37,7 @@ import urllib.request
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -362,6 +363,7 @@ def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None, seam_url
             context.term()
 
     app = FastAPI(title="WeldBot 관제", lifespan=lifespan)
+    app.mount("/monitor-assets", StaticFiles(directory=ROOT / "web/monitor_assets"), name="monitor-assets")
 
     @app.get("/")
     def page():
