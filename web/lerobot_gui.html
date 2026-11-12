@@ -34,6 +34,13 @@ pre{background:#0b1016;border-radius:6px;padding:8px;font-size:12px;max-height:1
 .eps{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.eps span{font-size:12px;padding:2px 6px;border-radius:4px;background:#0e141b;border:1px solid var(--line);cursor:pointer}
 .eps span:hover{border-color:var(--bad)}
 .guard{margin-left:auto;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;background:#2a3340;color:var(--muted)}
+.trun{border-top:1px solid var(--line);padding:10px 0}.trun:first-child{border-top:0;padding-top:0}
+.trun .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.trun .top b{font-size:14px;word-break:break-all}
+.tbadge{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:#2a3340;color:var(--muted)}
+.tbadge.running{background:#173a52;color:var(--accent)}.tbadge.done{background:#173f2d;color:var(--ok)}
+.tbadge.error{background:#4a1d1d;color:#ffb3b3}.tbadge.stopped{background:#45391b;color:var(--warn)}
+.tbar{height:8px;background:#0e141b;border-radius:4px;overflow:hidden;margin:6px 0 4px}.tbar div{height:100%;background:var(--accent)}
+.trun canvas{width:100%;height:70px;display:block;background:#0e141b;border-radius:6px;margin-top:4px}
 .guard.ok{background:#173f2d;color:var(--ok)}.guard.stop{background:#4a1d1d;color:#ffb3b3}.err{color:var(--bad);font-size:13px;min-height:1em;margin-top:6px}
 </style></head>
 <body>
@@ -61,6 +68,10 @@ pre{background:#0b1016;border-radius:6px;padding:8px;font-size:12px;max-height:1
   <div class="live-grid">
     <div class="live-card"><h3>상단 카메라 <span id="live-top-state" class="hint">연결 중</span></h3><canvas id="live-top" width="640" height="480"></canvas></div>
     <div class="live-card"><h3>손목 카메라 <span id="live-wrist-state" class="hint">연결 중</span></h3><canvas id="live-wrist" width="480" height="640"></canvas></div>
+  </div>
+  <div class="panel" id="train" style="margin-top:16px">
+    <h2>학습 진행 <span id="t-gpu" class="hint"></span></h2>
+    <div id="t-list" class="hint">불러오는 중</div>
   </div>
 </section>
 <section>
@@ -98,6 +109,17 @@ pre{background:#0b1016;border-radius:6px;padding:8px;font-size:12px;max-height:1
 
   <div class="panel" id="run">
     <h2>로봇 실행 (학습한 정책)</h2>
+    <div style="border:1px solid var(--line,#444);border-radius:8px;padding:10px;margin-bottom:12px">
+      <h3 style="margin:0 0 6px">용접 시작 — YOLO로 판을 먼저 보고 정책 자동 선택</h3>
+      <div class="row">
+        <div><label>T판 직선일 때 정책</label><select id="w-tplate_seam" class="w-pol" data-plate="tplate_seam"></select></div>
+        <div><label>ㄱ자 코너일 때 정책</label><select id="w-corner3_seam" class="w-pol" data-plate="corner3_seam"></select></div>
+      </div>
+      <p class="hint" id="w-now">지금 보이는 판: —</p>
+      <div class="buttons"><button class="danger big" id="w-start">용접 시작</button></div>
+      <p class="hint">누르면: 손 감시 준비 → 상단 카메라 8장을 YOLO로 판정(한 종류만, 신뢰도 0.8 이상) → 그 판의 정책·시작 자세·작업 문장으로 실행. 판이 안 보이거나(팔이 가림) 애매하면 팔을 움직이지 않고 멈춥니다. 실행 시간·위빙·끝점 접근(C, T판만)·천천히 맞추기는 아래 설정을 같이 씁니다. 판별 정책은 <code>config/weld_policies.json</code>에 저장됩니다.</p>
+    </div>
+    <h3 style="margin:0 0 6px">직접 고르기</h3>
     <label>정책(모델)</label><select id="p-policy"></select>
     <div class="row">
       <div><label>시작 자세 데이터셋</label><select id="p-dataset"></select></div>
@@ -278,7 +300,8 @@ function render(){
   $('r-save').firstChild.textContent=st.phase==='reset'?'다음 에피소드 시작 → ':'저장 → ';
   for(const id of ['r-dataset-sel','r-dataset-new','r-episodes','r-seconds','r-reset','r-task'])$(id).disabled=running;
   $('r-log').textContent=r.log.join('\n');
-  $('p-start').disabled=busy;$('p-stop').disabled=!S.rollout.running;
+  $('p-start').disabled=busy;$('w-start').disabled=busy||!weld||weld.problems.length>0;$('p-stop').disabled=!S.rollout.running;
+  weldNow();
   $('p-state').textContent=S.rollout.running?'● 실행 중':'대기';
   $('p-log').textContent=S.rollout.log.join('\n')+(S.rollout.trace?`\n\n최근 실행 기록: ${S.rollout.trace.folder}`:'');
   const hm=S.home||{running:false,log:[]};
@@ -349,7 +372,31 @@ function renderCatalog(){
   render();
 }
 async function poll(){try{S=await api('/api/state');serverOffset=S.now-Date.now()/1000;render();}catch(e){$('conn').textContent='GUI 서버 연결 끊김';}}
-async function loadCatalog(){catalog=await api('/api/catalog');renderCatalog();}
+async function loadCatalog(){catalog=await api('/api/catalog');renderCatalog();await loadWeld();}
+// ---- 용접 시작: 판 종류별 정책 (scripts/lerobot_gui.py /api/weld/config) ----
+let weld=null;
+async function loadWeld(){
+  try{weld=await api('/api/weld/config');}catch(e){weld=null;$('w-now').textContent='판별 정책 설정을 못 읽음: '+e.message;return;}
+  for(const sel of document.querySelectorAll('.w-pol')){
+    if(document.activeElement===sel)continue;
+    const cur=(weld.plates[sel.dataset.plate]||{}).policy;
+    const opts=catalog.policies.map(p=>p.path);if(cur&&!opts.includes(cur))opts.unshift(cur);
+    sel.innerHTML=opts.map(o=>`<option value="${o}">${o.replace(/^outputs\//,'')}</option>`).join('');
+    if(cur)sel.value=cur;
+  }
+}
+function weldNow(){
+  if(!weld)return;
+  if(weld.problems.length){$('w-now').textContent='⚠ '+weld.problems.join('; ');return;}
+  const t=yolo.top,lines=(t&&t.lines||[]).filter(l=>l.detected);
+  if(!$('g-yolo').checked){$('w-now').textContent='지금 보이는 판: (위 "YOLO 실시간 카메라에 표시"를 켜면 미리 보임 — 판정은 버튼을 누를 때 따로 함)';return;}
+  if(!yolo.ok||!t||t.error){$('w-now').textContent='지금 보이는 판: YOLO(:8792) 응답 없음'+(t&&t.error?' — '+t.error:'');return;}
+  if(!lines.length){$('w-now').textContent='지금 보이는 판: 없음 → 지금 누르면 실행 거부';return;}
+  const best=lines.reduce((a,b)=>b.conf>a.conf?b:a);const label=weld.labels[best.name]||best.name;
+  const pol=(weld.plates[best.name]||{}).policy||'(정책 없음)';
+  $('w-now').textContent=`지금 보이는 판: ${label} (conf ${best.conf.toFixed(2)}) → ${pol.replace(/^outputs\//,'')}`;
+}
+for(const sel of document.querySelectorAll('.w-pol'))sel.onchange=guard('p-err',async()=>{weld=await api('/api/weld/config',{plate:sel.dataset.plate,policy:sel.value});});
 function guard(errId,fn){return async()=>{$(errId).textContent='';try{await fn();await poll();}catch(e){$(errId).textContent=e.message;}};}
 $('r-start').onclick=guard('r-err',()=>api('/api/record/start',{dataset:recDataset(),task:$('r-task').value.trim(),episodes:+$('r-episodes').value,seconds:+$('r-seconds').value,reset:+$('r-reset').value,far_align:$('r-far').checked,hand_guard:$('r-guard').checked,seam_marker:$('r-seam-marker').checked,seam_state:$('r-seam-state').checked}));
 $('r-save').onclick=guard('r-err',()=>api('/api/record/command',{command:'save'}));
@@ -365,6 +412,7 @@ $('r-droplast').onclick=guard('r-err',async()=>{
   await loadCatalog();$('r-err').textContent=`지움: ${r.episodes}개 남음 (백업 ${r.backup})`;
 });
 $('p-stop').onclick=guard('p-err',()=>api('/api/rollout/stop',{}));
+$('w-start').onclick=guard('p-err',async()=>{if(!confirm('YOLO로 판을 판정한 뒤 팔이 스스로 움직입니다. 작업판·전원 스위치 준비됐나요?'))return;await api('/api/rollout/start',{auto_plate:true,seconds:+$('p-seconds').value,weave_deg:+$('p-weave').value,weave_hz:+$('p-weave-hz').value,weave_joint:$('p-weave-joint').value,far_align:$('p-far').checked,approach:$('p-approach').checked});});
 $('refresh').onclick=loadCatalog;
 $('arm-home').onclick=async()=>{
   try{if((S.home||{}).running){await api('/api/arm/home/stop',{});return;}
@@ -381,6 +429,32 @@ $('ds-list').onclick=async e=>{
   if(!confirm(`${ds}의 ${ep}번 에피소드를 삭제할까요? (원본은 숨김 폴더로 보관)`))return;
   try{const r=await api('/api/dataset/delete-episode',{dataset:ds,episode:+ep});alert(`삭제 완료: ${r.episodes}개 남음, 백업 ${r.backup}`);}catch(err){alert(err.message);}loadCatalog();};
 setInterval(poll,500);setInterval(()=>{if(!(S&&S.record.running))loadCatalog();},5000);
+// ---- 학습 진행 (/api/train: lerobot-train 로그를 읽기만 함) ----
+const T_LABEL={running:'학습 중',done:'완료',error:'오류',stopped:'멈춤(로그 갱신 없음)'};
+function drawLoss(cv,pts){
+  const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=Math.max(1,r.width*dpr);cv.height=70*dpr;
+  const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);if(pts.length<2)return;
+  const ys=pts.map(p=>Math.log10(Math.max(p[1],1e-4))),x0=pts[0][0],x1=pts[pts.length-1][0]||1;
+  const lo=Math.min(...ys),hi=Math.max(...ys),pad=6*dpr,W=cv.width-2*pad,H=cv.height-2*pad;
+  c.strokeStyle='#4fb3ff';c.lineWidth=1.5*dpr;c.beginPath();
+  pts.forEach((p,i)=>{const x=pad+W*(p[0]-x0)/Math.max(1,x1-x0),y=pad+H*(1-(ys[i]-lo)/Math.max(1e-6,hi-lo));i?c.lineTo(x,y):c.moveTo(x,y);});
+  c.stroke();c.fillStyle='#9fb0c3';c.font=`${11*dpr}px system-ui`;
+  c.fillText(`loss ${pts[0][1].toFixed(3)} → ${pts[pts.length-1][1].toFixed(3)} (로그 축)`,pad,pad+10*dpr);
+}
+async function pollTrain(){
+  let d;try{d=await (await fetch('/api/train',{cache:'no-store'})).json();}catch(e){return;}
+  const g=d.gpu;$('t-gpu').textContent=g?`GPU ${g.gpu_c}°C · ${g.gpu_util}% · ${Math.round(g.gpu_w)} W · 팬 ${g.fan_mode} ${Math.round(g.fan1_rpm)}rpm`:'';
+  if(!d.runs.length){$('t-list').textContent='학습 로그 없음 (outputs/*_날짜_시각.log)';return;}
+  $('t-list').innerHTML=d.runs.map((r,i)=>{const pct=r.total?100*r.step/r.total:0;
+    const info=r.state==='running'?`${r.step.toLocaleString()} / ${r.total.toLocaleString()} 스텝 · ${pct.toFixed(1)}% · 남은 ${r.eta} · ${r.rate??'?'} step/s`
+      :`${r.step.toLocaleString()} / ${r.total.toLocaleString()} 스텝 (${pct.toFixed(0)}%)`+(r.state==='stopped'?` · 마지막 기록 ${Math.round(r.age_s/60)}분 전`:'');
+    return `<div class="trun"><div class="top"><b>${r.name}</b><span class="tbadge ${r.state}">${T_LABEL[r.state]}</span></div>
+      <div class="tbar"><div style="width:${pct}%"></div></div><div class="hint">${info}${r.last_loss!=null?` · loss ${r.last_loss}`:''}
+      · 체크포인트 ${r.checkpoints.length?r.checkpoints.map(c=>+c).join(', '):'없음'}</div>
+      ${r.error?`<div class="err">${r.error.replace(/</g,'&lt;')}</div>`:''}<canvas id="t-loss-${i}"></canvas></div>`;}).join('');
+  d.runs.forEach((r,i)=>drawLoss($(`t-loss-${i}`),r.loss));
+}
+pollTrain();setInterval(pollTrain,3000);
 let wasRunning=false;setInterval(()=>{const now=S&&S.record.running;if(wasRunning!==now||(now&&S.record.status&&S.record.status.phase==='reset'))loadCatalog();wasRunning=now;},3000);
 poll();loadCatalog();
 </script>

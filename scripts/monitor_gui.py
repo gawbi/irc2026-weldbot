@@ -1,4 +1,4 @@
-"""WeldBot 관제 화면 (보기 전용): 자율 실행을 지켜보는 대시보드.
+"""WeldBot 관제 화면: 자율 실행을 지켜보고, 작업자가 실행·정지·초기 설정·토크 해제를 누르는 화면.
 
     .venv/bin/python scripts/monitor_gui.py            # http://127.0.0.1:8790
     bash scripts/run_monitor_gui.sh                    # 같은 것을 user unit weldbot-monitor-gui 로
@@ -10,8 +10,16 @@
   - 용접선 YOLO: scripts/seam_yolo_view.py(:8792)의 /api/status 를 조회(꺼져 있으면 선만 안 보인다)
   - 관절·명령: scripts/rollout_lerobot.py 가 step마다 쓰는 outputs/rollouts/<시각>/trace.jsonl
   - 실행 여부: 프로세스 목록(pgrep)
-팔의 USB 포트를 열지 않고, 어떤 프로세스도 시작·정지하지 않는다. 그래서 실행 중이 아닐 때는
-관절값이 없다(마지막 실행의 끝 자세를 보여준다).
+이 서버는 팔의 USB 포트를 열지 않는다. 그래서 실행 중이 아닐 때는 관절값이 없다(마지막 실행의 끝 자세).
+
+조작 버튼(POST /api/control/<동작>)은 직접 프로세스를 띄우지 않고 녹화·실행 GUI(:8780) API로 넘긴다 —
+팔을 쓰는 프로그램(녹화·실행·원위치·토크 해제)이 한 번에 하나만 돌게 하는 곳이 그쪽 하나이기 때문:
+  run        = scripts/rollout_lerobot.py --auto-plate --seconds 60 (손 감시 인터록 항상 켬, 시작 자세에서 90° 넘게
+               떨어져 있으면 움직이지 않음)
+  stop       = 실행 중이면 Ctrl+C(팔 멈춤 → 시작 자세로 복귀), 원위치 이동 중이면 그 자리에서 멈춤
+  setup      = 카메라·손 감시·용접선 YOLO 켜고 scripts/arm_home.py --auto-plate(판 판정 → 시작 자세로 15°/s)
+  torque-off = scripts/arm_torque.py --off(팔이 중력으로 내려옴 — 화면에서 확인을 받는다)
+WELDBOT_MONITOR_CONTROL=0 이면 보기 전용(버튼 숨김, 조작 API 403).
 """
 from __future__ import annotations
 
@@ -24,10 +32,11 @@ import re
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -41,6 +50,10 @@ SEAM_URL = "http://127.0.0.1:8792"   # seam YOLO viewer; this monitor loads no m
 SEAM_OFF_S = 1.0      # no answer from the viewer for this long = not running
 SEAM_STALE_S = 0.5    # a result older than this is not drawn (same budget as the camera picture)
 ROLLOUTS = ROOT / "outputs/rollouts"
+GUI_URL = os.environ.get("WELDBOT_GUI_URL", "http://127.0.0.1:8780").rstrip("/")
+CONTROL = os.environ.get("WELDBOT_MONITOR_CONTROL", "1") != "0"
+RUN_SECONDS = 60      # 실행 버튼 = rollout_lerobot.py --auto-plate --seconds 60
+GUI_OFF_S = 2.0       # no answer from :8780 for this long = buttons off
 
 
 class RunTracker:
@@ -184,6 +197,9 @@ class Monitor:
         self.hand_seen = False                    # edge detector for hand events during a run
         self.tripped_run = None                   # run id in which a hand was seen while running
         self.seam, self.seam_at = {}, 0.0         # last seam YOLO status, monotonic receive time
+        self.guard_times = []                     # receive times of the last guard messages (rate)
+        self.control, self.control_at = {}, 0.0   # last :8780 /api/state, monotonic receive time
+        self.control_mtime = {}                   # job kind -> wall time it was last seen running
 
     def refresh(self):
         self.processes = self.processes_fn()
@@ -196,8 +212,27 @@ class Monitor:
         scores = self.guard.get("score") or 0.0
         if isinstance(scores, list):
             scores = max(scores, default=0.0)
+        times = [t for t in self.guard_times if now - t <= 2.0]
+        rate = (len(times) - 1) / (times[-1] - times[0]) if len(times) > 2 and times[-1] > times[0] else None
         return {"on": True, "hand": self.guard.get("hand"), "score": scores,
-                "boxes": self.guard.get("boxes") or [], "error": self.guard.get("error")}
+                "boxes": self.guard.get("boxes") or [], "error": self.guard.get("error"),
+                "fps": rate and round(rate, 1), "age_ms": self.guard.get("frame_age_ms"),
+                "detect_ms": self.guard.get("detect_ms")}
+
+    def control_view(self, now):
+        """Buttons: what :8780 is running (rollout / home / torque) and whether it answers."""
+        c = self.control
+        if not CONTROL:
+            return {"enabled": False}
+        if not c or now - self.control_at > GUI_OFF_S:
+            return {"enabled": True, "gui": False, "busy": None, "log": [], "foreign": []}
+        jobs = {k: (c.get(k) or {}) for k in ("rollout", "home", "torque", "record")}
+        busy = next((k for k, j in jobs.items() if j.get("running")), None)
+        last = busy or max(("rollout", "home", "torque"), key=lambda k: self.control_mtime.get(k, 0.0))
+        rollout_log = jobs["rollout"].get("log") or []
+        return {"enabled": True, "gui": True, "busy": busy, "last": last, "log": (jobs[last].get("log") or [])[-4:],
+                "foreign": c.get("foreign") or [], "seconds": RUN_SECONDS,
+                "armed": busy == "rollout" and any("손 감시 준비됨" in line for line in rollout_log)}
 
     def seam_view(self, now, wall=None):
         """Top-camera weld line from the YOLO viewer. pts are 0..1 in the unrotated picture, k=0 = start."""
@@ -226,7 +261,7 @@ class Monitor:
         limit = rollout.get("seconds") if current or phase == "prepare" else (summary or {}).get("seconds")
         tripped = (summary or {}).get("hand_guard_tripped") or self.tripped_run == run.get("id")
         return {"phase": phase, "current": current, "limit_s": limit, "guard": guard, "run": run,
-                "seam": self.seam_view(now),
+                "seam": self.seam_view(now), "control": self.control_view(now),
                 "tripped": bool(tripped) and bool(run.get("steps")),
                 "series_key": [run.get("id"), len(self.tracker.buckets), len(self.tracker.events)]}
 
@@ -255,6 +290,7 @@ def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None, seam_url
     async def receive_guard(socket):
         while True:
             monitor.guard, monitor.guard_at = json.loads(await socket.recv()), time.monotonic()
+            monitor.guard_times = (monitor.guard_times + [monitor.guard_at])[-64:]
 
     async def follow():
         while True:
@@ -276,6 +312,33 @@ def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None, seam_url
                 await asyncio.sleep(0.4)
             await asyncio.sleep(0.1)
 
+    def gui(method, path, body=None, timeout=3.0):
+        """Call the recording/rollout GUI (:8780). Returns (status, json)."""
+        data = None if body is None else json.dumps(body).encode()
+        request = urllib.request.Request(GUI_URL + path, data=data, method=method,
+                                         headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.status, json.load(response)
+        except urllib.error.HTTPError as exc:
+            try:
+                return exc.code, json.load(exc)
+            except ValueError:
+                return exc.code, {"detail": str(exc)}
+
+    async def follow_control():
+        while CONTROL:
+            try:
+                status, body = await asyncio.to_thread(gui, "GET", "/api/state", None, 1.0)
+                if status == 200:
+                    for kind in ("rollout", "home", "torque"):  # which job ran last: its log is shown when idle
+                        if (body.get(kind) or {}).get("running"):
+                            monitor.control_mtime[kind] = time.time()
+                    monitor.control, monitor.control_at = body, time.monotonic()
+            except Exception:  # noqa: BLE001 - :8780 off or restarting: control_view turns the buttons off
+                pass
+            await asyncio.sleep(0.4)
+
     @contextlib.asynccontextmanager
     async def lifespan(_app):
         context = zmq.asyncio.Context()
@@ -286,7 +349,8 @@ def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None, seam_url
             socket.setsockopt_string(zmq.SUBSCRIBE, "")
             socket.connect(endpoint)
         tasks = [asyncio.create_task(receive_frames(cameras)), asyncio.create_task(receive_guard(guard)),
-                 asyncio.create_task(follow()), asyncio.create_task(follow_seam())]
+                 asyncio.create_task(follow()), asyncio.create_task(follow_seam()),
+                 asyncio.create_task(follow_control())]
         try:
             yield
         finally:
@@ -306,6 +370,52 @@ def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None, seam_url
     @app.get("/api/state")
     def state():
         return {**monitor.snapshot(), "series": monitor.tracker.series()}
+
+    def services_up():
+        """Cameras, hand guard and the seam YOLO viewer for "초기 설정" (already running ones are left alone)."""
+        for script, unit in (("run_camera_publisher.sh", "wang-cameras"), ("run_hand_guard.sh", "wang-hand-guard"),
+                             ("run_seam_yolo.sh", "weldbot-seam-yolo")):
+            if subprocess.run(["systemctl", "--user", "is-active", "--quiet", unit]).returncode != 0:
+                subprocess.run(["bash", str(ROOT / "scripts" / script)], check=True, timeout=90,
+                               capture_output=True)
+
+    @app.post("/api/control/{action}")
+    async def control(action: str):
+        if not CONTROL:
+            return JSONResponse({"detail": "보기 전용 화면입니다 (WELDBOT_MONITOR_CONTROL=0)"}, 403)
+        now = time.monotonic()
+        view = monitor.control_view(now)
+        if not view.get("gui"):
+            return JSONResponse({"detail": "녹화·실행 GUI(:8780)가 응답하지 않습니다 — bash scripts/run_lerobot_gui.sh"}, 503)
+        if action == "run":
+            guard = monitor.guard_view(now)
+            if not guard["on"]:
+                return JSONResponse({"detail": "손 감시(인터록)가 꺼져 있어 실행할 수 없습니다 — 초기 설정을 먼저 누르세요"}, 409)
+            if guard["hand"] is not False:
+                return JSONResponse({"detail": "작업 영역에 손이 보이거나 카메라를 못 봅니다 — 손을 빼고 다시 누르세요"}, 409)
+            status, body = await asyncio.to_thread(gui, "POST", "/api/rollout/start",
+                                                   {"auto_plate": True, "seconds": RUN_SECONDS})
+        elif action == "stop":
+            busy = view.get("busy")
+            if busy == "rollout":
+                status, body = await asyncio.to_thread(gui, "POST", "/api/rollout/stop", {})
+            elif busy == "home":
+                status, body = await asyncio.to_thread(gui, "POST", "/api/arm/home/stop", {})
+            else:
+                return JSONResponse({"detail": "멈출 동작이 없습니다"}, 409)
+        elif action == "setup":
+            if view.get("busy"):
+                return JSONResponse({"detail": "다른 동작이 진행 중입니다"}, 409)
+            try:
+                await asyncio.to_thread(services_up)
+            except (subprocess.SubprocessError, OSError) as exc:
+                return JSONResponse({"detail": f"카메라·손 감시·YOLO 시작 실패: {exc}"}, 500)
+            status, body = await asyncio.to_thread(gui, "POST", "/api/arm/home", {"auto_plate": True})
+        elif action == "torque-off":
+            status, body = await asyncio.to_thread(gui, "POST", "/api/arm/torque-off", {})
+        else:
+            return JSONResponse({"detail": "run | stop | setup | torque-off"}, 404)
+        return JSONResponse(body, status)
 
     async def hold(websocket, sender):
         try:

@@ -76,7 +76,8 @@ def test_phase_and_hand_event(tmp_path):
 
     monitor.guard, monitor.guard_at = {"hand": True, "n": 1, "score": 0.93, "boxes": [[0.1, 0.2, 0.3, 0.4]]}, time.monotonic()
     snap = monitor.snapshot()
-    assert snap["guard"] == {"on": True, "hand": True, "score": 0.93, "boxes": [[0.1, 0.2, 0.3, 0.4]], "error": None}
+    assert snap["guard"] == {"on": True, "hand": True, "score": 0.93, "boxes": [[0.1, 0.2, 0.3, 0.4]], "error": None,
+                             "fps": None, "age_ms": None, "detect_ms": None}
     assert snap["tripped"] and snap["run"]["events"][-1] == {"t": 5.0, "kind": "hand", "text": "손 감지 → 정지, 원위치 복귀"}
     assert monitor.tracker.series()["marks"] == [5.0]
     assert len([e for e in monitor.snapshot()["run"]["events"] if e["kind"] == "hand"]) == 1   # one event per hand
@@ -101,3 +102,20 @@ def test_seam_line_needs_a_live_fresh_answer(tmp_path):
     assert monitor.seam_view(now + 2.0, wall)["on"] is False           # viewer gone
     monitor.seam = {"top": {"role": "top", "model": False}}
     assert monitor.seam_view(now, wall) == {"on": True, "model": False, "fresh": False, "line": None}
+
+
+def test_control_view_follows_gui(tmp_path):
+    monitor = mg.Monitor(folder=tmp_path, processes=lambda: {})
+    now = time.monotonic()
+    assert monitor.control_view(now) == {"enabled": True, "gui": False, "busy": None, "log": [], "foreign": []}
+    monitor.control, monitor.control_at = {
+        "rollout": {"running": True, "log": ["판 판정: T판 직선", "손 감시 준비됨: 상단 카메라에 손이 보이면 즉시 정지 후 복귀"]},
+        "home": {"running": False, "log": []}, "torque": {"running": False, "log": []},
+        "record": {"running": False}, "foreign": []}, now
+    view = monitor.control_view(now)
+    assert view["busy"] == "rollout" and view["armed"] and view["seconds"] == 60 and view["log"][0] == "판 판정: T판 직선"
+    monitor.control["rollout"]["running"] = False
+    monitor.control["torque"] = {"running": True, "log": ["토크 해제됨"]}
+    view = monitor.control_view(now)
+    assert view["busy"] == "torque" and not view["armed"] and view["log"] == ["토크 해제됨"]
+    assert not monitor.control_view(now + mg.GUI_OFF_S + 0.1)["gui"]   # :8780 silent -> buttons off

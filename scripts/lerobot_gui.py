@@ -48,7 +48,7 @@ def alive(kind):
     except (OSError, ValueError):
         return False
     return any(name in cmdline for name in (b"record_lerobot", b"rollout_lerobot", b"trim_episodes", b"make_reference",
-                                            b"arm_home"))
+                                            b"arm_home", b"arm_torque"))
 
 
 def pid_of(kind):
@@ -70,8 +70,8 @@ def foreign_arm_users():
 
 
 def launch(kind, args):
-    if alive("record") or alive("rollout") or alive("home"):
-        raise HTTPException(409, "녹화·로봇 실행·원위치 이동 중 하나가 이미 진행 중입니다")
+    if alive("record") or alive("rollout") or alive("home") or alive("torque"):
+        raise HTTPException(409, "녹화·로봇 실행·원위치 이동·토크 해제 중 하나가 이미 진행 중입니다")
     if others := foreign_arm_users():
         raise HTTPException(409, "다른 프로그램이 팔을 쓰고 있습니다: " + "; ".join(o[:120] for o in others))
     STATE.mkdir(parents=True, exist_ok=True)
@@ -175,9 +175,10 @@ class RecordCommand(BaseModel):
 
 
 class RolloutStart(BaseModel):
-    policy: str
-    dataset: str
-    task: str = Field(min_length=1, max_length=200)
+    policy: str = ""
+    dataset: str = ""
+    task: str = Field(default="", max_length=200)
+    auto_plate: bool = False   # "용접 시작": YOLO 판 판정 → config/weld_policies.json 정책
     seconds: float = Field(ge=5, le=300)
     weave_deg: float = Field(default=0.0, ge=0, le=5)
     weave_hz: float = Field(default=1.0, gt=0, le=4)
@@ -209,6 +210,7 @@ def state():
             "trim": {"running": alive("trim"), "log": log_tail("trim", 6)},
             "guard": guard_state(),
             "home": {"running": alive("home"), "log": log_tail("home", 3)},
+            "torque": {"running": alive("torque"), "log": log_tail("torque", 3)},
             "foreign": foreign_arm_users()}
 
 
@@ -239,6 +241,81 @@ def guard_action(action: str):
     else:
         raise HTTPException(404, "start | stop")
     return {"ok": True}
+
+
+# ---------- training monitor (read-only: parses lerobot-train logs, never starts or stops training) ----------
+TRAIN_LOGS = ROOT / "outputs"
+TQDM = re.compile(r"(\d+)/(\d+) \[([\d:]+)<([\d:?]+),\s*([\d.]+)?\s*(?:step/s|s/step|it/s)?")
+LOSS = re.compile(r"\bstep:\S+ .*?\bloss:([\d.]+)")
+_train_cache: dict[str, dict] = {}
+
+
+def _parse_train_log(path):
+    """Incremental: only the bytes added since the last poll are read (logs are 1-2 MB of tqdm)."""
+    c = _train_cache.setdefault(str(path), {"offset": 0, "rest": "", "step": 0, "total": None, "elapsed": None,
+                                            "eta": None, "rate": None, "loss": [], "ended": False, "error": None,
+                                            "output_dir": None})
+    size = path.stat().st_size
+    if size < c["offset"]:  # truncated / rewritten: start over
+        _train_cache.pop(str(path))
+        return _parse_train_log(path)
+    with open(path, "rb") as f:
+        f.seek(c["offset"])
+        new = f.read(size - c["offset"])
+    c["offset"] = size
+    text = c["rest"] + new.decode("utf-8", "replace")
+    cut = max(text.rfind("\r"), text.rfind("\n"))
+    text, c["rest"] = text[:cut + 1], text[cut + 1:]
+    if c["output_dir"] is None and (m := re.search(r"'output_dir': '([^']+)'", text)):
+        c["output_dir"] = m.group(1)
+    for seg in re.split(r"[\r\n]", text):
+        if (m := LOSS.search(seg)):
+            c["loss"].append((c["step"], float(m.group(1))))
+        elif (m := TQDM.search(seg)) and "Training" in seg:
+            c["step"], c["total"] = int(m.group(1)), int(m.group(2))
+            c["elapsed"], c["eta"], c["rate"] = m.group(3), m.group(4), m.group(5) and float(m.group(5))
+            c["error"] = None  # progress after an error line (e.g. a resume appended to the log)
+        elif "End of training" in seg:
+            c["ended"] = True
+        elif re.search(r"Traceback|CUDA out of memory|Error:", seg):
+            c["error"] = seg.strip()[:200]
+    return c
+
+
+def gpu_now():
+    try:
+        rows = (ROOT / "logs/thermal" / f"{time.strftime('%Y%m%d')}.csv").read_text().strip().splitlines()
+        head, last = rows[0].split(","), rows[-1].split(",")
+        row = dict(zip(head, last))
+        return {k: row.get(k) for k in ("time", "gpu_c", "gpu_w", "gpu_util", "gpu_mem_mb", "cpu_c", "fan1_rpm", "fan_mode")}
+    except (OSError, IndexError):
+        return None
+
+
+@app.get("/api/train")
+def train_status(limit: int = 4):
+    logs = sorted((p for p in TRAIN_LOGS.glob("*_20*.log") if p.is_file()), key=lambda p: p.stat().st_mtime,
+                  reverse=True)
+    out = []
+    for p in logs[:12]:
+        c = _parse_train_log(p)
+        if not c["total"]:
+            continue  # not a lerobot-train log
+        age = time.time() - p.stat().st_mtime
+        state = ("done" if c["ended"] else "error" if c["error"] else "running" if age < 120 else "stopped")
+        run_dir = ROOT / (c["output_dir"] or f"outputs/{p.stem}")
+        ckpts = sorted((d.name for d in (run_dir / "checkpoints").glob("[0-9]*") if d.is_dir()), key=int) \
+            if (run_dir / "checkpoints").is_dir() else []
+        loss = c["loss"]
+        if len(loss) > 200:
+            loss = loss[::-(-len(loss) // 200)] + [loss[-1]]
+        out.append({"name": p.stem, "log": str(p.relative_to(ROOT)), "state": state, "step": c["step"],
+                    "total": c["total"], "elapsed": c["elapsed"], "eta": c["eta"], "rate": c["rate"],
+                    "loss": loss, "last_loss": c["loss"][-1][1] if c["loss"] else None, "error": c["error"],
+                    "age_s": round(age), "checkpoints": ckpts[-3:], "run_dir": str(run_dir.relative_to(ROOT) if run_dir.is_relative_to(ROOT) else run_dir)})
+        if len(out) >= limit:
+            break
+    return {"runs": out, "gpu": gpu_now()}
 
 
 @app.get("/api/catalog")
@@ -286,6 +363,19 @@ def record_kill():
 
 @app.post("/api/rollout/start")
 def rollout_start(req: RolloutStart):
+    if req.weave_joint not in ("wrist_flex", "wrist_yaw", "wrist_roll"):
+        raise HTTPException(400, "위빙 관절은 wrist_flex / wrist_yaw / wrist_roll")
+    common = ["--seconds", req.seconds, "--weave-deg", req.weave_deg, "--weave-hz", req.weave_hz,
+              "--weave-joint", req.weave_joint,
+              # same rule as recording: far from the start pose -> only with the slow option
+              *(["--ramp-deg-s", 15] if req.far_align else ["--max-start-gap", 90]),
+              *(["--approach"] if req.approach else [])]
+    if req.auto_plate:
+        if problems := weld_config()["problems"]:  # 판별 정책 폴더·시작 자세가 모두 있어야 시작
+            raise HTTPException(400, "config/weld_policies.json — " + "; ".join(problems))
+        return {"ok": True, "pid": launch("rollout", ["scripts/rollout_lerobot.py", "--auto-plate", *common])}
+    if not req.task.strip():
+        raise HTTPException(400, "작업 문장을 입력하세요")
     allowed = {p["path"] for p in policies()}
     if req.policy not in allowed:
         raise HTTPException(400, "정책 폴더를 찾지 못했습니다")
@@ -294,23 +384,67 @@ def rollout_start(req: RolloutStart):
         raise HTTPException(400, "시작 자세 데이터셋을 찾지 못했습니다")
     if json.loads(info.read_text())["total_episodes"] < 1:
         raise HTTPException(400, f"{req.dataset}에 저장된 에피소드가 없어 시작 자세를 구할 수 없습니다")
-    if req.weave_joint not in ("wrist_flex", "wrist_yaw", "wrist_roll"):
-        raise HTTPException(400, "위빙 관절은 wrist_flex / wrist_yaw / wrist_roll")
     pid = launch("rollout", ["scripts/rollout_lerobot.py", "--policy", req.policy, "--dataset", req.dataset,
-                             "--task", req.task, "--seconds", req.seconds, "--weave-deg", req.weave_deg,
-                             "--weave-hz", req.weave_hz, "--weave-joint", req.weave_joint,
-                             # same rule as recording: far from the start pose -> only with the slow option
-                             *(["--ramp-deg-s", 15] if req.far_align else ["--max-start-gap", 90]),
-                             *(["--approach"] if req.approach else [])])
+                             "--task", req.task, *common])
     return {"ok": True, "pid": pid}
+
+
+# ---------- 용접 시작: 판 종류별 정책 (config/weld_policies.json, weldbot/plate_select.py) ----------
+def _start_dataset_ok(name):
+    info = ROOT / "datasets" / name / "meta/info.json"
+    return bool(NAME.match(name)) and info.exists() and json.loads(info.read_text())["total_episodes"] > 0
+
+
+@app.get("/api/weld/config")
+def weld_config():
+    from weldbot.plate_select import LABELS, load_config
+    cfg = load_config()
+    problems = [f"{LABELS.get(k, k)}: 정책 폴더 없음" for k, e in cfg["plates"].items()
+                if not (ROOT / e["policy"] / "model.safetensors").exists()]
+    problems += [f"{LABELS.get(k, k)}: 시작 자세 데이터셋 {e['dataset']} 없음" for k, e in cfg["plates"].items()
+                 if not _start_dataset_ok(e["dataset"])]
+    return {**cfg, "labels": LABELS, "problems": problems}
+
+
+class WeldPlate(BaseModel):
+    plate: str
+    policy: str
+
+
+@app.post("/api/weld/config")
+def weld_config_set(req: WeldPlate):
+    """판 하나의 정책을 바꾼다. 시작 자세·작업 문장은 그 정책이 학습한 데이터셋에서 가져온다(_cut 은 원본)."""
+    from weldbot.plate_select import load_config, save_config
+    cfg = load_config()
+    if req.plate not in cfg["plates"]:
+        raise HTTPException(400, f"판 종류는 {', '.join(cfg['plates'])}")
+    pol = next((p for p in policies() if p["path"] == req.policy), None)
+    if pol is None:
+        raise HTTPException(400, "정책 폴더를 찾지 못했습니다")
+    ds = pol["trained_on"] or ""
+    if not _start_dataset_ok(ds) and _start_dataset_ok(ds.removesuffix("_cut")):
+        ds = ds.removesuffix("_cut")
+    if not _start_dataset_ok(ds):
+        raise HTTPException(400, f"이 정책의 학습 데이터셋({pol['trained_on']})이 없어 시작 자세를 구할 수 없습니다")
+    import pandas as pd
+    task = str(pd.read_parquet(ROOT / "datasets" / (pol["trained_on"] or ds) / "meta/tasks.parquet").index[0]) \
+        if (ROOT / "datasets" / (pol["trained_on"] or ds) / "meta/tasks.parquet").exists() else cfg["plates"][req.plate]["task"]
+    cfg["plates"][req.plate] = {"policy": req.policy, "dataset": ds, "task": task}
+    save_config(cfg)
+    return weld_config()
 
 
 class HomeRequest(BaseModel):
     dataset: str = "real_tplate_v1"
+    auto_plate: bool = False   # :8790 "초기 설정": YOLO 판 판정 → 그 판 정책의 시작 자세
 
 
 @app.post("/api/arm/home")
 def arm_home(req: HomeRequest):
+    if req.auto_plate:
+        if problems := weld_config()["problems"]:
+            raise HTTPException(400, "config/weld_policies.json — " + "; ".join(problems))
+        return {"ok": True, "pid": launch("home", ["scripts/arm_home.py", "--auto-plate"])}
     info = ROOT / "datasets" / req.dataset / "meta/info.json"
     if not NAME.match(req.dataset) or not info.exists() or json.loads(info.read_text())["total_episodes"] < 1:
         raise HTTPException(400, "시작 자세를 구할 데이터셋이 없습니다")
@@ -324,6 +458,12 @@ def arm_home_stop():
         raise HTTPException(409, "원위치 이동 중이 아닙니다")
     os.kill(pid, signal.SIGINT)  # the goal stops advancing; torque stays on
     return {"ok": True}
+
+
+@app.post("/api/arm/torque-off")
+def arm_torque_off():
+    """Follower torque off (scripts/arm_torque.py). The arm falls under gravity: the caller confirms first."""
+    return {"ok": True, "pid": launch("torque", ["scripts/arm_torque.py", "--off"])}
 
 
 @app.post("/api/rollout/stop")
