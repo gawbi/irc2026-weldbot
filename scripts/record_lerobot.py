@@ -75,6 +75,24 @@ def ramp_to_leader(follower, leader, start, deg_s=30.0, hz=50, timeout_s=20.0, i
         time.sleep(1 / hz)
 
 
+SEAM_YOLO_RESET = f"http://127.0.0.1:{os.environ.get('WELDBOT_SEAM_YOLO_PORT', '8792')}/api/reset"
+
+
+def reset_seam_colors():
+    """Clear the YOLO view's laser-progress colours (scripts/seam_yolo_view.py, separate process) so each
+    episode/reset starts blue again. Fire-and-forget on a thread: the record loop never waits on it,
+    and nothing happens if the YOLO view is not running."""
+    import urllib.request
+
+    def post():
+        try:
+            urllib.request.urlopen(urllib.request.Request(SEAM_YOLO_RESET, data=b"", method="POST"), timeout=0.5).close()
+        except Exception:
+            pass
+
+    threading.Thread(target=post, daemon=True, name="seam-yolo-reset").start()
+
+
 def add_countdowns(preroll_s, status=None):
     """lerobot-record only announces phases by voice. Show a live countdown line in the terminal
     for every recording/reset phase, and run teleop for preroll_s (not recorded) before the first
@@ -94,6 +112,8 @@ def add_countdowns(preroll_s, status=None):
     def run(label, kwargs, phase="reset", episode=None):
         if status:
             status(phase=phase, episode=episode, seconds=kwargs["control_time_s"])
+        if phase in ("recording", "reset"):  # new episode or reset: YOLO "welded" colours start blue again
+            reset_seam_colors()
         done = threading.Event()
         thread = threading.Thread(target=show, args=(label, kwargs["control_time_s"], done), daemon=True)
         thread.start()

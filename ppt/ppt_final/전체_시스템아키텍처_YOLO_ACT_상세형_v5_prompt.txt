@@ -1,0 +1,16 @@
+Tool: built-in image_gen (imagegen skill)
+Source: 전체_시스템아키텍처_YOLO_ACT_상세형_v4.png
+Output: 전체_시스템아키텍처_YOLO_ACT_상세형_v5.png
+
+Use case: precise-object-edit. Make ONE local cleanup to the attached architecture diagram: remove its bottom explanatory footer. Preserve the entire rest of the image exactly, including dimensions, composition, all component text, boxes, icons, colors, arrow connections, title, and whitespace. Do not move, redraw, resize or reflow anything.
+
+Erase these footer elements ONLY:
+- The small rounded legend rectangle at the very bottom-left (approximately x24..579, y891..932 in the 1672x941 source), including its outline, the little teal solid/dashed line samples, and all its text: "실선: 영상·제어·상태 흐름" and "점선: YOLO → ACT 연계 설계".
+- The narrow separator mark immediately to its right.
+- The black explanatory sentence along the bottom center: "ACT의 기존 용접선 특징 입력은 템플릿 검출 기반이며, YOLO 직접 연계는 설계로 표시함."
+
+Fill the erased areas seamlessly with the same pale background, leaving an empty clean bottom margin. Do NOT crop the canvas.
+Crucially PRESERVE the teal "HTTP 응답" and "웹 자원 · 영상 · 상태 · 검출 결과" labels at the bottom RIGHT and their response arrow; these are part of the actual architecture, not the explanatory footer. Preserve all black/navy text elsewhere in the diagram. Keep the existing dashed YOLO-to-ACT arrow and its in-diagram label "용접선 특징 · 연계 설계" unchanged.
+
+Output the complete image with only the footer legend and footer note removed. No new words or symbols.
+

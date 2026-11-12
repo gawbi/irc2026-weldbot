@@ -1,0 +1,53 @@
+Loading outputs/seamdet/seam2b_top/weights/last.engine for TensorRT inference...
+[11/11/2026-22:22:49] [TRT] [I] Loaded engine size: 8 MiB
+[11/11/2026-22:22:49] [TRT] [I] [MS] Running engine with multi stream info
+[11/11/2026-22:22:49] [TRT] [I] [MS] Number of aux streams is 4
+[11/11/2026-22:22:49] [TRT] [I] [MS] Number of total worker streams is 5
+[11/11/2026-22:22:49] [TRT] [I] [MS] The main stream provided by execute/enqueue calls is the first worker stream
+[11/11/2026-22:22:49] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +19, now: CPU 0, GPU 25 (MiB)
+비교 이미지 1010 장, 클래스 {0: 'tplate_seam', 1: 'corner3_seam'}, 키포인트 11
+{
+ "weights": "outputs/seamdet/seam2b_top/weights/last.pt",
+ "engine": "outputs/seamdet/seam2b_top/weights/last.engine",
+ "images": 1010,
+ "pairs": 1010,
+ "detect_mismatch": 0,
+ "kpt_px_maxdiff": {
+  "median": 0.521,
+  "p95": 1.202,
+  "max": 3.139
+ },
+ "vis_maxdiff": {
+  "median": 0.024,
+  "p95": 0.198,
+  "max": 0.422
+ },
+ "conf_diff": {
+  "median": 0.002,
+  "p95": 0.004,
+  "max": 0.022
+ },
+ "occ_flip": "72/11110",
+ "ms_pt": {
+  "median": 8.094,
+  "p95": 11.634,
+  "max": 14.949
+ },
+ "ms_trt": {
+  "median": 3.765,
+  "p95": 6.534,
+  "max": 9.398
+ },
+ "gt_kpt_px_pt": {
+  "median": 0.932,
+  "p95": 1.418,
+  "max": 2.882
+ },
+ "gt_vis_acc_pt": 97.62,
+ "gt_kpt_px_trt": {
+  "median": 0.91,
+  "p95": 1.474,
+  "max": 2.738
+ },
+ "gt_vis_acc_trt": 97.7
+}

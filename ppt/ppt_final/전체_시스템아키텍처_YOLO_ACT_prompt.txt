@@ -1,0 +1,49 @@
+Tool: built-in image_gen (imagegen skill)
+Source image: ppt_final/전체_시스템아키텍처_그림형2.png
+Final output: ppt_final/전체_시스템아키텍처_YOLO_ACT.png
+
+Initial prompt:
+Use case: infographic-diagram, precise edit/redraw of an existing system architecture slide.
+Input image 1 is the EDIT TARGET: existing Korean WeldBot system architecture diagram. Redraw a polished, highly readable updated version that adds YOLO seam detection and explains the requested YOLO-to-ACT welding system. Retain its pale cool-gray background, navy Korean headings, teal vision elements, blue policy/control elements, orange robot/servo elements, purple hand-detection elements, thin rounded boxes and simple outlined camera/robot/hand/browser icons. High-resolution 16:9 landscape, preferably 2560x1440 or larger. Korean typography must be crisp, correctly spelled, generous whitespace, no overlapping arrows or text.
+
+Header exact text:
+"WELDBOT / SYSTEM ARCHITECTURE"
+"7축 자율용접 로봇 시스템"
+"YOLO 용접선 검출 · ACT 기반 용접 동작 생성"
+
+Make the main processing flow the visual hero, across the middle from left to right. Two cameras outside the PC at left, five modest rounded blocks inside a large outlined "로컬 PC" container, robot outside at right. Each node has readable title and two short description lines:
+left cameras labeled "상단 카메라", "손목 카메라"; their lines merge, labeled "USB · RGB", into frame buffer.
+1 "프레임 버퍼" / "OpenCV · RGB" / "상단 / 손목 영상"
+2 "YOLO 용접선 검출" / "키포인트 · 마스크" / "용접선 위치 · 가림 정보"
+3 "ACT 정책" / "LeRobot · 추론" / "용접 추종 동작 생성"
+4 "정지·복귀 제어" / "ACT / STOP / HOME" / "실행 상태 관리"
+5 "서보 제어" / "USB–Serial · TTL" / "목표 관절값 전송"
+right robot icon "용접 매니퓰레이터" / "7축 · 용접선 추종"
+
+Edges: cameras -> buffer solid teal, buffer -> YOLO solid teal with "RGB"; YOLO -> ACT must be a prominently visible DASHED teal arrow with the short label "용접선 정보" and a smaller second line "연계 설계". ACT -> state control solid blue with "동작 청크"; state control -> servo solid blue with "목표값"; servo -> robot solid orange/blue with "제어 명령". No arrow may run through a box or its text.
+An additional solid teal bypass routed ABOVE main flow connects frame buffer directly to ACT with label "원본 RGB"; this is crucial to show ACT still receives images, not only YOLO outputs.
+Orange feedback path from robot/servo routes under the main flow back to ACT with upward arrow into ACT bottom, labeled "현재 관절값 q · 상태 피드백". The control and feedback paths need different directions and clear arrowheads.
+
+Lower within local PC, place a purple "손 검출" / "상단 영상" box with a small hand outline icon, fed by a branch from frame buffer. It outputs a purple connection labeled "감지 / 해제" into the state-control box. Below state control, small readable text "손 해제 + 복귀 허용". Hand detection is a separate branch, never part of YOLO seam detection.
+
+Use a bottom monitoring band visually secondary to the main control flow. Include:
+"영상 캐시" / "JPEG · 상단 / 손목"
+"Flask 웹 서비스" / "영상 스트리밍 · 검출 결과 · 로봇 상태" / "화면 · 영상 · 상태 API"
+"웹 클라이언트" / "브라우저 · 다중 PC 접속"
+The frame buffer feeds the cache, YOLO detection results feed web service, servo feedback/state feeds web service; cache -> Flask -> client via teal arrows. Flask/client link labeled "HTTP". Keep these few arrows very tidy in a lower corridor, minimal crossings.
+Retain web service concept from original; simplify away WSGI routing/template file implementation boxes to create space for the added perception/control flow.
+
+Bottom legend exact text, clear but secondary:
+"실선: 영상·제어·상태 흐름    점선: YOLO → ACT 연계 설계"
+Small factual footnote:
+"현재 코드의 ACT 용접선 특징 입력은 템플릿 검출 기반이며, YOLO 직접 연계는 설계로 표시함."
+
+Constraints: Preserve Korean project naming, two-camera sensing, ACT, servo, hand detection, stop/home control, local-PC boundary, browser monitoring, robot and measured-state feedback. Do not invent numeric performance, calibration, 3D coordinates, path planners, cloud services, training steps or additional hardware. Avoid tiny text and excessive engineering details. Diagram must convey YOLO locates seam, ACT generates welding motions with RGB and joint-state observations, controller executes. Keep exactly one YOLO block and one ACT block. No broken Korean glyphs, no watermark.
+
+Wire-routing revision prompt:
+Edit this generated Korean system architecture diagram. Preserve all existing wording, box design, icons, colors, overall 16:9 composition, legibility and the dashed YOLO-to-ACT arrow. Make ONLY a diagram wire-routing correction so the connections do not imply wrong data paths:
+1. The teal vertical wire from the bottom of YOLO to Flask currently runs BEHIND/THROUGH the purple hand detection box. Reroute this YOLO-to-Flask wire to the RIGHT of the hand detection box, through empty whitespace, then enter Flask at its top. It must visibly bypass the hand box with no contact. If crossing a purple or orange line, use a small bridge hop or a clear gap to show NO junction. Keep the independent frame buffer -> hand detection arrow unchanged.
+2. Current joint feedback must visibly originate at the ROBOT icon, distinct from the outgoing servo command arrow. Draw an orange return wire starting beneath the robot icon and returning leftward on the existing orange feedback corridor into the bottom of ACT; keep "현재 관절값 q · 상태 피드백". Remove the misleading connection branching from the servo COMMAND line. Connect this robot feedback line to the bottom of the servo box with a short vertical line and a small orange junction dot, to express servo readback. The orange branch to Flask must visibly join this feedback wire with a junction dot, instead of starting at the text.
+3. The web client runs outside the local PC. Adjust ONLY the lower-right local-PC enclosure boundary so that "웹 클라이언트" box is outside the local PC enclosure, while Flask/cache remain inside. Preserve whitespace. All "용접 매니퓰레이터" text must fit entirely within the canvas with a comfortable right margin.
+No additional content. Do not change Korean text, legend or footnote. Crisp high resolution.
+

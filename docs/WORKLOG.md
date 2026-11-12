@@ -1562,3 +1562,10 @@ Recorded the actual web browser with the 3D overview at left and native raw top/
   사용자 결정으로 HF `_ckpts` 5개도 중간 step 을 지우고 마지막 step 만(각 0.62 GB) 남긴 뒤 기록을 합침(super_squash_history, 용량 반환). → **중간 ACT 체크포인트는 로컬·HF 어디에도 없음.** 마지막 step(seam 002000, trim 008000, corner3·cut·mark 020000)은 로컬과 HF 둘 다 있음.
 - 남은 큰 것: `irc2026`(gawbi) 41 GB(Isaac Sim 가상환경 17 GB 포함), `~/.cache/huggingface/datasets`(LeRobot 변환 캐시 8.5 GB, 자동 재생성), pip 캐시 5.5 GB, Omniverse 캐시 5.4 GB.
 - `.env.hf`(HF 토큰)가 공용 컴퓨터에 남아 있음 — 업로드 끝났으니 지우거나 토큰 폐기 필요.
+
+## 2026-11-12 — 용접 시작 버튼: YOLO로 판 판정 → ACT 정책 자동 선택
+
+- **흐름**: 8780 "용접 시작" → `rollout_lerobot.py --auto-plate` → 손 감시 준비 → 팔이 움직이기 전에 상단 카메라 8장을 seam2b YOLO로 판정(`weldbot/plate_select.py`) → `config/weld_policies.json`의 그 판 정책·시작 자세 데이터셋·작업 문장으로 실행. 판정 결과는 실행 기록 `summary.json`의 `plate_select`.
+- **규칙**: 판이 6장 이상, 한 종류만, 신뢰도 중앙값 0.8 이상. 아니면 팔을 움직이지 않고 종료(팔이 판을 가림·판 없음·두 종류 섞임·신뢰도 낮음). 끝점 접근(C)은 T판 시연으로만 맞춰져 있어 ㄱ자 판정 시 생략.
+- **기본 정책**: T판 `act_real_tplate_v1_trim` 008000, ㄱ자 `act_real_corner3_v1` 020000. GUI 드롭다운에서 바꾸면 json 저장(시작 자세·작업 문장은 그 정책의 학습 데이터셋에서).
+- **확인**: 실제 상단 카메라(T판 놓인 상태)로 판정만 실행 → T판 직선 8/8장, conf 0.984, 3.2초(TensorRT 엔진). `tests/test_plate_select.py` 5개 통과. ㄱ자 판 실측과 팔 실행은 아직.

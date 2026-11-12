@@ -571,4 +571,9 @@ def _ports_by_usb_serial():
     except (OSError, ValueError, ImportError):
         return {}
     dev = {p.serial_number: p.device for p in list_ports.comports() if p.serial_number}
-    return {role: dev.get(want.get(role)) for role in ("follower", "leader")}
+    out = {role: dev.get(want.get(role)) for role in ("follower", "leader")}
+    # udev 고정 이름(config/udev/99-weldbot-so102.rules)이 같은 장치를 가리키면 그 이름을 쓴다(로그·설정에 남는 경로가 안 바뀜)
+    for role, alias in (("follower", "/dev/so102_follower"), ("leader", "/dev/so102_leader")):
+        if out[role] and os.path.exists(alias) and os.path.realpath(alias) == os.path.realpath(out[role]):
+            out[role] = alias
+    return out

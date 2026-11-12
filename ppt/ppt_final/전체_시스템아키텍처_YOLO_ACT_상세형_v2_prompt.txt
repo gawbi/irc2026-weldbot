@@ -1,0 +1,19 @@
+Tool: built-in image_gen (imagegen skill)
+Source: 전체_시스템아키텍처_YOLO_ACT_상세형.png
+Output: 전체_시스템아키텍처_YOLO_ACT_상세형_v2.png
+
+Use case: text-localization / precise text edit. Edit the attached Korean WeldBot architecture image with ONLY TWO localized text changes. The user explicitly says to retain everything else. Preserve the entire canvas dimensions, composition, all other text exactly, all existing boxes, colors, icons, all arrows and connections, their positions, layout, fonts, background, footer, legend. Do not redesign or simplify anything.
+
+CHANGE 1: In the blue box in the upper-middle titled "YOLO 용접선 검출", KEEP that exact title and KEEP the blue keypoint/bounding-box icon. REMOVE the three smaller explanatory lines below the title:
+"YOLO-pose / YOLO-seg"
+"키포인트 · 마스크"
+"용접선 위치 · 가림 검출"
+Erase these lines cleanly so the existing pale blue box background shows through. The box must contain ONLY the existing title and existing icon. Keep box position and size unchanged. Do not insert substitute description text.
+
+CHANGE 2: In the pale teal box directly underneath titled "용접선 정보", KEEP the exact title and the box size/position. REMOVE both existing body lines "시작점 · 끝점 (u, v)" and "검출 신뢰도 · 가림 정보". REPLACE the body with these EXACT two lines, centered, matching the existing body font weight and color:
+"용접 진행·완료 판정"
+"가림 감지 지점 → 빨간색 표시"
+Make these two lines legible and fit comfortably inside the existing box, with appropriate font size, no wrapping beyond two lines. Do not include confidence, endpoint coordinates, pose/seg terminology, or any other new text.
+
+All other portions of the attached image must remain visually identical: title, subtitle, frame buffer, cameras, ACT, hand detection, servo, stop/home control, robot, detailed Flask WSGI/URL routing/handlers/folders, web-client, all connection labels including dashed integration design, q/q*, footer and legend. This is not a new layout. Output the complete updated image with these two local text edits only.
+

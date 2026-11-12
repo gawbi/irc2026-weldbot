@@ -1,0 +1,5 @@
+# SO-102 서보 보드(CH343, 1a86:55d3) → 고정 이름. USB를 다른 구멍에 꽂거나 다시 꽂아도 같은 이름.
+#   팔로워(12V) 5AE6053717 → /dev/so102_follower,  리더(5V) 5AB0158890 → /dev/so102_leader
+# 설치: sudo cp config/udev/99-weldbot-so102.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", ATTRS{serial}=="5AE6053717", SYMLINK+="so102_follower", GROUP="dialout", MODE="0660"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", ATTRS{serial}=="5AB0158890", SYMLINK+="so102_leader", GROUP="dialout", MODE="0660"

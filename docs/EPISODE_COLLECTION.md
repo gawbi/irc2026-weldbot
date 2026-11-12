@@ -115,3 +115,10 @@ bash scripts/run_lerobot_gui.sh        # http://127.0.0.1:8780 (카메라 8770 �
 - **끝점은 YOLO만 쓴다(11-11 밤, 템플릿 폐기)**: A·B 끝점, C 접근, 참고 에피소드 순위가 모두 상단 용접선 YOLO(`seam2b_top`, T판 + corner3, TensorRT FP16 엔진)를 쓴다. YOLO 끝점은 예전 템플릿보다 시작이 19 px, 끝이 10 px 안쪽이다(바닥판 옆변과 만나는 점). 이 절의 템플릿 수치(점수 0.78~1.0, ep19 11 px 1위)는 예전 기록이다(YOLO로는 ep16이 6.5 px로 1위). C 접근 모델은 YOLO로 다시 맞췄다(레이저 켠 점 오프셋 −24 → −5.5 px). 이전 데이터셋(`seam_features.json`에 `detector` 없음)에 A·B를 켜고 이어 녹화하면 멈추니 새 데이터셋을 쓴다. 자세한 내용은 `docs/YOLO_TENSORRT.md`.
 - **C 접근** `weldbot/seam_approach.py`(`rollout_lerobot.py --approach`, GUI "끝점 접근(C)"): 검출한 시작 끝점 → 시연에서 맞춘 선형 모델(`scripts/fit_seam_approach.py` → `config/seam_approach_tplate.json`, 레이저 켤 때 자세 LOO 오차 2.4~6.9°)로 경유점 3개를 15°/s로 지나 → 레이저 켜기 → 상단 카메라 초록 점을 목표(끝 + 시연 평균 −24, −9 px)에 맞추도록 어깨 회전·손목 굽힘을 관절당 최대 8° 보정 → 정책 시작. 손 감시 적용.
 - **참고 에피소드 겹쳐 보기**(GUI 왼쪽): 끝점에서 레이저를 잘 켠 순(`outputs/seam_endpoints/real_tplate_v1.json`, ep19가 11 px로 가장 가까움)으로 고르고, `scripts/make_reference.py`가 화면용 프레임을 만든다. 녹화가 시작되면 0초부터 같이 재생되며 레이저 구간을 막대로 보여 준다. 화면 표시만 하고 녹화 데이터에는 들어가지 않는다.
+
+## 카메라 · YOLO · 녹화를 따로 돌리기 (11-11 밤)
+
+- 카메라 `wang-cameras`(5558, USB를 여는 유일한 프로세스), YOLO 보기 `weldbot-seam-yolo`(:8792, 구독만), 녹화 `record_lerobot.py`(A·B 옵션 없이 = YOLO를 띄우지 않고 원본 영상만 저장)는 서로 다른 프로세스다.
+- YOLO는 나중에 붙인다: `trim_episodes.py <원본> <원본>_cut`(YOLO 없음) / `trim_episodes.py <원본> <원본>_mark --seam-marker`(상단 영상에 끝점 표시). 같은 원본에서 둘 다 만들어 비교 학습할 수 있고, 원본은 바뀌지 않는다.
+- YOLO 보기의 "용접됨" 색(레이저가 지나간 곳 파랑→빨강)은 녹화가 **에피소드 녹화를 시작할 때와 리셋에 들어갈 때** 자동으로 지워진다(`record_lerobot.reset_seam_colors`, :8792 `/api/reset`에 비동기 POST, 녹화 루프는 기다리지 않음). 로봇 실행도 시작 자세에 도착하면 한 번 지운다. GUI의 "색 초기화" 버튼은 그대로 쓸 수 있다.
+- 학습 진행은 GUI(:8780) 왼쪽 "학습 진행" 칸에 보인다: `outputs/*_날짜_시각.log`(lerobot-train 로그)를 읽기만 해서 스텝·남은 시간·loss 곡선·체크포인트·GPU 온도(`logs/thermal`)를 3초마다 갱신한다. 로그가 2분 넘게 안 바뀌면 "멈춤"(노트북 꺼짐 등 → 체크포인트에서 이어 학습).

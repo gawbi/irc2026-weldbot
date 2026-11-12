@@ -1,0 +1,73 @@
+Tool: built-in image_gen (imagegen skill)
+Source: 전체_시스템아키텍처_그림형2.png
+Output: 전체_시스템아키텍처_YOLO_ACT_상세형.png
+
+Use case: infographic-diagram. EDIT TARGET is the attached ORIGINAL detailed Korean system architecture image, NOT the recent simplified redesign. The user explicitly disliked the simplified redesign. Produce an updated detailed architecture with the same visual density and technical decomposition as this original, adding YOLO seam detection. This is an ADDITIVE EDIT of the original diagram: retain ALL original subsystem boxes, their detailed text, icons, and relationships, and add the new YOLO detection branch and its seam-information block. Reflow and slightly resize blocks to fit; do NOT collapse the Flask architecture or turn the image into a simple horizontal pipeline.
+
+Canvas: landscape 16:9, high resolution 2560x1440 or above, exceptionally clear Korean lettering and generous sharp thin orthogonal connectors. Flat vector-like technical diagram in the ORIGINAL style: uniform very pale cool-gray background, white panel interiors, navy headings, muted pale teal/blue/orange/purple boxes with subtle borders, NO textures, NO heavy gradient, NO decorative shadows. Use the original outlined camera icons left, orange robot arm bottom-left, microchip icon in ACT, hand outline upper-right, folder icons below web stack, and three monitor icons in a separate web-client panel bottom-right.
+Exact header: "WELDBOT / SYSTEM ARCHITECTURE" then "7축 자율용접 로봇 시스템". A small secondary subtitle can read "YOLO 용접선 검출 · ACT 기반 용접 제어".
+
+LAYOUT: Closely preserve the source arrangement: external cameras on far left stacked vertically, robot below them. A large stepped-outline "로컬 PC" enclosure covers the upper-right control/perception area and extends down around the detailed Flask server, leaving the web-client panel outside the enclosure at lower-right. Allocate roughly the upper 55% to perception/control and the lower 30% to the Flask/client architecture.
+Inside the upper part of local PC make FOUR aligned columns and TWO rows:
+Top row left-to-right: [프레임 버퍼] [YOLO 용접선 검출] [ACT 정책] [손 검출].
+Bottom row left-to-right: [영상 캐시] [용접선 정보] [서보 제어] [정지·복귀 제어].
+Give plenty of internal and external margins for connectors; no line must run through unrelated blocks or labels.
+
+EXACT ORIGINAL COMPONENT TEXT TO PRESERVE:
+External cameras: "상단 카메라", "손목 카메라". Merge both camera wires into the frame buffer with label "USB".
+"프레임 버퍼" and "OpenCV · RGB".
+"영상 캐시" and "JPEG · 상단 / 손목".
+"ACT 정책" and "LeRobot · 추론", with the ACT chip icon.
+"손 검출" and "Interrupt Event", with hand icon.
+"정지·복귀 제어", "ACT / STOP / HOME", "손 해제 + 복귀 허용", "Home: 지정 좌표".
+"서보 제어", "USB–Serial · TTL".
+External robot: "용접 매니퓰레이터" and "7축".
+
+ADDED YOLO COMPONENTS:
+In the new top-row YOLO box title "YOLO 용접선 검출", with a simple outlined bounding-box/keypoints icon to match the other technical icons. Three readable lines: "YOLO-pose / YOLO-seg", "키포인트 · 마스크", "용접선 위치 · 가림 검출".
+New box beneath YOLO: title "용접선 정보", body "시작점 · 끝점 (u, v)" and "검출 신뢰도 · 가림 정보".
+Flow is buffer -> YOLO via solid teal arrow "RGB"; YOLO -> seam-information box below via solid teal downward arrow "검출 결과"; seam-information box -> ACT via a clearly DASHED teal arrow labeled "용접선 특징 · 연계 설계". Route that dashed arrow in the open gap between second/third columns, entering ACT's left lower edge. This is conceptual integration, not implemented direct YOLO control.
+Also retain a separate solid teal frame-buffer -> ACT arrow routed ABOVE these boxes labeled "원본 RGB". And retain the independent frame-buffer -> hand-detection arrow along an even higher lane labeled "상단 영상". Those overhead lines must not touch each other or run through the "로컬 PC" heading.
+Buffer -> image cache vertical teal arrow.
+
+CONTROL CONNECTIONS:
+ACT -> stop/recovery box solid blue arrow q*, routed through the gap to the right of ACT.
+Hand detection -> stop/recovery box purple downward arrow labeled "감지 / 해제".
+Stop/recovery -> servo blue leftward arrow labeled "명령".
+Servo -> stop/recovery separate orange rightward arrow "q".
+Servo -> ACT upward orange arrow "q", with routing through the gap between the rows and third/fourth columns, without touching the dashed seam input.
+Servo -> physical robot BLUE arrow labeled "제어 명령 · 목표값": leave servo lower edge, route through a narrow horizontal wiring corridor below the control panels and then down the left outside local PC to the robot. Arrowhead at robot.
+Physical robot -> servo separate ORANGE feedback arrow labeled "상태 피드백 · 현재 위치": start at robot, route next to but separate from the command wire, arrowhead at servo bottom.
+A clearly connected orange branch from servo state feeds the web handler's status input, labeled "상태". State wires and command wires are distinct.
+
+DETAILED WEB ARCHITECTURE: RETAIN ALL THESE ORIGINAL BOXES, not a combined summary.
+A large outlined nested panel titled "Flask 웹 서비스 · 설계안" in lower-left/center within local PC.
+Inside top row:
+1 box "웹 서버" / "(WSGI)"
+blue rightward arrow to
+2 box "URL 라우팅" / "URL Map"
+blue rightward arrow to
+3 larger white handlers box with three individually colored lines:
+"index() · 화면" in blue,
+"video_feed() · 영상" in teal,
+"status() · 상태" in orange.
+Below handlers, two thin gray dependency arrows go to outlined folder icons:
+"templates/" / "HTML · Jinja2"
+"static/" / "CSS · JS · 이미지".
+Keep folders and filenames fully visible, just as original.
+Image cache -> video_feed handlers via solid teal JPEG line labeled "JPEG".
+YOLO/seam-information results -> web handlers via a distinct teal wire labeled "검출 결과 · 오버레이"; route it in a spare corridor between the upper/lower subsystems and enter handlers at a distinct port. If edges cross, use a small bridge gap; crossing does not mean connection unless there is an explicit dot.
+Servo state -> status handlers via orange line labeled "상태".
+
+EXTERNAL CLIENT PANEL: Preserve bottom-right "웹 클라이언트", "브라우저 · 다중 PC 접속", three outlined desktop displays, labels "PC 1", "PC 2", "PC N".
+Blue HTTP request line from CLIENT, around the upper perimeter of the Flask panel, to WEB SERVER (WSGI), labeled "HTTP 요청", arrowhead at WSGI. Avoid running through panel heading.
+Teal response line from HANDLERS along the bottom/right outside the Flask panel to CLIENT, labeled "HTTP 응답", sublabel "웹 자원 · 영상 · 상태 · 검출 결과", arrowhead at client.
+Make arrow destinations explicit. Do not imply browser client is inside local PC.
+
+At bottom margin, unobtrusive small legend:
+"실선: 영상·제어·상태 흐름   점선: YOLO → ACT 연계 설계"
+Then one short factual footnote:
+"ACT의 기존 용접선 특징 입력은 템플릿 검출 기반이며, YOLO 직접 연계는 설계로 표시함."
+
+CRITICAL REQUIREMENTS: Detailed technical architecture as rich as the ORIGINAL. Preserve original individual WSGI, URL Map, handlers, templates/, static/, JPEG, HTTP request/response, q/q*, control feedback, hand interrupt and home details. Add ONLY the YOLO detection and seam feature extraction/integration information; no invented database, cloud, calibration, 3D mapping, simulation, training workflow or performance claims. Text must be spelled exactly and remain legible. Arrows should be crisp orthogonal, never cut through blocks/text, especially near headers. Use whitespace efficiently; match the original's calm schematic appearance. Output one complete final image.
+

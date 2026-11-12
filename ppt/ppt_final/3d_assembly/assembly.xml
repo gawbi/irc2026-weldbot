@@ -1,0 +1,66 @@
+<mujoco model="soarm101_7dof">
+  <compiler angle="radian" meshdir="/home/hsgawbi/irc2026-donghee/ros2_ws/src/soarm101_7dof_description/meshes" />
+
+  <asset>
+    <mesh name="base_so101" content_type="model/stl" file="base_so101.stl" />
+    <mesh name="base_motor_holder_so101" content_type="model/stl" file="base_motor_holder_so101.stl" />
+    <mesh name="0_sts3215" content_type="model/stl" file="0_sts3215.stl" />
+    <mesh name="rotation_pitch_so101" content_type="model/stl" file="rotation_pitch_so101.stl" />
+    <mesh name="motor_holder_so101_base" content_type="model/stl" file="motor_holder_so101_base.stl" />
+    <mesh name="upper_arm_so101" content_type="model/stl" file="upper_arm_so101.stl" />
+    <mesh name="6_under_arm_ver3" content_type="model/stl" file="6_under_arm_ver3.stl" />
+    <mesh name="motor_holder_so101_wrist" content_type="model/stl" file="motor_holder_so101_wrist.stl" />
+    <mesh name="7dof_1_ver8_dumy" content_type="model/stl" file="7dof_1_ver8_dumy.stl" />
+    <mesh name="7dof_2_ver8_dumy" content_type="model/stl" file="7dof_2_ver8_dumy.stl" />
+  <texture name="sky" type="skybox" builtin="flat" rgb1="0.93 0.95 0.98" rgb2="0.93 0.95 0.98" width="32" height="32" /><material name="m_purple" rgba="0.36 0.1 0.78 1" specular="0.25" shininess="0.35" /><material name="m_motor" rgba="0.045 0.045 0.05 1" specular="0.45" shininess="0.6" /><material name="m_pink" rgba="1.0 0.13 0.55 1" specular="0.3" shininess="0.4" /><material name="m_laser" rgba="0.02 0.02 0.02 1" specular="0.6" shininess="0.8" /><material name="m_cam" rgba="0.08 0.08 0.09 1" specular="0.4" shininess="0.5" /><mesh name="ee_body" file="/home/hsgawbi/irc2026-donghee/hardware/end_effector/01_body_print.stl" scale="0.001 0.001 0.001" /><mesh name="ee_jaw" file="/home/hsgawbi/irc2026-donghee/hardware/end_effector/02_jaw_print.stl" scale="0.001 0.001 0.001" /><mesh name="ee_bracket" file="/home/hsgawbi/irc2026-donghee/hardware/end_effector/03_bracket_v6_print.stl" scale="0.001 0.001 0.001" /><mesh name="cam_mount" file="/home/hsgawbi/irc2026-donghee/hardware/wrist_cam_mount/wrist_cam_mount_p28(main).stl" scale="0.001 0.001 0.001" /><mesh name="cam_module" file="/home/hsgawbi/irc2026-donghee/hardware/wrist_cam_mount/wrist_camera_so101_v1.stl" /></asset>
+
+  <worldbody>
+    <body name="base_link">
+      <inertial pos="-0.0235535 -2.8491e-05 0.0341959" quat="0.428302 0.54477 0.566714 0.445667" mass="0.139292" diaginertia="0.000122912 0.000119557 0.000114282" />
+      <geom pos="-0.0452 6.25484e-09 0" quat="0.5 0.5 0.5 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="base_so101" material="m_purple" />
+      <geom pos="-0.0452 6.25483e-09 -0.0001" quat="0.5 0.5 0.5 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="base_motor_holder_so101" material="m_purple" />
+      <geom pos="-0.0125 6.2516e-09 0.0461" quat="1 0 0 2.21305e-10" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="0_sts3215" material="m_motor" />
+      <body name="shoulder_link" pos="0 0 0.0648">
+        <inertial pos="0.0309635 1.75909e-05 0.0211648" quat="0.999652 -0.00131512 0.0122473 -0.0233291" mass="0.102259" diaginertia="9.76598e-05 9.69727e-05 2.35772e-05" />
+        <joint name="shoulder_pan" range="-3.00197 3.03687" actuatorfrcrange="-2.94 2.94" />
+        <geom pos="-0.012 6.25185e-09 -0.0464" quat="1.26918e-09 1.26918e-09 -0.707107 -0.707107" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="rotation_pitch_so101" material="m_purple" />
+        <geom pos="0.0678 6.28717e-09 -0.0158499" quat="0.5 0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="motor_holder_so101_base" material="m_purple" />
+        <geom pos="0.0306 0.000400006 0.0417" quat="0.5 0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="0_sts3215" material="m_motor" />
+        <body name="upper_arm_link" pos="0.0306 0.016 0.0542">
+          <inertial pos="-0.0839047 -0.0159114 0.00659734" quat="-0.00193601 0.76025 -0.00158329 0.649626" mass="0.122563" diaginertia="0.000199416 0.000184127 4.73711e-05" />
+          <joint name="shoulder_lift" range="-1.39626 0.383972" actuatorfrcrange="-2.94 2.94" axis="0 -1 0" />
+          <geom pos="-0.065085 -0.0161 -0.012" quat="0.707107 0.707107 1.56488e-10 1.56488e-10" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="upper_arm_so101" material="m_purple" />
+          <geom pos="-0.11257 -0.01555 0.0155" quat="0.5 0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="0_sts3215" material="m_motor" />
+          <body name="lower_arm_link" pos="-0.11257 5e-05 0.028">
+            <inertial pos="0.0908281 -0.0160617 0.00261145" quat="-0.0033791 0.687943 0.00410133 0.725746" mass="0.116177" diaginertia="0.000203917 0.000184175 3.35879e-05" />
+            <joint name="elbow_flex" range="-0.034907 3.14159" actuatorfrcrange="-2.94 2.94" axis="0 -1 0" />
+            <geom pos="0.0648499 -0.0161 -0.0319895" quat="1.26918e-09 -1.26918e-09 0.707107 -0.707107" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="6_under_arm_ver3" material="m_purple" />
+            <geom pos="0.0648499 -0.0161 -0.0319895" quat="1.26918e-09 -1.26918e-09 0.707107 -0.707107" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="motor_holder_so101_wrist" material="m_purple" />
+            <geom pos="0.1224 -0.0156 0.00521047" quat="0.707107 0.707107 1.56488e-10 1.56488e-10" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="0_sts3215" material="m_motor" />
+            <body name="wrist_flex_link" pos="0.1349 -4.52891e-10 0.00521046">
+              <inertial pos="0.0313315 -0.016336 0.000197151" quat="0.0264154 0.707362 -0.0337258 0.705553" mass="0.075818" diaginertia="3.1107e-05 2.86762e-05 1.77597e-05" />
+              <joint name="wrist_flex" range="-1.15192 1.43117" actuatorfrcrange="-2.94 2.94" axis="0 -1 0" />
+              <geom pos="-0.404324 -0.11636 -0.00107542" quat="0.707107 1.56488e-10 -0.707107 1.56488e-10" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="7dof_1_ver8_dumy" material="m_purple" />
+              <geom pos="0.0379738 -0.0166 6.25715e-09" quat="1 0 0 2.21298e-10" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="0_sts3215" material="m_motor" />
+              <body name="wrist_yaw_link" pos="0.0504738 -0.0166 0.0187">
+                <inertial pos="0.0356074 0.00673314 -0.0179028" quat="0.541541 0.461065 -0.530826 0.460842" mass="0.087889" diaginertia="3.99624e-05 3.41802e-05 2.39579e-05" />
+                <joint name="wrist_yaw" range="-1.46608 1.43117" actuatorfrcrange="-2.94 2.94" />
+                <geom pos="-0.404324 -0.00107542 0.08206" quat="0.5 -0.5 -0.5 0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="7dof_2_ver8_dumy" material="m_purple" />
+                <geom pos="0.0374697 0.013 -0.0184" quat="0.5 -0.5 0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="0_sts3215" material="m_motor" />
+                <body name="gripper_link" pos="0.0561697 0.000500007 -0.0184">
+                  <inertial pos="0.0253789 0.000626571 0.000184403" quat="0.619628 0.333847 -0.617585 0.350993" mass="0.0876" diaginertia="4.59119e-05 3.9511e-05 2.54927e-05" />
+                  <joint name="wrist_roll" range="-3.14159 3.14159" actuatorfrcrange="-2.94 2.94" axis="1 0 0" />
+                  <geom pos="0.023375 -0.0077 -6.25719e-09" quat="0.707107 0 0 -0.707107" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="0_sts3215" material="m_motor" />
+                  <body name="jaw_link" pos="0.023375 -0.0202 0.0187">
+                    <inertial pos="0.0299397 0.00154114 -0.0192735" quat="0.490065 0.475211 0.508051 0.525257" mass="0.012" diaginertia="6.60334e-06 5.2577e-06 1.86442e-06" />
+                    <joint name="gripper" range="-0.139626 0.628319" actuatorfrcrange="-2.94 2.94" axis="0 0 -1" />
+                  </body>
+                <geom name="ee_body" type="mesh" mesh="ee_body" pos="0.023153 0.002604 -0.002074" quat="-0.500000 0.500000 -0.500000 0.500000" material="m_pink" contype="0" conaffinity="0" mass="0" /><geom name="ee_bracket" type="mesh" mesh="ee_bracket" pos="0.058673 -0.003421 0.027426" quat="-0.630231 0.630231 -0.320638 0.320638" material="m_pink" contype="0" conaffinity="0" mass="0" /><geom name="ee_jaw" type="mesh" mesh="ee_jaw" pos="0.022663 -0.043560 -0.000600" quat="-0.564978 0.564978 -0.425206 0.425206" material="m_pink" contype="0" conaffinity="0" mass="0" /><geom name="laser" type="cylinder" size="0.0065" fromto="0.02466 -0.05456 0.02823 0.09732 -0.00145 0.02823" material="m_laser" contype="0" conaffinity="0" mass="0" /><geom name="laser_lens" type="cylinder" size="0.004" fromto="0.09732 -0.00145 0.02823 0.09797 -0.00098 0.02823" rgba="0.25 0.9 0.35 1" contype="0" conaffinity="0" mass="0" /><geom name="cam_mount" type="mesh" mesh="cam_mount" pos="0.031500 0.015000 0.025900" quat="0.499800 0.499800 0.500202 -0.500198" material="m_purple" contype="0" conaffinity="0" mass="0" /><geom name="cam_module" type="mesh" mesh="cam_module" pos="-0.006590 -0.002500 0.075340" quat="-0.379552 0.596610 -0.596608 0.379546" material="m_cam" contype="0" conaffinity="0" mass="0" /></body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  <light directional="true" castshadow="true" pos="0.3 -0.4 1.2" dir="-0.25 0.35 -1" diffuse="0.55 0.55 0.55" specular="0.25 0.25 0.25" /><light directional="true" castshadow="false" pos="-0.5 0.6 0.6" dir="0.5 -0.6 -0.5" diffuse="0.25 0.25 0.27" specular="0.05 0.05 0.05" /></worldbody>
+<visual><global offwidth="3200" offheight="3200" /><quality shadowsize="8192" offsamples="8" /><headlight ambient="0.42 0.42 0.44" diffuse="0.45 0.45 0.45" specular="0.08 0.08 0.08" /><map znear="0.002" haze="0" /><rgba haze="0.93 0.95 0.98 1" /></visual></mujoco>

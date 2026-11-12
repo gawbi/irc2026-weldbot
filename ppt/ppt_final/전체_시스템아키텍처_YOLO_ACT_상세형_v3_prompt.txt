@@ -1,0 +1,18 @@
+Tool: built-in image_gen (imagegen skill)
+Source: 전체_시스템아키텍처_YOLO_ACT_상세형_v2.png
+Output: 전체_시스템아키텍처_YOLO_ACT_상세형_v3.png
+
+Use case: precise-object-edit of a Korean system architecture diagram. The attached image is the edit target. The user explicitly wants to preserve ALL existing architecture content and style except for removing ONE redundant information box and connecting YOLO directly to ACT and Flask. Keep the exact canvas size, layout, all other box coordinates, text, icons, arrows, colors, background, detailed Flask subcomponents and footer unchanged. Do not redesign or simplify other parts.
+
+REMOVE THE ENTIRE pale-teal "용접선 정보" box below the blue YOLO box, including its outline, fill, title, and its two black lines "용접 진행·완료 판정" and "가림 감지 지점 → 빨간색 표시". Restore the plain original background in that region. Do not replace it with any new box, title, black body text or decorative icon.
+
+Then create exactly TWO direct outgoing connections from the existing blue "YOLO 용접선 검출" box:
+1. YOLO -> ACT 정책: a teal DASHED orthogonal arrow with exact label "용접선 특징 · 연계 설계". This arrow must start at the bottom-right portion of the YOLO box, descend a short distance into the existing gap between rows, turn right, then point upward into the bottom of the ACT policy box. It must be visibly connected to the YOLO box and ACT box, not start in empty whitespace. Use the same arrow routing corridor and label location as the existing dashed edge where practical. No seam-information box between YOLO and ACT. Avoid the adjacent orange q feedback wire.
+2. YOLO -> Flask handlers: a SOLID teal arrow starting at a DIFFERENT port on the bottom of the YOLO box, vertically descending through the newly empty area where the deleted information box was, then continuing along the existing teal wire corridor into the top of the white Flask handlers box (the one containing index(), video_feed(), status()). Keep this wire's existing label "검출 결과 · 오버레이". Only the handler entrance should have an arrowhead; remove the old intermediate downward arrowhead and redundant "검출 결과" label that formerly pointed into the deleted box. No broken wire where the deleted box used to be.
+If crossing unrelated command/state wires, keep crossings unconnected, preferably with a tiny bridge/gap. Do not add junction dots except true connections.
+
+KEEP the blue YOLO box exactly as is: title "YOLO 용접선 검출" and blue bounding-box/keypoints icon ONLY; no pose/seg or other description text.
+KEEP ALL other visual elements exactly as in the attached image, including:
+camera/USB/RGB paths, frame buffer, image cache/JPEG, original RGB feed into ACT, top-camera feed to hand detection, ACT chip and LeRobot text, hand interrupt, stop/home recovery details, orange servo box inside local PC, q/q* edges, robot command and feedback, "Flask 웹 서비스 · 설계안", WSGI, URL Map, handlers, templates/static folder icons and text, HTTP request and response wiring, all three client PCs, legend and factual footer.
+Output the complete updated image. This is a minimal localized deletion and connector reroute, not a new layout. Ensure the only removed content is the redundant seam-information box and its now-redundant intermediate-arrow label.
+

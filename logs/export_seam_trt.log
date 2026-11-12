@@ -1,0 +1,67 @@
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+Ultralytics 8.4.190 🚀 Python-3.12.3 torch-2.11.0+cu130 CUDA:0 (NVIDIA GeForce RTX 5070 Laptop GPU, 7706MiB)
+YOLO11n-pose summary (fused): 109 layers, 2,979,928 parameters, 0 gradients, 8.0 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'outputs/seamdet/seam2b_top/weights/last.pt' with input shape (1, 3, 640, 640) BCHW and output shape(s) (1, 72, 8400) (6.0 MB)
+[31m[1mrequirements:[0m Ultralytics requirement ['onnxruntime-gpu'] not found, attempting AutoUpdate...
+WARNING ⚠️ [31m[1mrequirements:[0m ❌ AutoUpdate skipped (offline)
+
+[34m[1mONNX:[0m starting export with onnx 1.23.2 opset 18...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.99...
+[34m[1mONNX:[0m export success ✅ 0.8s, saved as 'outputs/seamdet/seam2b_top/weights/last.onnx' (11.7 MB)
+
+[34m[1mTensorRT:[0m starting export with TensorRT 11.4.0.106...
+[11/11/2026-22:14:59] [TRT] [I] [MemUsageChange] Init CUDA: CPU +0, GPU +0, now: CPU 1003, GPU 1687 (MiB)
+FP16 변환(헤드 model.23 디코딩 37 노드 FP32 유지) → outputs/seamdet/seam2b_top/weights/last.fp16.onnx
+[11/11/2026-22:14:59] [TRT] [I] ----------------------------------------------------------------
+[11/11/2026-22:14:59] [TRT] [I] Input filename:   outputs/seamdet/seam2b_top/weights/last.fp16.onnx
+[11/11/2026-22:14:59] [TRT] [I] ONNX IR version:  0.0.8
+[11/11/2026-22:14:59] [TRT] [I] Opset version:    18
+[11/11/2026-22:14:59] [TRT] [I] Producer name:    pytorch
+[11/11/2026-22:14:59] [TRT] [I] Producer version: 2.11.0
+[11/11/2026-22:14:59] [TRT] [I] Domain:           
+[11/11/2026-22:14:59] [TRT] [I] Model version:    0
+[11/11/2026-22:14:59] [TRT] [I] Doc string:       
+[11/11/2026-22:14:59] [TRT] [I] ----------------------------------------------------------------
+[34m[1mTensorRT:[0m input "images" with shape(1, 3, 640, 640) DataType.FLOAT
+[34m[1mTensorRT:[0m output "output0" with shape(1, 72, 8400) DataType.FLOAT
+[34m[1mTensorRT:[0m building FP16 engine as outputs/seamdet/seam2b_top/weights/last.engine
+[11/11/2026-22:15:00] [TRT] [I] [MemUsageChange] Init builder kernel library: CPU +192, GPU +5, now: CPU 1491, GPU 1694 (MiB)
+[11/11/2026-22:15:00] [TRT] [I] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[11/11/2026-22:15:00] [TRT] [I] Compiler backend is used during engine build.
+[11/11/2026-22:15:21] [TRT] [I] Detected 1 inputs and 1 output network tensors.
+[11/11/2026-22:15:21] [TRT] [I] Total Host Persistent Memory: 80 bytes
+[11/11/2026-22:15:21] [TRT] [I] Total Device Persistent Memory: 0 bytes
+[11/11/2026-22:15:21] [TRT] [I] Max Scratch Memory: 19253760 bytes
+[11/11/2026-22:15:21] [TRT] [I] [BlockAssignment] Started assigning block shifts. This will take 1 steps to complete.
+[11/11/2026-22:15:21] [TRT] [I] [BlockAssignment] Algorithm ShiftNTopDown took 0.013185ms to assign 1 blocks to 1 nodes requiring 19253760 bytes.
+[11/11/2026-22:15:21] [TRT] [I] Total Activation Memory: 19253760 bytes
+[11/11/2026-22:15:21] [TRT] [I] Total Weights Memory: 7288064 bytes
+[11/11/2026-22:15:21] [TRT] [I] Compiler backend is used during engine execution.
+[11/11/2026-22:15:21] [TRT] [I] Engine generation completed in 21.1623 seconds.
+[11/11/2026-22:15:21] [TRT] [I] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 11 MiB
+[34m[1mTensorRT:[0m export success ✅ 22.9s, saved as 'outputs/seamdet/seam2b_top/weights/last.engine' (8.4 MB)
+
+Export complete (23.6s)
+Results saved to [1m/home/hsgawbi/irc2026-donghee/outputs/seamdet/seam2b_top/weights/last.engine[0m
+Predict:         yolo predict task=pose model=outputs/seamdet/seam2b_top/weights/last.engine imgsz=640 quantize=16
+Validate:        yolo val task=pose model=outputs/seamdet/seam2b_top/weights/last.engine imgsz=640  quantize=16
+Visualize:       https://netron.app
+엔진 생성 outputs/seamdet/seam2b_top/weights/last.engine (24 s, 8.8 MB)
+Loading outputs/seamdet/seam2b_top/weights/last.engine for TensorRT inference...
+[11/11/2026-22:15:21] [TRT] [I] Loaded engine size: 8 MiB
+[11/11/2026-22:15:21] [TRT] [I] [MS] Running engine with multi stream info
+[11/11/2026-22:15:21] [TRT] [I] [MS] Number of aux streams is 4
+[11/11/2026-22:15:21] [TRT] [I] [MS] Number of total worker streams is 5
+[11/11/2026-22:15:21] [TRT] [I] [MS] The main stream provided by execute/enqueue calls is the first worker stream
+[11/11/2026-22:15:21] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +19, now: CPU 0, GPU 25 (MiB)
+Traceback (most recent call last):
+  File "/home/hsgawbi/irc2026-donghee/scripts/export_seam_trt.py", line 136, in <module>
+    main()
+  File "/home/hsgawbi/irc2026-donghee/scripts/export_seam_trt.py", line 95, in main
+    if kpt_count(m_trt) != n or dict(m_trt.names) != dict(m_pt.names):
+       ^^^^^^^^^^^^^^^^
+  File "/home/hsgawbi/irc2026-donghee/weldbot/seam_yolo.py", line 50, in kpt_count
+    return model.predictor.model.kpt_shape[0] // 2
+           ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'model'

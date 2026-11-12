@@ -1,0 +1,18 @@
+{
+ "_doc": "용접 시작 버튼(YOLO 판 판정 → ACT 정책 선택). weldbot/plate_select.py. 8780 GUI에서 판별 정책을 바꾸면 이 파일이 저장됨.",
+ "frames": 8,
+ "need": 6,
+ "min_conf": 0.8,
+ "plates": {
+  "tplate_seam": {
+   "policy": "outputs/hf_act_real_tplate_v4_mark_step-100000",
+   "dataset": "real_tplate_v4_mark",
+   "task": "T자 용접판 필릿 용접선 레이저 추종"
+  },
+  "corner3_seam": {
+   "policy": "outputs/runpod_act_real_corner3_v4_mark_100k_step-030000",
+   "dataset": "real_corner3_v4_mark",
+   "task": "corner3 바닥 용접선 레이저 추종"
+  }
+ }
+}

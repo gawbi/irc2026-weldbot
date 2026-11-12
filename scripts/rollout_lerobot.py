@@ -17,6 +17,10 @@ Before the policy starts this script
   4. walks the follower at --ramp-deg-s to the dataset's median start pose, so the policy starts
      from the pose it was trained to start from,
   5. starts the hand guard and refuses to run unless it sees the camera and no hand for 1 s.
+
+--auto-plate (GUI "용접 시작"): after the hand guard is ready and before the arm moves, the top camera is
+run through the seam YOLO (T-plate line / corner3 V); the plate type picks --policy, --dataset and --task
+from config/weld_policies.json (weldbot/plate_select.py). No clear plate -> exit without moving.
 """
 import argparse
 import os
@@ -62,7 +66,7 @@ def ramp_follower_to(port, pose, deg_s, hz=50, timeout_s=30.0, interlock=None, m
             goal["gripper"] = (cal.range_min + GRIPPER_INSET_TICKS if raw["gripper"] < cal.range_min
                                else cal.range_max - GRIPPER_INSET_TICKS)
         bus.sync_write("Goal_Position", goal, normalize=False)
-        bus.enable_torque()
+        bus.enable_torque(num_retry=3)  # 11-12: USB 재연결 직후 id 3 응답 한 번 누락으로 실행 실패 → 재시도
         time.sleep(0.5)
         target = {k: float(v) for k, v in bus.sync_read("Present_Position").items()}
         gap = max(abs(pose[k] - target[k]) for k in JOINTS)
@@ -169,6 +173,55 @@ def install_weave(amp_deg, hz, joint="wrist_flex", laser_closed=17.0, ramp_s=0.5
     SO102Follower.send_action = send_action
 
 
+def laser_presses_for(dataset):
+    """How many laser presses a demo of this dataset has: T-plate 1 seam, corner3 2 seams (11-12 check:
+    real_tplate_v4 40/40 episodes 1 press, real_corner3_v4 73/74 two presses + one 0.5 s blip)."""
+    name = str(dataset)
+    return 1 if "tplate" in name else 2 if "corner3" in name else 0
+
+
+def install_laser_stop(presses, after_s, report, laser_closed=17.0, min_press_s=1.0, merge_s=0.5):
+    """End the rollout after_s seconds after the policy lets go of the laser button for the `presses`-th
+    time (commanded gripper back above laser_closed %), instead of idling until --seconds.
+    Why (11-12): demos end ~2-4 s after the last release, but the run kept going for the full --seconds
+    with the arm doing nothing useful. A press counts only if it lasted min_press_s; an opening shorter
+    than merge_s is the same press (one corner3 demo has a 0.5 s blip right before the real press).
+    Stops through the rollout's shutdown event, i.e. exactly like Ctrl+C: the arm then walks home."""
+    from lerobot.rollout.strategies.core import RolloutStrategy
+    from lerobot_robot_so102 import SO102Follower
+    send, init_engine = SO102Follower.send_action, RolloutStrategy._init_engine
+    st = {"event": None, "t0": None, "seg": None, "last_on": None, "count": 0, "stop_at": None}
+
+    def hooked_init_engine(self, ctx):
+        init_engine(self, ctx)
+        st["event"] = ctx.runtime.shutdown_event
+
+    def send_action(robot, action):
+        now = time.monotonic()
+        st["t0"] = st["t0"] or now
+        if float(action.get("gripper.pos", 100.0)) < laser_closed:
+            st["seg"] = st["seg"] or now
+            st["last_on"] = now
+        elif st["seg"] is not None and now - st["last_on"] >= merge_s:
+            length = st["last_on"] - st["seg"]
+            if length >= min_press_s:
+                st["count"] += 1
+                report.setdefault("presses", []).append(
+                    {"start_s": round(st["seg"] - st["t0"], 2), "length_s": round(length, 2)})
+                print(f"레이저 {st['count']}/{presses}번째 끝 ({st['seg'] - st['t0']:.1f}초부터 {length:.1f}초)", flush=True)
+                if st["count"] >= presses and st["stop_at"] is None:
+                    st["stop_at"] = st["last_on"] + after_s
+            st["seg"] = None
+        if st["stop_at"] is not None and now >= st["stop_at"] and st["event"] is not None and not st["event"].is_set():
+            report["stopped_s"] = round(now - st["t0"], 2)
+            print(f"레이저 {presses}번 끝나고 {after_s:.1f}초 → 자동 종료 ({now - st['t0']:.1f}초)", flush=True)
+            st["event"].set()
+        return send(robot, action)
+
+    RolloutStrategy._init_engine = hooked_init_engine
+    SO102Follower.send_action = send_action
+
+
 class Trace:
     """Log what the policy saw and commanded (11-11: the policy sometimes jumped to the end pose and
     nothing was recorded). <dir>/trace.jsonl has one line per control step (state, action sent);
@@ -244,7 +297,9 @@ class Trace:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--policy", type=Path, required=True, help="pretrained_model 폴더 (config.json, model.safetensors)")
+    ap.add_argument("--policy", type=Path, help="pretrained_model 폴더 (config.json, model.safetensors)")
+    ap.add_argument("--auto-plate", action="store_true",
+                    help="상단 카메라 YOLO로 판 종류(T판/ㄱ자)를 보고 config/weld_policies.json 의 정책·시작 자세·작업 선택")
     ap.add_argument("--seconds", type=float, default=40)
     ap.add_argument("--dataset", default="real_corner3_v1", help="시작 자세를 구할 datasets/<이름>")
     ap.add_argument("--task", default="corner3 바닥 용접선 레이저 추종")
@@ -265,10 +320,21 @@ def main():
     ap.add_argument("--weave-deg", type=float, default=0.0, help="위빙 폭 ±°(0이면 끔). 레이저 켜진 동안만")
     ap.add_argument("--weave-hz", type=float, default=1.0, help="위빙 주기(Hz)")
     ap.add_argument("--weave-joint", default="wrist_flex", choices=["wrist_flex", "wrist_yaw", "wrist_roll"])
+    ap.add_argument("--laser-stop", default="auto",
+                    help="레이저를 N번째로 끈 뒤 --laser-stop-after 초에 자동 종료. auto = T판 1, corner3 2(데이터셋 이름), off = 끔")
+    ap.add_argument("--laser-stop-after", type=float, default=1.0, help="마지막 레이저 끈 뒤 종료까지(s)")
     ap.add_argument("--trace-dir", type=Path, help="실행 기록 폴더 (기본 outputs/rollouts/<시각>)")
     ap.add_argument("--no-trace", action="store_true", help="실행 기록 끄기")
     a, extra = ap.parse_known_args()
-    if not (a.policy / "config.json").exists() or not (a.policy / "model.safetensors").exists():
+    if a.auto_plate:
+        from weldbot.plate_select import load_config
+        plate_cfg = load_config()
+        for k, e in plate_cfg["plates"].items():
+            if not (ROOT / e["policy"] / "model.safetensors").exists():
+                sys.exit(f"config/weld_policies.json {k} 정책 폴더가 없음: {e['policy']}")
+    elif a.policy is None:
+        sys.exit("--policy 또는 --auto-plate 필요")
+    if a.policy is not None and not ((a.policy / "config.json").exists() and (a.policy / "model.safetensors").exists()):
         sys.exit(f"정책 폴더가 아님: {a.policy}")
 
     import subprocess
@@ -285,6 +351,22 @@ def main():
         except RuntimeError as exc:
             sys.exit(f"{exc} — 작업 영역에서 손을 빼고 다시 실행 (로그: journalctl --user -u wang-hand-guard)")
         print("손 감시 준비됨: 상단 카메라에 손이 보이면 즉시 정지 후 복귀", flush=True)
+    plate_pick = None
+    if a.auto_plate:
+        from weldbot.plate_select import LABELS, choose_plate
+        print("판 판정: 상단 카메라 YOLO …", flush=True)
+        plate_pick = choose_plate(plate_cfg)
+        votes = ", ".join(f"{LABELS.get(k, k)} {v['n']}장 conf {v['conf']:.2f}" for k, v in plate_pick["votes"].items())
+        if not plate_pick["plate"]:
+            sys.exit(f"판 판정 실패, 팔은 움직이지 않음: {plate_pick['reason']} ({votes or '검출 없음'})")
+        entry = plate_cfg["plates"][plate_pick["plate"]]
+        a.policy, a.dataset, a.task = ROOT / entry["policy"], entry["dataset"], entry["task"]
+        print(f"판 판정: {LABELS.get(plate_pick['plate'], plate_pick['plate'])} (conf {plate_pick['conf']:.2f}, "
+              f"{plate_pick['seen']}/{plate_pick['frames']}장, {plate_pick['seconds']:.1f}초) → 정책 {entry['policy']}",
+              flush=True)
+        if a.approach and plate_pick["plate"] != "tplate_seam":
+            a.approach = False
+            print("  끝점 접근(C)은 T판 시연으로만 맞춰져 있어 이 판에서는 생략", flush=True)
     stop_teleop_bridge()
     from weldbot.hardware import _ports_by_usb_serial
     port = _ports_by_usb_serial().get("follower")
@@ -293,6 +375,8 @@ def main():
     pose, n = dataset_start_pose(ROOT / "datasets" / a.dataset)
     print(f"데이터셋 {n}개 에피소드의 시작 자세 중앙값: " + ", ".join(f"{k} {v:.1f}" for k, v in pose.items()), flush=True)
     ramp_follower_to(port, pose, a.ramp_deg_s, interlock=interlock, max_gap=a.max_start_gap)
+    from record_lerobot import reset_seam_colors
+    reset_seam_colors()  # YOLO view (:8792) "welded" colours start blue for this run
 
     approach_report = None
     if a.approach:
@@ -333,6 +417,13 @@ def main():
     if a.weave_deg > 0:  # installed after the soft start, so the soft start also limits the weave
         install_weave(a.weave_deg, a.weave_hz, a.weave_joint)
         print(f"위빙: 레이저 켜진 동안 {a.weave_joint} ±{a.weave_deg:.1f}° {a.weave_hz:.2f} Hz", flush=True)
+    laser_stop = {}
+    presses = laser_presses_for(a.dataset) if a.laser_stop == "auto" else 0 if a.laser_stop == "off" else int(a.laser_stop)
+    if presses > 0:
+        # installed after the rate limit / weave, so it sees the policy's own gripper command
+        install_laser_stop(presses, a.laser_stop_after, laser_stop)
+        laser_stop.update(presses_needed=presses, after_s=a.laser_stop_after)
+        print(f"자동 종료: 레이저를 {presses}번째로 끄고 {a.laser_stop_after:.1f}초 뒤 (최대 {a.seconds:.0f}초)", flush=True)
     trace = None
     if not a.no_trace:
         folder = a.trace_dir or ROOT / "outputs/rollouts" / time.strftime("%Y%m%d_%H%M%S")
@@ -346,8 +437,8 @@ def main():
         if trace:
             trace.close(policy=str(a.policy), dataset=a.dataset, task=a.task, seconds=a.seconds,
                         weave={"deg": a.weave_deg, "hz": a.weave_hz, "joint": a.weave_joint},
-                        approach=approach_report, seam={"marker": seam_marker, "state": seam_state},
-                        start_pose=pose, hand_guard_tripped=bool(interlock and interlock.tripped.is_set()))
+                        approach=approach_report, seam={"marker": seam_marker, "state": seam_state}, laser_stop=laser_stop,
+                        start_pose=pose, plate_select=plate_pick, hand_guard_tripped=bool(interlock and interlock.tripped.is_set()))
     if interlock and interlock.tripped.is_set():
         print(f"손 인터록으로 중단됨: {interlock.reason}", flush=True)
 

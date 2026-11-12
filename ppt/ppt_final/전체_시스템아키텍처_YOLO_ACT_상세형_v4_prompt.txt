@@ -1,0 +1,37 @@
+Tool: built-in image_gen (imagegen skill)
+Source: 전체_시스템아키텍처_YOLO_ACT_상세형_v3.png
+Output: 전체_시스템아키텍처_YOLO_ACT_상세형_v4.png
+
+Layout prompt:
+Use case: precise layout correction for the attached Korean WeldBot architecture diagram. The user requests ONLY box placement/spacing/alignment cleanup. The source is already the approved content. Keep every existing word, icon, color, connection, arrow direction, dashed-versus-solid style, complete Flask architecture, and legend/footnote. Do not reintroduce the deleted "용접선 정보" box or any removed black descriptions.
+
+Two requested improvements:
+A. The single title "YOLO 용접선 검출" is too high in its blue rectangle. Move it DOWN so its text is vertically centered at the same height as the blue keypoint/bounding-box icon. Treat icon plus title as a balanced horizontal group, with generous consistent padding. Preserve the title's blue bold font and icon. This box must contain only that icon and that title, no subtitle. Its height and visual weight should match the other upper-row boxes.
+B. After removal of the green information box, the lower control row has a large EMPTY CELL between "영상 캐시" and "서보 제어". Rebalance this row as THREE evenly spaced boxes across the local-PC upper area, not a four-column grid with an empty slot. Make 영상 캐시, 서보 제어, 정지·복귀 제어 similar widths and align their tops and bottoms. Move servo LEFT toward the available central space, widen video-cache and servo appropriately, and distribute the remaining gaps equally. This is spacing cleanup, not adding a component. Leave all their existing internal text unchanged and centered with sufficient padding. The three-box row should feel balanced across the four-box top row, with no conspicuous missing-cell gap.
+
+Concrete layout guide using the source's 1672-by-941 coordinates (scale proportionally if necessary):
+- Keep header, exterior camera icons/labels and robot, PC outline, top row, Flask panel and client panel in their existing overall locations.
+- Top row remains frame-buffer around x387..626, YOLO around x681..987, ACT around x1026..1299, hand detection around x1353..1615, y215..333. Only center YOLO title vertically as requested.
+- Lower row should use roughly x387..720 for video cache, x830..1163 for servo, x1280..1615 for stop/recovery, all y390..505. Thus all three lower boxes are about 333 px wide, with balanced 110-117 px gaps; servo is no longer too far right. This guide is approximate: prioritize neat balance and clean routing.
+- Keep the detailed Flask panel and all internal WSGI, URL Map, index/video_feed/status, templates/static boxes and icons completely intact.
+- Re-route only connector bends needed to match the moved/resized lower boxes. Direct YOLO-to-Flask solid teal output can descend through the free gap between video-cache and servo (about x760), then use its current lower route into the handlers. Keep its label "검출 결과 · 오버레이".
+- Keep the direct dashed YOLO-to-ACT "용접선 특징 · 연계 설계" connection in the gap below the two top boxes, connected at both ends. Servo current-state q feedback should use a separate orange lane to ACT without crossing this dashed input.
+- Keep stop/recovery -> servo blue leftward "명령" and servo -> stop/recovery orange rightward "q", now adjusted to the new gap. Keep ACT q* -> stop/recovery, and hand detection "감지 / 해제" -> stop/recovery.
+- Keep buffer -> video cache, video-cache JPEG -> Flask, servo status -> Flask, servo -> robot BLUE command, robot -> servo ORANGE measured-state feedback. Maintain separate lanes and clear arrowheads.
+- Keep the raw RGB bypass into ACT and upper-image input into hand detection, USB inputs, full HTTP request/response wiring and all associated labels.
+
+Style must match the source exactly: very pale background, thin colored orthogonal arrows, pale rounded rectangles, Korean navy typography, technical line icons. All text must remain correctly spelled, comfortably within boxes and clear of lines. Preserve all details and content from the reference. NO new text, NO removed text beyond none, NO new boxes, NO simplification, NO changed system semantics. Output one complete revised diagram, same landscape aspect ratio.
+
+Label correction prompt:
+Make only two tiny local corrections to this otherwise finished Korean architecture diagram. Preserve EVERYTHING else pixel-faithfully, including the newly centered "YOLO 용접선 검출" title, all three evenly distributed lower boxes, fonts, colors, box positions, all text, arrows, background and footnote.
+1. Restore the missing teal arrow label "JPEG" on the image-cache-to-Flask wire. The wire leaves the bottom of the "영상 캐시" box, descends at approximately x650 to y588, goes right to x850, then down to y630 and right toward the handler box. Put the exact text "JPEG" in teal in the clear whitespace at approximately x790, y617, just LEFT of the short vertical wire segment x850 between y588 and y630, above the Flask's "URL 라우팅" box. This is the only added text. Match the diagram's connector label font, size and color. Do NOT put JPEG on the separate "검출 결과 · 오버레이" line.
+2. The orange q feedback arrow from the top of the servo box ends a few pixels below the ACT box. Extend only its upward arrowhead/last vertical segment by those few pixels so it clearly touches the bottom border of the ACT box. Do not move its label q or any boxes.
+No other changes whatsoever. The user requested placement changes only, so preserve the rest of the current edited image exactly. Output the entire complete image.
+
+Final cleanup prompt:
+This is a SINGLE LOCAL ERASURE, not a redraw. Keep the attached diagram completely unchanged except erase one accidental duplicate orange arrow.
+
+Look immediately BELOW the ACT chip icon, at the gap between the blue ACT box and the orange servo box. There are currently TWO orange upward paths from servo toward ACT. KEEP the RIGHTHAND bent orange path with the lowercase "q" label exactly unchanged. ERASE ONLY the LEFTMOST extra straight orange vertical arrow that is directly underneath the ACT chip and alongside the teal dashed input arrow. This unwanted straight orange line is at approximately x1080 from y390 to y333, ending in a large orange triangle at ACT's bottom border. Remove that orange line and its orange triangle, restoring the plain background. Preserve the neighboring TEAL DASHED input arrow completely, including its upward arrowhead. There must be ONLY ONE orange servo-to-ACT connection afterwards: the existing bent orange path labeled q.
+
+Do not alter anything else. In particular preserve the JPEG text INSIDE the Flask panel, aligned near its heading at roughly x790,y610. Preserve all other lines, text, typography, centered YOLO title, three balanced lower boxes, detailed Flask components, cameras, robot, client, colors, footer and canvas. Output the entire image after this one precise erasure.
+
