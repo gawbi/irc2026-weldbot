@@ -70,3 +70,37 @@ RunPod(A100 80 GB, Jupyter 접속 `.env.runpod`)에는 HF 토큰을 두지 않�
   ```
   main 의 가장 큰 step 을 받아 그 step 부터 이어간다(옵티마이저·RNG 포함). 더 늘리려면 `--steps=150000` 처럼 덧붙인다.
   로컬 사본에서 이어 갈 때는 `--config_path=outputs/runpod/<run>/checkpoints/<step>/pretrained_model/train_config.json --resume=true` + 같은 덮어쓰기.
+
+## 검증 분리 · 영상 변형 · 3090 은 학습만 (11-13)
+
+배경과 결과는 `docs/ROBUSTNESS.md`. 여기서는 실행 방법만.
+
+- **분할 파일** `splits/<원본>.json`(= 저장소의 `config/splits/`, `scripts/make_val_split.py` 가 만듦): 판 자리별 분할.
+  `pos1` = 자리마다 1개 검증, `lpo` = 가운데 자리 하나를 통째로 뺌(+ 나머지 자리 1개씩).
+- **`run_act_3090.sh` 추가 변수**: `VAL_SPLIT=splits/real_tplate_v4.json VAL_NAME=pos1|lpo`(학습에서 검증 에피소드를 뺌),
+  `VAL_PARTS=val` 또는 `val_seen,val_unseen`, `VAL_WATCH=0`(그 컴퓨터에서 검증 안 돌림), `VAL_DEVICE=cpu|cuda`,
+  `AUG=1`(영상 변형 `aug_light.json`), `UPLOAD=0`(HF 안 올림, 실험용), `SAVE=5000`(체크포인트 간격).
+- **3090 Ti 는 학습만**(사용자 요청 11-13): `VAL_WATCH=0` 으로 띄우고, 검증은 노트북이 HF 에 올라온 체크포인트를 받아서 한다
+  (`scripts/val_pull_hf.py`, user unit `weldbot-val-pull-<이름>`, 결과 `outputs/eval/<저장소>_val.jsonl`). 평가·시험을 3090 에서 돌리지 말 것.
+- **OMEN 2호**: `val_watch.py` 가 학습과 같이 돌며 체크포인트마다 CPU 로 검증 → `<run>/val.jsonl`, 로그 `<NAME>_val.log`.
+- **멈추기** `OUTS=<결과 폴더> bash stop_run.sh <NAME>` — 대기열·run 스크립트·학습·업로더·검증 감시를 이름으로 골라 끈다.
+  ssh 한 줄에 `pkill -f run_act_3090.sh` 와 `bash run_act_3090.sh` 를 같이 쓰면 pkill 이 그 ssh 셸 자신을 죽인다(11-13 에 겪음).
+- **대기열** `queue_omen_tplate_lpo.sh`: OMEN 에서 LPO 실험 두 개(표시 → 자름)를 차례로.
+
+```bash
+rsync -a --exclude __pycache__ scripts/remote_act/ danny@100.93.33.92:/data/danny/irc2026_act/      # splits/ 는 config/splits 를 복사해 둔 것
+# 3090: T자 표시, 자리별 1개 검증 제외 + 영상 변형, 5천 스텝마다 저장·업로드, 검증은 노트북에서
+ssh danny@100.93.33.92 'cd /data/danny/irc2026_act && (SAVE=5000 VAL_SPLIT=splits/real_tplate_v4.json VAL_NAME=pos1 VAL_WATCH=0 AUG=1 \
+  NAME=act_real_tplate_v4_mark_valaug_100k DATASET=real_tplate_v4_mark REPO=danny1002/act_real_tplate_v4_mark_valaug \
+  setsid nohup bash run_act_3090.sh > /dev/null 2>&1 < /dev/null &)'
+systemd-run --user --collect --unit=weldbot-val-pull-mark --property=WorkingDirectory=$PWD $PWD/.venv/bin/python scripts/val_pull_hf.py \
+  --repo danny1002/act_real_tplate_v4_mark_valaug --dataset real_tplate_v4_mark --split config/splits/real_tplate_v4.json --name pos1 --parts val --steps 100000
+# OMEN 2호: LPO 실험(표시 → 자름), HF 업로드 없음
+ssh ubuntu@100.77.131.80 'cd ~/irc2026_act && (SAVE=5000 setsid nohup bash queue_omen_tplate_lpo.sh > /dev/null 2>&1 < /dev/null &)'
+```
+
+| 학습 | 컴퓨터 | 데이터 | 스텝 / 저장 | HF |
+|---|---|---|---|---|
+| act_real_tplate_v4_mark_valaug_100k (11-13) | 3090 Ti, batch 8 | real_tplate_v4_mark 중 32개(pos1 검증 8개 제외) + 영상 변형 | 100k / 5k | danny1002/act_real_tplate_v4_mark_valaug |
+| act_real_tplate_v4_mark_lpo_100k (11-13) | OMEN 2호, batch 4 | real_tplate_v4_mark 중 28개(LPO: 자리 (401,287) 5개 + 자리별 1개 제외) + 영상 변형 | 100k / 5k | 없음(실험) |
+| act_real_tplate_v4_cut_lpo_100k (11-13, 위 다음) | OMEN 2호, batch 4 | real_tplate_v4_cut, 같은 LPO 분할 + 영상 변형 | 100k / 5k | 없음(실험) |

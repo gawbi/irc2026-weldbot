@@ -20,5 +20,6 @@
     "label": "전면 카메라 (C270)",
     "device": "/dev/v4l/by-id/usb-046d_C270_HD_WEBCAM_200901010001-video-index0",
     "placement": "로봇 아래 보라색 박스 앞, 사용자 지정 고정 카메라"
-  }
+  },
+  "brightness_step": 0
 }

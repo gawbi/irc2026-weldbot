@@ -185,6 +185,7 @@ class RolloutStart(BaseModel):
     weave_joint: str = "wrist_flex"
     far_align: bool = False
     approach: bool = False
+    light_match: bool = False  # 카메라 밝기를 학습 때와 맞춤(weldbot/light_match.py). 11-13 사용자 결정: 기본은 끔(:8790 실행도 끔)
 
 
 class DeleteEpisode(BaseModel):
@@ -369,7 +370,8 @@ def rollout_start(req: RolloutStart):
               "--weave-joint", req.weave_joint,
               # same rule as recording: far from the start pose -> only with the slow option
               *(["--ramp-deg-s", 15] if req.far_align else ["--max-start-gap", 90]),
-              *(["--approach"] if req.approach else [])]
+              *(["--approach"] if req.approach else []),
+              *(["--light-match"] if req.light_match else [])]
     if req.auto_plate:
         if problems := weld_config()["problems"]:  # 판별 정책 폴더·시작 자세가 모두 있어야 시작
             raise HTTPException(400, "config/weld_policies.json — " + "; ".join(problems))

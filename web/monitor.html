@@ -96,6 +96,9 @@ button.pill:hover{border-color:var(--chart);color:var(--accent-ink)}
 .chip.alarm i{background:var(--stop)}
 .timer{padding:0 0 18px;margin-bottom:14px;border-bottom:1px solid var(--line)}
 .clock{display:block;color:var(--fg);font-size:32px;font-weight:500;line-height:1.3;letter-spacing:-1px;margin:0 0 6px;overflow-wrap:anywhere}
+.clock.prep{font-size:24px!important;color:var(--accent-ink);letter-spacing:-.4px}
+.clock.prep:after{content:"";display:inline-block;width:9px;height:9px;margin-left:10px;border-radius:50%;background:var(--accent);vertical-align:middle;animation:prep-pulse 1s ease-in-out infinite}
+@keyframes prep-pulse{50%{opacity:.2}}
 .ctl{padding:0;min-width:0}
 .ctl-content{display:flex;flex-direction:column;gap:14px}
 .ilk{display:flex;gap:9px;align-items:flex-start;padding:12px;border:1px solid #EADDC5;border-radius:8px;background:#FBF3E6;color:#8B622E}
@@ -984,7 +987,10 @@ function render(s){
   seam=s.seam;seamPill();
 
   const has=run.steps>0,t=has?run.t:0;
-  $('#clock').textContent=s.current?`${t.toFixed(1)} s`:has?`마지막 실행 ${t.toFixed(1)} s`:'—';
+  const stage=s.current?null:prepStage(s,ctl);
+  $('#clock').classList.toggle('prep',!!stage);
+  $('#clock').textContent=stage?stage.text:s.current?`${t.toFixed(1)} s`:has?`마지막 실행 ${t.toFixed(1)} s`:'—';
+  $('#clock').nextElementSibling.textContent=stage?(stage.plate?`판 확인: ${stage.plate}`:'실행 준비'):'실행 시간';
 
   drawJoints(run);
   $('#joints').classList.toggle('old',!s.current);
@@ -1006,6 +1012,23 @@ function render(s){
   else if(hand)setTile('#tile-hand','alarm','손 감지',score,score.toFixed(2));
   else if(blind)setTile('#tile-hand','warn','영상 없음',0,'—');
   else setTile('#tile-hand','','감지 없음',score,score.toFixed(2));
+}
+// ---------- 실행 준비 단계: 실행을 누른 뒤 실행 시간(초)이 나오기 전 ----------
+// rollout_lerobot.py가 찍는 줄로 단계를 정한다. 로그는 마지막 몇 줄만 오므로 단계는 앞으로만 간다.
+const PREP_TEXT=['손 없는지 확인 중','용접점 검출 확인 중','시작 자세로 이동 중','용접 준비 중','정책 시작 중'];
+const PREP_MARK=[[/^손 감시 준비됨|^판 판정: 상단 카메라/,1],[/^판 판정: .+\(conf|^데이터셋 .*시작 자세|^시작 자세까지/,2],
+  [/^시작 자세 도착/,3],[/^용접선 끝점 입력|^실행 방식|^명령 속도 제한|^자동 종료|^실행 기록|^정책 실행/,4]];
+let prep={i:0,plate:null},runPressedAt=0;
+function prepStage(s,ctl){
+  const pressed=performance.now()-runPressedAt<6000&&!(note&&note.err);
+  if(ctl.busy!=='rollout'&&s.phase!=='prepare'){prep={i:0,plate:null};return pressed?{text:PREP_TEXT[0],plate:null}:null;}
+  runPressedAt=0;
+  for(const line of ctl.busy==='rollout'?ctl.log||[]:[]){
+    const m=String(line).match(/^판 판정: (.+?) \(conf ([0-9.]+)/);
+    if(m)prep.plate=`${m[1]} (신뢰도 ${m[2]})`;
+    for(const [re,i] of PREP_MARK)if(re.test(line))prep.i=Math.max(prep.i,i);
+  }
+  return {text:PREP_TEXT[prep.i],plate:prep.plate};
 }
 // ---------- controls (POST /api/control/<action> → :8780) ----------
 let ctlState={},note=null;   // note = {text, err, until} from the last button press
@@ -1053,7 +1076,7 @@ async function act(action,label){
   }catch(e){note={text:`${label} 안 됨: ${e.message}`,err:true,until:performance.now()+8000};}
 }
 $('#b-setup').onclick=()=>act('setup','초기 설정');
-$('#b-run').onclick=()=>act('run','실행');
+$('#b-run').onclick=()=>{runPressedAt=performance.now();prep={i:0,plate:null};act('run','실행');};
 $('#b-stop').onclick=()=>act('stop','정지');
 $('#b-torque').onclick=()=>$('#tq-dialog').showModal();
 $('#tq-no').onclick=()=>$('#tq-dialog').close();

@@ -173,6 +173,69 @@ def install_weave(amp_deg, hz, joint="wrist_flex", laser_closed=17.0, ramp_s=0.5
     SO102Follower.send_action = send_action
 
 
+class ActionSmoother:
+    """Moving-average filter on the arm joints' commanded goals: while the laser is on (scope "laser")
+    or for the whole policy run (scope "all", default since 11-12 evening).
+
+    Why (11-12): ACT runs open-loop through its 100-action chunk, so within a chunk the goal moves
+    ~0.06°/step (p50) but at every chunk change it steps up to 7.7° (12 runs, every >1.5° step was at
+    step % 100 == 0). While the laser is on that step shows up in the weld line.
+      ema: f += alpha (raw - f), alpha = 1 - exp(-1 / (fps tau)); lag on a steady motion = tau
+      ma:  mean of the last `window` goals;                         lag = (window - 1) / 2 steps
+    Replaying those 12 runs (laser-on steps): off 7.68° max step; ma 10 0.76° (|out - raw| p50 0.29°);
+    ema tau 0.15 1.52° (p50 0.27°) — for a step, ma spreads it evenly over the window while ema moves
+    alpha of it at once, so ma (default) smooths the chunk change more for the same lag.
+    The gripper (laser button) is never filtered: pressing and releasing must not be delayed.
+    Laser on/off fades the filtered goal in/out over ramp_s (weight w: out = raw + w (f - raw)), and
+    the filter starts from the raw goal, so switching never steps the joints."""
+
+    def __init__(self, kind="ma", tau_s=0.15, window=10, fps=30, ramp_s=0.3, laser_closed=17.0, scope="all",
+                 bypass=None):
+        import math
+        if kind not in ("ema", "ma") or scope not in ("laser", "all"):
+            raise ValueError((kind, scope))
+        self.kind, self.window, self.laser_closed, self.scope = kind, max(1, int(window)), laser_closed, scope
+        self.bypass = bypass   # callable: True while the arm walks home (interlock return) -> fade the filter out
+        self.alpha = 1.0 - math.exp(-1.0 / (fps * tau_s)) if tau_s > 0 else 1.0
+        self.ramp = 1.0 / (ramp_s * fps) if ramp_s > 0 else 1.0
+        self.f, self.hist, self.w = None, [], 0.0
+        self.max_diff = 0.0          # largest |out - raw| seen (report)
+
+    def __call__(self, action):
+        on = self.scope == "all" or float(action.get("gripper.pos", 100.0)) < self.laser_closed
+        if self.bypass is not None and self.bypass():
+            on = False  # the return walk must reach its goal exactly, not lag behind it
+        raw = {k: float(v) for k, v in action.items() if k.endswith(".pos") and k != "gripper.pos"}
+        if not on and self.f is None:
+            return action
+        if self.f is None:  # laser just came on: start from the raw goal
+            self.f, self.hist = dict(raw), [dict(raw)]
+        elif self.kind == "ema":
+            self.f = {k: self.f.get(k, v) + self.alpha * (v - self.f.get(k, v)) for k, v in raw.items()}
+        else:
+            self.hist = (self.hist + [dict(raw)])[-self.window:]
+            self.f = {k: sum(h.get(k, v) for h in self.hist) / len(self.hist) for k, v in raw.items()}
+        self.w = min(1.0, self.w + self.ramp) if on else max(0.0, self.w - self.ramp)
+        out = dict(action)
+        for k, v in raw.items():
+            out[k] = v + self.w * (self.f[k] - v)
+            self.max_diff = max(self.max_diff, abs(out[k] - v))
+        if not on and self.w == 0.0:
+            self.f, self.hist = None, []
+        return out
+
+
+def install_smoothing(smoother):
+    """Filter the policy's goals (ActionSmoother) before the weave and the rate limit."""
+    from lerobot_robot_so102 import SO102Follower
+    send = SO102Follower.send_action
+
+    def send_action(robot, action):
+        return send(robot, smoother(action))
+
+    SO102Follower.send_action = send_action
+
+
 def laser_presses_for(dataset):
     """How many laser presses a demo of this dataset has: T-plate 1 seam, corner3 2 seams (11-12 check:
     real_tplate_v4 40/40 episodes 1 press, real_corner3_v4 73/74 two presses + one 0.5 s blip)."""
@@ -320,12 +383,34 @@ def main():
     ap.add_argument("--weave-deg", type=float, default=0.0, help="위빙 폭 ±°(0이면 끔). 레이저 켜진 동안만")
     ap.add_argument("--weave-hz", type=float, default=1.0, help="위빙 주기(Hz)")
     ap.add_argument("--weave-joint", default="wrist_flex", choices=["wrist_flex", "wrist_yaw", "wrist_roll"])
+    ap.add_argument("--smooth", choices=["ma", "ema", "off"], default="ma",
+                    help="ACT 관절 목표에 이동평균(ma 단순 / ema 지수), 범위는 --smooth-scope. 그리퍼는 안 거름")
+    ap.add_argument("--smooth-tau", type=float, default=0.15, help="ema 시간 상수(s), 클수록 부드럽고 늦음")
+    ap.add_argument("--smooth-window", type=int, default=10, help="ma 창 크기(스텝, 30 fps)")
+    ap.add_argument("--smooth-scope", choices=["all", "laser"], default="all",
+                    help="all = 정책 실행 전체, laser = 레이저 켜진 동안만. 복귀(손 감지·종료 후)에는 안 걸림")
     ap.add_argument("--laser-stop", default="auto",
                     help="레이저를 N번째로 끈 뒤 --laser-stop-after 초에 자동 종료. auto = T판 1, corner3 2(데이터셋 이름), off = 끔")
     ap.add_argument("--laser-stop-after", type=float, default=1.0, help="마지막 레이저 끈 뒤 종료까지(s)")
+    ap.add_argument("--n-action-steps", type=int, default=None,
+                    help="한 번 예측한 행동 묶음(100스텝)에서 실제로 쓰는 스텝 수. 기본 = 학습 설정(100, 3.3초마다 다시 예측). "
+                         "주의(11-13 사용자 경험): 25로 줄이면 실물에서 항상 결과가 나빴다 — 기본값 권장, 비교 시험용 옵션")
+    ap.add_argument("--temporal-ensemble", type=float, default=None,
+                    help="ACT 시간 앙상블 계수(원 논문 0.01): 매 스텝 예측해 겹치는 예측을 평균. 추론이 33 ms 를 넘으면 "
+                         "제어 주기가 느려지므로 --n-action-steps 와 같이 쓸 수 없고, 먼저 속도를 확인할 것")
+    ap.add_argument("--light-match", action="store_true",
+                    help="카메라 밝기·색을 학습 데이터 시작 장면에 맞춤: 상단 위치별+색, 손목 색별 (weldbot/light_match.py)")
     ap.add_argument("--trace-dir", type=Path, help="실행 기록 폴더 (기본 outputs/rollouts/<시각>)")
     ap.add_argument("--no-trace", action="store_true", help="실행 기록 끄기")
     a, extra = ap.parse_known_args()
+    if a.n_action_steps is not None and a.temporal_ensemble is not None:
+        sys.exit("--n-action-steps 와 --temporal-ensemble 은 같이 쓸 수 없음(시간 앙상블은 매 스텝 예측)")
+    if a.n_action_steps is not None and a.n_action_steps < 1:
+        sys.exit("--n-action-steps 는 1 이상")
+    # lerobot-rollout 의 정책 설정 덮어쓰기(학습 때 값 대신 실행 때 값): 재학습 없이 바꿀 수 있는 실행 방식
+    exec_mode = ([f"--policy.temporal_ensemble_coeff={a.temporal_ensemble}", "--policy.n_action_steps=1"]
+                 if a.temporal_ensemble is not None else
+                 [f"--policy.n_action_steps={a.n_action_steps}"] if a.n_action_steps is not None else [])
     if a.auto_plate:
         from weldbot.plate_select import load_config
         plate_cfg = load_config()
@@ -384,6 +469,11 @@ def main():
         approach_report = approach(port, interlock=interlock, servo=not a.no_dot_servo,
                                    log=lambda m: print(m, flush=True))
 
+    light_report = None
+    if a.light_match:  # before the seam install, so YOLO and the marker also see the corrected image
+        from weldbot.light_match import install as install_light
+        light_report = install_light(a.dataset, ("top", "wrist"), log=lambda m: print(m, flush=True))
+
     seam_auto = policy_seam_inputs(a.policy)
     seam_marker = seam_auto["marker"] if a.seam_marker == "auto" else a.seam_marker == "on"
     seam_state = seam_auto["state"] if a.seam_state == "auto" else a.seam_state == "on"
@@ -408,8 +498,12 @@ def main():
         "--robot.type=so102_follower", f"--robot.port={port}", "--robot.id=so102_follower",
         "--robot.disable_torque_on_disconnect=false", f"--robot.max_relative_target={a.max_step}",
         f"--robot.cameras={CAMERAS}", f"--task={a.task}", f"--duration={a.seconds}", "--fps=30",
-        *extra,
+        *exec_mode, *extra,
     ]
+    if a.temporal_ensemble is not None:
+        print(f"실행 방식: 시간 앙상블(계수 {a.temporal_ensemble}) — 매 스텝 예측", flush=True)
+    elif a.n_action_steps is not None:
+        print(f"실행 방식: {a.n_action_steps}스텝({a.n_action_steps / 30:.2f}초)마다 다시 예측", flush=True)
     if a.max_deg_step > 0:
         install_rate_limit(a.soft_start_s, a.soft_start_deg, a.max_deg_step)
         print(f"명령 속도 제한: 처음 {a.soft_start_s:.0f}초 {a.soft_start_deg * 30:.0f}°/s, "
@@ -417,6 +511,14 @@ def main():
     if a.weave_deg > 0:  # installed after the soft start, so the soft start also limits the weave
         install_weave(a.weave_deg, a.weave_hz, a.weave_joint)
         print(f"위빙: 레이저 켜진 동안 {a.weave_joint} ±{a.weave_deg:.1f}° {a.weave_hz:.2f} Hz", flush=True)
+    smoother = None
+    if a.smooth != "off":  # installed after the weave: the policy's goal is filtered, the weave is added on top
+        bypass = (lambda: interlock.returning or interlock.tripped.is_set()) if interlock else None
+        smoother = ActionSmoother(a.smooth, a.smooth_tau, a.smooth_window, scope=a.smooth_scope, bypass=bypass)
+        install_smoothing(smoother)
+        print(("실행 전체" if a.smooth_scope == "all" else "레이저 ON 동안") + " 관절 목표 필터: "
+              + (f"EMA τ {a.smooth_tau:.2f}s (alpha {smoother.alpha:.2f})" if a.smooth == "ema"
+                 else f"이동평균 {a.smooth_window}스텝") + ", 그리퍼 제외, 복귀 중 해제", flush=True)
     laser_stop = {}
     presses = laser_presses_for(a.dataset) if a.laser_stop == "auto" else 0 if a.laser_stop == "off" else int(a.laser_stop)
     if presses > 0:
@@ -438,6 +540,10 @@ def main():
             trace.close(policy=str(a.policy), dataset=a.dataset, task=a.task, seconds=a.seconds,
                         weave={"deg": a.weave_deg, "hz": a.weave_hz, "joint": a.weave_joint},
                         approach=approach_report, seam={"marker": seam_marker, "state": seam_state}, laser_stop=laser_stop,
+                        light_match=light_report,
+                        exec_mode={"n_action_steps": a.n_action_steps, "temporal_ensemble": a.temporal_ensemble},
+                        smooth=smoother and {"kind": a.smooth, "scope": a.smooth_scope, "tau_s": a.smooth_tau, "window": a.smooth_window,
+                                             "alpha": round(smoother.alpha, 3), "max_diff_deg": round(smoother.max_diff, 2)},
                         start_pose=pose, plate_select=plate_pick, hand_guard_tripped=bool(interlock and interlock.tripped.is_set()))
     if interlock and interlock.tripped.is_set():
         print(f"손 인터록으로 중단됨: {interlock.reason}", flush=True)

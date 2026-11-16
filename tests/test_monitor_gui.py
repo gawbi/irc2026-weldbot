@@ -101,7 +101,7 @@ def test_seam_line_needs_a_live_fresh_answer(tmp_path):
     assert monitor.seam_view(now, wall + 1.0)["line"] is None          # YOLO stopped answering new frames
     assert monitor.seam_view(now + 2.0, wall)["on"] is False           # viewer gone
     monitor.seam = {"top": {"role": "top", "model": False}}
-    assert monitor.seam_view(now, wall) == {"on": True, "model": False, "fresh": False, "line": None}
+    assert monitor.seam_view(now, wall) == {"on": True, "model": False, "fresh": False, "line": None, "plate": None}
 
 
 def test_control_view_follows_gui(tmp_path):
@@ -119,3 +119,19 @@ def test_control_view_follows_gui(tmp_path):
     view = monitor.control_view(now)
     assert view["busy"] == "torque" and not view["armed"] and view["log"] == ["토크 해제됨"]
     assert not monitor.control_view(now + mg.GUI_OFF_S + 0.1)["gui"]   # :8780 silent -> buttons off
+
+
+def test_weld_choices_per_plate():
+    assert mg.policy_label("outputs/runpod/act_x/checkpoints/040000/pretrained_model", "real_corner3_v4_mark") \
+        == "real_corner3_v4_mark · 40k"
+    assert mg.policy_label("outputs/hf_act_real_tplate_v4_mark_step-100000", "real_tplate_v4_mark") == "real_tplate_v4_mark · 100k"
+    config = {"plates": {"tplate_seam": {"policy": "outputs/t1", "dataset": "real_tplate_v4_mark", "task": "t"},
+                         "corner3_seam": {"policy": "outputs/gone", "dataset": "real_corner3_v4_mark", "task": "c"}},
+              "labels": {"tplate_seam": "T판 직선"}, "problems": []}
+    catalog = {"policies": [{"path": "outputs/t1", "trained_on": "real_tplate_v4_mark"},
+                            {"path": "outputs/c1", "trained_on": "real_corner3_v4_cut"}]}
+    out = mg.weld_choices(config, catalog)
+    assert [o["path"] for o in out["options"]["tplate_seam"]] == ["outputs/t1"]           # only T-plate policies
+    assert out["options"]["tplate_seam"][0]["mark"]
+    assert [o["path"] for o in out["options"]["corner3_seam"]] == ["outputs/gone", "outputs/c1"]  # current kept
+    assert out["plates"]["tplate_seam"]["label"] == "real_tplate_v4_mark"

@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeldBot 콘솔</title>
+<style>
+:root{
+  --bg:#0a0d11;--surface:#11161d;--surface-2:#161c25;--inset:#0c1015;--line:#212a35;--line-2:#2c3744;
+  --text:#e9eef4;--muted:#8e9bab;--dim:#5d6978;
+  --weld:#ff8a3d;--weld-2:#ffb547;--info:#43b8ff;--ok:#36d399;--warn:#fbbf24;--bad:#f87171;
+  --radius:14px;--radius-sm:9px;
+  --mono:"JetBrains Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Noto Sans CJK KR","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1200px 500px at 85% -10%,rgba(255,138,61,.07),transparent 60%),
+             radial-gradient(900px 500px at -10% 110%,rgba(67,184,255,.05),transparent 60%),var(--bg);min-height:100vh}
+code{font:12px var(--mono);color:var(--weld-2);background:rgba(255,181,71,.08);padding:1px 5px;border-radius:5px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px 22px;
+  background:rgba(10,13,17,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;margin-right:6px}
+.brand .mark{width:30px;height:30px;border-radius:9px;position:relative;
+  background:conic-gradient(from 210deg,var(--weld),var(--weld-2),var(--weld));box-shadow:0 0 18px rgba(255,138,61,.35)}
+.brand .mark::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff}
+.brand h1{font-size:16px;margin:0;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11.5px;margin-top:-2px}
+#conn{font-size:12px;color:var(--muted);padding:4px 10px;border:1px solid var(--line);border-radius:999px}
+.spacer{flex:1}
+.guard{padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;background:var(--surface-2);color:var(--muted);
+  border:1px solid var(--line-2);white-space:nowrap}
+.guard.ok{background:rgba(54,211,153,.12);color:var(--ok);border-color:rgba(54,211,153,.35)}
+.guard.stop{background:rgba(248,113,113,.15);color:#ffc2c2;border-color:rgba(248,113,113,.5);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(248,113,113,.12)}}
+#home-state{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(400px,1fr);gap:18px;padding:18px 22px 40px;max-width:1800px;margin:0 auto}
+@media(max-width:1180px){.app{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.card{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.card-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.card-h h2{font-size:14.5px;margin:0;font-weight:700;letter-spacing:.2px}
+.card-h .hint{margin:0}
+.eyebrow{font:600 11px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
+
+/* ---------- cameras ---------- */
+.cams{display:grid;grid-template-columns:1.62fr 1fr;gap:14px;align-items:start}
+@media(max-width:700px){.cams{grid-template-columns:1fr}}
+.cam{position:relative;border-radius:var(--radius-sm);overflow:hidden;background:#000;border:1px solid var(--line)}
+.cam canvas{width:100%;height:auto;display:block;background:#000}
+.cam .tag{position:absolute;left:10px;top:10px;display:flex;gap:8px;align-items:center;padding:4px 10px;border-radius:999px;
+  background:rgba(8,10,13,.72);backdrop-filter:blur(6px);font-size:12px;font-weight:700}
+.cam .tag .hint{font-weight:500;margin:0;color:#c9d3df}
+.cam .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.toolbar{display:grid;grid-template-columns:2.2fr 1fr 1.2fr auto;gap:10px;align-items:end;margin-top:14px}
+@media(max-width:900px){.toolbar{grid-template-columns:1fr 1fr}}
+.timeline{margin-top:12px}
+.ghost-status{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+#g-time{font-family:var(--mono)}#g-cue{font-weight:700;color:var(--weld-2)}
+.ghost-bar{position:relative;height:8px;background:var(--inset);border-radius:999px;margin-top:7px;overflow:hidden;border:1px solid var(--line)}
+#g-laser{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--weld),var(--weld-2));opacity:.8}
+#g-now{position:absolute;top:-2px;bottom:-2px;width:3px;background:#fff;box-shadow:0 0 6px #fff}
+.shot-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.shot-row input{width:150px}
+
+/* ---------- form ---------- */
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px;font-weight:600}
+input,select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--inset);color:var(--text);font:inherit;outline:none;transition:border-color .15s}
+input:focus,select:focus{border-color:var(--info)}
+input:disabled,select:disabled{opacity:.5}
+input[type=range]{padding:0;accent-color:var(--weld);height:30px;background:transparent;border:0}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.row4{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+@media(max-width:560px){.row,.row2,.row4{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;color:var(--text);font-weight:500;font-size:13px;margin:8px 0;cursor:pointer;line-height:1.45}
+.opt input[type=checkbox]{appearance:none;flex:none;width:34px;height:20px;margin:0;padding:0;border-radius:999px;background:var(--line-2);
+  border:0;position:relative;cursor:pointer;transition:background .15s}
+.opt input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#cfd8e3;transition:transform .15s}
+.opt input[type=checkbox]:checked{background:var(--weld)}
+.opt input[type=checkbox]:checked::after{transform:translateX(14px);background:#fff}
+.opt small{display:block;color:var(--muted);font-size:12px}
+.mini{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin:0}
+.mini input{width:auto;accent-color:var(--weld)}
+
+/* ---------- buttons ---------- */
+button{padding:9px 14px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);
+  font:inherit;font-weight:700;cursor:pointer;transition:transform .05s,filter .15s,background .15s}
+button:hover:not(:disabled){filter:brightness(1.15)}button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.32;cursor:not-allowed}
+button.primary{background:#14324a;border-color:#1f5a85;color:#cdeaff}
+button.go{background:#123a2c;border-color:#1f7a57;color:#c9f7e3}
+button.danger{background:#3a1717;border-color:#8a2f2f;color:#ffd0d0}
+button.big{font-size:15.5px;padding:13px 18px;flex:1}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* ---------- hero: 용접 시작 ---------- */
+.hero{position:relative;overflow:hidden;border-color:#3a2a1d;
+  background:radial-gradient(500px 220px at 100% 0%,rgba(255,138,61,.16),transparent 70%),linear-gradient(180deg,#171a20,var(--surface))}
+.hero h2{font-size:20px;margin:2px 0 4px}
+.hero .sub{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+.plate{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--inset);border:1px solid var(--line);
+  font-size:13px}
+.plate::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:var(--info);box-shadow:0 0 10px var(--info)}
+#w-now{margin:0;color:var(--text)}
+#w-start{background:linear-gradient(135deg,var(--weld),#ff5f2e);border-color:#ff9a5a;color:#1b0d03;font-size:17px;
+  box-shadow:0 8px 28px rgba(255,110,40,.28)}
+#w-start:disabled{box-shadow:none}
+#p-stop{flex:.55;background:#2a1212;border-color:#b23b3b;color:#ffcaca}
+.runstate{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:12.5px;color:var(--muted)}
+#p-state{font-weight:700;color:var(--text)}
+.hero details{margin-top:10px}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:4px;padding:4px;background:var(--inset);border:1px solid var(--line);border-radius:11px;margin:-2px 0 14px}
+.tabs button{flex:1;padding:8px 6px;border:0;background:transparent;color:var(--muted);font-size:13px;border-radius:8px;position:relative}
+.tabs button.active{background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
+.tabs button.live::after{content:"";position:absolute;top:7px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--bad);box-shadow:0 0 8px var(--bad)}
+.pane{display:none}.pane.active{display:block}
+.section-t{font-size:13px;font-weight:700;margin:16px 0 4px;color:var(--text);display:flex;gap:8px;align-items:center}
+.section-t:first-child{margin-top:0}
+
+/* ---------- recording ---------- */
+.phase{display:flex;align-items:baseline;gap:12px;margin:12px 0;padding:14px 16px;border-radius:12px;background:var(--inset);border:1px solid var(--line)}
+.phase b{font-size:22px}.phase .time{font:700 34px var(--mono);margin-left:auto;font-variant-numeric:tabular-nums}
+.recording{color:var(--bad)}.reset{color:var(--warn)}.countdown{color:var(--info)}.idle{color:var(--muted)}
+#rec-count{font:600 12px var(--mono);padding:3px 9px;border-radius:999px;background:var(--inset);border:1px solid var(--line)}
+
+/* ---------- misc ---------- */
+pre{background:var(--inset);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:11.5px/1.5 var(--mono);max-height:200px;overflow:auto;white-space:pre-wrap;margin:8px 0 0;color:#b9c6d4}
+pre:empty{display:none}
+details summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:600;list-style:none}
+details summary::before{content:"▸ ";color:var(--dim)}details[open] summary::before{content:"▾ "}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.err{color:var(--bad);font-size:13px;min-height:1em;margin-top:8px;font-weight:600}
+#ds-list p{margin:12px 0 4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#ds-list p b{font-family:var(--mono);font-size:13px}
+#ds-list button.trim{padding:4px 10px;font-size:12px;margin-left:auto}
+.eps{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.eps span{font:11px var(--mono);padding:2px 7px;border-radius:6px;background:var(--inset);border:1px solid var(--line);cursor:pointer;color:#b9c6d4}
+.eps span:hover{border-color:var(--bad);color:#ffd0d0}
+.trun{border-top:1px solid var(--line);padding:12px 0}.trun:first-child{border-top:0;padding-top:0}
+.trun .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.trun .top b{font:600 12.5px var(--mono);word-break:break-all}
+.tbadge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--line);color:var(--muted)}
+.tbadge.running{background:rgba(67,184,255,.14);color:var(--info)}.tbadge.done{background:rgba(54,211,153,.14);color:var(--ok)}
+.tbadge.error{background:rgba(248,113,113,.15);color:#ffc2c2}.tbadge.stopped{background:rgba(251,191,36,.13);color:var(--warn)}
+.tbar{height:6px;background:var(--inset);border-radius:999px;overflow:hidden;margin:8px 0 5px}.tbar div{height:100%;background:linear-gradient(90deg,var(--info),#7dd3fc)}
+.trun canvas{width:100%;height:70px;display:block;background:var(--inset);border-radius:8px;margin-top:6px;border:1px solid var(--line)}
+#t-gpu{font-family:var(--mono);font-size:11.5px}
+
+/* ---------- camera HUD (브라우저에서 :8770 프레임으로 계산, 서버 안 거침) ---------- */
+.cam .hud{position:absolute;right:10px;top:10px;display:flex;gap:6px;font:700 11px var(--mono)}
+.cam .hud span{padding:4px 8px;border-radius:7px;background:rgba(8,10,13,.72);backdrop-filter:blur(6px);color:#cfd8e3}
+.cam .hud .mode:empty{display:none}
+.cam .hud .mode.rec{background:rgba(220,38,38,.85);color:#fff;animation:blink 1s steps(2) infinite}
+.cam .hud .mode.auto{background:rgba(255,138,61,.9);color:#1b0d03}
+@keyframes blink{50%{opacity:.45}}
+.cam .nosig{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font:800 20px var(--mono);letter-spacing:4px;color:#3b4552;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 12px,transparent 12px 24px)}
+.cam .nosig small{font:500 11px var(--sans);letter-spacing:0;color:var(--dim)}
+.cam.off .nosig{display:flex}
+.cam.off .tag::before{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+.cam::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),inset 0 -60px 60px -60px rgba(0,0,0,.6)}
+.clock{font:600 13px var(--mono);color:var(--muted);letter-spacing:.5px}
+
+/* ---------- 좁은 화면 ---------- */
+#conn,.card-h h2,.brand h1,.brand small,.clock{white-space:nowrap}
+.card-h{flex-wrap:wrap}
+@media(max-width:760px){
+  header{flex-wrap:wrap;gap:8px;padding:10px 16px}
+  header .spacer,#home-state,.brand small{display:none}
+  header .guard{order:5;flex-basis:100%;text-align:center}
+  header button{padding:7px 10px;font-size:12.5px}
+  .app{padding:14px 16px 32px;gap:14px}
+  .card{padding:14px}
+  .toolbar{grid-template-columns:1fr}
+}
+
+/* ---------- 학습한 판 자리 안내 (화면 전용, config/splits/*.json 의 자리별 시작점) ---------- */
+.cam .guide{position:absolute;inset:0;pointer-events:none}
+.cam .guide i{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;
+  border:2px solid rgba(67,184,255,.95);box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.cam .guide i.near{border-color:var(--ok);background:rgba(54,211,153,.4);box-shadow:0 0 10px var(--ok)}
+.cam .hud .pos:empty{display:none}
+.cam .hud .pos.ok{color:var(--ok)}.cam .hud .pos.warn{color:var(--warn)}.cam .hud .pos.bad{background:rgba(120,30,30,.85);color:#ffd0d0}
+</style></head>
+<body>
+<header>
+  <div class="brand"><div class="mark"></div><div><h1>WeldBot</h1><small>녹화 · 실행 콘솔</small></div></div>
+  <span id="conn">연결 중</span>
+  <div class="spacer"></div>
+  <span class="clock" id="clock">--:--:--</span>
+  <span id="guard" class="guard">손 감시 확인 중</span>
+  <button id="guard-toggle">손 감시 켜기</button>
+  <button id="arm-home" class="primary" title="팔로워를 시연 시작 자세로 15°/s, 손 감시 켬">원래 자리로</button>
+  <span id="home-state" class="hint"></span>
+</header>
+
+<main class="app">
+<section class="col">
+  <div class="card">
+    <div class="card-h"><span class="eyebrow">Live</span><h2>카메라</h2><span class="hint">겹침·YOLO는 화면 표시만, 녹화 영상에는 안 들어감</span></div>
+    <div class="cams">
+      <div class="cam off" id="cam-top"><div class="tag">상단 <span id="live-top-state" class="hint">연결 중</span></div><div class="guide" id="guide-top"></div><div class="hud" id="hud-top"><span class="pos" id="pos-top"></span><span class="mode"></span><span class="rate">— fps</span></div><div class="nosig">NO SIGNAL<small>카메라 퍼블리셔(:8770) 프레임 없음</small></div><canvas id="live-top" width="640" height="480"></canvas></div>
+      <div class="cam off" id="cam-wrist"><div class="tag">손목 <span id="live-wrist-state" class="hint">연결 중</span></div><div class="hud" id="hud-wrist"><span class="mode"></span><span class="rate">— fps</span></div><div class="nosig">NO SIGNAL<small>카메라 퍼블리셔(:8770) 프레임 없음</small></div><canvas id="live-wrist" width="480" height="640"></canvas></div>
+    </div>
+    <div class="toolbar">
+      <div><label>참고 에피소드 겹쳐 보기 (잘 찍힌 순)</label><select id="g-ref"></select></div>
+      <div><label>겹침 진하기</label><input id="g-alpha" type="range" min="0" max="80" value="40"></div>
+      <div><label>재생</label><select id="g-mode"><option value="sync">녹화 시작에 맞춰</option><option value="loop">계속 반복</option><option value="first">첫 장면 고정</option><option value="off" selected>겹치지 않음</option></select></div>
+      <div><label>YOLO 용접선 (:8792)</label><div style="display:flex;gap:8px;align-items:center"><label class="mini"><input id="g-yolo" type="checkbox" checked> 표시</label><label class="mini" title="학습 시연에서 판이 놓였던 자리(용접선 시작점). 초록 = 지금 판과 가장 가까운 자리"><input id="g-guide" type="checkbox" checked> 학습 자리</label><button id="g-yolo-reset" type="button" title="레이저가 지나간(또는 가려진) 점은 빨강으로 남는다. 누르면 다시 파랑부터">색 초기화</button></div></div>
+    </div>
+    <div class="timeline">
+      <div class="ghost-status"><span id="g-time">참고 영상 준비 중</span><span id="g-cue"></span></div>
+      <div class="ghost-bar"><div id="g-laser"></div><div id="g-now"></div></div>
+    </div>
+    <div class="shot-row">
+      <span class="eyebrow">YOLO 사진</span>
+      <input id="shot-tag" value="corner3" title="datasets/yolo_photos/<이름>/ 에 저장. 영문·숫자·_·-">
+      <button id="shot" type="button" class="primary">📷 사진 찍기</button>
+      <span id="shot-info" class="hint" style="margin:0">상단·손목 원본을 함께 저장(덧그림 없음, :8792)</span>
+    </div>
+  </div>
+  <div class="card" id="train">
+    <div class="card-h"><span class="eyebrow">Train</span><h2>학습 진행</h2><span id="t-gpu" class="hint" style="margin-left:auto"></span></div>
+    <div id="t-list" class="hint">불러오는 중</div>
+  </div>
+</section>
+
+<section class="col">
+  <div class="card hero">
+    <span class="eyebrow">Auto weld</span>
+    <h2>용접 시작</h2>
+    <p class="sub">YOLO가 판 종류를 먼저 보고, 그 판에 맞는 정책·시작 자세로 실행합니다.</p>
+    <div class="plate"><p id="w-now">지금 보이는 판: —</p></div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div><label>T판 직선 → 정책</label><select id="w-tplate_seam" class="w-pol" data-plate="tplate_seam"></select></div>
+      <div><label>ㄱ자 코너 → 정책</label><select id="w-corner3_seam" class="w-pol" data-plate="corner3_seam"></select></div>
+    </div>
+    <div class="buttons">
+      <button class="danger big" id="w-start">용접 시작</button>
+      <button class="big" id="p-stop">정지 · 복귀</button>
+    </div>
+    <div class="runstate"><span class="eyebrow">상태</span><span id="p-state">대기</span><span style="margin-left:auto">팔이 스스로 움직입니다 — 전원 스위치 가까이</span></div>
+    <div class="err" id="p-err"></div>
+    <details><summary>실행 로그</summary><pre id="p-log"></pre></details>
+  </div>
+
+  <div class="card">
+    <div class="tabs" role="tablist">
+      <button data-tab="run" class="active">실행 설정</button>
+      <button data-tab="rec">녹화</button>
+      <button data-tab="data">데이터셋</button>
+    </div>
+
+    <div class="pane active" id="pane-run">
+      <div class="section-t">공통 옵션 <span class="hint" style="margin:0">— 용접 시작·직접 실행 모두 적용</span></div>
+      <div class="row">
+        <div><label>실행 시간 최대(초)</label><input id="p-seconds" type="number" value="60" min="5" max="300"></div>
+        <div><label>위빙 폭 ±° (0=끔)</label><input id="p-weave" type="number" value="0" min="0" max="5" step="0.5"></div>
+        <div><label>위빙 주기 (Hz)</label><input id="p-weave-hz" type="number" value="1" min="0.2" max="4" step="0.1"></div>
+      </div>
+      <div class="row2"><div><label>위빙 관절</label><select id="p-weave-joint"><option value="wrist_flex">손목 굽힘(용접선 가로)</option><option value="wrist_yaw">손목 좌우</option></select></div><div></div></div>
+      <label class="opt"><input id="p-light" type="checkbox"><span>밝기 맞춤<small>카메라를 학습 때 밝기·색으로 보정 (상단 위치별 + 색, 손목 색) · --light-match</small></span></label>
+      <label class="opt"><input id="p-approach" type="checkbox"><span>끝점 접근 (C)<small>상단 카메라로 시작 끝점을 찾아 시연 경로로 접근 → 레이저 켜고 점 보정 → 정책 시작 (15°/s, T판만)</small></span></label>
+      <label class="opt"><input id="p-far" type="checkbox"><span>멀리서 천천히 맞추기<small>팔로워가 시작 자세와 90° 넘게 달라도 15°/s로 맞춘 뒤 시작 (주변 비우기)</small></span></label>
+      <p class="hint">위빙은 레이저가 켜진 동안에만 더해집니다. 레이저를 T판 1번·corner3 2번 끄고 1초 뒤 자동 종료합니다.</p>
+
+      <div class="section-t">직접 고르기</div>
+      <label>정책 (모델)</label><select id="p-policy"></select>
+      <div class="row2">
+        <div><label>시작 자세 데이터셋</label><select id="p-dataset"></select></div>
+        <div><label>작업 문장</label><input id="p-task" value="T자 용접판 필릿 용접선 레이저 추종"></div>
+      </div>
+      <p class="hint" id="p-seam-info"></p>
+      <div class="buttons"><button class="danger big" id="p-start">이 정책으로 로봇 실행</button></div>
+      <p class="hint">정지하면 그 자리에서 멈춘 뒤 시작 자세로 돌아갑니다. 실행 기록은 <code>outputs/rollouts/</code>.</p>
+    </div>
+
+    <div class="pane" id="pane-rec">
+      <div class="card-h" style="margin-bottom:4px"><h2>에피소드 녹화</h2><span id="rec-count" class="idle"></span></div>
+      <div class="row4">
+        <div><label>데이터셋</label><select id="r-dataset-sel"></select><input id="r-dataset-new" placeholder="새 이름 예: real_tplate_v4" hidden style="margin-top:4px"></div>
+        <div><label>목표 개수(총)</label><input id="r-episodes" type="number" value="10" min="1"></div>
+        <div><label>에피소드 최대(초)</label><input id="r-seconds" type="number" value="60" min="5"></div>
+        <div><label>리셋 최대(초)</label><input id="r-reset" type="number" value="60" min="1"></div>
+      </div>
+      <label>작업 문장</label><input id="r-task" value="T자 용접판 필릿 용접선 레이저 추종">
+      <div class="phase"><b id="phase" class="idle">대기</b><span id="phase-ep" class="hint"></span><span class="time" id="phase-time"></span></div>
+      <label class="opt"><input id="r-seam-marker" type="checkbox"><span>용접선 끝점 표시 (A)<small>상단 영상에 시작(자홍)·끝(청록) 점을 그려서 녹화</small></span></label>
+      <input id="r-seam-state" type="checkbox" hidden><!-- B (seam coordinates in the state) dropped 11-11: VLA uses the image marker (A) -->
+      <label class="opt"><input id="r-guard" type="checkbox" checked><span>손 감시 인터록<small>시작 정렬(팔로워가 스스로 움직이는 구간)에서 손이 보이면 멈춤</small></span></label>
+      <label class="opt"><input id="r-far" type="checkbox"><span>멀리서 천천히 맞추기<small>팔로워가 리더와 90° 넘게 달라도 15°/s로 맞춘 뒤 시작</small></span></label>
+      <div class="buttons"><button class="primary big" id="r-start">녹화 세션 시작</button></div>
+      <div class="buttons">
+        <button class="go big" id="r-save">저장 → <span id="save-label"></span></button>
+        <button class="big" id="r-redo">← 다시 찍기</button>
+        <button class="danger" id="r-stop">세션 종료</button>
+      </div>
+      <div class="buttons"><button id="r-droplast">마지막 에피소드 지우기 <span id="droplast-label" class="hint"></span></button></div>
+      <p class="hint">녹화 중 <b>저장 →</b>: 용접 끝나면 바로 누름(복귀 동작은 녹화 안 함). 리셋 중 <b>다음 에피소드 시작 →</b>: 원위치 복귀·판 이동이 끝나면 누름. GUI 녹화 중에는 키보드를 받지 않습니다.</p>
+      <div class="err" id="r-err"></div>
+      <details><summary>녹화 로그</summary><pre id="r-log"></pre></details>
+    </div>
+
+    <div class="pane" id="pane-data">
+      <div class="card-h"><h2>데이터셋</h2><button id="refresh" style="margin-left:auto">새로고침</button></div>
+      <p class="hint">다 찍은 뒤 <b>학습용 정리</b>: 레이저 끈 1초 뒤에서 자르고 3초 미만 켠 실패 에피소드를 빼서 <code>이름_cut</code>을 만듭니다(원본 그대로). 에피소드 칸을 누르면 삭제(백업 보관).</p>
+      <pre id="trim-log" hidden></pre>
+      <div id="ds-list" class="hint">불러오는 중</div>
+    </div>
+
+  </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+// ---- live cameras (from the 8770 publisher websocket) + reference ghost (display only) ----
+const ROT={top:180,wrist:270};            // same display rotation as the 8770 camera page
+const live={top:{bmp:null,at:0,busy:false},wrist:{bmp:null,at:0,busy:false}};
+const ghost={meta:null,name:null,imgs:{top:[],wrist:[]},start:performance.now()};
+function connectLive(){
+  const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.hostname}:8770/ws`);
+  ws.binaryType='arraybuffer';ws.onclose=()=>setTimeout(connectLive,1000);
+  ws.onmessage=async ev=>{
+    const n=new DataView(ev.data).getUint32(0),meta=JSON.parse(new TextDecoder().decode(new Uint8Array(ev.data,4,n)));
+    const v=live[meta.role];if(!v||!meta.connected||v.busy)return;v.busy=true;
+    try{const b=await createImageBitmap(new Blob([new Uint8Array(ev.data,4+n)],{type:'image/jpeg'}));if(v.bmp)v.bmp.close();v.bmp=b;v.at=performance.now();}
+    catch(e){}finally{v.busy=false;}
+  };
+}
+function drawRot(ctx,img,turn,w,h,alpha){
+  ctx.save();ctx.globalAlpha=alpha;ctx.translate(w/2,h/2);ctx.rotate(turn*Math.PI/180);
+  const side=turn===90||turn===270,dw=side?h:w,dh=side?w:h;ctx.drawImage(img,-dw/2,-dh/2,dw,dh);ctx.restore();
+}
+// ---- YOLO 용접선 덧그리기: scripts/seam_yolo_view.py(:8792)의 결과(원본 영상 기준 0..1 좌표·가림 정도)를 받아 그림 ----
+const yolo={top:null,wrist:null,ok:false};
+async function pollYolo(){
+  if($('g-yolo').checked){
+    try{const r=await fetch(`${location.protocol}//${location.hostname}:8792/api/status`,{cache:'no-store'});
+      const j=await r.json();yolo.top=j.top||null;yolo.wrist=j.wrist||null;yolo.ok=true;}
+    catch(e){yolo.ok=false;yolo.top=yolo.wrist=null;}
+  }
+  setTimeout(pollYolo,100);
+}
+// 가림은 래치(한 번 빨강이면 계속 빨강) → 이 버튼으로 :8792 상태를 지워 다시 파랑부터
+// YOLO 학습용 사진: scripts/seam_yolo_view.py(:8792)가 상단·손목 원본 JPEG을 datasets/yolo_photos/<이름>/에 저장
+$('shot').onclick=async()=>{
+  const tag=$('shot-tag').value.trim()||'corner3';$('shot').disabled=true;
+  try{const r=await fetch(`${location.protocol}//${location.hostname}:8792/api/capture`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tag})});
+    const j=await r.json();if(!r.ok)throw new Error(j.detail||r.statusText);
+    const miss=Object.keys(j.missing||{});
+    $('shot-info').textContent=`${j.tag}: ${j.count}번 찍음 · 방금 ${Object.keys(j.files).join('+')}${miss.length?' (빠짐: '+miss.join(',')+')':''}`;}
+  catch(e){$('shot-info').textContent='저장 실패: '+(e.message==='Failed to fetch'?':8792 꺼짐(bash scripts/run_seam_yolo.sh)':e.message);}
+  $('shot').disabled=false;
+};
+$('g-yolo-reset').onclick=async()=>{try{await fetch(`${location.protocol}//${location.hostname}:8792/api/reset`,{method:'POST'});}catch(e){}};
+const occColor=o=>{o=Math.max(0,Math.min(1,o));return `rgb(${Math.round(40+215*o)},${Math.round(110-70*o)},${Math.round(255-215*o)})`;};
+// 상단은 모델 여러 개(T판 직선 + corner3 V): info.lines 의 선을 모두 그림. 없으면 예전 형식(info.pts) 하나
+function drawYolo(ctx,info,turn,w,h){
+  if(!info||Date.now()/1000-info.t>1.5)return;
+  if(info.lines){for(const l of info.lines)drawYoloOne(ctx,{...l,t:info.t},turn,w,h);return;}
+  drawYoloOne(ctx,info,turn,w,h);
+}
+function drawYoloOne(ctx,info,turn,w,h){
+  if(!info||!info.pts||!info.occlusion||Date.now()/1000-info.t>1.5)return;
+  const side=turn===90||turn===270,dw=side?h:w,dh=side?w:h,P=info.pts.map(([u,v])=>[u*dw-dw/2,v*dh-dh/2]),O=info.occlusion,n=P.length;
+  const lw=Math.max(3,Math.round(Math.max(w,h)/130));
+  ctx.save();ctx.translate(w/2,h/2);ctx.rotate(turn*Math.PI/180);ctx.lineCap='round';
+  // 점 11개를 차례로 따라 그림(T판 직선이든 corner3 V 든 같은 코드). 이웃 점 사이를 6조각으로 나눠 가림 색을 보간
+  ctx.strokeStyle='#000';ctx.lineWidth=lw+4;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(...P[0]);for(let k=1;k<n;k++)ctx.lineTo(...P[k]);ctx.stroke();
+  const S=6;ctx.lineWidth=lw;
+  for(let k=0;k<n-1;k++)for(let j=0;j<S;j++){const fa=j/S,fb=(j+1)/S,o=O[k]+(O[k+1]-O[k])*(fa+fb)/2;
+    const pa=[P[k][0]+(P[k+1][0]-P[k][0])*fa,P[k][1]+(P[k+1][1]-P[k][1])*fa],pb=[P[k][0]+(P[k+1][0]-P[k][0])*fb,P[k][1]+(P[k+1][1]-P[k][1])*fb];
+    ctx.strokeStyle=occColor(o);ctx.beginPath();ctx.moveTo(...pa);ctx.lineTo(...pb);ctx.stroke();}
+  const r=lw*1.6;ctx.fillStyle=occColor(O[0]);ctx.beginPath();ctx.arc(...P[0],r,0,7);ctx.fill();   // 시작 = 채운 원
+  ctx.strokeStyle=occColor(O[n-1]);ctx.lineWidth=Math.max(2,lw/2);ctx.beginPath();ctx.arc(...P[n-1],r,0,7);ctx.stroke(); // 끝 = 고리
+  ctx.restore();
+}
+function yoloText(info){
+  if(!$('g-yolo').checked)return '';if(!yolo.ok)return ' · YOLO 꺼짐(:8792)';if(!info)return '';
+  if(!info.model)return ' · YOLO 모델 없음';
+  const ls=(info.lines||[info]).filter(l=>l.pts&&l.occlusion);if(!ls.length)return ' · 용접선 없음';
+  const word=info.color_mode==='laser'?'용접':'가림';
+  return ls.map(l=>{const f=l.occlusion.filter(o=>o>0.5).length/l.occlusion.length;
+    const nm=(l.name||'').includes('corner3')?'V':(l.name?'직선':'');return ` · ${nm?nm+' ':''}${word} ${Math.round(f*100)}%`;}).join('');
+}
+function refTime(){
+  const m=ghost.meta;if(!m)return null;const mode=$('g-mode').value;
+  if(mode==='off')return null;if(mode==='first')return 0;
+  if(mode==='loop')return ((performance.now()-ghost.start)/1000)%m.seconds;
+  const st=S&&S.record&&S.record.running&&S.record.status;
+  if(st&&st.phase==='recording'&&st.phase_started)return Math.min(m.seconds,Date.now()/1000+serverOffset-st.phase_started);
+  return 0;
+}
+function drawCams(){
+  const t=refTime(),alpha=+$('g-alpha').value/100;
+  for(const role of ['top','wrist']){
+    const c=$('live-'+role),ctx=c.getContext('2d'),v=live[role],fresh=v.bmp&&performance.now()-v.at<500;
+    $(`live-${role}-state`).textContent=(fresh?'수신 중':'끊김')+yoloText(yolo[role]);
+    if(v.bmp){const side=ROT[role]%180!==0,w=side?v.bmp.height:v.bmp.width,h=side?v.bmp.width:v.bmp.height;
+      if(c.width!==w||c.height!==h){c.width=w;c.height=h;}}
+    ctx.fillStyle='#000';ctx.fillRect(0,0,c.width,c.height);
+    if(fresh)drawRot(ctx,v.bmp,ROT[role],c.width,c.height,1);
+    if(t!==null&&ghost.meta){const i=Math.min(ghost.meta.frames-1,Math.floor(t*ghost.meta.fps)),img=ghost.imgs[role][i];
+      if(img&&img.complete&&img.naturalWidth)drawRot(ctx,img,ROT[role],c.width,c.height,alpha);}
+    if(fresh&&$('g-yolo').checked)drawYolo(ctx,yolo[role],ROT[role],c.width,c.height);
+  }
+  const m=ghost.meta;
+  if(m){const tt=t??0;$('g-time').textContent=`참고 ep${m.episode} · ${tt.toFixed(1)} / ${m.seconds}초 · 레이저 ${m.laser_on_s}~${m.laser_off_s}초`;
+    $('g-now').style.left=(100*tt/m.seconds)+'%';$('g-laser').style.left=(100*m.laser_on_s/m.seconds)+'%';
+    $('g-laser').style.width=(100*(m.laser_off_s-m.laser_on_s)/m.seconds)+'%';
+    const dt=m.laser_on_s-tt;$('g-cue').textContent=t===null?'':dt>0&&dt<3?`레이저 켜기까지 ${dt.toFixed(1)}초`:tt>=m.laser_on_s&&tt<=m.laser_off_s?'● 레이저 켜진 구간':'';}
+  requestAnimationFrame(drawCams);
+}
+function loadGhost(name){
+  const r=refs&&refs.ready.find(x=>x.name===name);if(!r){ghost.meta=null;return;}
+  ghost.meta=r;ghost.name=name;ghost.start=performance.now();
+  for(const role of ['top','wrist'])ghost.imgs[role]=Array.from({length:r.frames},(_,i)=>{const im=new Image();im.src=`/reference/${name}/${role}/${String(i).padStart(5,'0')}.jpg`;return im;});
+}
+let refs=null;
+async function loadRefs(){
+  refs=await api('/api/reference');
+  const keep=$('g-ref').value;
+  const ready=new Set(refs.ready.map(r=>r.name));
+  $('g-ref').innerHTML=refs.candidates.map(c=>{const name=`${c.dataset}_ep${String(c.episode).padStart(3,'0')}`;
+    return `<option value="${name}" data-ds="${c.dataset}" data-ep="${c.episode}">${c.dataset.replace('real_','')} ${c.label||`ep${c.episode} · 레이저 ${c.laser_on_s}초`}${ready.has(name)?'':' (준비 필요)'}</option>`;}).join('');
+  $('g-ref').value=keep||[...ready][0]||$('g-ref').value;
+  if($('g-ref').value!==ghost.name&&ready.has($('g-ref').value))loadGhost($('g-ref').value);
+  if(refs.preparing)$('g-time').textContent='참고 영상 준비 중… '+(refs.log.slice(-1)[0]||'');
+}
+$('g-ref').onchange=async()=>{const o=$('g-ref').selectedOptions[0];
+  if(refs.ready.some(r=>r.name===o.value)){loadGhost(o.value);return;}
+  try{await api('/api/reference/prepare',{dataset:o.dataset.ds,episode:+o.dataset.ep});}catch(e){alert(e.message);}
+  const iv=setInterval(async()=>{await loadRefs();if(!refs.preparing){clearInterval(iv);loadRefs();}},2000);};
+$('g-mode').onchange=()=>{ghost.start=performance.now();};
+connectLive();loadRefs();pollYolo();requestAnimationFrame(drawCams);
+let S=null,catalog=null,serverOffset=0;
+async function api(path,body){
+  const r=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail?(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail)):r.statusText);return j;
+}
+const PH={preparing:['준비 중','countdown'],countdown:['카운트다운','countdown'],recording:['● 녹화 중','recording'],reset:['리셋 · 원위치 복귀','reset'],finished:['세션 끝','idle']};
+function render(){
+  if(!S)return;
+  const r=S.record,st=r.status||{},running=r.running;
+  const [name,cls]=running?(PH[st.phase]||['준비 중','countdown']):['대기','idle'];
+  $('phase').textContent=name;$('phase').className=cls;
+  $('phase-ep').textContent=running&&st.episode!=null?`에피소드 ${st.episode}`:'';
+  if(running&&st.seconds&&st.phase_started){const left=st.seconds-(Date.now()/1000+serverOffset-st.phase_started);$('phase-time').textContent=Math.max(0,left).toFixed(0)+'초';}else $('phase-time').textContent='';
+  const ds=catalog&&catalog.datasets.find(d=>d.name===(running&&st.dataset||recDataset()));
+  $('rec-count').textContent=ds?`${ds.episodes}개 저장됨`:'새 데이터셋';
+  const busy=running||S.rollout.running;
+  $('r-start').disabled=busy;$('r-save').disabled=!running||!['recording','reset'].includes(st.phase);
+  $('r-redo').disabled=!running||!['recording','reset'].includes(st.phase);$('r-stop').disabled=!running;
+  const last=ds&&ds.episodes>0?ds.lengths[ds.episodes-1]:null;
+  $('r-droplast').disabled=busy||!ds||!ds.episodes;
+  $('droplast-label').textContent=ds&&ds.episodes?`(${ds.name} ${ds.episodes-1}번, ${last}초)`:'';
+  $('save-label').textContent=st.phase==='reset'?'(다음 에피소드 시작)':'';
+  $('r-save').firstChild.textContent=st.phase==='reset'?'다음 에피소드 시작 → ':'저장 → ';
+  for(const id of ['r-dataset-sel','r-dataset-new','r-episodes','r-seconds','r-reset','r-task'])$(id).disabled=running;
+  $('r-log').textContent=r.log.join('\n');
+  $('p-start').disabled=busy;$('w-start').disabled=busy||!weld||weld.problems.length>0;$('p-stop').disabled=!S.rollout.running;
+  weldNow();
+  $('p-state').textContent=S.rollout.running?'● 실행 중':'대기';
+  $('p-log').textContent=S.rollout.log.join('\n')+(S.rollout.trace?`\n\n최근 실행 기록: ${S.rollout.trace.folder}`:'');
+  const hm=S.home||{running:false,log:[]};
+  $('arm-home').textContent=hm.running?'이동 멈추기':'원래 자리로';
+  $('arm-home').disabled=!hm.running&&(S.record.running||S.rollout.running);
+  $('home-state').textContent=hm.running?'원위치로 이동 중…':(hm.log.slice(-1)[0]||'').slice(0,60);
+  const g=S.guard||{};$('guard').className='guard '+(!g.active?'':g.problem?'stop':'ok');
+  $('guard').textContent=!g.active?'손 감시 꺼짐':g.problem?('● 정지 신호: '+g.problem.replace(/\(.*$/,'')):'● 손 감시 켜짐 · 손 없음';
+  $('guard-toggle').textContent=g.active?'손 감시 끄기':'손 감시 켜기';$('guard-toggle').disabled=g.active&&S.rollout.running;
+  const tl=$('trim-log');tl.hidden=!S.trim.log.length;tl.textContent=(S.trim.running?'● 정리 중\n':'')+S.trim.log.join('\n');
+  for(const b of document.querySelectorAll('button.trim'))b.disabled=S.trim.running;
+  $('conn').textContent=S.foreign.length?'⚠ 터미널에서 실행 중인 녹화/실행이 있음':'연결됨';
+}
+function recDataset(){const v=$('r-dataset-sel').value;return v==='__new__'?$('r-dataset-new').value.trim():v.replace(/^new:/,'');}
+function newNames(usable){
+  // next version per family (real_tplate_vN -> vN+1); real_tplate_v3 is the planned next T-plate set
+  const have=new Set(catalog.datasets.map(d=>d.name)),out=[];
+  const fam={};for(const d of usable){const m=d.name.match(/^(.*)_v(\d+)$/);if(m)fam[m[1]]=Math.max(fam[m[1]]||0,+m[2]);}
+  if(!have.has('real_tplate_v3'))out.push('real_tplate_v3');
+  for(const [f,n] of Object.entries(fam)){let k=n+1;while(have.has(`${f}_v${k}`))k++;const name=`${f}_v${k}`;if(!out.includes(name)&&!(f==='real_tplate'&&k<3))out.push(name);}
+  return out;
+}
+function pickDataset(){
+  const v=$('r-dataset-sel').value;$('r-dataset-new').hidden=v!=='__new__';
+  const d=catalog&&catalog.datasets.find(x=>x.name===v);
+  // continuing a dataset must keep the seam inputs it was recorded with
+  if(d&&d.seam){$('r-seam-marker').checked=d.seam.marker;$('r-seam-state').checked=d.seam.state;}
+  for(const id of ['r-seam-marker','r-seam-state'])$(id).disabled=!!(d&&d.episodes);
+  if(v.startsWith('new:')&&+$('r-episodes').value<1)$('r-episodes').value=10;
+  if(d){if(d.task)$('r-task').value=d.task;if(+$('r-episodes').value<=d.episodes)$('r-episodes').value=d.episodes+10;}
+  else if(v==='__new__')$('r-dataset-new').focus();
+}
+function seamInfo(){
+  const pol=catalog&&catalog.policies.find(p=>p.path===$('p-policy').value);
+  const ds=pol&&catalog.datasets.find(d=>d.name===pol.trained_on);
+  const sm=ds&&ds.seam;$('p-seam-info').textContent=sm&&(sm.marker||sm.state)?
+    `이 모델은 끝점 ${[sm.marker?'표시(A)':'',sm.state?'좌표(B)':''].filter(Boolean).join('+')}로 학습됨 — 실행 때 자동으로 같은 입력을 켭니다`:'';
+}
+function matchStartPose(){
+  // start pose = the dataset the selected policy was trained on (a *_cut set falls back to its source)
+  const pol=catalog.policies.find(p=>p.path===$('p-policy').value);let name=pol&&pol.trained_on;
+  const has=n=>[...$('p-dataset').options].some(o=>o.value===n);
+  if(name&&!has(name))name=name.replace(/_cut$/,'');
+  if(name&&has(name))$('p-dataset').value=name;
+  else{const t=[...$('p-dataset').options].find(o=>o.value.startsWith('real_tplate'));if(t)$('p-dataset').value=t.value;}
+}
+function renderCatalog(){
+  const keepP=$('p-policy').value,keepD=$('p-dataset').value,keepR=$('r-dataset-sel').value;
+  const usable=catalog.datasets.filter(d=>!d.error&&!d.name.endsWith('_cut'));
+  const fresh=newNames(usable);
+  $('r-dataset-sel').innerHTML=fresh.map(n=>`<option value="new:${n}">+ 새로 만들기: ${n}</option>`).join('')+
+    usable.map(d=>`<option value="${d.name}">${d.name} (${d.episodes}개)</option>`).join('')+'<option value="__new__">+ 다른 이름 직접 입력…</option>';
+  const first=!keepR;
+  const want=keepR&&[...$('r-dataset-sel').options].some(o=>o.value===keepR)?keepR:(keepR==='new:real_tplate_v3'&&usable.find(d=>d.name==='real_tplate_v3')?'real_tplate_v3':null);
+  $('r-dataset-sel').value=want||(usable.find(d=>d.name==='real_tplate_v3')?'real_tplate_v3':fresh.length?`new:${fresh[0]}`:(usable[0]||{}).name||'__new__');
+  if(first||keepR==='__new__')$('r-dataset-new').hidden=$('r-dataset-sel').value!=='__new__';
+  if(first)pickDataset();
+  $('p-policy').innerHTML=catalog.policies.map(p=>`<option>${p.path}</option>`).join('');
+  if(keepP)$('p-policy').value=keepP;
+  const starts=catalog.datasets.filter(d=>!d.error&&d.episodes>0);
+  $('p-dataset').innerHTML=starts.map(d=>`<option value="${d.name}">${d.name} (${d.episodes}개)</option>`).join('');
+  if(keepD&&starts.some(d=>d.name===keepD))$('p-dataset').value=keepD;else matchStartPose();
+  seamInfo();
+  $('ds-list').innerHTML=catalog.datasets.map(d=>d.error?`<p>${d.name}: ${d.error}</p>`:
+    `<p><b>${d.name}</b> — ${d.episodes}개, ${(d.frames/d.fps/60).toFixed(1)}분 <span class="hint">${d.task}</span>`+
+    (d.name.endsWith('_cut')||!d.episodes?'':` <button class="trim" data-trim="${d.name}">학습용 정리</button>`)+`</p>`+
+    `<div class="eps" data-ds="${d.name}">${d.lengths.map((s,i)=>`<span title="클릭해서 ${i}번 삭제" data-ep="${i}">${i}: ${s}s</span>`).join('')}</div>`).join('');
+  render();
+}
+async function poll(){try{S=await api('/api/state');serverOffset=S.now-Date.now()/1000;render();}catch(e){$('conn').textContent='GUI 서버 연결 끊김';}}
+async function loadCatalog(){catalog=await api('/api/catalog');renderCatalog();await loadWeld();}
+// ---- 용접 시작: 판 종류별 정책 (scripts/lerobot_gui.py /api/weld/config) ----
+let weld=null;
+async function loadWeld(){
+  try{weld=await api('/api/weld/config');}catch(e){weld=null;$('w-now').textContent='판별 정책 설정을 못 읽음: '+e.message;return;}
+  for(const sel of document.querySelectorAll('.w-pol')){
+    if(document.activeElement===sel)continue;
+    const cur=(weld.plates[sel.dataset.plate]||{}).policy;
+    const opts=catalog.policies.map(p=>p.path);if(cur&&!opts.includes(cur))opts.unshift(cur);
+    sel.innerHTML=opts.map(o=>`<option value="${o}">${o.replace(/^outputs\//,'')}</option>`).join('');
+    if(cur)sel.value=cur;
+  }
+}
+function weldNow(){
+  if(!weld)return;
+  if(weld.problems.length){$('w-now').textContent='⚠ '+weld.problems.join('; ');return;}
+  const t=yolo.top,lines=(t&&t.lines||[]).filter(l=>l.detected);
+  if(!$('g-yolo').checked){$('w-now').textContent='지금 보이는 판: (위 "YOLO 실시간 카메라에 표시"를 켜면 미리 보임 — 판정은 버튼을 누를 때 따로 함)';return;}
+  if(!yolo.ok||!t||t.error){$('w-now').textContent='지금 보이는 판: YOLO(:8792) 응답 없음'+(t&&t.error?' — '+t.error:'');return;}
+  if(!lines.length){$('w-now').textContent='지금 보이는 판: 없음 → 지금 누르면 실행 거부';return;}
+  const best=lines.reduce((a,b)=>b.conf>a.conf?b:a);const label=weld.labels[best.name]||best.name;
+  const pol=(weld.plates[best.name]||{}).policy||'(정책 없음)';
+  $('w-now').textContent=`지금 보이는 판: ${label} (conf ${best.conf.toFixed(2)}) → ${pol.replace(/^outputs\//,'')}`;
+}
+for(const sel of document.querySelectorAll('.w-pol'))sel.onchange=guard('p-err',async()=>{weld=await api('/api/weld/config',{plate:sel.dataset.plate,policy:sel.value});});
+function guard(errId,fn){return async()=>{$(errId).textContent='';try{await fn();await poll();}catch(e){$(errId).textContent=e.message;}};}
+$('r-start').onclick=guard('r-err',()=>api('/api/record/start',{dataset:recDataset(),task:$('r-task').value.trim(),episodes:+$('r-episodes').value,seconds:+$('r-seconds').value,reset:+$('r-reset').value,far_align:$('r-far').checked,hand_guard:$('r-guard').checked,seam_marker:$('r-seam-marker').checked,seam_state:$('r-seam-state').checked}));
+$('r-save').onclick=guard('r-err',()=>api('/api/record/command',{command:'save'}));
+$('r-redo').onclick=guard('r-err',()=>api('/api/record/command',{command:'redo'}));
+$('r-stop').onclick=guard('r-err',()=>api('/api/record/command',{command:'stop'}));
+$('p-start').onclick=guard('p-err',async()=>{if(!confirm('팔이 스스로 움직입니다. 작업판·전원 스위치 준비됐나요?'))return;await api('/api/rollout/start',{policy:$('p-policy').value,dataset:$('p-dataset').value,task:$('p-task').value.trim(),seconds:+$('p-seconds').value,weave_deg:+$('p-weave').value,weave_hz:+$('p-weave-hz').value,weave_joint:$('p-weave-joint').value,far_align:$('p-far').checked,approach:$('p-approach').checked,light_match:$('p-light').checked});});
+$('r-droplast').onclick=guard('r-err',async()=>{
+  const name=recDataset(),ds=catalog.datasets.find(d=>d.name===name);if(!ds||!ds.episodes)return;
+  const ep=ds.episodes-1;
+  if(!confirm(`${name}의 마지막 에피소드(${ep}번, ${ds.lengths[ep]}초)를 지울까요?\n원본은 숨김 폴더에 백업됩니다.`))return;
+  $('r-droplast').disabled=true;$('droplast-label').textContent='지우는 중…';
+  const r=await api('/api/dataset/delete-episode',{dataset:name,episode:ep});
+  await loadCatalog();$('r-err').textContent=`지움: ${r.episodes}개 남음 (백업 ${r.backup})`;
+});
+$('p-stop').onclick=guard('p-err',()=>api('/api/rollout/stop',{}));
+$('w-start').onclick=guard('p-err',async()=>{if(!confirm('YOLO로 판을 판정한 뒤 팔이 스스로 움직입니다. 작업판·전원 스위치 준비됐나요?'))return;await api('/api/rollout/start',{auto_plate:true,seconds:+$('p-seconds').value,weave_deg:+$('p-weave').value,weave_hz:+$('p-weave-hz').value,weave_joint:$('p-weave-joint').value,far_align:$('p-far').checked,approach:$('p-approach').checked,light_match:$('p-light').checked});});
+$('refresh').onclick=loadCatalog;
+$('arm-home').onclick=async()=>{
+  try{if((S.home||{}).running){await api('/api/arm/home/stop',{});return;}
+    if(!confirm('팔로워를 시작 자세로 천천히(15°/s) 옮깁니다. 주변을 비웠나요?'))return;
+    await api('/api/arm/home',{dataset:$('p-dataset').value||'real_tplate_v1'});}catch(e){alert(e.message);}poll();};
+$('guard-toggle').onclick=async()=>{try{await api('/api/guard/'+((S.guard||{}).active?'stop':'start'),{});}catch(e){alert(e.message);}poll();};
+$('p-policy').onchange=()=>{matchStartPose();seamInfo();};
+$('r-dataset-sel').onchange=()=>{pickDataset();render();};$('r-dataset-new').oninput=render;
+$('ds-list').onclick=async e=>{
+  if(e.target.dataset.trim){const name=e.target.dataset.trim;
+    if(!confirm(`${name} → ${name}_cut 학습용 데이터셋을 만들까요? (기존 _cut은 숨김 폴더로 보관, 몇 분 걸림)`))return;
+    try{await api('/api/dataset/trim',{dataset:name});}catch(err){alert(err.message);}return;}
+  const ep=e.target.dataset.ep;if(ep===undefined)return;const ds=e.target.parentElement.dataset.ds;
+  if(!confirm(`${ds}의 ${ep}번 에피소드를 삭제할까요? (원본은 숨김 폴더로 보관)`))return;
+  try{const r=await api('/api/dataset/delete-episode',{dataset:ds,episode:+ep});alert(`삭제 완료: ${r.episodes}개 남음, 백업 ${r.backup}`);}catch(err){alert(err.message);}loadCatalog();};
+setInterval(poll,500);setInterval(()=>{if(!(S&&S.record.running))loadCatalog();},5000);
+// ---- 학습 진행 (/api/train: lerobot-train 로그를 읽기만 함) ----
+const T_LABEL={running:'학습 중',done:'완료',error:'오류',stopped:'멈춤(로그 갱신 없음)'};
+function drawLoss(cv,pts){
+  const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=Math.max(1,r.width*dpr);cv.height=70*dpr;
+  const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);if(pts.length<2)return;
+  const ys=pts.map(p=>Math.log10(Math.max(p[1],1e-4))),x0=pts[0][0],x1=pts[pts.length-1][0]||1;
+  const lo=Math.min(...ys),hi=Math.max(...ys),pad=6*dpr,W=cv.width-2*pad,H=cv.height-2*pad;
+  c.strokeStyle='#4fb3ff';c.lineWidth=1.5*dpr;c.beginPath();
+  pts.forEach((p,i)=>{const x=pad+W*(p[0]-x0)/Math.max(1,x1-x0),y=pad+H*(1-(ys[i]-lo)/Math.max(1e-6,hi-lo));i?c.lineTo(x,y):c.moveTo(x,y);});
+  c.stroke();c.fillStyle='#9fb0c3';c.font=`${11*dpr}px system-ui`;
+  c.fillText(`loss ${pts[0][1].toFixed(3)} → ${pts[pts.length-1][1].toFixed(3)} (로그 축)`,pad,pad+10*dpr);
+}
+async function pollTrain(){
+  let d;try{d=await (await fetch('/api/train',{cache:'no-store'})).json();}catch(e){return;}
+  const g=d.gpu;$('t-gpu').textContent=g?`GPU ${g.gpu_c}°C · ${g.gpu_util}% · ${Math.round(g.gpu_w)} W · 팬 ${g.fan_mode} ${Math.round(g.fan1_rpm)}rpm`:'';
+  if(!d.runs.length){$('t-list').textContent='학습 로그 없음 (outputs/*_날짜_시각.log)';return;}
+  $('t-list').innerHTML=d.runs.map((r,i)=>{const pct=r.total?100*r.step/r.total:0;
+    const info=r.state==='running'?`${r.step.toLocaleString()} / ${r.total.toLocaleString()} 스텝 · ${pct.toFixed(1)}% · 남은 ${r.eta} · ${r.rate??'?'} step/s`
+      :`${r.step.toLocaleString()} / ${r.total.toLocaleString()} 스텝 (${pct.toFixed(0)}%)`+(r.state==='stopped'?` · 마지막 기록 ${Math.round(r.age_s/60)}분 전`:'');
+    return `<div class="trun"><div class="top"><b>${r.name}</b><span class="tbadge ${r.state}">${T_LABEL[r.state]}</span></div>
+      <div class="tbar"><div style="width:${pct}%"></div></div><div class="hint">${info}${r.last_loss!=null?` · loss ${r.last_loss}`:''}
+      · 체크포인트 ${r.checkpoints.length?r.checkpoints.map(c=>+c).join(', '):'없음'}</div>
+      ${r.error?`<div class="err">${r.error.replace(/</g,'&lt;')}</div>`:''}<canvas id="t-loss-${i}"></canvas></div>`;}).join('');
+  d.runs.forEach((r,i)=>drawLoss($(`t-loss-${i}`),r.loss));
+}
+pollTrain();setInterval(pollTrain,3000);
+let wasRunning=false;setInterval(()=>{const now=S&&S.record.running;if(wasRunning!==now||(now&&S.record.status&&S.record.status.phase==='reset'))loadCatalog();wasRunning=now;},3000);
+poll();loadCatalog();
+</script>
+<script>
+// ---- 새 화면 전용: 탭 전환, 녹화/실행 중 탭 표시 (기존 스크립트·서버 API 는 그대로) ----
+(()=>{
+  const tabs=[...document.querySelectorAll('.tabs button')];
+  const show=name=>{for(const b of tabs)b.classList.toggle('active',b.dataset.tab===name);
+    for(const p of document.querySelectorAll('.pane'))p.classList.toggle('active',p.id==='pane-'+name);
+    try{localStorage.setItem('weldbot.tab',name);}catch(e){}};
+  for(const b of tabs)b.onclick=()=>show(b.dataset.tab);
+  try{const t=localStorage.getItem('weldbot.tab');if(t&&document.getElementById('pane-'+t))show(t);}catch(e){}
+  let wasRec=false;
+  setInterval(()=>{if(typeof S==='undefined'||!S)return;
+    const rec=!!S.record.running,run=!!S.rollout.running;
+    tabs.find(b=>b.dataset.tab==='rec').classList.toggle('live',rec);
+    tabs.find(b=>b.dataset.tab==='run').classList.toggle('live',run);
+    if(rec&&!wasRec)show('rec');wasRec=rec;},500);
+  // 카메라 HUD: 기존 스크립트의 live(:8770 웹소켓 프레임) 를 읽기만 해서 fps·지연·신호 표시
+  const seen={top:[],wrist:[]};
+  const tick=()=>{const now=performance.now();
+    for(const role of ['top','wrist']){const v=live[role],arr=seen[role];
+      if(v.at&&arr[arr.length-1]!==v.at)arr.push(v.at);while(arr.length&&now-arr[0]>2000)arr.shift();
+      const fresh=v.bmp&&now-v.at<500,fps=arr.length>1?(arr.length-1)/((arr[arr.length-1]-arr[0])/1000):0;
+      document.getElementById('cam-'+role).classList.toggle('off',!fresh);
+      const hud=document.getElementById('hud-'+role);
+      hud.querySelector('.rate').textContent=fresh?`${fps.toFixed(0)} fps · ${Math.round(now-v.at)} ms`:'— fps';
+      const m=hud.querySelector('.mode'),st=typeof S!=='undefined'&&S;
+      const recNow=st&&st.record.running&&st.record.status&&st.record.status.phase==='recording',autoNow=st&&st.rollout.running;
+      m.textContent=recNow?'● REC':autoNow?'AUTO':'';m.className='mode'+(recNow?' rec':autoNow?' auto':'');}
+    const d=new Date(),z=n=>String(n).padStart(2,'0');document.getElementById('clock').textContent=`${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`;};
+  // 학습한 판 자리 안내: YOLO(:8792)가 본 용접선 시작점과 가장 가까운 학습 자리의 거리(px, 상단 카메라 원본 640x480 기준)
+  const TRAINED={"tplate_seam":[[352,285],[376,287],[401,287],[426,286],[351,316],[376,317],[401,318],[426,318]],"corner3_seam":[[263,227],[290,230],[316,231],[341,228],[366,227],[391,229],[416,228],[441,228],[290,259],[314,257],[340,256],[365,256],[391,257],[416,258],[442,257]]};
+  let guideKind=null,guideDrawn=null;
+  const guide=()=>{const box=document.getElementById('guide-top'),out=document.getElementById('pos-top');
+    const on=document.getElementById('g-guide').checked,t=yolo.top;
+    const lines=((t&&t.lines)||[]).filter(l=>l.detected&&l.pts&&TRAINED[l.name]);
+    const best=lines.length?lines.reduce((a,b)=>b.conf>a.conf?b:a):null;
+    if(best)guideKind=best.name;
+    const pts=on&&guideKind?TRAINED[guideKind]:[];
+    let near=-1,dist=null;
+    if(best){const sx=best.pts[0][0]*640,sy=best.pts[0][1]*480;
+      pts.forEach((q,i)=>{const d=Math.hypot(q[0]-sx,q[1]-sy);if(dist===null||d<dist){dist=d;near=i;}});}
+    const key=(on?guideKind:'')+':'+near;
+    if(key!==guideDrawn){guideDrawn=key;   // 상단 화면은 180° 돌려 보여 주므로 좌표도 뒤집음
+      box.innerHTML=pts.map((q,i)=>`<i class="${i===near?'near':''}" style="left:${(100*(1-q[0]/640)).toFixed(2)}%;top:${(100*(1-q[1]/480)).toFixed(2)}%"></i>`).join('');}
+    if(!on||dist===null){out.textContent='';out.className='pos';return;}
+    out.textContent=dist<=5?`학습 자리 ✓ ${dist.toFixed(0)} px`:`학습 자리까지 ${dist.toFixed(0)} px`;
+    out.className='pos '+(dist<=5?'ok':dist<=15?'warn':'bad');};
+  setInterval(guide,250);
+  setInterval(tick,250);tick();
+})();
+</script>
+</body></html>

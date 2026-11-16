@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeldBot 관제 v2 — 레퍼런스 시안</title>
+<!-- 디자인 레퍼런스용 정적 시안. 숫자·영상은 예시(영상은 real_tplate_v4 녹화 프레임, 차트는 20261112_200933 실행 기록).
+     상태 고르기: ?s=notready | ready | run | trip -->
+<style>
+:root{
+  --bg:#0a0d11;--surface:#11161d;--surface-2:#161c25;--inset:#0c1015;--line:#212a35;--line-2:#2c3744;
+  --text:#e9eef4;--muted:#8e9bab;--dim:#5d6978;
+  --weld:#ff8a3d;--weld-2:#ffb547;--info:#43b8ff;--ok:#36d399;--warn:#fbbf24;--bad:#f87171;--stop:#dc3b41;
+  --radius:14px;--radius-sm:9px;
+  --mono:"JetBrains Mono","D2Coding","Noto Sans Mono","DejaVu Sans Mono",ui-monospace,monospace;
+  --sans:"Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;
+  --camh:clamp(300px,max(calc(100vh - 480px),24vw),720px);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;color:var(--text);font:13.5px/1.45 var(--sans);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(1100px 420px at 88% -8%,rgba(255,138,61,.06),transparent 60%),var(--bg)}
+@media (min-width:1181px) and (min-height:940px){body{height:100vh;overflow:hidden}}
+body.alarm{box-shadow:inset 0 0 0 4px var(--stop)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+b{font-weight:700}
+
+/* ---------- 머리줄 ---------- */
+.top{height:48px;flex:none;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);background:rgba(10,13,17,.9)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.brand .mark{width:24px;height:24px;border-radius:7px;position:relative;background:conic-gradient(from 210deg,var(--weld),var(--weld-2),var(--weld));box-shadow:0 0 14px rgba(255,138,61,.35)}
+.brand .mark::after{content:"";position:absolute;inset:7.5px;border-radius:50%;background:#fff}
+.brand small{color:var(--muted);font-weight:500;font-size:12.5px}
+.nav{display:flex;gap:2px;padding:3px;background:var(--inset);border:1px solid var(--line);border-radius:10px}
+.nav a{padding:4px 12px;border-radius:7px;color:var(--muted);font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+.nav a.on{background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
+.nav a small{font:11px var(--mono);color:var(--dim);margin-left:5px}
+.grow{flex:1}
+.clock{font:12.5px var(--mono);color:var(--muted)}
+.dotp{display:inline-flex;gap:7px;align-items:center;font-size:12px;color:var(--muted);padding:3px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.dotp i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+
+/* ---------- 상태 띠: 지금 상태 한 문장 + 핵심 숫자 + 정지 ---------- */
+.band{--tone:var(--muted);position:sticky;top:0;z-index:5;flex:none;margin:14px 20px 0;height:84px;display:flex;align-items:center;gap:16px;
+  padding:0 12px 0 20px;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--tone) 9%,var(--surface-2)),var(--surface) 55%)}
+.band::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tone)}
+.band.warn{--tone:var(--warn)}.band.ok{--tone:var(--ok)}.band.run{--tone:var(--weld)}
+.band.trip{--tone:#fff;background:var(--stop);border-color:#ff8f93}
+.b-ico{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:26px;color:var(--tone);background:color-mix(in srgb,var(--tone) 15%,transparent)}
+.b-t{font-size:23px;font-weight:800;letter-spacing:-.3px;line-height:1.2;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.b-d{font-size:13px;color:var(--muted);margin-top:3px}
+.b-d b{color:var(--text)}
+.band.trip .b-d,.band.trip .b-d b{color:#ffe3e4}
+.lz{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:7px;font:700 12px var(--mono);letter-spacing:.8px;
+  background:var(--weld);color:#1b0d03;box-shadow:0 0 18px rgba(255,138,61,.55)}
+.lz::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}
+.b-facts{margin-left:auto;display:flex;align-self:stretch}
+.fact{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 22px;border-left:1px solid color-mix(in srgb,var(--tone) 18%,var(--line));min-width:168px}
+.fact .k{font-size:11.5px;color:var(--muted);font-weight:600}
+.fact .v{font-size:16px;font-weight:700;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.fact .s{font:11.5px var(--mono);color:var(--muted);white-space:nowrap}
+.fact .v.ok{color:var(--ok)}.fact .v.weld{color:var(--weld)}.fact .v.off{color:var(--muted)}.fact .v.warn{color:var(--warn)}
+.fact.time{min-width:190px}
+.fact.time .v{font:700 30px/1 var(--mono);letter-spacing:-.5px;align-items:baseline}
+.fact.time .v small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+.band.trip .fact .k,.band.trip .fact .s,.band.trip .fact.time .v small{color:#ffd9da}
+.band.trip .fact .v{color:#fff}
+.stop{flex:none;width:184px;height:60px;border-radius:12px;border:1px solid #7a2a2d;background:#241214;color:#c98b8d;font:800 19px var(--sans);
+  display:flex;align-items:center;justify-content:center;gap:10px;cursor:not-allowed}
+.stop kbd{font:600 11px var(--mono);padding:2px 7px;border-radius:5px;border:1px solid currentColor;opacity:.75}
+.stop.live{background:var(--stop);border-color:#ff8f93;color:#fff;cursor:pointer;box-shadow:0 0 0 4px rgba(220,59,65,.22),0 8px 26px rgba(220,59,65,.35)}
+.band.trip .stop.live{background:#fff;color:var(--stop);border-color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.band.trip .b-prog{background:#fff;box-shadow:none}
+.kpi.bad .bar i{background:var(--stop)}
+.pill.bad{color:var(--bad);border-color:rgba(248,113,113,.45)}
+.b-prog{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--weld),var(--weld-2));box-shadow:0 0 10px var(--weld)}
+
+/* ---------- 본문 배치 ---------- */
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:16px;padding:16px 20px 20px}
+.obs,.rail{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0}
+.view{display:grid;grid-template-columns:auto auto minmax(200px,1fr);gap:14px;flex:none}
+.card{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:0}
+.card-h{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+.card-h h2{font-size:14.5px;margin:0;font-weight:700;white-space:nowrap}
+.eyebrow{font:600 10.5px var(--mono);letter-spacing:1.4px;color:var(--dim)}
+.hint{font-size:12px;color:var(--muted)}
+.pill{font:11.5px var(--mono);padding:2px 9px;border-radius:999px;background:var(--inset);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:rgba(54,211,153,.35)}.pill.weld{color:var(--weld);border-color:rgba(255,138,61,.4)}
+
+/* ---------- 카메라 ---------- */
+.cam{position:relative;height:var(--camh);border-radius:var(--radius);overflow:hidden;background:#000;border:1px solid var(--line)}
+.cam.top{aspect-ratio:4/3}.cam.wrist{aspect-ratio:9/16}
+.cam img,.cam>svg.ov{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cam.trip{border-color:var(--stop);box-shadow:0 0 0 3px var(--stop)}
+.hud{position:absolute;display:flex;gap:6px;align-items:center}
+.hud.tl{left:10px;top:10px}.hud.tr{right:10px;top:10px}.hud.bl{left:10px;bottom:10px}.hud.br{right:10px;bottom:10px}
+.tag{display:inline-flex;gap:7px;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(8,10,13,.74);backdrop-filter:blur(6px);
+  font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.tag span{font:500 11.5px var(--mono);color:#c9d3df}
+.tag.live::before,.tag.dead::before,.tag.yolo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.tag.dead::before{background:var(--bad);box-shadow:none}
+.tag.yolo::before{background:var(--info);box-shadow:0 0 8px var(--info)}
+.tag.auto{font:700 11.5px var(--mono);letter-spacing:1px;color:var(--weld);box-shadow:inset 0 0 0 1px var(--weld)}
+.tag.sw{font-weight:600;color:#c9d3df;gap:8px}
+.tag.sw i{width:26px;height:15px;border-radius:999px;background:var(--info);position:relative}
+.tag.sw i::after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#fff}
+.nosig{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 22px;text-align:center;
+  background:repeating-linear-gradient(135deg,#0b0e12 0 14px,#0e1217 14px 28px)}
+.nosig svg{font-size:34px;color:var(--dim)}
+.nosig b{font-size:16px}
+.nosig p{margin:0;color:var(--muted);font-size:12.5px;max-width:30em}
+.nosig code{font:11px var(--mono);color:var(--dim);overflow-wrap:anywhere;max-width:100%}
+.handbox{position:absolute;border:3px solid var(--stop);border-radius:4px}
+.handbox span{position:absolute;left:-3px;top:-24px;background:var(--stop);color:#fff;font:700 12.5px var(--sans);padding:2px 8px;border-radius:4px 4px 0 0;white-space:nowrap}
+
+/* ---------- 핵심 숫자 ---------- */
+.kpis{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:12px;min-width:0}
+.kpi{padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.kpi .k{font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:7px}
+.kpi .k svg{font-size:14px;color:var(--dim)}
+.kpi .v{font:700 28px/1.15 var(--mono);letter-spacing:-.5px}
+.kpi .v small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:3px}
+.kpi .v.word{font-family:var(--sans);font-size:22px;letter-spacing:0}
+.kpi .bar{height:5px;border-radius:3px;background:var(--inset);overflow:hidden;margin-top:5px}
+.kpi .bar i{display:block;height:100%;border-radius:3px;background:var(--info)}
+.kpi.weld .bar i{background:linear-gradient(90deg,var(--weld),var(--weld-2))}
+.kpi .s{display:flex;justify-content:space-between;gap:8px;font:11px var(--mono);color:var(--muted);margin-top:2px;white-space:nowrap}
+.kpi.bad{border-color:var(--stop)}.kpi.bad .v{color:var(--bad)}
+.kpi.ok .v.word{color:var(--ok)}.kpi.dim .v{color:var(--muted)}
+
+/* ---------- 타임라인 ---------- */
+.tl{flex:1;min-height:0;display:flex;flex-direction:column}
+.tl .card-h{flex:none}
+.legend{margin-left:auto;display:flex;gap:14px;font-size:11.5px;color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.tl .card-h .hint{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend i{width:14px;height:3px;border-radius:2px;background:var(--info)}
+.legend i.l{height:8px;background:var(--weld)}.legend i.h{width:4px;height:12px;background:var(--stop)}
+.legend i.r{height:10px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--line-2) 0 3px,transparent 3px 6px)}
+.tl-b{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+.chart{min-height:150px;position:relative}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .ax{fill:var(--muted);font:10.5px var(--mono)}
+.chart .lane{fill:var(--inset);stroke:var(--line)}
+.events{list-style:none;margin:0;padding:0 0 0 16px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:7px;font-size:12.5px;overflow:hidden}
+.events .et{list-style:none;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:1px}
+.events li{display:grid;grid-template-columns:8px 56px 1fr;gap:8px;align-items:center}
+.events li i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.events li.k-laser i{background:var(--weld)}.events li.k-hand i{background:var(--stop)}.events li.k-end i{background:var(--ok)}
+.events li time{font:11.5px var(--mono);color:var(--muted);text-align:right}
+.events li.k-hand{color:var(--bad);font-weight:700}
+.events li.res{margin-top:6px;padding-top:9px;border-top:1px dashed var(--line);font-weight:600}
+
+/* ---------- 조작 카드 ---------- */
+.cmd{flex:none;display:flex;flex-direction:column;gap:10px}
+.cmd .card-h{margin:0}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.step{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--inset);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--dim);white-space:nowrap}
+.step .n{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--mono);background:var(--line);color:var(--muted);flex:none}
+.step.done{color:var(--muted)}.step.done .n{background:rgba(54,211,153,.16);color:var(--ok);font-size:12px}
+.step.now{color:var(--text);border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone)}.step.now .n{background:var(--tone);color:#0a0d11}
+.checks{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:var(--inset);padding:3px 12px}
+.check{display:grid;grid-template-columns:18px auto 1fr;gap:9px;align-items:center;padding:3.5px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.check:last-child{border-bottom:0}
+.check .c{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px}
+.check.ok .c{background:rgba(54,211,153,.16);color:var(--ok)}
+.check.bad .c{background:rgba(248,113,113,.18);color:var(--bad)}
+.check.na .c{background:var(--line);color:var(--muted)}
+.check .n{font-weight:600}
+.check .d{text-align:right;font:11.5px var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.check.bad .d{color:var(--bad);font-family:var(--sans);font-weight:600;font-size:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field>label{font-size:12px;color:var(--muted);font-weight:600}
+.sel{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--inset);font-size:13px;min-width:0}
+.sel span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel::after{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);flex:none}
+.map{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center}
+.map .p{font-size:12.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.map .p.seen{color:var(--info)}
+.map .p.seen::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--info);box-shadow:0 0 8px var(--info)}
+.map .sel.seen{border-color:var(--info)}
+.map .sel{font-family:var(--mono);font-size:12px;padding:6px 10px}
+.seenline{font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.seenline.warn{color:var(--warn)}
+.cta{position:relative;overflow:hidden;width:100%;min-height:58px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);
+  font:800 18px var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}
+.cta small{font:500 12px var(--sans);opacity:.85}
+.cta.weld{background:linear-gradient(135deg,var(--weld),#ff5f2e);border-color:#ff9a5a;color:#1b0d03;box-shadow:0 8px 28px rgba(255,110,40,.28)}
+.cta.setup{background:#14324a;border-color:#2b78ad;color:#d6eeff;box-shadow:0 8px 24px rgba(31,90,133,.3)}
+.cta.busy{background:var(--inset);border-color:rgba(255,138,61,.45);color:var(--text);cursor:default}
+.cta.busy i{position:absolute;left:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--weld),var(--weld-2))}
+.cta.busy b,.cta.busy small{position:relative}
+.cta.halt{background:rgba(220,59,65,.12);border-color:var(--stop);color:#ffc9cb;cursor:default}
+.why{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--muted);line-height:1.4}
+.why svg{font-size:15px;margin-top:1px}
+.why.warn{color:var(--warn)}.why.bad{color:var(--bad)}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{min-height:40px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:700 13.5px var(--sans);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.btn small{font-size:11px;font-weight:500;color:var(--muted)}
+.btn.off{opacity:.38}
+.btn.tq{border-color:rgba(251,191,36,.5);color:var(--warn)}
+.btn.go2{border-color:rgba(255,138,61,.45);color:var(--weld)}
+.logline{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);padding-top:8px;border-top:1px dashed var(--line);min-width:0}
+.logline b{color:var(--text);font-weight:600}
+.logline span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logline .more{margin-left:auto;flex:none;color:var(--dim)}
+
+/* ---------- 관절 ---------- */
+.joints{flex:1;min-height:0;display:flex;flex-direction:column}
+.joints .card-h{align-items:center}
+.joints .card-h .pill{margin-left:auto}
+.jhead,.jrow{display:grid;grid-template-columns:7.6em minmax(0,1fr) 4.4em 3.6em;gap:10px;align-items:center}
+.joints.last .jhead,.joints.last .jrow{grid-template-columns:7.6em minmax(0,1fr) 4.4em}.joints.last .d,.joints.last .jhead span:last-child{display:none}
+.jhead{font-size:11px;color:var(--dim);font-weight:600;padding-bottom:3px;border-bottom:1px solid var(--line)}
+.jhead span:nth-child(n+3){text-align:right}
+.jhead .lg{display:flex;gap:12px;align-items:center;font-weight:500}.jhead .lg span{display:inline-flex;gap:5px;align-items:center}
+.jhead .sw{width:14px;height:6px;border-radius:3px;background:var(--info)}.joints.last .jhead .sw{background:var(--dim)}.jhead .tk{width:2px;height:11px;background:#fff}
+.jrows{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
+.jrow .n{font-size:12.5px;white-space:nowrap}.jrow .n b{font:600 11px var(--mono);color:var(--dim);margin-right:6px}
+.jrow .v,.jrow .d{font:12.5px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.jrow .d{color:var(--muted)}
+.jrow.worst .d{color:var(--warn);font-weight:700}
+.track{position:relative;height:8px;background:var(--inset);border:1px solid var(--line);border-radius:4px}
+.track .zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--line-2)}
+.track .fill{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--info)}
+.track .cmd{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.jrow.lzon .fill{background:var(--weld)}.jrow.lzon .d{color:var(--weld);font-weight:700}
+.joints.last .fill{background:var(--dim)}
+.jnote{font-size:11.5px;color:var(--muted);margin:6px 0 0}
+
+/* ---------- 좁은 화면(태블릿·폰): 한 열 + 아래 고정 정지 ---------- */
+@media (max-width:1180px){
+  body{display:block;padding-bottom:84px}
+  main{display:flex;flex-direction:column;padding:12px}
+  .top{padding:0 12px;gap:10px}.nav,.clock,.brand small{display:none}
+  .band{margin:10px 12px 0;height:auto;padding:12px 12px 12px 18px;flex-wrap:wrap;gap:10px 12px}
+  .b-ico{width:40px;height:40px;font-size:22px;border-radius:11px}
+  .b-t{font-size:19px;flex-wrap:wrap;gap:6px 10px;white-space:normal}.b-d{font-size:12px}
+  .b-facts{margin:0;width:100%;align-self:auto;display:grid;grid-template-columns:1.45fr .7fr 1.25fr;border-top:1px solid color-mix(in srgb,var(--tone) 18%,var(--line));padding-top:9px}
+  .fact{min-width:0;padding:0 10px}.fact:first-child{border-left:0;padding-left:0}
+  .fact .v{font-size:13px;white-space:normal;line-height:1.25}.fact .v svg{display:none}.fact.time{min-width:0}.fact.time .v{font-size:21px;white-space:nowrap}.fact.time .v small{font-size:12px}.fact .s{display:none}
+  .tl .card-h .hint{display:none}
+  .stop{position:fixed;left:12px;right:12px;bottom:12px;width:auto;height:60px;z-index:20}
+  .band.trip .stop.live{background:var(--stop);color:#fff;border-color:#ff8f93;box-shadow:0 0 0 4px rgba(220,59,65,.22),0 8px 26px rgba(0,0,0,.5)}
+  .view{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .cam{height:auto}.cam.top{grid-column:1/-1}
+  .kpis{grid-template-rows:none;grid-template-columns:1fr;gap:8px}
+  .kpi{padding:8px 12px}.kpi .v{font-size:21px}.kpi .v.word{font-size:17px}
+  .tl-b{grid-template-columns:minmax(0,1fr)}.events{border-left:0;padding:0}
+  .chart{height:190px}.legend{display:none}
+  .rail{order:-1}
+  .obs{display:contents}.view{order:-2}
+}
+</style></head>
+<body>
+<script>
+const Q=new URLSearchParams(location.search),S=Q.get('s')||'run';
+const I={
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',dash:'<path d="M6 12h12"/>',
+  alert:'<path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.4v.2"/>',shield:'<path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+  hand:'<path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14c0 4.5-2.3 7.5-6 7.5-3 0-4.5-1.5-6.8-6.8a1.5 1.5 0 0 1 2.7-1.2L8 15"/>',
+  clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2.5h6"/>',
+  sun:'<path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8"/>',
+  wave:'<path d="M2.5 12h4l2.5-7 4 14 3.5-10 2 3h3"/>',
+  camoff:'<path d="M3 7.5h3l1.5-2.5h9L18 7.5h3v11H3zM3 3l18 18"/><circle cx="12" cy="13" r="3.5"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.4v.2"/>'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const SERIES={"t":[0.0,0.26,0.52,0.78,1.05,1.32,1.59,1.85,2.12,2.39,2.66,2.92,3.2,3.45,3.72,3.99,4.25,4.52,4.8,5.05,5.3,5.56,5.83,6.09,6.36,6.63,6.89,7.16,7.42,7.69,7.96,8.23,8.49,8.76,9.03,9.3,9.56,9.84,10.11,10.37,10.63,10.89,11.16,11.43,11.7,11.96,12.23,12.5,12.77,13.03,13.3,13.56,13.83,14.1,14.36,14.63,14.9,15.17,15.44,15.7,15.98,16.24,16.51,16.77,17.03,17.31,17.57,17.84,18.11,18.37,18.64,18.9,19.18,19.44,19.71,19.98,20.24,20.5,20.77,21.04,21.31,21.58,21.84,22.11,22.37,22.65,22.91,23.17,23.44,23.71,23.97,24.24,24.51,24.78,25.04,25.31,25.58,25.85,26.11,26.37,26.66,26.95,27.21,27.47,27.74,28.01,28.27,28.55,28.81,29.07,29.33,29.59,29.85,30.1,30.36,30.62,30.88,31.14,31.4,31.66,31.92,32.17,32.43,32.7,32.96,33.22,33.48,33.73,33.99,34.25,34.51,34.77,35.03,35.29,35.55,35.81],"err":[3.6,2.7,2.7,6.9,7.5,7.7,7.7,7.6,7.3,7.3,7.1,10.1,4.8,2.8,2.8,2.8,2.8,2.9,3.1,9.2,16.9,16.8,10.9,11.3,9.4,9.3,7.2,7.8,6.6,5.9,6.0,4.8,3.4,3.1,3.1,3.0,2.7,2.5,3.0,3.1,2.0,2.0,2.1,2.3,2.3,2.1,2.0,2.0,2.0,1.9,2.8,3.2,2.4,2.1,2.0,2.2,2.2,2.0,2.0,2.0,2.1,2.2,2.4,2.4,2.4,2.5,2.7,2.9,3.1,3.3,3.5,3.8,4.0,4.2,4.3,4.7,6.3,6.4,5.6,5.8,5.3,5.7,5.8,5.4,5.8,5.8,5.3,5.5,6.2,6.1,5.2,5.4,5.6,5.7,5.4,5.5,5.6,5.7,5.8,5.8,5.0,5.1,5.4,5.6,5.6,6.1,6.1,5.3,5.3,5.2,6.0,10.8,15.6,20.4,25.2,30.0,34.8,39.6,44.4,49.2,54.0,58.8,63.6,68.4,73.2,78.0,82.8,87.6,92.4,97.2,102.0,106.8,111.6,116.4,121.2,122.8],"laser":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"marks":[]};
+const RUN_T={run:23.4,trip:26.4}[S];          // 실행 중 시안에서 차트를 자르는 시각
+const live=S==='run'||S==='trip',idle=!live;
+const C={   // 상태별 내용
+  notready:{band:'warn',ico:'alert',t:'준비 안 됨',d:'카메라 2대가 연결되지 않았고 손 감시가 꺼져 있습니다 — USB를 확인한 뒤 <b>초기 설정</b>을 누르세요',
+    ilk:['off','꺼짐','초기 설정으로 켭니다'],laser:['off','OFF','—'],time:['—',' / 60 s','마지막 실행 35.9 s'],step:1,
+    checks:[['ok','콘솔 :8780','연결됨'],['bad','상단 카메라','연결 안 됨 · USB 확인'],['bad','손목 카메라','연결 안 됨 · USB 확인'],['bad','손 감시','꺼짐 · 초기 설정으로 켜기'],['na','판 인식 (YOLO)','영상 없음'],['ok','팔','다른 프로그램 없음']]},
+  ready:{band:'ok',ico:'shield',t:'준비 완료',d:'<b>T판 직선</b>이 보입니다 — 실행하면 <b>real_tplate_v4_mark · 100k</b> 정책으로 최대 60초 스스로 움직입니다',
+    ilk:['ok','켜짐 · 손 없음','30 fps · 판정 지연 41 ms'],laser:['off','OFF','—'],time:['0.0',' / 60 s','마지막 실행 35.9 s'],step:3,
+    checks:[['ok','콘솔 :8780','연결됨'],['ok','상단 카메라','29.8 fps · 38 ms'],['ok','손목 카메라','30.0 fps · 35 ms'],['ok','손 감시','손 없음 · 30 fps · 41 ms'],['ok','판 인식 (YOLO)','T판 직선 · 0.93'],['ok','팔','다른 프로그램 없음']]},
+  run:{band:'run',ico:'wave',t:'자율 실행 중 <span class="lz">LASER ON</span>',d:'<b>T판 직선</b> · real_tplate_v4_mark · 100k · 손이 보이면 즉시 정지 후 원위치',
+    ilk:['ok','감시 중 · 손 없음','30 fps · 판정 지연 41 ms'],laser:['weld','ON','누적 11.3 s'],time:['23.4',' / 60 s','남은 시간 36.6 s'],step:3,
+    checks:[['ok','콘솔 :8780','연결됨'],['ok','상단 카메라','29.8 fps · 38 ms'],['ok','손목 카메라','30.0 fps · 35 ms'],['ok','손 감시','손 없음 · 30 fps · 41 ms'],['ok','판 인식 (YOLO)','T판 직선 · 0.93'],['ok','팔','정책 실행 중']]},
+  trip:{band:'trip',ico:'hand',t:'손 감지 — 정지',d:'손이 보여 팔을 멈췄습니다. <b>손이 빠지면 시작 자세로 돌아갑니다.</b>',
+    ilk:['','인터록 작동','손 점수 0.91'],laser:['','OFF','누적 14.3 s'],time:['26.4',' / 60 s','정책 명령 차단됨'],step:3,
+    checks:[['ok','콘솔 :8780','연결됨'],['ok','상단 카메라','29.7 fps · 39 ms'],['ok','손목 카메라','30.0 fps · 36 ms'],['bad','손 감시','손 감지 0.91 · 정지'],['ok','판 인식 (YOLO)','T판 직선 · 0.90'],['ok','팔','원위치 복귀 대기']]}
+}[S];
+
+// ---------- 머리줄 + 상태 띠 ----------
+const head=`<header class="top">
+  <div class="brand"><i class="mark"></i>WeldBot <small>관제</small></div>
+  <nav class="nav"><a class="on">관제</a><a>콘솔 ↗<small>:8780</small></a><a>YOLO ↗<small>:8792</small></a></nav>
+  <span class="grow"></span><span class="clock">01:42:07</span>
+  <span class="dotp"><i></i>서버</span><span class="dotp"><i></i>콘솔 · 조작 가능</span>
+</header>`;
+const band=`<section class="band ${C.band}" role="status">
+  <div class="b-ico">${ic(C.ico)}</div>
+  <div><div class="b-t">${C.t}</div><div class="b-d">${C.d}</div></div>
+  <div class="b-facts">
+    <div class="fact"><span class="k">인터록</span><span class="v ${C.ilk[0]}">${ic(S==='trip'?'hand':'shield')}${C.ilk[1]}</span><span class="s">${C.ilk[2]}</span></div>
+    <div class="fact"><span class="k">레이저</span><span class="v ${C.laser[0]}">${C.laser[1]}</span><span class="s">${C.laser[2]}</span></div>
+    <div class="fact time"><span class="k">경과 / 제한</span><span class="v">${C.time[0]}<small>${C.time[1]}</small></span><span class="s">${C.time[2]}</span></div>
+  </div>
+  <button class="stop${live?' live':''}" type="button">■ 정지 <kbd>Esc</kbd></button>
+  ${live?`<i class="b-prog" style="width:${RUN_T/60*100}%"></i>`:''}
+</section>`;
+
+// ---------- 카메라 ----------
+const frame={ready:1,run:20,trip:20}[S];
+const occ=S==='ready'?[0,0,0,0,0]:[0,.9,.15,0,0];   // 시작→끝 가림 정도(파랑=보임, 빨강=가림)
+const occColor=o=>`rgb(${Math.round(40+215*o)},${Math.round(110-70*o)},${Math.round(255-215*o)})`;
+const seam=`<svg class="ov" viewBox="0 0 640 480" preserveAspectRatio="none"><defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="196" y1="161" x2="449" y2="161">
+  ${occ.map((o,i)=>`<stop offset="${i/(occ.length-1)}" stop-color="${occColor(o)}"/>`).join('')}</linearGradient></defs>
+  <path d="M196 161H449" stroke="#000" stroke-width="9" stroke-linecap="round"/><path d="M196 161H449" stroke="url(#sg)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="196" cy="161" r="7" fill="${occColor(occ[0])}" stroke="#fff" stroke-width="1.5"/><circle cx="449" cy="161" r="7" fill="none" stroke="${occColor(0)}" stroke-width="2.5"/>
+  ${S==='trip'?`<g transform="translate(506 322) rotate(-58)" fill="#c69a7c" style="filter:blur(1.6px)"><ellipse rx="40" ry="36"/><rect x="-36" y="-98" width="16" height="70" rx="8" transform="rotate(-14)"/><rect x="-14" y="-108" width="16" height="78" rx="8" transform="rotate(-4)"/><rect x="8" y="-104" width="16" height="76" rx="8" transform="rotate(6)"/><rect x="28" y="-92" width="15" height="66" rx="7.5" transform="rotate(16)"/><rect x="-74" y="-30" width="50" height="17" rx="8.5" transform="rotate(28)"/><rect x="-26" y="26" width="52" height="150" rx="24"/></g>`:''}
+</svg>`;
+const noSig=(name,dev)=>`<div class="nosig">${ic('camoff')}<b>${name} 카메라 연결 안 됨</b><p>USB 케이블과 허브 전원을 확인하세요.</p><code>${dev} 없음</code></div>`;
+const camTop=S==='notready'
+  ?`<div class="cam top">${noSig('상단','/dev/v4l/by-id/usb-Generic_USB_Camera_YHTek-video-index0')}<div class="hud tl"><span class="tag dead">상단 <span>끊김</span></span></div></div>`
+  :`<div class="cam top${S==='trip'?' trip':''}"><img src="img/topr_${frame}.jpg" alt="">${seam}
+    ${S==='trip'?'<div class="handbox" style="left:62%;top:36%;width:26%;height:42%"><span>손 0.91</span></div>':''}
+    <div class="hud tl"><span class="tag live">상단 <span>29.8 fps · 38 ms</span></span></div>
+    <div class="hud tr">${S==='run'?'<span class="tag auto">AUTO</span><span class="lz">LASER ON</span>':S==='trip'?'<span class="tag auto" style="color:#fff;box-shadow:inset 0 0 0 1px #fff;background:var(--stop)">정지</span>':''}</div>
+    <div class="hud bl"><span class="tag yolo">T판 직선 <span>${S==='trip'?'0.90':'0.93'} · 가림 ${S==='ready'?'0':'12'}%</span></span></div>
+    <div class="hud br"><span class="tag sw">용접선 표시<i></i></span></div></div>`;
+const camWrist=S==='notready'
+  ?`<div class="cam wrist">${noSig('손목','/dev/v4l/by-id/usb-Generic_USB_Camera_200901010001-video-index0')}<div class="hud tl"><span class="tag dead">손목 <span>끊김</span></span></div></div>`
+  :`<div class="cam wrist"><img src="img/wristr_${frame}.jpg" alt=""><div class="hud tl"><span class="tag live">손목 <span>30.0 fps · 35 ms</span></span></div></div>`;
+
+// ---------- 핵심 숫자 ----------
+const upto=RUN_T??1e9,n=SERIES.t.filter(t=>t<=upto).length;
+const e=SERIES.err.slice(0,n),l=SERIES.laser.slice(0,n).map((v,i)=>live?(SERIES.t[i]>=12.1?1:0):v),t=SERIES.t.slice(0,n);
+const lastOn=l.lastIndexOf(1),weldEnd=idle&&lastOn>=0?SERIES.t[lastOn]+1.0:null;          // 레이저 끈 뒤 1초 = 자동 종료 → 그 뒤는 복귀 이동
+const onErr=e.filter((_,i)=>l[i]),mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const T=live?RUN_T:35.9,laserS=live?RUN_T-12.1:16.1;
+const kpi=(cls,icon,k,v,bar,s)=>`<section class="card kpi ${cls}"><div class="k">${ic(icon)}${k}</div><div class="v${/[가-힣]/.test(v)?' word':''}">${v}</div>${bar==null?'':`<div class="bar"><i style="width:${bar}%"></i></div>`}<div class="s">${s}</div></section>`;
+const kpis=`<div class="kpis">
+  ${kpi('', 'clock', idle?'마지막 실행 · 경과 시간':'경과 시간', `${T.toFixed(1)}<small>s</small>`, T/60*100, `<span>제한 60 s</span><span>${Math.round(T/60*100)}%</span>`)}
+  ${kpi('weld', 'sun', '레이저 켠 시간', `${laserS.toFixed(1)}<small>s</small>`, laserS/T*100, `<span>실행 시간 대비</span><span>${Math.round(laserS/T*100)}%</span>`)}
+  ${kpi('', 'wave', live?'추종 오차 · 지금':'추종 오차 · 용접 구간 평균', `${(live?e[n-1]:mean(onErr)).toFixed(1)}<small>°</small>`, null, `<span>${live?'J3 팔꿈치':'명령 − 현재, 최대 관절'}</span><span>용접 중 최대 ${Math.max(...onErr).toFixed(1)}°</span>`)}
+  ${S==='trip'?kpi('bad','hand','손 감시 · 상단 카메라','손 감지',91,'<span>검출 점수</span><span>0.91</span>')
+    :S==='notready'?kpi('dim','hand','손 감시 · 상단 카메라','꺼짐',0,'<span>초기 설정으로 켭니다</span><span>—</span>')
+    :kpi('ok','hand','손 감시 · 상단 카메라','손 없음',3,`<span>검출 점수 0.03</span><span>감지 0회</span>`)}
+</div>`;
+
+// ---------- 타임라인 ----------
+const ev=live?[['', '0.0','팔 제어 시작'],['laser','12.1','레이저 ON']].concat(S==='trip'?[['hand','26.4','손 감지 → 정지, 원위치 복귀']]:[])
+  :[['','0.0','팔 제어 시작'],['laser','12.1','레이저 ON'],['laser','28.2','레이저 OFF']];
+const tl=`<section class="card tl">
+  <div class="card-h"><span class="eyebrow">TIMELINE</span><h2>${live?'이번 실행':'마지막 실행 <span class="mono" style="font-weight:500;color:var(--muted);font-size:12.5px">20261112_200933</span>'} · 추종 오차</h2><span class="hint">명령과 현재 위치의 차이, 가장 큰 관절 기준</span>
+    <span class="legend"><span><i></i>오차</span><span><i class="l"></i>레이저 ON</span><span><i class="h"></i>손 감지</span>${idle?'<span><i class="r"></i>복귀 이동(축 계산 제외)</span>':''}</span></div>
+  <div class="tl-b"><div class="chart" id="chart"></div>
+    <ol class="events"><div class="et">이벤트</div>${ev.map(([k,at,x])=>`<li class="k-${k}"><i></i><time>+${at} s</time><span>${x}</span></li>`).join('')}${idle?'<li class="k-end res"><i></i><time>결과</time><span>정상 종료 · 손 감지 0회</span></li>':''}</ol></div>
+</section>`;
+
+// ---------- 조작 카드 ----------
+const tone={notready:'var(--info)',ready:'var(--weld)',run:'var(--weld)',trip:'var(--stop)'}[S];
+const stepCls=i=>i<C.step?'done':i===C.step?'now':'';
+const steps=['초기 설정','판 확인','실행'].map((x,i)=>`<div class="step ${S==='notready'&&i>0?'':stepCls(i+1)}" style="--tone:${tone}"><span class="n">${(S!=='notready'&&i+1<C.step)?'✓':i+1}</span>${S==='run'&&i===2?'실행 중':S==='trip'&&i===2?'정지됨':x}</div>`).join('');
+const chk={ok:'✓',bad:'✕',na:'–'};
+const checks=C.checks.map(([s,nm,d])=>`<div class="check ${s}"><span class="c">${chk[s]}</span><span class="n">${nm}</span><span class="d">${d}</span></div>`).join('');
+const seen=S!=='notready';
+const policy=`<div class="field"><label>실행 정책</label><div class="sel"><span>자동 — YOLO로 판 종류를 보고 선택</span></div></div>
+  <div class="map">
+    <span class="p${seen?' seen':''}">T판 직선${seen?' · 지금 보임':''}</span><div class="sel${seen?' seen':''}"><span>real_tplate_v4_mark · 100k</span></div>
+    <span class="p">ㄱ자 코너</span><div class="sel"><span>real_corner3_v4_mark · 30k</span></div>
+  </div>`;
+const action={
+  notready:`<button class="cta setup" type="button"><b>초기 설정</b><small>카메라·손 감시·YOLO를 켜고 시작 자세로 천천히 이동 (15°/s)</small></button>
+    <div class="why warn">${ic('info')}<span><b>실행을 누를 수 없는 이유</b> — 손 감시가 꺼져 있고, 판이 보이지 않습니다(지금 실행하면 팔을 움직이지 않고 멈춥니다).</span></div>
+    <div class="sub"><div class="btn go2 off">▶ 용접 실행<small>판 자동 판정 · 60 s</small></div><div class="btn tq">토크 해제<small>팔을 손으로 받친 뒤</small></div></div>`,
+  ready:`<button class="cta weld" type="button"><b>▶ 용접 실행</b><small>T판 직선 · real_tplate_v4_mark · 100k · 최대 60 s</small></button>
+    <div class="why">${ic('alert')}<span><b style="color:var(--text)">팔이 스스로 움직입니다.</b> 작업 영역에서 손을 빼세요 — 손이 보이면 즉시 정지합니다.</span></div>
+    <div class="sub"><div class="btn">↺ 초기 설정 다시<small>시작 자세로 이동</small></div><div class="btn tq">토크 해제<small>팔을 손으로 받친 뒤</small></div></div>`,
+  run:`<div class="cta busy"><i style="width:${RUN_T/60*100}%"></i><b>실행 중 · <span class="mono">23.4 / 60 s</span></b><small>멈추려면 위의 ■ 정지 또는 Esc</small></div>
+    <div class="why">${ic('shield')}<span>손 감시가 실행을 지켜보는 중입니다. 레이저를 끈 뒤 1초가 지나면 자동으로 끝나고 시작 자세로 돌아갑니다.</span></div>
+    <div class="sub"><div class="btn off">↺ 초기 설정 다시<small>실행 중에는 잠김</small></div><div class="btn tq off">토크 해제<small>실행 중에는 잠김</small></div></div>`,
+  trip:`<div class="cta halt"><b>인터록 작동 · 복귀 대기</b><small>손이 빠지면 시작 자세로 돌아갑니다</small></div>
+    <div class="why bad">${ic('hand')}<span><b>상단 카메라에 손이 보입니다 (0.91).</b> 정책 명령은 차단됐습니다. 그 자리에서 완전히 멈추려면 ■ 정지.</span></div>
+    <div class="sub"><div class="btn off">↺ 초기 설정 다시<small>복귀가 끝나면 풀림</small></div><div class="btn tq off">토크 해제<small>복귀가 끝나면 풀림</small></div></div>`
+}[S];
+const lastLog={notready:'Rollout finished',ready:'시작 자세 도착 · 손 감시 준비됨',run:'손 감시 준비됨 · 정책 실행 중',trip:'손 감지 → 정책 명령 차단'}[S];
+const cmd=`<section class="card cmd">
+  <div class="card-h"><span class="eyebrow">OPERATE</span><h2>용접 실행</h2><span class="hint">초기 설정 → 판 확인 → 실행</span></div>
+  <div class="steps">${steps}</div>
+  <div class="checks">${checks}</div>
+  ${policy}
+  ${action}
+  <div class="logline">${ic('info')}<span>마지막 로그 · <b>${lastLog}</b></span><span class="more">원문 4줄 ▸</span></div>
+</section>`;
+
+// ---------- 관절 ----------
+const JN=[['J1','어깨 회전'],['J2','어깨 들기'],['J3','팔꿈치'],['J4','손목 굽힘'],['J5','손목 좌우'],['J6','손목 회전'],['J7','레이저 버튼']];
+const st=live?[-12.4,-38.6,62.3,48.9,-3.1,81.7,12]:[-9.0,23.6,56.7,-46.8,30.0,66.2,26];
+const cm=live?[-13.1,-41.2,+(62.3+e[n-1]).toFixed(1),50.2,-3.4,83.0,S==='trip'?40:9]:null;
+const pct=v=>Math.max(0,Math.min(100,v));
+const worst=cm?cm.slice(0,6).reduce((b,c,i)=>Math.abs(c-st[i])>Math.abs(cm[b]-st[b])?i:b,0):-1;
+const jrows=JN.map(([id,nm],i)=>{
+  const s=st[i],c=cm&&cm[i],p=i<6?pct((s+120)/240*100):pct(s);
+  const fill=i<6?`left:${Math.min(50,p)}%;width:${Math.abs(p-50)}%`:`left:0;width:${p}%`;
+  const cmdTick=c==null?'':`<i class="cmd" style="left:${i<6?pct((c+120)/240*100):pct(c)}%"></i>`;
+  const d=c==null?'—':i<6?Math.abs(c-s).toFixed(1)+'°':(c<17?'ON':'OFF');
+  return `<div class="jrow${i===worst?' worst':''}${i===6&&c!=null&&c<17?' lzon':''}"><span class="n"><b>${id}</b>${nm}</span><div class="track"><i class="zero" style="left:${i<6?50:17}%"></i><i class="fill" style="${fill}"></i>${cmdTick}</div><span class="v">${i<6?s.toFixed(1).replace('-','−')+'°':s+' %'}</span><span class="d">${d}</span></div>`;
+}).join('');
+const joints=`<section class="card joints${live?'':' last'}">
+  <div class="card-h"><span class="eyebrow">JOINTS</span><h2>관절 7축</h2><span class="pill ${S==='run'?'weld':S==='trip'?'bad':''}">${S==='run'?'실시간':S==='trip'?'정지 · 명령 차단':'마지막 실행의 끝 자세'}</span></div>
+  <div class="jhead"><span>관절</span><span class="lg"><span><i class="sw"></i>현재 위치</span>${live?'<span><i class="tk"></i>명령값</span>':''}</span><span>현재</span><span>${live?'차이':''}</span></div>
+  <div class="jrows">${jrows}</div>
+  ${live?'':'<p class="jnote">관절값은 실행 중에만 들어옵니다. 끝난 뒤에는 명령 눈금과 차이를 숨깁니다.</p>'}
+</section>`;
+
+document.body.className=S==='trip'?'alarm':'';
+document.body.innerHTML=head+band+`<main><div class="obs"><div class="view">${camTop}${camWrist}${kpis}</div>${tl}</div><aside class="rail">${cmd}${joints}</aside></main>`;
+
+// ---------- 차트: 용접 구간에 맞춘 세로축, 복귀 이동은 빗금 처리 ----------
+(function(){
+  const el=document.getElementById('chart'),W=el.clientWidth,H=el.clientHeight,X0=44,X1=W-10,Y1=12,Y0=H-62,span=60;
+  const inWeld=e.filter((_,i)=>weldEnd==null||t[i]<=weldEnd),cap=Math.max(10,Math.ceil(Math.max(...inWeld)/5)*5);
+  const x=v=>X0+(X1-X0)*Math.min(1,v/span),y=v=>Y0-(Y0-Y1)*(v/cap);
+  let s=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43b8ff" stop-opacity=".38"/><stop offset="1" stop-color="#43b8ff" stop-opacity="0"/></linearGradient>
+    <pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="#2c3744"/></pattern>
+    <clipPath id="plot"><rect x="${X0}" y="${Y1-6}" width="${X1-X0}" height="${Y0-Y1+6}"/></clipPath></defs>`;
+  for(const f of [0,.5,1]){const gy=Y0-(Y0-Y1)*f;s+=`<line class="grid" x1="${X0}" y1="${gy}" x2="${X1}" y2="${gy}"/><text class="ax" x="${X0-8}" y="${gy+4}" text-anchor="end">${cap*f}°</text>`;}
+  if(weldEnd!=null){const a=x(weldEnd),b=x(t[n-1]);
+    s+=`<rect x="${a}" y="${Y1-6}" width="${b-a}" height="${Y0-Y1+6}" fill="url(#hat)" opacity=".55"/><text class="ax" x="${(a+b)/2}" y="${Y1+12}" text-anchor="middle" style="fill:#e9eef4">복귀 이동</text><text class="ax" x="${(a+b)/2}" y="${Y1+27}" text-anchor="middle">▲ ${Math.max(...e).toFixed(1)}°</text>`;}
+  const pts=t.map((v,i)=>`${x(v).toFixed(1)},${y(e[i]).toFixed(1)}`).join(' ');
+  s+=`<g clip-path="url(#plot)"><polygon fill="url(#ef)" points="${X0},${Y0} ${pts} ${x(t[n-1]).toFixed(1)},${Y0}"/><polyline fill="none" stroke="#43b8ff" stroke-width="2" stroke-linejoin="round" points="${pts}"/></g>`;
+  if(live){const cx=x(t[n-1]);s+=`<line x1="${cx}" y1="${Y1-6}" x2="${cx}" y2="${Y0+40}" stroke="${S==='trip'?'#dc3b41':'#e9eef4'}" stroke-width="${S==='trip'?2.5:1}" ${S==='trip'?'':'stroke-dasharray="3 3"'}/><circle cx="${cx}" cy="${y(e[n-1])}" r="4" fill="#fff" stroke="#43b8ff" stroke-width="2"/>`;}
+  s+=`<text class="ax" x="${X0-8}" y="${Y0+22}" text-anchor="end">레이저</text><rect class="lane" x="${X0}" y="${Y0+12}" width="${X1-X0}" height="11" rx="3"/>`;
+  let i=l.indexOf(1);if(i>=0){const j=l.lastIndexOf(1);s+=`<rect x="${x(t[i])}" y="${Y0+12}" width="${x(t[j]+.25)-x(t[i])}" height="11" rx="3" fill="#ff8a3d"/>`;}
+  s+=`<text class="ax" x="${X0-8}" y="${Y0+39}" text-anchor="end">손</text><rect class="lane" x="${X0}" y="${Y0+29}" width="${X1-X0}" height="11" rx="3"/>`;
+  if(S==='trip')s+=`<rect x="${x(RUN_T)-4}" y="${Y0+29}" width="8" height="11" rx="3" fill="#dc3b41"/>`;
+  for(const f of [0,.25,.5,.75,1])s+=`<text class="ax" x="${X0+(X1-X0)*f}" y="${H-4}" text-anchor="${f===1?'end':f?'middle':'start'}">${span*f}${f===1?' s':''}</text>`;
+  el.innerHTML=s+'</svg>';
+})();
+</script>
+</body></html>

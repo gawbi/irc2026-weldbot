@@ -15,10 +15,13 @@
 조작 버튼(POST /api/control/<동작>)은 직접 프로세스를 띄우지 않고 녹화·실행 GUI(:8780) API로 넘긴다 —
 팔을 쓰는 프로그램(녹화·실행·원위치·토크 해제)이 한 번에 하나만 돌게 하는 곳이 그쪽 하나이기 때문:
   run        = scripts/rollout_lerobot.py --auto-plate --seconds 60 (손 감시 인터록 항상 켬, 시작 자세에서 90° 넘게
-               떨어져 있으면 움직이지 않음)
+               떨어져 있으면 움직이지 않음). 화면에서 정책을 고르면(body {"policy": <경로>}) --auto-plate 대신
+               그 정책 + 그 정책이 학습한 데이터셋의 시작 자세·작업 문장(GET /api/policies)
   stop       = 실행 중이면 Ctrl+C(팔 멈춤 → 시작 자세로 복귀), 원위치 이동 중이면 그 자리에서 멈춤
-  setup      = 카메라·손 감시·용접선 YOLO 켜고 scripts/arm_home.py --auto-plate(판 판정 → 시작 자세로 15°/s)
+  setup      = 카메라·손 감시·용접선 YOLO 켜고 scripts/arm_home.py --auto-plate(판 판정 → 시작 자세로 15°/s),
+               정책을 골랐으면 그 정책의 시작 자세로
   torque-off = scripts/arm_torque.py --off(팔이 중력으로 내려옴 — 화면에서 확인을 받는다)
+판 종류별 정책(GET/POST /api/control/weld)도 :8780 의 /api/weld/config(config/weld_policies.json)를 그대로 쓴다.
 WELDBOT_MONITOR_CONTROL=0 이면 보기 전용(버튼 숨김, 조작 API 403).
 """
 from __future__ import annotations
@@ -35,7 +38,7 @@ import time
 import urllib.error
 import urllib.request
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -245,7 +248,10 @@ class Monitor:
         if fresh and top.get("pts") and top.get("occlusion"):
             line = {"pts": top["pts"], "occ": top["occlusion"], "detected": bool(top.get("detected")),
                     "conf": top.get("conf") or 0.0, "infer_ms": top.get("infer_ms")}
-        return {"on": True, "model": bool(top.get("model")), "fresh": fresh, "line": line}
+        seen = [l for l in top.get("lines") or [] if l.get("detected")] if fresh else []
+        best = max(seen, key=lambda l: l.get("conf") or 0.0, default=None)
+        plate = best and {"name": best.get("name"), "conf": round(best.get("conf") or 0.0, 2)}
+        return {"on": True, "model": bool(top.get("model")), "fresh": fresh, "line": line, "plate": plate}
 
     def snapshot(self):
         now = time.monotonic()
@@ -265,6 +271,31 @@ class Monitor:
                 "seam": self.seam_view(now), "control": self.control_view(now),
                 "tripped": bool(tripped) and bool(run.get("steps")),
                 "series_key": [run.get("id"), len(self.tracker.buckets), len(self.tracker.events)]}
+
+
+PLATE_KEYWORD = {"tplate_seam": "tplate", "corner3_seam": "corner3"}   # which training datasets fit which plate
+
+
+def policy_label(path, trained_on):
+    """'real_corner3_v4_mark · 40k' from a policy folder and its training dataset."""
+    step = re.search(r"(?:step-|checkpoints/)(\d{6})", path)
+    k = f" · {int(step.group(1)) // 1000}k" if step else ""
+    return f"{trained_on or Path(path).name}{k}"
+
+
+def weld_choices(config, catalog):
+    """Per plate: the current policy and the policies trained on that plate's datasets (current one always listed)."""
+    options = {}
+    for plate, entry in config["plates"].items():
+        word = PLATE_KEYWORD.get(plate, "")
+        fit = [p for p in catalog["policies"] if word and word in (p.get("trained_on") or "")] or catalog["policies"]
+        if entry["policy"] not in {p["path"] for p in fit}:
+            fit = [{"path": entry["policy"], "trained_on": None}] + fit
+        options[plate] = [{"path": p["path"], "label": policy_label(p["path"], p.get("trained_on")),
+                           "mark": (p.get("trained_on") or "").endswith("_mark")} for p in fit]
+    plates = {k: {**e, "label": policy_label(e["policy"], e.get("dataset"))} for k, e in config["plates"].items()}
+    return {"plates": plates, "labels": config.get("labels", {}), "options": options,
+            "problems": config.get("problems", [])}
 
 
 def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None, seam_url=None):
@@ -381,22 +412,111 @@ def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None, seam_url
                 subprocess.run(["bash", str(ROOT / "scripts" / script)], check=True, timeout=90,
                                capture_output=True)
 
+    policy_cache = {"at": 0.0, "choices": None}
+
+    def short_name(path):
+        return path.removeprefix("outputs/").replace("/checkpoints/", " @ ").removesuffix("/pretrained_model")
+
+    def policy_choices():
+        """실행 정책: 자동(YOLO 판 판정) + config/weld_policies.json 의 판별 정책 + :8780 이 아는 나머지 정책.
+        각 정책의 시작 자세 = 그 정책이 학습한 데이터셋(_cut 이면 원본). 시작 자세를 구할 수 없는 정책은 뺀다."""
+        if policy_cache["choices"] is not None and time.monotonic() - policy_cache["at"] < 10.0:
+            return policy_cache["choices"]
+        s1, weld = gui("GET", "/api/weld/config")
+        s2, cat = gui("GET", "/api/catalog", timeout=15.0)
+        if s1 != 200 or s2 != 200:
+            return None
+        ds = {d["name"]: d for d in cat.get("datasets", []) if not d.get("error")}
+
+        def start_of(name):
+            for n in (name, (name or "").removesuffix("_cut")):
+                if n in ds and ds[n].get("episodes", 0) > 0:
+                    return n
+            return None
+        out = [{"id": "auto", "group": "auto", "label": "자동 — YOLO로 판 종류를 보고 선택"}]
+        for plate, e in weld.get("plates", {}).items():
+            plate_name = weld.get("labels", {}).get(plate, plate)
+            out.append({"id": e["policy"], "group": "weld", "plate": plate_name,
+                        "label": f"{plate_name} — {short_name(e['policy'])}", "dataset": e["dataset"], "task": e["task"]})
+        listed = {c["id"] for c in out}
+        for pol in cat.get("policies", []):
+            start = start_of(pol.get("trained_on"))
+            if pol["path"] in listed or start is None:
+                continue
+            task = (ds.get(pol.get("trained_on")) or ds[start]).get("task") or ds[start].get("task") or "용접선 레이저 추종"
+            out.append({"id": pol["path"], "group": "other", "label": short_name(pol["path"]), "dataset": start,
+                        "task": task})
+        policy_cache.update(at=time.monotonic(), choices=out)
+        return out
+
+    @app.get("/api/policies")
+    async def policies():
+        choices = await asyncio.to_thread(policy_choices)
+        if choices is None:
+            return JSONResponse({"detail": "녹화·실행 GUI(:8780)에서 정책 목록을 못 받았습니다"}, 503)
+        return {"choices": choices}
+
+    async def chosen_policy(request):
+        """요청 body {"policy": "auto" | 정책 경로} → None(자동) 또는 정책 항목. 모르는 정책이면 ValueError."""
+        try:
+            body = await request.json()
+        except ValueError:
+            body = {}
+        want = (body or {}).get("policy") or "auto"
+        if want == "auto":
+            return None
+        policy_cache["at"] = 0.0  # 누르는 순간의 목록으로 확인
+        choices = await asyncio.to_thread(policy_choices) or []
+        hit = next((c for c in choices if c["id"] == want), None)
+        if hit is None:
+            raise ValueError(f"정책을 찾지 못했습니다: {want}")
+        return hit
+
+    @app.get("/api/control/weld")
+    async def weld_get():
+        if not CONTROL:
+            return JSONResponse({"detail": "보기 전용 화면입니다"}, 403)
+        status, config = await asyncio.to_thread(gui, "GET", "/api/weld/config")
+        if status != 200:
+            return JSONResponse(config, status)
+        status, catalog = await asyncio.to_thread(gui, "GET", "/api/catalog", None, 10.0)
+        if status != 200:
+            return JSONResponse(catalog, status)
+        return weld_choices(config, catalog)
+
+    @app.post("/api/control/weld")
+    async def weld_set(choice: dict):
+        if not CONTROL:
+            return JSONResponse({"detail": "보기 전용 화면입니다"}, 403)
+        if monitor.control_view(time.monotonic()).get("busy"):
+            return JSONResponse({"detail": "실행·이동 중에는 정책을 바꿀 수 없습니다"}, 409)
+        status, body = await asyncio.to_thread(gui, "POST", "/api/weld/config",
+                                               {"plate": choice.get("plate"), "policy": choice.get("policy")})
+        if status != 200:
+            return JSONResponse(body, status)
+        return await weld_get()
+
     @app.post("/api/control/{action}")
-    async def control(action: str):
+    async def control(action: str, request: Request):
         if not CONTROL:
             return JSONResponse({"detail": "보기 전용 화면입니다 (WELDBOT_MONITOR_CONTROL=0)"}, 403)
         now = time.monotonic()
         view = monitor.control_view(now)
         if not view.get("gui"):
             return JSONResponse({"detail": "녹화·실행 GUI(:8780)가 응답하지 않습니다 — bash scripts/run_lerobot_gui.sh"}, 503)
+        try:
+            pick = await chosen_policy(request) if action in ("run", "setup") else None
+        except ValueError as exc:
+            return JSONResponse({"detail": str(exc)}, 400)
         if action == "run":
             guard = monitor.guard_view(now)
             if not guard["on"]:
                 return JSONResponse({"detail": "손 감시(인터록)가 꺼져 있어 실행할 수 없습니다 — 초기 설정을 먼저 누르세요"}, 409)
             if guard["hand"] is not False:
                 return JSONResponse({"detail": "작업 영역에 손이 보이거나 카메라를 못 봅니다 — 손을 빼고 다시 누르세요"}, 409)
-            status, body = await asyncio.to_thread(gui, "POST", "/api/rollout/start",
-                                                   {"auto_plate": True, "seconds": RUN_SECONDS})
+            req = ({"auto_plate": True, "seconds": RUN_SECONDS} if pick is None else
+                   {"policy": pick["id"], "dataset": pick["dataset"], "task": pick["task"], "seconds": RUN_SECONDS})
+            status, body = await asyncio.to_thread(gui, "POST", "/api/rollout/start", req)
         elif action == "stop":
             busy = view.get("busy")
             if busy == "rollout":
@@ -412,7 +532,8 @@ def create_app(monitor=None, camera_endpoint=None, guard_endpoint=None, seam_url
                 await asyncio.to_thread(services_up)
             except (subprocess.SubprocessError, OSError) as exc:
                 return JSONResponse({"detail": f"카메라·손 감시·YOLO 시작 실패: {exc}"}, 500)
-            status, body = await asyncio.to_thread(gui, "POST", "/api/arm/home", {"auto_plate": True})
+            status, body = await asyncio.to_thread(gui, "POST", "/api/arm/home",
+                                                   {"auto_plate": True} if pick is None else {"dataset": pick["dataset"]})
         elif action == "torque-off":
             status, body = await asyncio.to_thread(gui, "POST", "/api/arm/torque-off", {})
         else:

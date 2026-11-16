@@ -52,7 +52,7 @@ pre{background:#0b1016;border-radius:6px;padding:8px;font-size:12px;max-height:1
   <div class="panel ghost-panel">
     <h2>카메라 + 참고 에피소드 겹쳐 보기 <span class="hint">화면 표시만, 녹화 영상에는 안 들어감</span></h2>
     <div class="row" style="grid-template-columns:2fr 1fr 1fr 1fr">
-      <div><label>참고 에피소드 (끝점에서 레이저를 잘 켠 순)</label><select id="g-ref"></select></div>
+      <div><label>참고 에피소드 (잘 찍힌 순: 레이저 횟수·시각·길이가 전형적인 시연)</label><select id="g-ref"></select></div>
       <div><label>겹침 진하기</label><input id="g-alpha" type="range" min="0" max="80" value="40"></div>
       <div><label>재생</label><select id="g-mode"><option value="sync">녹화 시작에 맞춰</option><option value="loop">계속 반복</option><option value="first">첫 장면 고정</option><option value="off" selected>겹치지 않음</option></select></div>
       <div><label>YOLO 용접선 (:8792)</label><label class="hint"><input id="g-yolo" type="checkbox" checked> 실시간 카메라에 표시</label> <button id="g-yolo-reset" type="button" title="레이저가 지나간(또는 가려진) 점은 빨강으로 남는다. 누르면 다시 파랑부터">색 초기화</button></div>
@@ -134,6 +134,7 @@ pre{background:#0b1016;border-radius:6px;padding:8px;font-size:12px;max-height:1
     </div>
     <p class="hint">위빙은 레이저가 켜진 동안에만 정책 명령 위에 더해집니다(ACT·VLA 공통, 재학습 불필요).</p>
     <label style="color:var(--text)"><input id="p-approach" type="checkbox" style="width:auto"> 끝점 접근(C): 상단 카메라로 시작 끝점을 찾아 시연 경로로 접근 → 레이저 켜고 점 보정 → 정책 시작 (15°/s)</label>
+    <label style="color:var(--text)"><input id="p-light" type="checkbox" style="width:auto"> 밝기 맞춤: 상단 카메라를 학습 때 밝기로 보정(시작 프레임으로 위치별 배율, --light-match)</label>
     <p class="hint" id="p-seam-info"></p>
     <label style="color:var(--text)"><input id="p-far" type="checkbox" style="width:auto"> 팔로워가 시작 자세와 많이 달라도(90° 넘게) 천천히 맞춘 뒤 시작 (15°/s, 주변 비우기)</label>
     <div class="buttons">
@@ -264,7 +265,7 @@ async function loadRefs(){
   const keep=$('g-ref').value;
   const ready=new Set(refs.ready.map(r=>r.name));
   $('g-ref').innerHTML=refs.candidates.map(c=>{const name=`${c.dataset}_ep${String(c.episode).padStart(3,'0')}`;
-    return `<option value="${name}" data-ds="${c.dataset}" data-ep="${c.episode}">ep${c.episode} · 끝점에서 ${c.start_px}px · 레이저 ${c.laser_on_s}초${ready.has(name)?'':' (준비 필요)'}</option>`;}).join('');
+    return `<option value="${name}" data-ds="${c.dataset}" data-ep="${c.episode}">${c.dataset.replace('real_','')} ${c.label||`ep${c.episode} · 레이저 ${c.laser_on_s}초`}${ready.has(name)?'':' (준비 필요)'}</option>`;}).join('');
   $('g-ref').value=keep||[...ready][0]||$('g-ref').value;
   if($('g-ref').value!==ghost.name&&ready.has($('g-ref').value))loadGhost($('g-ref').value);
   if(refs.preparing)$('g-time').textContent='참고 영상 준비 중… '+(refs.log.slice(-1)[0]||'');
@@ -402,7 +403,7 @@ $('r-start').onclick=guard('r-err',()=>api('/api/record/start',{dataset:recDatas
 $('r-save').onclick=guard('r-err',()=>api('/api/record/command',{command:'save'}));
 $('r-redo').onclick=guard('r-err',()=>api('/api/record/command',{command:'redo'}));
 $('r-stop').onclick=guard('r-err',()=>api('/api/record/command',{command:'stop'}));
-$('p-start').onclick=guard('p-err',async()=>{if(!confirm('팔이 스스로 움직입니다. 작업판·전원 스위치 준비됐나요?'))return;await api('/api/rollout/start',{policy:$('p-policy').value,dataset:$('p-dataset').value,task:$('p-task').value.trim(),seconds:+$('p-seconds').value,weave_deg:+$('p-weave').value,weave_hz:+$('p-weave-hz').value,weave_joint:$('p-weave-joint').value,far_align:$('p-far').checked,approach:$('p-approach').checked});});
+$('p-start').onclick=guard('p-err',async()=>{if(!confirm('팔이 스스로 움직입니다. 작업판·전원 스위치 준비됐나요?'))return;await api('/api/rollout/start',{policy:$('p-policy').value,dataset:$('p-dataset').value,task:$('p-task').value.trim(),seconds:+$('p-seconds').value,weave_deg:+$('p-weave').value,weave_hz:+$('p-weave-hz').value,weave_joint:$('p-weave-joint').value,far_align:$('p-far').checked,approach:$('p-approach').checked,light_match:$('p-light').checked});});
 $('r-droplast').onclick=guard('r-err',async()=>{
   const name=recDataset(),ds=catalog.datasets.find(d=>d.name===name);if(!ds||!ds.episodes)return;
   const ep=ds.episodes-1;
@@ -412,7 +413,7 @@ $('r-droplast').onclick=guard('r-err',async()=>{
   await loadCatalog();$('r-err').textContent=`지움: ${r.episodes}개 남음 (백업 ${r.backup})`;
 });
 $('p-stop').onclick=guard('p-err',()=>api('/api/rollout/stop',{}));
-$('w-start').onclick=guard('p-err',async()=>{if(!confirm('YOLO로 판을 판정한 뒤 팔이 스스로 움직입니다. 작업판·전원 스위치 준비됐나요?'))return;await api('/api/rollout/start',{auto_plate:true,seconds:+$('p-seconds').value,weave_deg:+$('p-weave').value,weave_hz:+$('p-weave-hz').value,weave_joint:$('p-weave-joint').value,far_align:$('p-far').checked,approach:$('p-approach').checked});});
+$('w-start').onclick=guard('p-err',async()=>{if(!confirm('YOLO로 판을 판정한 뒤 팔이 스스로 움직입니다. 작업판·전원 스위치 준비됐나요?'))return;await api('/api/rollout/start',{auto_plate:true,seconds:+$('p-seconds').value,weave_deg:+$('p-weave').value,weave_hz:+$('p-weave-hz').value,weave_joint:$('p-weave-joint').value,far_align:$('p-far').checked,approach:$('p-approach').checked,light_match:$('p-light').checked});});
 $('refresh').onclick=loadCatalog;
 $('arm-home').onclick=async()=>{
   try{if((S.home||{}).running){await api('/api/arm/home/stop',{});return;}

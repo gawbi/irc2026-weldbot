@@ -15,6 +15,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from .v4l2_capture import CorruptFrame, MjpegCapture
+from .camera_controls import ROLES as ROLES_WITH_BRIGHTNESS, apply_brightness
 
 ROOT = Path(__file__).resolve().parents[1]
 router = APIRouter()
@@ -81,6 +82,11 @@ class Capture:
                 settings = self.config[self.role]
                 source = MjpegCapture(self.device, settings.get('width', self.config['width']),
                                       settings.get('height', self.config['height']), self.config['fps'])
+                if self.role in ROLES_WITH_BRIGHTNESS:  # brightness step (config, camera_brightness.py)
+                    try:
+                        apply_brightness(self.device, configuration().get('brightness_step', 0))  # fresh: may have changed
+                    except (OSError, ValueError):
+                        pass  # a camera without the control still streams
                 streak = 0
                 while not self.stopped.is_set():
                     # No FPS sleep here: always drain the camera, regardless of consumer speed.
