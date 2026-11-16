@@ -76,6 +76,20 @@ ros2 launch weldbot_ros weldbot.launch.py
 - 검증(10/15 01:17): 인수 시험 16/16, pytest 54건, 시연 리허설 5/5, 백업 영상 `docs/media/demo_autonomy.mp4`(자율 모드) · `demo_ui_openclaw.mp4`(자연어 지시)
 - **실물 팔·카메라는 아직 미연결 — 실기 경로는 가상 서보(MockBus)로만 검증**
 
+## 폴더 구조 (2026-11-13 정리)
+
+```
+scripts/        실행 진입점 — 서비스(run_*.sh), 녹화·실행(record/rollout_lerobot.py, weld_run.sh), 원위치·토크, 학습(remote_act/, train_*), 검증 도구
+weldbot/        위 스크립트가 쓰는 모듈 — 카메라·손 인터록·YOLO 끝점·판 판정·밝기 보정·하드웨어
+web/            화면 — lerobot_gui(.html·_v2, 8780/8781), monitor(.html + monitor_assets/, 8790), cameras_zmq(8770), seam_yolo(8792)
+config/         카메라·판별 정책(weld_policies.json)·검증 분할(splits/)·udev 등 설정
+tests/          남은 코드의 테스트
+datasets/ outputs/   데이터셋과 학습한 정책(체크포인트) — git 에는 거의 안 올라감
+seamdet/ hardware/ assets/ soarm101_7dof_description/   YOLO 학습 코드·엔드이펙터 CAD·작업물 STL·로봇 모델(남은 코드가 읽음)
+logs/ build/ weights/   실행 중 생기는 기록·파일
+archive/        지금 안 쓰는 코드·문서·실험(원래 경로 그대로, archive/README.md)
+```
+
 ## 실물 ACT 실행 진단 (11-12)
 
 실물 팔(SO-102)과 상단·손목 카메라로 ACT 정책을 돌린 기록(`outputs/rollouts/20261112_*`, 48회)을 학습 시연과 비교한 결과다.
