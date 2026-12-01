@@ -1,0 +1,10 @@
+<mujoco model="v2_nozzle_concept">
+    <visual><global offwidth="1100" offheight="1000"/><headlight ambient="0.5 0.5 0.5" diffuse="0.7 0.7 0.7"/></visual>
+    <asset>
+      <texture type="skybox" builtin="flat" rgb1="0.94 0.95 0.97" rgb2="0.94 0.95 0.97" width="32" height="192"/>
+      <mesh name="assembly" file="../90_preview_do_not_print.stl" scale=".001 .001 .001"/>
+      <mesh name="nozzle" file="mock_nozzle_concept.stl"/>
+    </asset><worldbody>
+    <geom type="mesh" mesh="assembly" rgba=".49 .53 .59 1" contype="0" conaffinity="0"/>
+    <geom type="mesh" mesh="nozzle" rgba=".8 .39 .16 1" contype="0" conaffinity="0"/>
+    <camera name="top" pos="0.045 -0.012 0.42000000000000004" xyaxes="1.0 0.0 0.0 0.0 1.0 0.0" projection="orthographic" fovy="0.19"/><camera name="front" pos="0.445 -0.012 0.02" xyaxes="0.0 1.0 0.0 0.0 0.0 1.0" projection="orthographic" fovy="0.19"/><camera name="right" pos="0.045 -0.41200000000000003 0.02" xyaxes="1.0 0.0 -0.0 0.0 0.0 1.0" projection="orthographic" fovy="0.19"/><camera name="left" pos="0.045 0.388 0.02" xyaxes="-1.0 0.0 0.0 0.0 -0.0 1.0" projection="orthographic" fovy="0.19"/><camera name="bottom" pos="0.045 -0.012 -0.38" xyaxes="1.0 0.0 0.0 0.0 -1.0 0.0" projection="orthographic" fovy="0.19"/></worldbody></mujoco>
