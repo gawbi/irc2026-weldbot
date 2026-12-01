@@ -1,6 +1,6 @@
 # 타공판 핀 지그 (11-10)
 
-`make_pin_jigs.py`로 만든다(치수·핀 규칙은 파일 머리말). 타공판 구멍은 Ø3.5, 간격은 x 22.7 mm × y 25.0 mm.
+`archive/hardware/pin_jigs/make_pin_jigs.py`로 만들었다(MuJoCo 시뮬 코드에 기대서 12-01 archive 로 옮김, STL·3MF 는 여기 그대로)(치수·핀 규칙은 파일 머리말). 타공판 구멍은 Ø3.5, 간격은 x 22.7 mm × y 25.0 mm.
 
 | 파일 | 내용 |
 |---|---|
@@ -15,4 +15,4 @@
 - 코너판 핀은 판이 정확히 45°일 때 구멍 중심에 오도록 판 좌표로 계산했다(구멍 대각선은 47.8°).
 - 핀 무늬가 판 대각선에 대칭이 아니라서 이 방향으로만 꽂힌다. 다른 방향은 `C_ANGLE`·`C_GRID`를 바꿔 다시 만든다. 위아래 이동 검사 결과는 `corner3_45.json`의 `placements`에 있다.
 - STL은 출력 자세가 아니라 부품 좌표 그대로다(핀이 −z). 3MF는 핀 끝을 판 위 z = 0에 올려 둔다. 핀이 아래로 나와 있으니 서포트를 켜거나 슬라이서에서 눕혀서 출력한다.
-- 체결 검사: `.venv/bin/python hardware/pin_jigs/check_pin_jigs.py`(저장소 루트에서 실행). `assets/pac_board/pegboard.stl`에서 잰 실제 구멍 중심에 핀을 대 보고 오차, 판이 타공판 안에 드는지, 뒷벽 거리, 핀과 벽·끝 사이 거리를 출력한다.
+- 체결 검사: `archive/hardware/pin_jigs/check_pin_jigs.py`(되살려 쓰려면 `archive/README.md` 참고)(저장소 루트에서 실행). `assets/pac_board/pegboard.stl`에서 잰 실제 구멍 중심에 핀을 대 보고 오차, 판이 타공판 안에 드는지, 뒷벽 거리, 핀과 벽·끝 사이 거리를 출력한다.
