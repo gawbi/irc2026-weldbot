@@ -1,0 +1,15 @@
+{
+  "mujoco_version": "3.17.0",
+  "source": "90_preview_do_not_print.stl",
+  "scale_mm_to_m": 0.001,
+  "mesh_vertices": 19167,
+  "mesh_faces": 38805,
+  "steps": 100,
+  "finite_geom_positions": true,
+  "laser_front_m": [
+    0.0975,
+    -0.0015,
+    0.0
+  ],
+  "scope": "Actual assembly mesh import and three-view rendering only. Fixed fixture; collisions disabled. Does not validate articulation, strength, camera visibility or robot reach."
+}

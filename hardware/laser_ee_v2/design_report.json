@@ -1,0 +1,240 @@
+{
+ "laser_mm": {
+  "length": 89.0,
+  "dia": 14.0,
+  "button_t": 43.0,
+  "button_h": 1.5,
+  "clip_t": [
+   43.0,
+   89.0
+  ],
+  "measured_by_user": [
+   "length",
+   "dia",
+   "button_t",
+   "clip_t"
+  ],
+  "assumed": [
+   "clip_w",
+   "clip_h",
+   "button_d"
+  ]
+ },
+ "tilt_deg": 36.0,
+ "front_center_gripper_mm": [
+  97.5,
+  -1.5,
+  0.0
+ ],
+ "parts": {
+  "1_body": {
+   "extent_mm": [
+    48.6,
+    65.2,
+    52.0
+   ],
+   "print_extent_mm": [
+    65.2,
+    52.0,
+    48.6
+   ],
+   "volume_cm3": 46.4,
+   "solid_PLA_g": 57.5,
+   "watertight": true,
+   "bodies": 1
+  },
+  "2_jaw": {
+   "extent_mm": [
+    64.6,
+    34.1,
+    48.0
+   ],
+   "print_extent_mm": [
+    64.6,
+    48.0,
+    34.1
+   ],
+   "volume_cm3": 12.4,
+   "solid_PLA_g": 15.4,
+   "watertight": true,
+   "bodies": 1
+  },
+  "3_bracket": {
+   "extent_mm": [
+    60.5,
+    69.9,
+    22.8
+   ],
+   "print_extent_mm": [
+    81.7,
+    22.8,
+    54.1
+   ],
+   "volume_cm3": 26.4,
+   "solid_PLA_g": 32.8,
+   "watertight": true,
+   "bodies": 1
+  }
+ },
+ "fixed_overlap_mm3": {
+  "bracket-body": 0.0,
+  "bracket-laser": 0.0,
+  "bracket-clip": 0.0,
+  "bracket-button": 0.0,
+  "bracket-motor": 0.0,
+  "bracket-mount": 0.0,
+  "bracket-camera": 0.0,
+  "body-laser": 0.0,
+  "body-motor": 19.72,
+  "stock_body-motor(baseline)": 21.5,
+  "laser-mount": 0.0,
+  "laser-camera": 0.0
+ },
+ "jaw_sweep_overlap_mm3": {
+  "115": {
+   "body": 6.06
+  },
+  "120": {
+   "body": 52.32
+  },
+  "125": {
+   "body": 132.8
+  },
+  "130": {
+   "body": 226.46
+  }
+ },
+ "press_overlap_mm3": {
+  "-1": {
+   "button": 13.6,
+   "laser": 0.0,
+   "bracket": 0.0
+  },
+  "-2": {
+   "button": 26.89,
+   "laser": 0.0,
+   "bracket": 0.0
+  },
+  "-3": {
+   "button": 39.88,
+   "laser": 2.78,
+   "bracket": 0.0
+  },
+  "-5": {
+   "button": 56.39,
+   "laser": 73.1,
+   "bracket": 6.56
+  },
+  "-7": {
+   "button": 49.56,
+   "laser": 202.83,
+   "bracket": 105.06
+  },
+  "-9": {
+   "button": 34.63,
+   "laser": 371.35,
+   "bracket": 193.21
+  }
+ },
+ "press": {
+  "radius_mm": 46.3,
+  "oblique_deg": 52.9,
+  "mm_per_deg": 0.49
+ },
+ "tool_corridor_body_overlap_mm3": -0.0,
+ "walls_mm": {
+  "ear_nut_to_top": 1.35,
+  "ear_nut_to_bore": 5.35,
+  "bolt_to_front": 2.7,
+  "bolt_to_back": 2.6,
+  "head_recess_to_front": 1.3,
+  "ring_wall": 3.0
+ },
+ "jaw_gaps_mm": {
+  "0": {
+   "bracket": 3.5,
+   "laser": 1.5,
+   "clip": 5.5,
+   "body": 0.5,
+   "mount": 1.99
+  },
+  "5": {
+   "bracket": 5.04,
+   "laser": 3.27,
+   "clip": 6.2,
+   "body": 0.52,
+   "mount": 2.11
+  },
+  "10": {
+   "bracket": 4.82,
+   "laser": 4.72,
+   "clip": 6.2,
+   "body": 0.44,
+   "mount": 2.1
+  },
+  "20": {
+   "bracket": 4.59,
+   "laser": 6.69,
+   "clip": 6.2,
+   "body": 0.44,
+   "mount": 2.2
+  },
+  "30": {
+   "bracket": 4.53,
+   "laser": 7.39,
+   "clip": 6.2,
+   "body": 0.44,
+   "mount": 2.31
+  },
+  "40": {
+   "bracket": 4.56,
+   "laser": 6.78,
+   "clip": 6.2,
+   "body": 0.44,
+   "mount": 2.13
+  }
+ },
+ "fixed_gaps_mm": {
+  "bracket_motor": 3.13,
+  "bracket_body": 0.3,
+  "bracket_clip": 0.3,
+  "bracket_mount": 17.1
+ },
+ "stock_jaw_body_gap_mm": 0.52,
+ "bending_estimate": {
+  "52": {
+   "spans_mm": [
+    7.4,
+    7.1,
+    8.0
+   ],
+   "stress_MPa_at_10N": 0.07
+  },
+  "60": {
+   "spans_mm": [
+    6.2,
+    19.1
+   ],
+   "stress_MPa_at_10N": 0.08
+  },
+  "68": {
+   "spans_mm": [
+    7.2,
+    6.3
+   ],
+   "stress_MPa_at_10N": 0.08
+  },
+  "76": {
+   "spans_mm": [
+    17.2
+   ],
+   "stress_MPa_at_10N": 0.11
+  },
+  "82": {
+   "spans_mm": [
+    3.1
+   ],
+   "stress_MPa_at_10N": 0.85
+  }
+ }
+}
