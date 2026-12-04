@@ -1,0 +1,92 @@
+{
+  "status": "DRAFT: no print approval; attachment details and dynamics unverified",
+  "new_front_extension_mm": 31,
+  "clear_optical_bore_mm": 6,
+  "parts": {
+    "body": {
+      "watertight": true,
+      "components": 1,
+      "volume_cm3": 46.41,
+      "solid_PLA_g": 57.55
+    },
+    "slim_bracket": {
+      "watertight": true,
+      "components": 1,
+      "volume_cm3": 15.8,
+      "solid_PLA_g": 19.6
+    },
+    "slim_lever": {
+      "watertight": true,
+      "components": 1,
+      "volume_cm3": 6.24,
+      "solid_PLA_g": 7.74
+    },
+    "optical_neck": {
+      "watertight": true,
+      "components": 1,
+      "volume_cm3": 2.06,
+      "solid_PLA_g": 2.55
+    },
+    "mock_nozzle": {
+      "watertight": true,
+      "components": 1,
+      "volume_cm3": 1.26,
+      "solid_PLA_g": 1.56
+    }
+  },
+  "sampled_jaw_overlap_mm3": {
+    "-3": {
+      "body": 0.0,
+      "bracket": 0.0,
+      "laser": 0.291,
+      "button": 25.594
+    },
+    "-2": {
+      "body": 0.0,
+      "bracket": 0.0,
+      "laser": 0.0,
+      "button": 20.65
+    },
+    "-1": {
+      "body": 0.0,
+      "bracket": 0.0,
+      "laser": 0.0,
+      "button": 11.949
+    },
+    "0": {
+      "body": 0.0,
+      "bracket": 0.0,
+      "laser": 0.0,
+      "button": 0.0
+    },
+    "5": {
+      "body": 0.0,
+      "bracket": 0.0,
+      "laser": 0.0,
+      "button": 0.0
+    },
+    "10": {
+      "body": 0.0,
+      "bracket": 0.0,
+      "laser": 0.0,
+      "button": 0.0
+    },
+    "20": {
+      "body": 0.0,
+      "bracket": 0.0,
+      "laser": 0.0,
+      "button": 0.0
+    },
+    "40": {
+      "body": 0.0,
+      "bracket": 0.0,
+      "laser": 0.0,
+      "button": 0.0
+    }
+  },
+  "fixed_overlap_mm3": {
+    "body": 0.0,
+    "laser": 0.0,
+    "clip": 0.0
+  }
+}

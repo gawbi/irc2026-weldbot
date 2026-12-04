@@ -1,0 +1,11 @@
+<mujoco model="v2_visual_review">
+  <compiler angle="degree"/>
+  <visual><global offwidth="1000" offheight="760"/><map znear="0.001"/></visual>
+  <asset><mesh name="assembly" file="../90_preview_do_not_print.stl" scale="0.001 0.001 0.001"/></asset>
+  <worldbody>
+    <light pos="0.1 -0.2 0.3" diffuse="0.8 0.8 0.8"/>
+    <geom name="actual_v2_assembly" type="mesh" mesh="assembly" rgba="0.7 0.73 0.78 1" contype="0" conaffinity="0"/>
+    <site name="laser_front" pos="0.0975 -0.0015 0" size="0.0015" rgba="1 0.15 0.05 1"/>
+    <geom name="beam_reference_20mm" type="capsule" fromto="0.0975 -0.0015 0 0.11368034 0.01025571 0" size="0.00035" rgba="1 0.1 0.05 1" contype="0" conaffinity="0"/>
+  </worldbody>
+</mujoco>
