@@ -17,7 +17,7 @@ setup(
     install_requires=["setuptools", "httpx"],
     zip_safe=True,
     maintainer="IRC2026 WeldBot",
-    maintainer_email="danny20049090@gmail.com",
+    maintainer_email="maintainer@example.com",
     description="WeldBot ROS 2 bridge: joint states, weld path/bead markers, Trigger services, NL instruction topic",
     license="Apache-2.0",
     entry_points={"console_scripts": ["bridge = weldbot_ros.bridge_node:main"]},
