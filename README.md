@@ -6,6 +6,8 @@
 
 ![상단 카메라로 본 T판 학습 시연의 판 자리 8곳](docs/figures/plate_map_real_tplate_v4.png)
 
+요약 영상(69초): https://youtu.be/ggvddb2XSjA
+
 ```
 리더 팔 시연 ─► LeRobot 녹화(상단, 손목 카메라, ZMQ) ─► 끝 구간 자르기, YOLO 끝점 표시 ─► ACT 학습(로컬, 3090 Ti, RunPod)
 용접 시작 ─► 상단 카메라 8장 YOLO 판 판정 ─► 판별 ACT 정책 실행(속도 제한, 이동평균) ─► 레이저 끔 감지 → 복귀
