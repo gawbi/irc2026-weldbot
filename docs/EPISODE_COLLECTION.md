@@ -104,16 +104,16 @@ bash scripts/run_lerobot_gui.sh        # http://127.0.0.1:8780 (카메라 8770 �
 
 ### T판 v1에서 확인한 문제와 잘라낸 데이터셋 (11-11)
 
-- `real_tplate_v1` 29개는 모두 "원위치 → 용접(레이저 켬) → 레이저 끔 → 4~5초 복귀 → 원위치에서 손목 yaw 약 80° 돌린 채 5~8초 정지"로 끝난다. 시작 자세와 끝 자세가 손목 yaw 하나만 다르다.
+- `real_tplate_v1` 29개는 모두 "원위치 → 용접(레이저 켬) → 레이저 끔 → 4\~5초 복귀 → 원위치에서 손목 yaw 약 80° 돌린 채 5\~8초 정지"로 끝난다. 시작 자세와 끝 자세가 손목 yaw 하나만 다르다.
 - 다른 컴퓨터에서 학습한 `danny1002/act_real_tplate_v1`(step-080000)은 시연 첫 프레임에서는 정상(첫 3.3초 동안 용접선 쪽으로 약 50°)이지만, 실물에서는 시작하자마자 끝 자세로 한 번에 가려는 실행이 있었다.
 - `scripts/trim_episodes.py real_tplate_v1 real_tplate_v1_cut`: 레이저 버튼을 마지막으로 뗀 뒤 1초에서 잘라 새 데이터셋을 만든다(영상 다시 인코딩, 원본 유지). 복귀는 실행 스크립트가 끝난 뒤 따로 한다.
 
 ### 용접선 끝점 입력(A·B), 끝점 접근(C), 참고 에피소드 겹쳐 보기 (11-11)
 
-- **끝점 검출** `weldbot/seam_endpoint.py`: 상단 카메라에서 T판(세로판 윗변의 밝은 막대)을 템플릿(`config/seam_template_tplate.png`, `config/seam_tplate.json`)으로 찾고 막대 양 끝을 끝점으로 둔다. real_tplate_v1 첫 프레임 29/29 검출(점수 0.78~1.0). 레이저를 켠 지점은 오른쪽 끝에서 15~35 px 안쪽.
-- **A 표시**: 상단 영상에 시작(오른쪽, 자홍 원)·끝(왼쪽, 청록 고리)을 그려서 녹화·실행. **B 좌표**: `observation.state` 뒤에 `seam_right_u/v, seam_left_u/v`(0~1) 4개 → 11차원. 녹화 GUI 체크박스, 데이터셋 `meta/seam_features.json`에 기록, 실행 때 정책의 학습 데이터셋 설정을 보고 자동으로 같은 입력을 켠다. 기존 데이터: `scripts/trim_episodes.py real_tplate_v1 real_tplate_v1_seam --seam-marker --seam-state`.
-- **끝점은 YOLO만 쓴다(11-11 밤, 템플릿 폐기)**: A·B 끝점, C 접근, 참고 에피소드 순위가 모두 상단 용접선 YOLO(`seam2b_top`, T판 + corner3, TensorRT FP16 엔진)를 쓴다. YOLO 끝점은 예전 템플릿보다 시작이 19 px, 끝이 10 px 안쪽이다(바닥판 옆변과 만나는 점). 이 절의 템플릿 수치(점수 0.78~1.0, ep19 11 px 1위)는 예전 기록이다(YOLO로는 ep16이 6.5 px로 1위). C 접근 모델은 YOLO로 다시 맞췄다(레이저 켠 점 오프셋 −24 → −5.5 px). 이전 데이터셋(`seam_features.json`에 `detector` 없음)에 A·B를 켜고 이어 녹화하면 멈추니 새 데이터셋을 쓴다. 자세한 내용은 `docs/YOLO_TENSORRT.md`.
-- **C 접근** `weldbot/seam_approach.py`(`rollout_lerobot.py --approach`, GUI "끝점 접근(C)"): 검출한 시작 끝점 → 시연에서 맞춘 선형 모델(`scripts/fit_seam_approach.py` → `config/seam_approach_tplate.json`, 레이저 켤 때 자세 LOO 오차 2.4~6.9°)로 경유점 3개를 15°/s로 지나 → 레이저 켜기 → 상단 카메라 초록 점을 목표(끝 + 시연 평균 −24, −9 px)에 맞추도록 어깨 회전·손목 굽힘을 관절당 최대 8° 보정 → 정책 시작. 손 감시 적용.
+- **끝점 검출** `weldbot/seam_endpoint.py`: 상단 카메라에서 T판(세로판 윗변의 밝은 막대)을 템플릿(`config/seam_template_tplate.png`, `config/seam_tplate.json`)으로 찾고 막대 양 끝을 끝점으로 둔다. real_tplate_v1 첫 프레임 29/29 검출(점수 0.78\~1.0). 레이저를 켠 지점은 오른쪽 끝에서 15\~35 px 안쪽.
+- **A 표시**: 상단 영상에 시작(오른쪽, 자홍 원)·끝(왼쪽, 청록 고리)을 그려서 녹화·실행. **B 좌표**: `observation.state` 뒤에 `seam_right_u/v, seam_left_u/v`(0\~1) 4개 → 11차원. 녹화 GUI 체크박스, 데이터셋 `meta/seam_features.json`에 기록, 실행 때 정책의 학습 데이터셋 설정을 보고 자동으로 같은 입력을 켠다. 기존 데이터: `scripts/trim_episodes.py real_tplate_v1 real_tplate_v1_seam --seam-marker --seam-state`.
+- **끝점은 YOLO만 쓴다(11-11 밤, 템플릿 폐기)**: A·B 끝점, C 접근, 참고 에피소드 순위가 모두 상단 용접선 YOLO(`seam2b_top`, T판 + corner3, TensorRT FP16 엔진)를 쓴다. YOLO 끝점은 예전 템플릿보다 시작이 19 px, 끝이 10 px 안쪽이다(바닥판 옆변과 만나는 점). 이 절의 템플릿 수치(점수 0.78\~1.0, ep19 11 px 1위)는 예전 기록이다(YOLO로는 ep16이 6.5 px로 1위). C 접근 모델은 YOLO로 다시 맞췄다(레이저 켠 점 오프셋 −24 → −5.5 px). 이전 데이터셋(`seam_features.json`에 `detector` 없음)에 A·B를 켜고 이어 녹화하면 멈추니 새 데이터셋을 쓴다. 자세한 내용은 `docs/YOLO_TENSORRT.md`.
+- **C 접근** `weldbot/seam_approach.py`(`rollout_lerobot.py --approach`, GUI "끝점 접근(C)"): 검출한 시작 끝점 → 시연에서 맞춘 선형 모델(`scripts/fit_seam_approach.py` → `config/seam_approach_tplate.json`, 레이저 켤 때 자세 LOO 오차 2.4\~6.9°)로 경유점 3개를 15°/s로 지나 → 레이저 켜기 → 상단 카메라 초록 점을 목표(끝 + 시연 평균 −24, −9 px)에 맞추도록 어깨 회전·손목 굽힘을 관절당 최대 8° 보정 → 정책 시작. 손 감시 적용.
 - **참고 에피소드 겹쳐 보기**(GUI 왼쪽): 끝점에서 레이저를 잘 켠 순(`outputs/seam_endpoints/real_tplate_v1.json`, ep19가 11 px로 가장 가까움)으로 고르고, `scripts/make_reference.py`가 화면용 프레임을 만든다. 녹화가 시작되면 0초부터 같이 재생되며 레이저 구간을 막대로 보여 준다. 화면 표시만 하고 녹화 데이터에는 들어가지 않는다.
 
 ## 카메라 · YOLO · 녹화를 따로 돌리기 (11-11 밤)

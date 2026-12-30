@@ -7,7 +7,7 @@
 
 - [OPTi 제품 소개](https://www.neuromeka.com/opti): 용접 특화 로봇의 경량 링크와 축 배치를 설명한다.
 - [공식 ROS 2 저장소](https://github.com/neuromeka-robotics/indy-ros2/tree/jazzy-indyDCP3): `opti3` 지원.
-- [opti3.urdf](https://github.com/neuromeka-robotics/indy-ros2/blob/jazzy-indyDCP3/indy_description/urdf_files/opti3.urdf): 6개 회전관절, link0~link6와 고정 tcp. 토치 링크나 토치 길이는 없다. tcp는 link6에 영변환으로 고정되어 있어 용접점으로 사용할 수 없다.
+- [opti3.urdf](https://github.com/neuromeka-robotics/indy-ros2/blob/jazzy-indyDCP3/indy_description/urdf_files/opti3.urdf): 6개 회전관절, link0\~link6와 고정 tcp. 토치 링크나 토치 길이는 없다. tcp는 link6에 영변환으로 고정되어 있어 용접점으로 사용할 수 없다.
 - [관절 축](https://github.com/neuromeka-robotics/indy-ros2/blob/jazzy-indyDCP3/indy_description/urdf/config/opti3/joint_axes.yaml), [기구학](https://github.com/neuromeka-robotics/indy-ros2/blob/jazzy-indyDCP3/indy_description/urdf/config/opti3/kinematics.yaml): 손목 축과 링크 변환 참고 자료. SO 계열 팔의 관절/토크 값으로 대체하면 안 된다.
 - [메시 디렉터리](https://github.com/neuromeka-robotics/indy-ros2/tree/jazzy-indyDCP3/indy_description/meshes/opti3): visual/collision 분리. 이번에는 메시 다운로드 및 OPTi3 MuJoCo 실행을 하지 않았다.
 
@@ -20,8 +20,8 @@
 | 항목 | 설계 반영 |
 |---|---|
 | 실측 89×14 mm | 본체가 들어갈 공간을 유지. 외관을 위해 작은 레이저로 대체하지 않음 |
-| 실측 버튼 앞면 기준 40~46 mm | 고정구가 버튼과 패드 경로를 덮지 않도록 분리 |
-| 실측 클립 앞면 기준 43~89 mm | 클립 통로와 삽입 기준 턱 유지. 폭 6/높이 3.3 mm는 가정이므로 여유는 미확정 |
+| 실측 버튼 앞면 기준 40\~46 mm | 고정구가 버튼과 패드 경로를 덮지 않도록 분리 |
+| 실측 클립 앞면 기준 43\~89 mm | 클립 통로와 삽입 기준 턱 유지. 폭 6/높이 3.3 mm는 가정이므로 여유는 미확정 |
 | 뒤에서 앞을 볼 때 버튼 아래/클립 오른쪽 | 조립 회전 방향을 표시하고 그리퍼 좌표 변환과 대조. 직경만 맞춘 원통 모델로 대체하지 않음 |
 | 후면 USB-C | 후면을 막는 캡을 두지 않음. 커넥터 삽입 공간은 실측 전 |
 | 버튼 높이 1.5/지름 6 mm | 지정·가정값이며 스위치 작동 스트로크와 다름 |
@@ -31,7 +31,7 @@
 ## 이전 v3 초안에서 수정해야 할 부분
 
 1. 구리색 노즐은 LASER_SPEC에서 폐기된 외형이다. 이전 v3에 다시 넣은 것은 반영 누락이다. 후속안에서는 제외한다.
-2. 단일 클램프와 클립 멈춤턱 삭제는 미끄럼/회전/재장착 위치의 근거를 약하게 한다. 후속안의 기준은 v2의 두 링(12~21, 24~33 mm), 내경 14.4 mm와 멈춤턱을 유지하는 것이다. 이 값도 출력 공차가 검증된 값은 아니다.
+2. 단일 클램프와 클립 멈춤턱 삭제는 미끄럼/회전/재장착 위치의 근거를 약하게 한다. 후속안의 기준은 v2의 두 링(12\~21, 24\~33 mm), 내경 14.4 mm와 멈춤턱을 유지하는 것이다. 이 값도 출력 공차가 검증된 값은 아니다.
 3. 앞쪽 중공 목 31 mm는 기본안에서 제거한다. 기존 카메라 검토의 앞면 기준 20 mm 작업점을 적용하면, 작업점이 외형 끝보다 11 mm 안쪽에 놓인다. 이는 특정 자세의 실제 충돌 계산은 아니지만 그 거리 조건과 양립하지 않는 설계다.
 4. 카메라가 원래 레이저 앞면을 보고 있다는 것과 추가 노즐 끝/작업점을 본다는 것은 다르다. 새 앞쪽 외형은 별도 시야 검증 없이는 채택하지 않는다.
 5. 이전 v3의 약 89 g은 완전충전 PLA 형상 환산치다. 두 링과 턱을 복원한 새 안의 무게 또는 전체 장착 무게가 아니다.
