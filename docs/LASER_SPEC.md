@@ -66,14 +66,14 @@
 
 | 항목 | 시뮬 값 | 실물 또는 2차 설계 | 파일 |
 |---|---|---|---|
-| 장착 | 롤 축과 일직선, 끝이 135 mm | 36° 기울임, 앞면 x 97.5 mm | `config/tools.json` |
-| 반지름 | 6 mm | 7 mm | `config/tools.json` |
-| 무게 | 30 g | 미측정 | `config/tools.json` |
-| 켜짐 조건 | 용접 구간이면서 집게 5% 이하 | 버튼을 누르는 집게 각도, 미측정 | `config/laser_pointer.json` |
-| 집게 목표 | 용접 2%, 이동 30% | 조립 후 측정 | `config/laser_pointer.json` |
-| 표시 | 빨간색, 점 지름 4 mm, 빔 지름 0.7 mm | 미측정 | `config/laser_pointer.json` |
+| 장착 | 롤 축과 일직선, 끝이 135 mm | 36° 기울임, 앞면 x 97.5 mm | `archive/config/tools.json` |
+| 반지름 | 6 mm | 7 mm | `archive/config/tools.json` |
+| 무게 | 30 g | 미측정 | `archive/config/tools.json` |
+| 켜짐 조건 | 용접 구간이면서 집게 5% 이하 | 버튼을 누르는 집게 각도, 미측정 | `archive/config/laser_pointer.json` |
+| 집게 목표 | 용접 2%, 이동 30% | 조립 후 측정 | `archive/config/laser_pointer.json` |
+| 표시 | 빨간색, 점 지름 4 mm, 빔 지름 0.7 mm | 미측정 | `archive/config/laser_pointer.json` |
 
-`config/laser_pointer.json`은 `mechanism_measured: false` 상태입니다. 실제 켜지는 위치를 잰 뒤 값을 바꾸고 `true`로 갱신합니다.
+`archive/config/laser_pointer.json`은 `mechanism_measured: false` 상태입니다. 실제 켜지는 위치를 잰 뒤 값을 바꾸고 `true`로 갱신합니다.
 
 ## 쓰지 않는 값
 
@@ -90,4 +90,4 @@
 - [hardware/laser_ee_v2/README.md](../hardware/laser_ee_v2/README.md): 부품, 나사, 조립 순서
 - [hardware/laser_ee_v2/design_report.json](../hardware/laser_ee_v2/design_report.json): 설계 수치
 - [scripts/make_laser_ee_v2.py](../scripts/make_laser_ee_v2.py): 치수 상수와 STL 생성
-- [config/laser_pointer.json](../config/laser_pointer.json), [config/tools.json](../config/tools.json): 시뮬레이션 설정
+- [archive/config/laser_pointer.json](../archive/config/laser_pointer.json), [archive/config/tools.json](../archive/config/tools.json): 시뮬레이션 설정
