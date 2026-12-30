@@ -312,6 +312,6 @@ sudo setfacl -m u:$USER:rw /dev/ttyACM0 /dev/ttyACM1
 ## 근거 자료
 
 - [WORKLOG.md](WORKLOG.md): 실험 기록 (E86~E118)
-- [ISAACSIM.md](ISAACSIM.md), [ONBOARDING_20261101.md](ONBOARDING_20261101.md), [HARDWARE_BRINGUP.md](HARDWARE_BRINGUP.md)
-- [experiments/E118_camera_zmq.json](../experiments/E118_camera_zmq.json): ZMQ 카메라 측정값
+- [ISAACSIM.md](../archive/docs/ISAACSIM.md), [ONBOARDING_20261101.md](../archive/docs/ONBOARDING_20261101.md), [HARDWARE_BRINGUP.md](../archive/docs/HARDWARE_BRINGUP.md)
+- [experiments/E118_camera_zmq.json](../archive/experiments/E118_camera_zmq.json): ZMQ 카메라 측정값
 - Windows 노트북의 내용은 10-27 ~ 11-05 작업 세션 기록에서 정리했습니다.
